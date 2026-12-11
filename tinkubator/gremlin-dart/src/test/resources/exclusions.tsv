@@ -19,6 +19,7 @@
 # owner-or-evidence. A permanent row gives the evidence that no request the grammar accepts can carry the overload.
 # A temporary row names the one change that removes it (render_corpus_test.dart lists the accepted owners); after
 # that it names a JIRA issue (TINKERPOP-<n>). Rows are sorted by class and Java overload.
+# A comment line above a temporary row may give the measured failure of today's Dart call that keeps it excluded.
 GraphTraversal	E(Object...)	temporary	A0c
 GraphTraversal	E(Traversal<?, ?>)	temporary	A0c
 GraphTraversal	V(Object...)	temporary	A0c
@@ -317,55 +318,33 @@ GraphTraversal	where(Traversal<?, ?>)	temporary	A0c
 GraphTraversal	with(String)	temporary	A0e
 GraphTraversal	with(String, Object)	temporary	A0e
 GraphTraversal	write()	temporary	A0e
-GraphTraversalSource	E(Object...)	temporary	A0b
-GraphTraversalSource	E(Traversal<?, ?>)	temporary	A0b
-GraphTraversalSource	V(Traversal<?, ?>)	temporary	A0b
 GraphTraversalSource	addE(GValue<String>)	temporary	A2
-GraphTraversalSource	addE(String)	temporary	A0b
-GraphTraversalSource	addE(Traversal<?, String>)	temporary	A0b
-GraphTraversalSource	addV()	temporary	A0b
 GraphTraversalSource	addV(GValue<String>, GValue<String>...)	temporary	A2
-GraphTraversalSource	addV(String, String...)	temporary	A0b
-GraphTraversalSource	addV(Traversal<?, ?>, Traversal<?, ?>...)	temporary	A0b
-GraphTraversalSource	call()	temporary	A0b
-GraphTraversalSource	call(String)	temporary	A0b
+# g.addV('a', 'b', 'c') does not compile: Too many positional arguments: 1 expected, but 3 found.
+GraphTraversalSource	addV(String, String...)	temporary	A4a
+# g.addV(Anon.out(), Anon.out(), Anon.in_()) does not compile: Too many positional arguments: 1 expected, but 3 found.
+GraphTraversalSource	addV(Traversal<?, ?>, Traversal<?, ?>...)	temporary	A4a
 GraphTraversalSource	call(String, GValue<Map<?, ?>>)	temporary	A2
 GraphTraversalSource	call(String, GValue<Map<?, ?>>, Traversal<S, Map<?, ?>>)	temporary	A2
-GraphTraversalSource	call(String, Map)	temporary	A0b
-GraphTraversalSource	call(String, Map, Traversal<S, Map>)	temporary	A0b
-GraphTraversalSource	call(String, Traversal<S, Map>)	temporary	A0b
-GraphTraversalSource	inject(S...)	temporary	A0b
-GraphTraversalSource	io(String)	temporary	A0b
-GraphTraversalSource	match(String)	temporary	A0b
-GraphTraversalSource	match(String, Map<String, Object>)	temporary	A0b
+# g.match('a') does not compile: The method 'match' isn't defined for the type 'GraphTraversalSource'.
+GraphTraversalSource	match(String)	temporary	A4a
+# g.match('a', {'a': 1}) does not compile: The method 'match' isn't defined for the type 'GraphTraversalSource'.
+GraphTraversalSource	match(String, Map<String, Object>)	temporary	A4a
 GraphTraversalSource	mergeE(GValue<Map<Object, Object>>)	temporary	A2
-GraphTraversalSource	mergeE(Map<Object, Object>)	temporary	A0b
-GraphTraversalSource	mergeE(Traversal<?, Map<Object, Object>>)	temporary	A0b
 GraphTraversalSource	mergeV(GValue<Map<?, ?>>)	temporary	A2
-GraphTraversalSource	mergeV(Map<Object, Object>)	temporary	A0b
-GraphTraversalSource	mergeV(Traversal<?, Map<Object, Object>>)	temporary	A0b
-GraphTraversalSource	union(Traversal<?, S>...)	temporary	A0b
-GraphTraversalSource	with(String)	temporary	A0b
-GraphTraversalSource	with(String, Object)	temporary	A0b
-GraphTraversalSource	withBulk(boolean)	temporary	A0b
-GraphTraversalSource	withComputer()	temporary	A0b
+# g.withComputer() does not compile: The method 'withComputer' isn't defined for the type 'GraphTraversalSource'.
+GraphTraversalSource	withComputer()	temporary	A3
 GraphTraversalSource	withComputer(Class<? extends GraphComputer>)	permanent	takes a Java GraphComputer class; the remote form is withComputer()/withComputer(Computer), which Java renders as withStrategies(VertexProgramStrategy(...))
-GraphTraversalSource	withComputer(Computer)	temporary	A0b
-GraphTraversalSource	withPath()	temporary	A0b
-GraphTraversalSource	withSack(A)	temporary	A0b
-GraphTraversalSource	withSack(A, BinaryOperator<A>)	temporary	A0b
+# g.withComputer() does not compile: The method 'withComputer' isn't defined for the type 'GraphTraversalSource'.
+GraphTraversalSource	withComputer(Computer)	temporary	A3
 GraphTraversalSource	withSack(A, UnaryOperator<A>)	permanent	needs a Java lambda (Supplier/UnaryOperator): no Gremlin token implements it; Java writes the lambda with toString() and the grammar rejects it, Gremlin.g4:77-80 (genericLiteral [, traversalBiFunction] only)
 GraphTraversalSource	withSack(A, UnaryOperator<A>, BinaryOperator<A>)	permanent	needs a Java lambda (Supplier/UnaryOperator): no Gremlin token implements it; Java writes the lambda with toString() and the grammar rejects it, Gremlin.g4:77-80 (genericLiteral [, traversalBiFunction] only)
 GraphTraversalSource	withSack(Supplier<A>)	permanent	needs a Java lambda (Supplier/UnaryOperator): no Gremlin token implements it; Java writes the lambda with toString() and the grammar rejects it, Gremlin.g4:77-80 (genericLiteral [, traversalBiFunction] only)
 GraphTraversalSource	withSack(Supplier<A>, BinaryOperator<A>)	permanent	needs a Java lambda (Supplier/UnaryOperator): no Gremlin token implements it; Java writes the lambda with toString() and the grammar rejects it, Gremlin.g4:77-80 (genericLiteral [, traversalBiFunction] only)
 GraphTraversalSource	withSack(Supplier<A>, UnaryOperator<A>)	permanent	needs a Java lambda (Supplier/UnaryOperator): no Gremlin token implements it; Java writes the lambda with toString() and the grammar rejects it, Gremlin.g4:77-80 (genericLiteral [, traversalBiFunction] only)
 GraphTraversalSource	withSack(Supplier<A>, UnaryOperator<A>, BinaryOperator<A>)	permanent	needs a Java lambda (Supplier/UnaryOperator): no Gremlin token implements it; Java writes the lambda with toString() and the grammar rejects it, Gremlin.g4:77-80 (genericLiteral [, traversalBiFunction] only)
-GraphTraversalSource	withSideEffect(String, A)	temporary	A0b
-GraphTraversalSource	withSideEffect(String, A, BinaryOperator<A>)	temporary	A0b
 GraphTraversalSource	withSideEffect(String, Supplier<A>)	permanent	needs a Java lambda (Supplier/UnaryOperator): no Gremlin token implements it; Java writes the lambda with toString() and the grammar rejects it, Gremlin.g4:82-85 (string, genericLiteral [, traversalBiFunction] only)
 GraphTraversalSource	withSideEffect(String, Supplier<A>, BinaryOperator<A>)	permanent	needs a Java lambda (Supplier/UnaryOperator): no Gremlin token implements it; Java writes the lambda with toString() and the grammar rejects it, Gremlin.g4:82-85 (string, genericLiteral [, traversalBiFunction] only)
-GraphTraversalSource	withStrategies(TraversalStrategy...)	temporary	A0b
-GraphTraversalSource	withoutStrategies(Class<? extends TraversalStrategy>...)	temporary	A0b
 P	between(GValue<V>, GValue<V>)	temporary	A2
 P	between(V, V)	temporary	A5b
 P	eq(GValue<V>)	temporary	A2

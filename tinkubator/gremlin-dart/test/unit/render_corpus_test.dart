@@ -43,6 +43,37 @@ GraphTraversalSource _g() =>
 /// The Dart call of each corpus case id.
 final Map<String, Traversal Function(GraphTraversalSource g)> corpusCases = {
   'source-V-none': (g) => g.V(),
+  'source-E-objects': (g) => g.E(1, 1),
+  'source-E-traversal': (g) => g.E(Anon.out()),
+  'source-V-traversal': (g) => g.V(Anon.out()),
+  'source-addE-string': (g) => g.addE('a'),
+  'source-addE-traversal': (g) => g.addE(Anon.out()),
+  'source-addV-none': (g) => g.addV(),
+  'source-call-none': (g) => g.call(),
+  'source-call-string': (g) => g.call('a'),
+  'source-call-string-map': (g) => g.call('a', {'a': 1}),
+  'source-call-string-map-traversal': (g) => g.call('a', {'a': 1}, Anon.out()),
+  'source-call-string-traversal': (g) => g.call('a', Anon.out()),
+  'source-inject-objects': (g) => g.inject(1, 1),
+  'source-io-string': (g) => g.io('a'),
+  'source-mergeE-map': (g) => g.mergeE({'a': 1}),
+  'source-mergeE-traversal': (g) => g.mergeE(Anon.out()),
+  'source-mergeV-map': (g) => g.mergeV({'a': 1}),
+  'source-mergeV-traversal': (g) => g.mergeV(Anon.out()),
+  'source-union-traversals': (g) => g.union(Anon.out(), Anon.in_()),
+  'source-with-string': (g) => g.with_('a').V(),
+  'source-with-string-object': (g) => g.with_('a', 1).V(),
+  'source-withBulk-boolean': (g) => g.withBulk(true).V(),
+  'source-withPath-none': (g) => g.withPath().V(),
+  'source-withSack-object': (g) => g.withSack(1).V(),
+  'source-withSack-object-operator': (g) => g.withSack(1, operator_.sum).V(),
+  'source-withSideEffect-string-object': (g) => g.withSideEffect('a', 1).V(),
+  'source-withSideEffect-string-object-operator': (g) =>
+      g.withSideEffect('a', 1, operator_.sum).V(),
+  'source-withStrategies-strategies': (g) =>
+      g.withStrategies(ReadOnlyStrategy(), ReadOnlyStrategy()).V(),
+  'source-withoutStrategies-classes': (g) =>
+      g.withoutStrategies(ReadOnlyStrategy, ReadOnlyStrategy).V(),
   'traversal-out-string': (g) => g.V().out('a'),
   'anon-out-string': (g) => g.inject(1).map_(Anon.out('a')),
 };
