@@ -391,16 +391,19 @@ To run all of the tests, including the feature tests and the example, against Gr
 mvn verify -f tinkubator/gremlin-dart/pom.xml
 ```
 
-This starts a test server on port 45940 with `docker compose` and runs the unit tests, the feature tests and
-`example/basic.dart` in a `dart:3.14` container (set `DART_VERSION` to use another Dart image tag). Do not run it at
-the same time as another GLV's integration tests, because they all use the same ports and the tests change the
-server's graphs.
+This starts a test server on port 45940 with `docker compose` and, in a `dart:3.14` container, runs `dart analyze`,
+the unit tests, the integration tests in `test/integration`, the feature tests and `example/basic.dart` (set
+`DART_VERSION` to use another Dart image tag). Do not run it at the same time as another GLV's integration tests,
+because they all use the same ports and the tests change the server's graphs.
 
-To run the feature tests against a server you started yourself, set `GREMLIN_SERVER_URL`:
+To run the integration or feature tests against a server you started yourself, set `GREMLIN_SERVER_URL`:
 
 ```bash
+GREMLIN_SERVER_URL=http://localhost:45940/gremlin dart test test/integration/
 GREMLIN_SERVER_URL=http://localhost:45940/gremlin dart test test/feature/ --timeout=120s
 ```
+
+The integration tests fail when `GREMLIN_SERVER_URL` is not set.
 
 If `GREMLIN_SERVER_URL` is not set and no server is listening on `http://localhost:45940/gremlin`, the feature tests
 are reported as skipped.
