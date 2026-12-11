@@ -73,7 +73,9 @@ void main() {
     for (final file in featureFiles) {
       final feature = runner.parseFile(file);
       for (final scenario in feature.scenarios) {
-        final skipReason = scenarioSkipReason(scenario);
+        final scenarioKey = _scenarioKey(file, featureDirectory, scenario.name);
+        final skipReason =
+            scenarioSkipReason(scenario) ?? placeholderSkipReason(scenarioKey);
         if (skipReason != null) {
           skipped.add(
             '${_relativePath(file.path)}: ${scenario.name}: $skipReason',
@@ -88,13 +90,11 @@ void main() {
             }
             final world = CucumberWorld(serverUrl, graphDataMap);
             try {
-              await FeatureSteps(world).run(
-                scenario,
-                _scenarioKey(file, featureDirectory, scenario.name),
-              );
+              await FeatureSteps(world).run(scenario, scenarioKey);
             } on UnsupportedError catch (error) {
-              // A translator placeholder (build/generate.groovy): the
-              // scenario uses Gremlin that gremlin-dart cannot express yet.
+              // A translator placeholder (build/generate.groovy) that
+              // generatedPlaceholders does not list; placeholderSkipReason
+              // skips every listed one before it runs.
               final message = error.message ?? '';
               if (!message.contains(placeholderMarker)) rethrow;
               skipped.add(

@@ -54,6 +54,18 @@ String? scenarioSkipReason(FeatureScenario scenario) {
       '(${ignore.describe})';
 }
 
+/// Why a scenario whose generated traversal is a translator placeholder is not
+/// run, or null when the generator translated it. [scenarioKey] has the form
+/// '<feature path>::<scenario name>' that gremlin.dart uses.
+String? placeholderSkipReason(String scenarioKey) {
+  final placeholder = generatedPlaceholders[scenarioKey];
+  if (placeholder == null) return null;
+  final owner = placeholder.owner;
+  return owner == null
+      ? 'placeholder: ${placeholder.reason}'
+      : 'placeholder, owner: $owner: ${placeholder.reason}';
+}
+
 class FeatureSteps {
   final CucumberWorld world;
   final GraphSetup graphSetup;
