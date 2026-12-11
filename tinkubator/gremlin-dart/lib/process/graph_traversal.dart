@@ -23,6 +23,11 @@ import 'traversal_strategy.dart';
 
 const Object _unspecified = Object();
 
+/// The graph computer of Java's `Computer.compute()`, which lets the graph
+/// choose its own.
+const _defaultGraphComputer =
+    'org.apache.tinkerpop.gremlin.process.computer.GraphComputer';
+
 // ---------------------------------------------------------------------------
 // GraphTraversalSource
 // ---------------------------------------------------------------------------
@@ -68,6 +73,34 @@ class GraphTraversalSource {
       );
     return _spawn(gl);
   }
+
+  /// Runs the traversal on a graph computer: adds a [VertexProgramStrategy]
+  /// built from the same parameters. With no [graphComputer], and no
+  /// `graphComputer` key in [configuration], the server's default graph
+  /// computer is used, as Java's `withComputer()` does.
+  GraphTraversalSource withComputer({
+    String? graphComputer,
+    int? workers,
+    String? persist,
+    String? result,
+    GraphTraversal? vertices,
+    GraphTraversal? edges,
+    Map<String, dynamic>? configuration,
+  }) => withStrategies(
+    VertexProgramStrategy(
+      graphComputer:
+          graphComputer ??
+          (configuration?.containsKey('graphComputer') ?? false
+              ? null
+              : _defaultGraphComputer),
+      workers: workers,
+      persist: persist,
+      result: result,
+      vertices: vertices,
+      edges: edges,
+      configuration: configuration,
+    ),
+  );
 
   /// Removes named strategies from the traversal compilation pipeline.
   ///

@@ -331,6 +331,43 @@ void main() {
       },
     );
 
+    test('VertexProgramStrategy rejects a configuration key that repeats a '
+        'named argument', () {
+      expect(
+        () => VertexProgramStrategy(workers: 2, configuration: {'workers': 3}),
+        throwsA(
+          isA<ArgumentError>().having(
+            (e) => e.message,
+            'message',
+            contains("'workers'"),
+          ),
+        ),
+      );
+      expect(
+        () => g().withComputer(workers: 2, configuration: {'workers': 3}),
+        throwsArgumentError,
+      );
+      expect(
+        VertexProgramStrategy(configuration: {'workers': 3}).configuration,
+        {'workers': 3},
+      );
+    });
+
+    test('withComputer uses a graphComputer given in configuration', () {
+      expect(
+        g()
+            .withComputer(configuration: {'graphComputer': 'x.Y'})
+            .V()
+            .gremlinLang
+            .getGremlin(),
+        "g.withStrategies(new VertexProgramStrategy(graphComputer:'x.Y')).V()",
+      );
+      expect(
+        g().withComputer(graphComputer: 'x.Y').V().gremlinLang.getGremlin(),
+        "g.withStrategies(new VertexProgramStrategy(graphComputer:'x.Y')).V()",
+      );
+    });
+
     test('asPlainInt unwraps GInt/GLong for driver-side option values', () {
       // OptionsStrategy(evaluationTimeout: GInt(500)) used to throw a TypeError
       // when DriverRemoteConnection/Cluster cast the config value straight to

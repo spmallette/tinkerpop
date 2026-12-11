@@ -149,19 +149,6 @@ final featureIgnores = <FeatureIgnore>[
       kind: IgnoreKind.temporary,
       owner: 'R2',
     ),
-  for (final MapEntry(key: step, value: names) in _graphComputerOnly.entries)
-    for (final name in names)
-      FeatureIgnore(
-        scenario: name,
-        observed:
-            'ResponseError(Server error (code 500), status=500, '
-            'serverMessage=VertexComputing steps must be executed with a '
-            'GraphComputer: [${step}VertexProgramStep(...)], '
-            'exception=ServerErrorException)',
-        reason: _graphComputerReason,
-        kind: IgnoreKind.temporary,
-        owner: 'A3',
-      ),
 ];
 
 const _charWireReason =
@@ -186,56 +173,3 @@ const _multilabelOption = <String>[
   'g_withXmultilabelX_V_valueMap_withXtokensX_multilabel',
   'g_withXmultilabelX_V_valueMapXtrueX_zero_label_vertex',
 ];
-
-const _graphComputerReason =
-    'the @GraphComputerOnly scenario needs g.withComputer(), as gremlin-dotnet '
-    'routes these scenarios (CommonSteps.cs:168-171); GraphTraversalSource '
-    'has no withComputer() yet';
-
-/// The @GraphComputerOnly scenarios that fail without g.withComputer(), by the
-/// vertex program step the server rejects.
-const _graphComputerOnly = <String, List<String>>{
-  // map/ConnectedComponent.feature
-  'ConnectedComponent': [
-    'g_V_connectedComponent_hasXcomponentX',
-    'g_V_connectedComponent_withXEDGES_bothEXknowsXX_withXPROPERTY_NAME_clusterX_project_byXnameX_byXclusterX',
-    'g_V_dedup_connectedComponent_hasXcomponentX',
-    'g_V_hasLabelXsoftwareX_connectedComponent_project_byXnameX_byXcomponentX',
-  ],
-  // map/PageRank.feature
-  'PageRank': [
-    'g_V_hasLabelXpersonX_pageRank_withXpropertyName_kpageRankX_project_byXnameX_byXvaluesXpageRankX_mathX',
-    'g_V_hasLabelXsoftwareX_hasXname_rippleX_pageRankX1X_withXedges_inEXcreatedX_withXtimes_1X_withXpropertyName_priorsX_inXcreatedX_unionXboth__identityX_valueMapXname_priorsX',
-    'g_V_outXcreatedX_groupXmX_byXlabelX_pageRankX1X_withXpropertyName_pageRankX_withXedges_inEX_withXtimes_1X_inXcreatedX_groupXmX_byXpageRankX_capXmX',
-    'g_V_outXcreatedX_pageRank_withXedges_bothEX_withXpropertyName_projectRankX_withXtimes_0X_valueMapXname_projectRankX',
-    'g_V_pageRank_hasXpageRankX',
-    'g_V_pageRank_order_byXpageRank_descX_byXnameX_name',
-    'g_V_pageRank_order_byXpageRank_descX_name_limitX2X',
-    'g_V_pageRank_withXedges_outEXknowsXX_withXpropertyName_friendRankX_project_byXnameX_byXvaluesXfriendRankX_mathX',
-    'g_V_pageRank_withXpropertyName_pageRankX_asXaX_outXknowsX_pageRank_asXbX_selectXa_bX_by_byXmathX',
-  ],
-  // map/PeerPressure.feature
-  'PeerPressure': [
-    'g_V_hasXname_rippleX_inXcreatedX_peerPressure_withXedges_outEX_withyXpropertyName_clusterX_repeatXunionXidentity__bothX_timesX2X_dedup_valueMapXname_clusterX',
-    'g_V_peerPressure_hasXclusterX',
-    'g_V_peerPressure_withXpropertyName_clusterX_withXedges_outEXknowsXX_pageRankX1X_byXrankX_withXedges_outEXknowsX_withXtimes_2X_group_byXclusterX_byXrank_sumX_limitX100X',
-  ],
-  // map/ShortestPath.feature
-  'ShortestPath': [
-    'g_V_both_dedup_shortestPath',
-    'g_V_hasXname_danielX_shortestPath_targetXhasXname_stephenXX_edgesXbothEXusesXX',
-    'g_V_hasXname_markoX_shortestPath',
-    'g_V_hasXname_markoX_shortestPath_maxDistanceX1X',
-    'g_V_hasXname_markoX_shortestPath_targetXhasLabelXsoftwareXX',
-    'g_V_hasXname_markoX_shortestPath_targetXhasXname_joshXX_distanceXweightX',
-    'g_V_hasXname_vadasX_shortestPath_distanceXweightX_maxDistanceX1_3X',
-    'g_V_hasXsong_name_MIGHT_AS_WELLX_shortestPath_targetXhasXsong_name_MAYBE_YOU_KNOW_HOW_I_FEELXX_edgesXoutEXfollowedByXX_distanceXweightX',
-    'g_V_shortestPath',
-    'g_V_shortestPath_directionXINX',
-    'g_V_shortestPath_edgesIncluded',
-    'g_V_shortestPath_edgesIncluded_edgesXoutEX',
-    'g_V_shortestPath_edgesXoutEX',
-    'g_V_shortestPath_targetXhasXname_markoXX',
-    'g_V_shortestPath_targetXvaluesXnameX_isXmarkoXX',
-  ],
-};

@@ -207,6 +207,15 @@ final count = await unoptimized.V().count().next<int>();
 await conn.close();
 ```
 
+`withComputer()` runs a traversal on the server's graph computer. It adds a `VertexProgramStrategy` and takes the
+same named parameters: `graphComputer`, `workers`, `persist`, `result`, `vertices`, `edges`, and a `configuration`
+map for other graph computer settings. Without `graphComputer` it asks for the graph's default computer, as Java's
+`withComputer()` does. A `configuration` key that repeats a named parameter throws an `ArgumentError`.
+
+```dart
+final count = await g.withComputer(workers: 2).V().count().next<int>();
+```
+
 ## Transactions
 
 On a graph that supports transactions, start one from the connection and use the traversal source it returns:

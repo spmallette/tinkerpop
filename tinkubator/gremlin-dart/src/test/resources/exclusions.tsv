@@ -91,11 +91,7 @@ GraphTraversalSource	match(String)	temporary	A4a
 GraphTraversalSource	match(String, Map<String, Object>)	temporary	A4a
 GraphTraversalSource	mergeE(GValue<Map<Object, Object>>)	temporary	A2
 GraphTraversalSource	mergeV(GValue<Map<?, ?>>)	temporary	A2
-# g.withComputer() does not compile: The method 'withComputer' isn't defined for the type 'GraphTraversalSource'.
-GraphTraversalSource	withComputer()	temporary	A3
 GraphTraversalSource	withComputer(Class<? extends GraphComputer>)	permanent	takes a Java GraphComputer class; the remote form is withComputer()/withComputer(Computer), which Java renders as withStrategies(VertexProgramStrategy(...))
-# g.withComputer() does not compile: The method 'withComputer' isn't defined for the type 'GraphTraversalSource'.
-GraphTraversalSource	withComputer(Computer)	temporary	A3
 GraphTraversalSource	withSack(A, UnaryOperator<A>)	permanent	needs a Java lambda (Supplier/UnaryOperator): no Gremlin token implements it; Java writes the lambda with toString() and the grammar rejects it, Gremlin.g4:77-80 (genericLiteral [, traversalBiFunction] only)
 GraphTraversalSource	withSack(A, UnaryOperator<A>, BinaryOperator<A>)	permanent	needs a Java lambda (Supplier/UnaryOperator): no Gremlin token implements it; Java writes the lambda with toString() and the grammar rejects it, Gremlin.g4:77-80 (genericLiteral [, traversalBiFunction] only)
 GraphTraversalSource	withSack(Supplier<A>)	permanent	needs a Java lambda (Supplier/UnaryOperator): no Gremlin token implements it; Java writes the lambda with toString() and the grammar rejects it, Gremlin.g4:77-80 (genericLiteral [, traversalBiFunction] only)
@@ -419,12 +415,6 @@ ShortestPath	maxDistance	temporary	A8
 ShortestPath	target	temporary	A8
 TraversalStrategies	EventStrategy	permanent	listens to JVM graph mutation events; gremlin-python leaves it out: strategies.py:48 (EventStrategy doesn't make sense outside JVM traversal machine)
 TraversalStrategies	GValueReductionStrategy	permanent	no official GLV declares it: none of gremlin-python, gremlin-javascript, gremlin-go or gremlin-dotnet names it
-VertexProgramStrategy	edges	temporary	A3
-VertexProgramStrategy	graphComputer	temporary	A3
-VertexProgramStrategy	persist	temporary	A3
-VertexProgramStrategy	result	temporary	A3
-VertexProgramStrategy	vertices	temporary	A3
-VertexProgramStrategy	workers	temporary	A3
 WithOptions	MULTILABEL_KEY	temporary	A6a
 WithOptions	SINGLELABEL_KEY	temporary	A6a
 WithOptions	queryLanguage	temporary	A6a

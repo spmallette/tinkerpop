@@ -85,6 +85,18 @@ final Map<String, Traversal Function(GraphTraversalSource g)> corpusCases = {
   'source-with-string': (g) => g.with_('a').V(),
   'source-with-string-object': (g) => g.with_('a', 1).V(),
   'source-withBulk-boolean': (g) => g.withBulk(true).V(),
+  'source-withComputer-none': (g) => g.withComputer().V(),
+  'source-withComputer-workers': (g) => g.withComputer(workers: 2).V(),
+  'source-withComputer-fields': (g) => g
+      .withComputer(
+        workers: 2,
+        persist: 'VERTEX_PROPERTIES',
+        result: 'NEW',
+        vertices: Anon.hasLabel('person'),
+        edges: Anon.bothE(),
+        configuration: {'a': 1},
+      )
+      .V(),
   'source-withPath-none': (g) => g.withPath().V(),
   'source-withSack-object': (g) => g.withSack(1).V(),
   'source-withSack-object-operator': (g) => g.withSack(1, operator_.sum).V(),
@@ -93,6 +105,8 @@ final Map<String, Traversal Function(GraphTraversalSource g)> corpusCases = {
       g.withSideEffect('a', 1, operator_.sum).V(),
   'source-withStrategies-strategies': (g) =>
       g.withStrategies(ReadOnlyStrategy(), ReadOnlyStrategy()).V(),
+  'source-withStrategies-vertexProgram': (g) =>
+      g.withStrategies(VertexProgramStrategy()).V(),
   'source-withoutStrategies-classes': (g) =>
       g.withoutStrategies(ReadOnlyStrategy, ReadOnlyStrategy).V(),
   'traversal-E-objects': (g) => g.V().E(1, 1),
