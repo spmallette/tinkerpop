@@ -371,6 +371,17 @@ placeholder that throws `UnsupportedError` with that reason, and lists the scena
 owned by a change that adds the missing API. `mvn test -f tinkubator/gremlin-dart/pom.xml` also runs the translator's
 Java tests in `src/test/java`.
 
+The render corpus checks the traversal API against Java's. `src/test/resources/java-overloads.tsv` lists every public
+overload of `GraphTraversal`, `GraphTraversalSource` and `__` and every public static factory of `P` and `TextP`, and
+`JavaOverloadListTest` fails when the Java API no longer matches it; the current list is then written to
+`target/java-overloads.actual.tsv`. Each listed overload has either a row in `src/test/resources/render-corpus.tsv`,
+with the gremlin Dart must send and Java's gremlin for the same call, or a row in `src/test/resources/exclusions.tsv`.
+A permanent exclusion gives the evidence that no request can carry the overload; a temporary one names the change that
+removes it. `test/unit/render_corpus_test.dart` renders each corpus row's Dart call, checks the rendering, and checks
+that every overload has exactly one corpus row or exclusion. It also analyzes `test/fixtures/excluded_overloads.dart`,
+which calls the excluded shapes Dart's types reject, and expects one error per call. `DartRenderCorpusTest` parses the
+Dart and the Java gremlin of every corpus row and checks that both build the same traversal.
+
 To run all of the tests, including the feature tests and the example, against Gremlin Server in Docker:
 
 ```bash

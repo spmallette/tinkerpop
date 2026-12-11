@@ -1,0 +1,693 @@
+# Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#   http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing,
+# software distributed under the License is distributed on an
+# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+# KIND, either express or implied.  See the License for the
+# specific language governing permissions and limitations
+# under the License.
+#
+# Overloads of java-overloads.tsv that have no render-corpus.tsv row. Columns: class, Java overload, kind,
+# owner-or-evidence. A permanent row gives the evidence that no request the grammar accepts can carry the overload.
+# A temporary row names the one change that removes it (render_corpus_test.dart lists the accepted owners); after
+# that it names a JIRA issue (TINKERPOP-<n>). Rows are sorted by class and Java overload.
+GraphTraversal	E(Object...)	temporary	A0c
+GraphTraversal	E(Traversal<?, ?>)	temporary	A0c
+GraphTraversal	V(Object...)	temporary	A0c
+GraphTraversal	V(Traversal<?, ?>)	temporary	A0c
+GraphTraversal	addE(GValue<String>)	temporary	A2
+GraphTraversal	addE(String)	temporary	A0c
+GraphTraversal	addE(Traversal<?, String>)	temporary	A0c
+GraphTraversal	addLabel(String, String...)	temporary	A0c
+GraphTraversal	addLabel(Traversal<?, ?>, Traversal<?, ?>...)	temporary	A0c
+GraphTraversal	addV()	temporary	A0c
+GraphTraversal	addV(GValue<String>, GValue<String>...)	temporary	A2
+GraphTraversal	addV(String, String...)	temporary	A0c
+GraphTraversal	addV(Traversal<?, ?>, Traversal<?, ?>...)	temporary	A0c
+GraphTraversal	aggregate(String)	temporary	A0e
+GraphTraversal	all(P<S2>)	temporary	A0c
+GraphTraversal	and(Traversal<?, ?>...)	temporary	A0c
+GraphTraversal	any(P<S2>)	temporary	A0c
+GraphTraversal	as(String, String...)	temporary	A0e
+GraphTraversal	asBool()	temporary	A0d
+GraphTraversal	asDate()	temporary	A0d
+GraphTraversal	asNumber()	temporary	A0d
+GraphTraversal	asNumber(GType)	temporary	A0d
+GraphTraversal	asString()	temporary	A0d
+GraphTraversal	asString(Scope)	temporary	A0d
+GraphTraversal	barrier()	temporary	A0e
+GraphTraversal	barrier(Consumer<TraverserSet<Object>>)	temporary	A0e
+GraphTraversal	barrier(int)	temporary	A0e
+GraphTraversal	both()	temporary	A0c
+GraphTraversal	both(GValue<String>...)	temporary	A2
+GraphTraversal	both(String...)	temporary	A0c
+GraphTraversal	bothE()	temporary	A0c
+GraphTraversal	bothE(GValue<String>...)	temporary	A2
+GraphTraversal	bothE(String...)	temporary	A0c
+GraphTraversal	bothV()	temporary	A0c
+GraphTraversal	branch(Function<Traverser<E>, M>)	permanent	only a lambda fits; with the token sample Java renders g.V().branch(T.id) and the grammar rejects it: Gremlin.g4:404 (traversal only). The Dart parameter is typed GraphTraversal
+GraphTraversal	branch(Traversal<?, M>)	temporary	A0e
+GraphTraversal	by()	temporary	A0e
+GraphTraversal	by(Comparator<E>)	temporary	A0e
+GraphTraversal	by(Function<U, Object>, Comparator)	temporary	A0e
+GraphTraversal	by(Function<V, Object>)	temporary	A0e
+GraphTraversal	by(Order)	temporary	A0e
+GraphTraversal	by(String)	temporary	A0e
+GraphTraversal	by(String, Comparator<V>)	temporary	A0e
+GraphTraversal	by(T)	temporary	A0e
+GraphTraversal	by(Traversal<?, ?>)	temporary	A0e
+GraphTraversal	by(Traversal<?, ?>, Comparator<V>)	temporary	A0e
+GraphTraversal	call(String)	temporary	A0e
+GraphTraversal	call(String, GValue<Map<?, ?>>)	temporary	A2
+GraphTraversal	call(String, GValue<Map<?, ?>>, Traversal<S, Map<?, ?>>)	temporary	A2
+GraphTraversal	call(String, Map)	temporary	A0e
+GraphTraversal	call(String, Map, Traversal<?, Map<?, ?>>)	temporary	A0e
+GraphTraversal	call(String, Traversal<?, Map<?, ?>>)	temporary	A0e
+GraphTraversal	cap(String, String...)	temporary	A0e
+GraphTraversal	choose(Function<E, M>)	temporary	A0e
+GraphTraversal	choose(P<E>, Traversal<?, E2>)	temporary	A0e
+GraphTraversal	choose(P<E>, Traversal<?, E2>, Traversal<?, E2>)	temporary	A0e
+GraphTraversal	choose(Predicate<E>, Traversal<?, E2>)	temporary	A0e
+GraphTraversal	choose(Predicate<E>, Traversal<?, E2>, Traversal<?, E2>)	temporary	A0e
+GraphTraversal	choose(T)	temporary	A0e
+GraphTraversal	choose(Traversal<?, ?>, Traversal<?, E2>)	temporary	A0e
+GraphTraversal	choose(Traversal<?, ?>, Traversal<?, E2>, Traversal<?, E2>)	temporary	A0e
+GraphTraversal	choose(Traversal<?, M>)	temporary	A0e
+GraphTraversal	coalesce(Traversal<?, E2>...)	temporary	A0e
+GraphTraversal	coin(GValue<Double>)	permanent	Java GValue overload the grammar cannot carry as a variable: Gremlin.g4:445 (numericLiteral only, no variable); a GValue argument here throws ArgumentError in Dart (A2)
+GraphTraversal	coin(double)	temporary	A0c
+GraphTraversal	combine(Object)	temporary	A0d
+GraphTraversal	concat(String...)	temporary	A0d
+GraphTraversal	concat(Traversal<?, String>, Traversal<?, String>...)	temporary	A0d
+GraphTraversal	conjoin(String)	temporary	A0d
+GraphTraversal	connectedComponent()	temporary	A0e
+GraphTraversal	constant(E2)	temporary	A0d
+GraphTraversal	constant(GValue<E2>)	permanent	Java GValue overload the grammar cannot carry as a variable: Gremlin.g4:466 (genericLiteral only, no variable); a GValue argument here throws ArgumentError in Dart (A2)
+GraphTraversal	count()	temporary	A0d
+GraphTraversal	count(Scope)	temporary	A0d
+GraphTraversal	cyclicPath()	temporary	A0c
+GraphTraversal	dateAdd(DT, int)	temporary	A0d
+GraphTraversal	dateDiff(Date)	temporary	A0d
+GraphTraversal	dateDiff(OffsetDateTime)	temporary	A0d
+GraphTraversal	dateDiff(Traversal<?, ?>)	temporary	A0d
+GraphTraversal	dedup(Scope, String...)	temporary	A0c
+GraphTraversal	dedup(String...)	temporary	A0c
+GraphTraversal	difference(Object)	temporary	A0d
+GraphTraversal	discard()	temporary	A0c
+GraphTraversal	disjunct(Object)	temporary	A0d
+GraphTraversal	drop()	temporary	A0c
+GraphTraversal	dropLabel(String, String...)	temporary	A0c
+GraphTraversal	dropLabel(Traversal<?, String>, Traversal<?, String>...)	temporary	A0c
+GraphTraversal	dropLabels()	temporary	A0c
+GraphTraversal	element()	temporary	A0d
+GraphTraversal	elementMap(String...)	temporary	A0d
+GraphTraversal	emit()	temporary	A0e
+GraphTraversal	emit(Predicate<Traverser<E>>)	temporary	A0e
+GraphTraversal	emit(Traversal<?, ?>)	temporary	A0e
+GraphTraversal	fail()	temporary	A0e
+GraphTraversal	fail(String)	temporary	A0e
+GraphTraversal	filter(Predicate<Traverser<E>>)	temporary	A0c
+GraphTraversal	filter(Traversal<?, ?>)	temporary	A0c
+GraphTraversal	flatMap(Function<Traverser<E>, Iterator<E2>>)	permanent	only a lambda fits; with the token sample Java renders g.V().flatMap(T.id) and the grammar rejects it: Gremlin.g4:533 (traversal only). The Dart parameter is typed GraphTraversal
+GraphTraversal	flatMap(Traversal<?, E2>)	temporary	A0d
+GraphTraversal	fold()	temporary	A0d
+GraphTraversal	fold(E2, BiFunction<E2, E, E2>)	temporary	A0d
+GraphTraversal	format(String)	temporary	A0d
+GraphTraversal	from(GValue<?>)	permanent	Java GValue overload the grammar cannot carry as a variable: Gremlin.g4:546-547 (string or traversal only); a GValue argument here throws ArgumentError in Dart (A2)
+GraphTraversal	from(String)	temporary	A0c
+GraphTraversal	from(Traversal<?, ?>)	temporary	A0c
+GraphTraversal	from(Vertex)	temporary	A0c
+GraphTraversal	group()	temporary	A0d
+GraphTraversal	group(String)	temporary	A0d
+GraphTraversal	groupCount()	temporary	A0d
+GraphTraversal	groupCount(String)	temporary	A0d
+GraphTraversal	has(GValue<String>, String, Object)	temporary	A2
+GraphTraversal	has(GValue<String>, String, P<?>)	temporary	A2
+GraphTraversal	has(String)	temporary	A0c
+GraphTraversal	has(String, Object)	temporary	A0c
+GraphTraversal	has(String, P<?>)	temporary	A0c
+GraphTraversal	has(String, String, Object)	temporary	A0c
+GraphTraversal	has(String, String, P<?>)	temporary	A0c
+GraphTraversal	has(String, String, Traversal<?, ?>)	temporary	A0c
+GraphTraversal	has(String, Traversal<?, ?>)	temporary	A0c
+GraphTraversal	has(T, Object)	temporary	A0c
+GraphTraversal	has(T, P<?>)	temporary	A0c
+GraphTraversal	has(T, Traversal<?, ?>)	temporary	A0c
+GraphTraversal	hasId(Object, Object...)	temporary	A0c
+GraphTraversal	hasId(P<?>)	temporary	A0c
+GraphTraversal	hasKey(P<String>)	temporary	A0c
+GraphTraversal	hasKey(String, String...)	temporary	A0c
+GraphTraversal	hasKey(Traversal<?, ?>)	temporary	A0c
+GraphTraversal	hasLabel(GValue<String>, GValue<String>...)	temporary	A2
+GraphTraversal	hasLabel(P<String>)	temporary	A0c
+GraphTraversal	hasLabel(String, String...)	temporary	A0c
+GraphTraversal	hasLabel(Traversal<?, ?>)	temporary	A0c
+GraphTraversal	hasNot(String)	temporary	A0c
+GraphTraversal	hasValue(Object, Object...)	temporary	A0c
+GraphTraversal	hasValue(P<?>)	temporary	A0c
+GraphTraversal	hasValue(Traversal<?, ?>)	temporary	A0c
+GraphTraversal	id()	temporary	A0d
+GraphTraversal	identity()	temporary	A0d
+GraphTraversal	in()	temporary	A0c
+GraphTraversal	in(GValue<String>...)	temporary	A2
+GraphTraversal	in(String...)	temporary	A0c
+GraphTraversal	inE()	temporary	A0c
+GraphTraversal	inE(GValue<String>...)	temporary	A2
+GraphTraversal	inE(String...)	temporary	A0c
+GraphTraversal	inV()	temporary	A0c
+GraphTraversal	index()	temporary	A0d
+GraphTraversal	inject(E...)	temporary	A0e
+GraphTraversal	intersect(Object)	temporary	A0d
+GraphTraversal	is(Object)	temporary	A0c
+GraphTraversal	is(P<E>)	temporary	A0c
+GraphTraversal	key()	temporary	A0d
+GraphTraversal	lTrim()	temporary	A0d
+GraphTraversal	lTrim(Scope)	temporary	A0d
+GraphTraversal	label()	temporary	A0d
+GraphTraversal	labels()	temporary	A0d
+GraphTraversal	length()	temporary	A0d
+GraphTraversal	length(Scope)	temporary	A0d
+GraphTraversal	limit(GValue<Long>)	temporary	A2
+GraphTraversal	limit(Scope, GValue<Long>)	temporary	A2
+GraphTraversal	limit(Scope, long)	temporary	A0c
+GraphTraversal	limit(long)	temporary	A0c
+GraphTraversal	local(Traversal<?, E2>)	temporary	A0e
+GraphTraversal	loops()	temporary	A0d
+GraphTraversal	loops(String)	temporary	A0d
+GraphTraversal	map(Function<Traverser<E>, E2>)	permanent	only a lambda fits; with the token sample Java renders g.V().map(T.id) and the grammar rejects it: Gremlin.g4:688 (traversal only). The Dart parameter is typed GraphTraversal
+GraphTraversal	map(Traversal<?, E2>)	temporary	A0d
+GraphTraversal	match(String)	temporary	A0e
+GraphTraversal	match(String, Map<String, Object>)	temporary	A0e
+GraphTraversal	match(Traversal<?, ?>...)	temporary	A0e
+GraphTraversal	math(String)	temporary	A0d
+GraphTraversal	max()	temporary	A0d
+GraphTraversal	max(Scope)	temporary	A0d
+GraphTraversal	mean()	temporary	A0d
+GraphTraversal	mean(Scope)	temporary	A0d
+GraphTraversal	merge(Object)	temporary	A0d
+GraphTraversal	mergeE()	temporary	A0c
+GraphTraversal	mergeE(GValue<Map<Object, Object>>)	temporary	A2
+GraphTraversal	mergeE(Map<Object, Object>)	temporary	A0c
+GraphTraversal	mergeE(Traversal<?, Map<Object, Object>>)	temporary	A0c
+GraphTraversal	mergeV()	temporary	A0c
+GraphTraversal	mergeV(GValue<Map<Object, Object>>)	temporary	A2
+GraphTraversal	mergeV(Map<Object, Object>)	temporary	A0c
+GraphTraversal	mergeV(Traversal<?, Map<Object, Object>>)	temporary	A0c
+GraphTraversal	min()	temporary	A0d
+GraphTraversal	min(Scope)	temporary	A0d
+GraphTraversal	none(P<S2>)	temporary	A0c
+GraphTraversal	not(Traversal<?, ?>)	temporary	A0c
+GraphTraversal	option(M, GValue<Map<?, ?>>)	temporary	A2
+GraphTraversal	option(M, Map<Object, Object>)	temporary	A0e
+GraphTraversal	option(M, Traversal<?, E2>)	temporary	A0e
+GraphTraversal	option(Merge, Map<Object, Object>, VertexProperty.Cardinality)	temporary	A0e
+GraphTraversal	option(Traversal<?, E2>)	temporary	A0e
+GraphTraversal	optional(Traversal<?, E2>)	temporary	A0e
+GraphTraversal	or(Traversal<?, ?>...)	temporary	A0c
+GraphTraversal	order()	temporary	A0d
+GraphTraversal	order(Scope)	temporary	A0d
+GraphTraversal	otherV()	temporary	A0c
+GraphTraversal	out()	temporary	A0c
+GraphTraversal	out(GValue<String>...)	temporary	A2
+GraphTraversal	outE()	temporary	A0c
+GraphTraversal	outE(GValue<String>...)	temporary	A2
+GraphTraversal	outE(String...)	temporary	A0c
+GraphTraversal	outV()	temporary	A0c
+GraphTraversal	pageRank()	temporary	A0e
+GraphTraversal	pageRank(double)	temporary	A0e
+GraphTraversal	path()	temporary	A0d
+GraphTraversal	peerPressure()	temporary	A0e
+GraphTraversal	product(Object)	temporary	A0d
+GraphTraversal	profile()	temporary	A0e
+GraphTraversal	profile(String)	temporary	A0e
+GraphTraversal	program(VertexProgram<?>)	permanent	no program rule in the grammar (Gremlin.g4:184-330); no GLV has it
+GraphTraversal	project(String, String...)	temporary	A0d
+GraphTraversal	properties(String...)	temporary	A0d
+GraphTraversal	property(Map<Object, Object>)	temporary	A0c
+GraphTraversal	property(Object, Object, Object...)	temporary	A0c
+GraphTraversal	property(Traversal<?, ?>)	temporary	A0c
+GraphTraversal	property(VertexProperty.Cardinality, Object, Object, Object...)	temporary	A0c
+GraphTraversal	propertyMap(String...)	temporary	A0d
+GraphTraversal	rTrim()	temporary	A0d
+GraphTraversal	rTrim(Scope)	temporary	A0d
+GraphTraversal	range(GValue<Long>, GValue<Long>)	temporary	A2
+GraphTraversal	range(Scope, GValue<Long>, GValue<Long>)	temporary	A2
+GraphTraversal	range(Scope, long, long)	temporary	A0c
+GraphTraversal	range(long, long)	temporary	A0c
+GraphTraversal	read()	temporary	A0e
+GraphTraversal	repeat(String, Traversal<?, E>)	temporary	A0e
+GraphTraversal	repeat(Traversal<?, E>)	temporary	A0e
+GraphTraversal	replace(Scope, String, String)	temporary	A0d
+GraphTraversal	replace(String, String)	temporary	A0d
+GraphTraversal	reverse()	temporary	A0d
+GraphTraversal	sack()	temporary	A0e
+GraphTraversal	sack(BiFunction<V, U, V>)	temporary	A0e
+GraphTraversal	sample(Scope, int)	temporary	A0c
+GraphTraversal	sample(int)	temporary	A0c
+GraphTraversal	select(Column)	temporary	A0d
+GraphTraversal	select(Pop, String)	temporary	A0d
+GraphTraversal	select(Pop, String, String, String...)	temporary	A0d
+GraphTraversal	select(Pop, Traversal<S, E2>)	temporary	A0d
+GraphTraversal	select(String)	temporary	A0d
+GraphTraversal	select(String, String, String...)	temporary	A0d
+GraphTraversal	select(Traversal<S, E2>)	temporary	A0d
+GraphTraversal	shortestPath()	temporary	A0e
+GraphTraversal	sideEffect(Consumer<Traverser<E>>)	permanent	only a lambda fits; with the token sample Java renders g.V().sideEffect(Barrier.normSack) and the grammar rejects it: Gremlin.g4:875 (traversal only). The Dart parameter is typed GraphTraversal
+GraphTraversal	sideEffect(Traversal<?, ?>)	temporary	A0e
+GraphTraversal	simplePath()	temporary	A0c
+GraphTraversal	skip(GValue<Long>)	temporary	A2
+GraphTraversal	skip(Scope, GValue<Long>)	temporary	A2
+GraphTraversal	skip(Scope, long)	temporary	A0c
+GraphTraversal	skip(long)	temporary	A0c
+GraphTraversal	split(Scope, String)	temporary	A0d
+GraphTraversal	split(String)	temporary	A0d
+GraphTraversal	subgraph(String)	temporary	A0e
+GraphTraversal	substring(Scope, int)	temporary	A0d
+GraphTraversal	substring(Scope, int, int)	temporary	A0d
+GraphTraversal	substring(int)	temporary	A0d
+GraphTraversal	substring(int, int)	temporary	A0d
+GraphTraversal	sum()	temporary	A0d
+GraphTraversal	sum(Scope)	temporary	A0d
+GraphTraversal	tail()	temporary	A0c
+GraphTraversal	tail(GValue<Long>)	temporary	A2
+GraphTraversal	tail(Scope)	temporary	A0c
+GraphTraversal	tail(Scope, GValue<Long>)	temporary	A2
+GraphTraversal	tail(Scope, long)	temporary	A0c
+GraphTraversal	tail(long)	temporary	A0c
+GraphTraversal	timeLimit(long)	temporary	A0c
+GraphTraversal	times(int)	temporary	A0e
+GraphTraversal	to(Direction)	temporary	A0c
+GraphTraversal	to(Direction, GValue<String>...)	temporary	A2
+GraphTraversal	to(Direction, String...)	temporary	A0c
+GraphTraversal	to(GValue<?>)	permanent	Java GValue overload the grammar cannot carry as a variable: Gremlin.g4:924-926 (direction, string or traversal only); a GValue argument here throws ArgumentError in Dart (A2)
+GraphTraversal	to(String)	temporary	A0c
+GraphTraversal	to(Traversal<?, ?>)	temporary	A0c
+GraphTraversal	to(Vertex)	temporary	A0c
+GraphTraversal	toE(Direction)	temporary	A0c
+GraphTraversal	toE(Direction, GValue<String>...)	temporary	A2
+GraphTraversal	toE(Direction, String...)	temporary	A0c
+GraphTraversal	toLower()	temporary	A0d
+GraphTraversal	toLower(Scope)	temporary	A0d
+GraphTraversal	toUpper()	temporary	A0d
+GraphTraversal	toUpper(Scope)	temporary	A0d
+GraphTraversal	toV(Direction)	temporary	A0c
+GraphTraversal	tree()	temporary	A0d
+GraphTraversal	tree(String)	temporary	A0d
+GraphTraversal	trim()	temporary	A0d
+GraphTraversal	trim(Scope)	temporary	A0d
+GraphTraversal	unfold()	temporary	A0d
+GraphTraversal	union(Traversal<?, E2>...)	temporary	A0e
+GraphTraversal	until(Predicate<Traverser<E>>)	temporary	A0e
+GraphTraversal	until(Traversal<?, ?>)	temporary	A0e
+GraphTraversal	value()	temporary	A0d
+GraphTraversal	valueMap(String...)	temporary	A0d
+GraphTraversal	valueMap(boolean, String...)	temporary	A0d
+GraphTraversal	values(String...)	temporary	A0d
+GraphTraversal	where(P<String>)	temporary	A0c
+GraphTraversal	where(String, P<String>)	temporary	A0c
+GraphTraversal	where(Traversal<?, ?>)	temporary	A0c
+GraphTraversal	with(String)	temporary	A0e
+GraphTraversal	with(String, Object)	temporary	A0e
+GraphTraversal	write()	temporary	A0e
+GraphTraversalSource	E(Object...)	temporary	A0b
+GraphTraversalSource	E(Traversal<?, ?>)	temporary	A0b
+GraphTraversalSource	V(Traversal<?, ?>)	temporary	A0b
+GraphTraversalSource	addE(GValue<String>)	temporary	A2
+GraphTraversalSource	addE(String)	temporary	A0b
+GraphTraversalSource	addE(Traversal<?, String>)	temporary	A0b
+GraphTraversalSource	addV()	temporary	A0b
+GraphTraversalSource	addV(GValue<String>, GValue<String>...)	temporary	A2
+GraphTraversalSource	addV(String, String...)	temporary	A0b
+GraphTraversalSource	addV(Traversal<?, ?>, Traversal<?, ?>...)	temporary	A0b
+GraphTraversalSource	call()	temporary	A0b
+GraphTraversalSource	call(String)	temporary	A0b
+GraphTraversalSource	call(String, GValue<Map<?, ?>>)	temporary	A2
+GraphTraversalSource	call(String, GValue<Map<?, ?>>, Traversal<S, Map<?, ?>>)	temporary	A2
+GraphTraversalSource	call(String, Map)	temporary	A0b
+GraphTraversalSource	call(String, Map, Traversal<S, Map>)	temporary	A0b
+GraphTraversalSource	call(String, Traversal<S, Map>)	temporary	A0b
+GraphTraversalSource	inject(S...)	temporary	A0b
+GraphTraversalSource	io(String)	temporary	A0b
+GraphTraversalSource	match(String)	temporary	A0b
+GraphTraversalSource	match(String, Map<String, Object>)	temporary	A0b
+GraphTraversalSource	mergeE(GValue<Map<Object, Object>>)	temporary	A2
+GraphTraversalSource	mergeE(Map<Object, Object>)	temporary	A0b
+GraphTraversalSource	mergeE(Traversal<?, Map<Object, Object>>)	temporary	A0b
+GraphTraversalSource	mergeV(GValue<Map<?, ?>>)	temporary	A2
+GraphTraversalSource	mergeV(Map<Object, Object>)	temporary	A0b
+GraphTraversalSource	mergeV(Traversal<?, Map<Object, Object>>)	temporary	A0b
+GraphTraversalSource	union(Traversal<?, S>...)	temporary	A0b
+GraphTraversalSource	with(String)	temporary	A0b
+GraphTraversalSource	with(String, Object)	temporary	A0b
+GraphTraversalSource	withBulk(boolean)	temporary	A0b
+GraphTraversalSource	withComputer()	temporary	A0b
+GraphTraversalSource	withComputer(Class<? extends GraphComputer>)	permanent	takes a Java GraphComputer class; the remote form is withComputer()/withComputer(Computer), which Java renders as withStrategies(VertexProgramStrategy(...))
+GraphTraversalSource	withComputer(Computer)	temporary	A0b
+GraphTraversalSource	withPath()	temporary	A0b
+GraphTraversalSource	withSack(A)	temporary	A0b
+GraphTraversalSource	withSack(A, BinaryOperator<A>)	temporary	A0b
+GraphTraversalSource	withSack(A, UnaryOperator<A>)	permanent	needs a Java lambda (Supplier/UnaryOperator): no Gremlin token implements it; Java writes the lambda with toString() and the grammar rejects it, Gremlin.g4:77-80 (genericLiteral [, traversalBiFunction] only)
+GraphTraversalSource	withSack(A, UnaryOperator<A>, BinaryOperator<A>)	permanent	needs a Java lambda (Supplier/UnaryOperator): no Gremlin token implements it; Java writes the lambda with toString() and the grammar rejects it, Gremlin.g4:77-80 (genericLiteral [, traversalBiFunction] only)
+GraphTraversalSource	withSack(Supplier<A>)	permanent	needs a Java lambda (Supplier/UnaryOperator): no Gremlin token implements it; Java writes the lambda with toString() and the grammar rejects it, Gremlin.g4:77-80 (genericLiteral [, traversalBiFunction] only)
+GraphTraversalSource	withSack(Supplier<A>, BinaryOperator<A>)	permanent	needs a Java lambda (Supplier/UnaryOperator): no Gremlin token implements it; Java writes the lambda with toString() and the grammar rejects it, Gremlin.g4:77-80 (genericLiteral [, traversalBiFunction] only)
+GraphTraversalSource	withSack(Supplier<A>, UnaryOperator<A>)	permanent	needs a Java lambda (Supplier/UnaryOperator): no Gremlin token implements it; Java writes the lambda with toString() and the grammar rejects it, Gremlin.g4:77-80 (genericLiteral [, traversalBiFunction] only)
+GraphTraversalSource	withSack(Supplier<A>, UnaryOperator<A>, BinaryOperator<A>)	permanent	needs a Java lambda (Supplier/UnaryOperator): no Gremlin token implements it; Java writes the lambda with toString() and the grammar rejects it, Gremlin.g4:77-80 (genericLiteral [, traversalBiFunction] only)
+GraphTraversalSource	withSideEffect(String, A)	temporary	A0b
+GraphTraversalSource	withSideEffect(String, A, BinaryOperator<A>)	temporary	A0b
+GraphTraversalSource	withSideEffect(String, Supplier<A>)	permanent	needs a Java lambda (Supplier/UnaryOperator): no Gremlin token implements it; Java writes the lambda with toString() and the grammar rejects it, Gremlin.g4:82-85 (string, genericLiteral [, traversalBiFunction] only)
+GraphTraversalSource	withSideEffect(String, Supplier<A>, BinaryOperator<A>)	permanent	needs a Java lambda (Supplier/UnaryOperator): no Gremlin token implements it; Java writes the lambda with toString() and the grammar rejects it, Gremlin.g4:82-85 (string, genericLiteral [, traversalBiFunction] only)
+GraphTraversalSource	withStrategies(TraversalStrategy...)	temporary	A0b
+GraphTraversalSource	withoutStrategies(Class<? extends TraversalStrategy>...)	temporary	A0b
+P	between(GValue<V>, GValue<V>)	temporary	A2
+P	between(V, V)	temporary	A5b
+P	eq(GValue<V>)	temporary	A2
+P	eq(Traversal<?, ?>)	temporary	A5b
+P	eq(V)	temporary	A5b
+P	gt(GValue<V>)	temporary	A2
+P	gt(Traversal<?, ?>)	temporary	A5b
+P	gt(V)	temporary	A5b
+P	gte(GValue<V>)	temporary	A2
+P	gte(Traversal<?, ?>)	temporary	A5b
+P	gte(V)	temporary	A5b
+P	inside(GValue<V>, GValue<V>)	temporary	A2
+P	inside(V, V)	temporary	A5b
+P	lt(GValue<V>)	temporary	A2
+P	lt(Traversal<?, ?>)	temporary	A5b
+P	lt(V)	temporary	A5b
+P	lte(GValue<V>)	temporary	A2
+P	lte(Traversal<?, ?>)	temporary	A5b
+P	lte(V)	temporary	A5b
+P	neq(GValue<V>)	temporary	A2
+P	neq(Traversal<?, ?>)	temporary	A5b
+P	neq(V)	temporary	A5b
+P	not(P<V>)	temporary	A5b
+P	outside(GValue<V>, GValue<V>)	temporary	A2
+P	outside(V, V)	temporary	A5b
+P	test(PBiPredicate, Object)	temporary	A5b
+P	typeOf(Class<?>)	temporary	A5b
+P	typeOf(GType)	temporary	A5b
+P	typeOf(String)	temporary	A5b
+P	within(Collection<V>)	temporary	A5b
+P	within(GValue<V>...)	temporary	A2
+P	within(Traversal<?, ?>)	temporary	A5b
+P	within(Traversal<?, ?>, Traversal<?, ?>...)	temporary	A5b
+P	within(V...)	temporary	A5b
+P	without(Collection<V>)	temporary	A5b
+P	without(GValue<V>...)	temporary	A2
+P	without(Traversal<?, ?>)	temporary	A5b
+P	without(Traversal<?, ?>, Traversal<?, ?>...)	temporary	A5b
+P	without(V...)	temporary	A5b
+TextP	containing(GValue<String>)	temporary	A2
+TextP	containing(String)	temporary	A5b
+TextP	containing(Traversal<?, ?>)	temporary	A5b
+TextP	endingWith(GValue<String>)	temporary	A2
+TextP	endingWith(String)	temporary	A5b
+TextP	endingWith(Traversal<?, ?>)	temporary	A5b
+TextP	notContaining(GValue<String>)	temporary	A2
+TextP	notContaining(String)	temporary	A5b
+TextP	notContaining(Traversal<?, ?>)	temporary	A5b
+TextP	notEndingWith(GValue<String>)	temporary	A2
+TextP	notEndingWith(String)	temporary	A5b
+TextP	notEndingWith(Traversal<?, ?>)	temporary	A5b
+TextP	notRegex(GValue<String>)	temporary	A2
+TextP	notRegex(String)	temporary	A5b
+TextP	notStartingWith(GValue<String>)	temporary	A2
+TextP	notStartingWith(String)	temporary	A5b
+TextP	notStartingWith(Traversal<?, ?>)	temporary	A5b
+TextP	regex(GValue<String>)	temporary	A2
+TextP	regex(String)	temporary	A5b
+TextP	startingWith(GValue<String>)	temporary	A2
+TextP	startingWith(String)	temporary	A5b
+TextP	startingWith(Traversal<?, ?>)	temporary	A5b
+__	E(Object...)	temporary	A0f
+__	E(Traversal<?, ?>)	temporary	A0f
+__	V(Object...)	temporary	A0f
+__	V(Traversal<?, ?>)	temporary	A0f
+__	__(A...)	permanent	__.__(starts) returns inject(starts) (__.java:69) and renders as __.inject(...); a public Dart member cannot be named __ (a leading _ makes it library-private), so Anon.inject is the Dart form. Not one of the 128 __ step names
+__	addE(GValue<String>)	temporary	A2
+__	addE(String)	temporary	A0f
+__	addE(Traversal<?, String>)	temporary	A0f
+__	addLabel(String, String...)	temporary	A0f
+__	addLabel(Traversal<?, ?>, Traversal<?, ?>...)	temporary	A0f
+__	addV()	temporary	A0f
+__	addV(GValue<String>, GValue<String>...)	temporary	A2
+__	addV(String, String...)	temporary	A0f
+__	addV(Traversal<?, ?>, Traversal<?, ?>...)	temporary	A0f
+__	aggregate(String)	temporary	A0f
+__	all(P<A>)	temporary	A0f
+__	and(Traversal<?, ?>...)	temporary	A0f
+__	any(P<A>)	temporary	A0f
+__	as(String, String...)	temporary	A0f
+__	asBool()	temporary	A0f
+__	asDate()	temporary	A0f
+__	asNumber()	temporary	A0f
+__	asNumber(GType)	temporary	A0f
+__	asString()	temporary	A0f
+__	asString(Scope)	temporary	A0f
+__	barrier()	temporary	A0f
+__	barrier(Consumer<TraverserSet<Object>>)	temporary	A0f
+__	barrier(int)	temporary	A0f
+__	both()	temporary	A0f
+__	both(GValue<String>...)	temporary	A2
+__	both(String...)	temporary	A0f
+__	bothE()	temporary	A0f
+__	bothE(GValue<String>...)	temporary	A2
+__	bothE(String...)	temporary	A0f
+__	bothV()	temporary	A0f
+__	branch(Function<Traverser<A>, M>)	permanent	only a lambda fits; with the token sample Java renders g.inject(1).map(__.branch(T.id)) and the grammar rejects it: Gremlin.g4:404 (traversal only). The Dart parameter is typed GraphTraversal
+__	branch(Traversal<?, M>)	temporary	A0f
+__	call(String)	temporary	A0f
+__	call(String, GValue<Map<?, ?>>)	temporary	A2
+__	call(String, GValue<Map<?, ?>>, Traversal<A, Map<?, ?>>)	temporary	A2
+__	call(String, Map)	temporary	A0f
+__	call(String, Map, Traversal<?, Map<?, ?>>)	temporary	A0f
+__	call(String, Traversal<?, Map<?, ?>>)	temporary	A0f
+__	cap(String, String...)	temporary	A0f
+__	choose(Function<A, M>)	temporary	A0f
+__	choose(P<A>, Traversal<?, B>)	temporary	A0f
+__	choose(P<A>, Traversal<?, B>, Traversal<?, B>)	temporary	A0f
+__	choose(Predicate<A>, Traversal<?, B>)	temporary	A0f
+__	choose(Predicate<A>, Traversal<?, B>, Traversal<?, B>)	temporary	A0f
+__	choose(T)	temporary	A0f
+__	choose(Traversal<?, M>)	temporary	A0f
+__	choose(Traversal<?, M>, Traversal<?, B>)	temporary	A0f
+__	choose(Traversal<?, M>, Traversal<?, B>, Traversal<?, B>)	temporary	A0f
+__	coalesce(Traversal<?, B>...)	temporary	A0f
+__	coin(GValue<Double>)	permanent	Java GValue overload the grammar cannot carry as a variable: Gremlin.g4:445 (numericLiteral only, no variable); a GValue argument here throws ArgumentError in Dart (A2)
+__	coin(double)	temporary	A0f
+__	combine(Object)	temporary	A0f
+__	concat(String...)	temporary	A0f
+__	concat(Traversal<A, String>, Traversal<A, String>...)	temporary	A0f
+__	conjoin(String)	temporary	A0f
+__	constant(A)	temporary	A0f
+__	constant(GValue<A>)	permanent	Java GValue overload the grammar cannot carry as a variable: Gremlin.g4:466 (genericLiteral only, no variable); a GValue argument here throws ArgumentError in Dart (A2)
+__	count()	temporary	A0f
+__	count(Scope)	temporary	A0f
+__	cyclicPath()	temporary	A0f
+__	dateAdd(DT, int)	temporary	A0f
+__	dateDiff(Date)	temporary	A0f
+__	dateDiff(OffsetDateTime)	temporary	A0f
+__	dateDiff(Traversal<?, OffsetDateTime>)	temporary	A0f
+__	dedup(Scope, String...)	temporary	A0f
+__	dedup(String...)	temporary	A0f
+__	difference(Object)	temporary	A0f
+__	discard()	temporary	A0f
+__	disjunct(Object)	temporary	A0f
+__	drop()	temporary	A0f
+__	dropLabel(String, String...)	temporary	A0f
+__	dropLabel(Traversal<?, String>, Traversal<?, String>...)	temporary	A0f
+__	dropLabels()	temporary	A0f
+__	element()	temporary	A0f
+__	elementMap(String...)	temporary	A0f
+__	emit()	temporary	A0f
+__	emit(Predicate<Traverser<A>>)	temporary	A0f
+__	emit(Traversal<?, ?>)	temporary	A0f
+__	fail()	temporary	A0f
+__	fail(String)	temporary	A0f
+__	filter(Predicate<Traverser<A>>)	temporary	A0f
+__	filter(Traversal<?, ?>)	temporary	A0f
+__	flatMap(Function<Traverser<A>, Iterator<B>>)	permanent	only a lambda fits; with the token sample Java renders g.inject(1).map(__.flatMap(T.id)) and the grammar rejects it: Gremlin.g4:533 (traversal only). The Dart parameter is typed GraphTraversal
+__	flatMap(Traversal<?, B>)	temporary	A0f
+__	fold()	temporary	A0f
+__	fold(B, BiFunction<B, A, B>)	temporary	A0f
+__	format(String)	temporary	A0f
+__	group()	temporary	A0f
+__	group(String)	temporary	A0f
+__	groupCount()	temporary	A0f
+__	groupCount(String)	temporary	A0f
+__	has(GValue<String>, String, Object)	temporary	A2
+__	has(GValue<String>, String, P<?>)	temporary	A2
+__	has(String)	temporary	A0f
+__	has(String, Object)	temporary	A0f
+__	has(String, P<?>)	temporary	A0f
+__	has(String, String, Object)	temporary	A0f
+__	has(String, String, P<?>)	temporary	A0f
+__	has(String, String, Traversal<?, ?>)	temporary	A0f
+__	has(String, Traversal<?, ?>)	temporary	A0f
+__	has(T, Object)	temporary	A0f
+__	has(T, P<?>)	temporary	A0f
+__	has(T, Traversal<?, ?>)	temporary	A0f
+__	hasId(Object, Object...)	temporary	A0f
+__	hasId(P<?>)	temporary	A0f
+__	hasKey(P<String>)	temporary	A0f
+__	hasKey(String, String...)	temporary	A0f
+__	hasKey(Traversal<?, ?>)	temporary	A0f
+__	hasLabel(GValue<String>, GValue<String>...)	temporary	A2
+__	hasLabel(P<String>)	temporary	A0f
+__	hasLabel(String, String...)	temporary	A0f
+__	hasLabel(Traversal<?, ?>)	temporary	A0f
+__	hasNot(String)	temporary	A0f
+__	hasValue(Object, Object...)	temporary	A0f
+__	hasValue(P<?>)	temporary	A0f
+__	hasValue(Traversal<?, ?>)	temporary	A0f
+__	id()	temporary	A0f
+__	identity()	temporary	A0f
+__	in()	temporary	A0f
+__	in(GValue<String>...)	temporary	A2
+__	in(String...)	temporary	A0f
+__	inE()	temporary	A0f
+__	inE(GValue<String>...)	temporary	A2
+__	inE(String...)	temporary	A0f
+__	inV()	temporary	A0f
+__	index()	temporary	A0f
+__	inject(A...)	temporary	A0f
+__	intersect(Object)	temporary	A0f
+__	is(Object)	temporary	A0f
+__	is(P<A>)	temporary	A0f
+__	key()	temporary	A0f
+__	lTrim()	temporary	A0f
+__	lTrim(Scope)	temporary	A0f
+__	label()	temporary	A0f
+__	labels()	temporary	A0f
+__	length()	temporary	A0f
+__	length(Scope)	temporary	A0f
+__	limit(GValue<Long>)	temporary	A2
+__	limit(Scope, GValue<Long>)	temporary	A2
+__	limit(Scope, long)	temporary	A0f
+__	limit(long)	temporary	A0f
+__	local(Traversal<?, B>)	temporary	A0f
+__	loops()	temporary	A0f
+__	loops(String)	temporary	A0f
+__	map(Function<Traverser<A>, B>)	permanent	only a lambda fits; with the token sample Java renders g.inject(1).map(__.map(T.id)) and the grammar rejects it: Gremlin.g4:688 (traversal only). The Dart parameter is typed GraphTraversal
+__	map(Traversal<?, B>)	temporary	A0f
+__	match(String)	temporary	A0f
+__	match(String, Map<String, Object>)	temporary	A0f
+__	match(Traversal<?, ?>...)	temporary	A0f
+__	math(String)	temporary	A0f
+__	max()	temporary	A0f
+__	max(Scope)	temporary	A0f
+__	mean()	temporary	A0f
+__	mean(Scope)	temporary	A0f
+__	merge(Object)	temporary	A0f
+__	mergeE()	temporary	A0f
+__	mergeE(GValue<Map<Object, Object>>)	temporary	A2
+__	mergeE(Map<Object, Object>)	temporary	A0f
+__	mergeE(Traversal<?, Map<Object, Object>>)	temporary	A0f
+__	mergeV()	temporary	A0f
+__	mergeV(GValue<Map<Object, Object>>)	temporary	A2
+__	mergeV(Map<Object, Object>)	temporary	A0f
+__	mergeV(Traversal<?, Map<Object, Object>>)	temporary	A0f
+__	min()	temporary	A0f
+__	min(Scope)	temporary	A0f
+__	none(P<A>)	temporary	A0f
+__	not(Traversal<?, ?>)	temporary	A0f
+__	optional(Traversal<?, A>)	temporary	A0f
+__	or(Traversal<?, ?>...)	temporary	A0f
+__	order()	temporary	A0f
+__	order(Scope)	temporary	A0f
+__	otherV()	temporary	A0f
+__	out()	temporary	A0f
+__	out(GValue<String>...)	temporary	A2
+__	outE()	temporary	A0f
+__	outE(GValue<String>...)	temporary	A2
+__	outE(String...)	temporary	A0f
+__	outV()	temporary	A0f
+__	path()	temporary	A0f
+__	product(Object)	temporary	A0f
+__	project(String, String...)	temporary	A0f
+__	properties(String...)	temporary	A0f
+__	property(Map<Object, Object>)	temporary	A0f
+__	property(Object, Object, Object...)	temporary	A0f
+__	property(Traversal<?, ?>)	temporary	A0f
+__	property(VertexProperty.Cardinality, Object, Object, Object...)	temporary	A0f
+__	propertyMap(String...)	temporary	A0f
+__	rTrim()	temporary	A0f
+__	rTrim(Scope)	temporary	A0f
+__	range(GValue<Long>, GValue<Long>)	temporary	A2
+__	range(Scope, GValue<Long>, GValue<Long>)	temporary	A2
+__	range(Scope, long, long)	temporary	A0f
+__	range(long, long)	temporary	A0f
+__	repeat(String, Traversal<?, A>)	temporary	A0f
+__	repeat(Traversal<?, A>)	temporary	A0f
+__	replace(Scope, String, String)	temporary	A0f
+__	replace(String, String)	temporary	A0f
+__	reverse()	temporary	A0f
+__	sack()	temporary	A0f
+__	sack(BiFunction<V, U, V>)	temporary	A0f
+__	sample(Scope, int)	temporary	A0f
+__	sample(int)	temporary	A0f
+__	select(Column)	temporary	A0f
+__	select(Pop, String)	temporary	A0f
+__	select(Pop, String, String, String...)	temporary	A0f
+__	select(Pop, Traversal<A, B>)	temporary	A0f
+__	select(String)	temporary	A0f
+__	select(String, String, String...)	temporary	A0f
+__	select(Traversal<A, B>)	temporary	A0f
+__	sideEffect(Consumer<Traverser<A>>)	permanent	only a lambda fits; with the token sample Java renders g.inject(1).map(__.sideEffect(Barrier.normSack)) and the grammar rejects it: Gremlin.g4:875 (traversal only). The Dart parameter is typed GraphTraversal
+__	sideEffect(Traversal<?, ?>)	temporary	A0f
+__	simplePath()	temporary	A0f
+__	skip(GValue<Long>)	temporary	A2
+__	skip(Scope, GValue<Long>)	temporary	A2
+__	skip(Scope, long)	temporary	A0f
+__	skip(long)	temporary	A0f
+__	split(Scope, String)	temporary	A0f
+__	split(String)	temporary	A0f
+__	subgraph(String)	temporary	A0f
+__	substring(Scope, int)	temporary	A0f
+__	substring(Scope, int, int)	temporary	A0f
+__	substring(int)	temporary	A0f
+__	substring(int, int)	temporary	A0f
+__	sum()	temporary	A0f
+__	sum(Scope)	temporary	A0f
+__	tail()	temporary	A0f
+__	tail(GValue<Long>)	temporary	A2
+__	tail(Scope)	temporary	A0f
+__	tail(Scope, GValue<Long>)	temporary	A2
+__	tail(Scope, long)	temporary	A0f
+__	tail(long)	temporary	A0f
+__	timeLimit(long)	temporary	A0f
+__	times(int)	temporary	A0f
+__	to(Direction)	temporary	A0f
+__	to(Direction, GValue<String>...)	temporary	A2
+__	to(Direction, String...)	temporary	A0f
+__	toE(Direction)	temporary	A0f
+__	toE(Direction, GValue<String>...)	temporary	A2
+__	toE(Direction, String...)	temporary	A0f
+__	toLower()	temporary	A0f
+__	toLower(Scope)	temporary	A0f
+__	toUpper()	temporary	A0f
+__	toUpper(Scope)	temporary	A0f
+__	toV(Direction)	temporary	A0f
+__	tree()	temporary	A0f
+__	tree(String)	temporary	A0f
+__	trim()	temporary	A0f
+__	trim(Scope)	temporary	A0f
+__	unfold()	temporary	A0f
+__	union(Traversal<?, B>...)	temporary	A0f
+__	until(Predicate<Traverser<A>>)	temporary	A0f
+__	until(Traversal<?, ?>)	temporary	A0f
+__	value()	temporary	A0f
+__	valueMap(String...)	temporary	A0f
+__	valueMap(boolean, String...)	temporary	A0f
+__	values(String...)	temporary	A0f
+__	where(P<String>)	temporary	A0f
+__	where(String, P<String>)	temporary	A0f
+__	where(Traversal<?, ?>)	temporary	A0f

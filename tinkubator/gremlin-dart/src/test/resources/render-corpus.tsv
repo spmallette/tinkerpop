@@ -1,0 +1,25 @@
+# Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#   http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing,
+# software distributed under the License is distributed on an
+# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+# KIND, either express or implied.  See the License for the
+# specific language governing permissions and limitations
+# under the License.
+#
+# The render corpus. Columns: class, Java overload (as in java-overloads.tsv), case id, expected Dart gremlin, Java
+# gremlin, and optionally the parameters the gremlin uses, as a gremlin map literal (for example [x0:"a"]).
+# render_corpus_test.dart renders the Dart call of each case id and compares it with the Dart column;
+# DartRenderCorpusTest parses the Dart and the Java column with the parameters bound and checks that both build the
+# same traversal. Rows are sorted by class and Java overload.
+GraphTraversal	out(String...)	traversal-out-string	g.V().out('a')	g.V().out("a")
+GraphTraversalSource	V(Object...)	source-V-none	g.V()	g.V()
+__	out(String...)	anon-out-string	g.inject(1).map(__.out('a'))	g.inject(1).map(__.out("a"))
