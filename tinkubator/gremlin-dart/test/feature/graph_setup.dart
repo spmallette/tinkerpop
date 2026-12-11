@@ -99,13 +99,7 @@ class GraphSetup {
     String traversalSource, [
     Map<String, dynamic>? params,
     Map<String, dynamic>? sideEffects,
-  ]) =>
-      _submit(
-        traversal,
-        traversalSource,
-        params,
-        sideEffects,
-      );
+  ]) => _submit(traversal, traversalSource, params, sideEffects);
 
   Future<List<dynamic>> _submit(
     String traversal,
@@ -115,14 +109,17 @@ class GraphSetup {
     String language = 'gremlin-lang',
   ]) async {
     // Strip .iterate() — it is a client-side terminal; the server iterates for us.
-    var resolved =
-        traversal.replaceAll(RegExp(r'\.iterate\(\)\s*$'), '').trim();
+    var resolved = traversal
+        .replaceAll(RegExp(r'\.iterate\(\)\s*$'), '')
+        .trim();
 
     // Inject side effects as withSideEffect() calls after the leading "g"
     if (sideEffects != null && sideEffects.isNotEmpty) {
       final seStr = sideEffects.entries
-          .map((e) =>
-              '.withSideEffect("${e.key}", ${GremlinLang.valueToGremlinLiteral(e.value)})')
+          .map(
+            (e) =>
+                '.withSideEffect("${e.key}", ${GremlinLang.valueToGremlinLiteral(e.value)})',
+          )
           .join();
       if (resolved.startsWith('g.') || resolved == 'g') {
         resolved = 'g$seStr${resolved.substring(1)}';
@@ -133,10 +130,9 @@ class GraphSetup {
       ConnectionOptions(traversalSource: traversalSource),
     );
     try {
-      final builder = RequestMessage.build(resolved)
-          .addLanguage(language)
-          .addG(traversalSource)
-          .addBulkResults(true);
+      final builder = RequestMessage.build(
+        resolved,
+      ).addLanguage(language).addG(traversalSource).addBulkResults(true);
       if (params != null && params.isNotEmpty) {
         builder.addBindings(params);
       }

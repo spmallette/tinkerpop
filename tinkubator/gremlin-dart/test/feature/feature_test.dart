@@ -55,8 +55,10 @@ void main() {
       // something to skip: a skipped suite reports success with zero tests run.
       if (Platform.environment.containsKey('GREMLIN_SERVER_URL')) rethrow;
       setupError = error;
-      print('Skipping gremlin-dart feature tests: Gremlin Server at '
-          '$serverUrl is unreachable or not ready ($error)');
+      stdout.writeln(
+        'Skipping gremlin-dart feature tests: Gremlin Server at '
+        '$serverUrl is unreachable or not ready ($error)',
+      );
     }
   });
 
@@ -70,7 +72,8 @@ void main() {
         final skipReason = scenarioSkipReason(scenario);
         if (skipReason != null) {
           skipped.add(
-              '${_relativePath(file.path)}: ${scenario.name}: $skipReason');
+            '${_relativePath(file.path)}: ${scenario.name}: $skipReason',
+          );
         }
         test(
           '${_relativePath(file.path)}: ${scenario.name}',
@@ -114,10 +117,12 @@ void _printSkipReport(List<String> skipped) {
       kind.name: featureIgnores.where((entry) => entry.kind == kind).length,
   };
   final sizes = byKind.entries.map((e) => '${e.value} ${e.key}').join(', ');
-  print('Feature ignore registry: ${featureIgnores.length} entries ($sizes); '
-      '${skipped.length} scenarios skipped:');
+  stdout.writeln(
+    'Feature ignore registry: ${featureIgnores.length} entries ($sizes); '
+    '${skipped.length} scenarios skipped:',
+  );
   for (final line in skipped) {
-    print('  skipped $line');
+    stdout.writeln('  skipped $line');
   }
 }
 

@@ -13,7 +13,8 @@ import 'dart:io';
 import 'package:gremlin_dart/gremlin_dart.dart';
 
 Future<void> main() async {
-  final url = Platform.environment['GREMLIN_SERVER_URL'] ??
+  final url =
+      Platform.environment['GREMLIN_SERVER_URL'] ??
       'http://localhost:8182/gremlin';
   final conn = DriverRemoteConnection(url);
 
@@ -25,7 +26,9 @@ Future<void> main() async {
   print('People: $vertices');
 
   // Chained property access
-  final names = await g.V().hasLabel('person').values(['name']).toList<String>();
+  final names = await g.V().hasLabel('person').values([
+    'name',
+  ]).toList<String>();
   print('Names: $names');
 
   // Anonymous traversal inside repeat

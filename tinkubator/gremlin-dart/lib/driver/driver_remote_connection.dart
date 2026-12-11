@@ -30,8 +30,8 @@ class DriverRemoteConnection extends RemoteConnection
   final Client _client;
 
   DriverRemoteConnection(super.url, [ConnectionOptions? options])
-      : options = options ?? const ConnectionOptions(),
-        _client = Client(url, options ?? const ConnectionOptions());
+    : options = options ?? const ConnectionOptions(),
+      _client = Client(url, options ?? const ConnectionOptions());
 
   DriverRemoteConnection _spawnDedicated([String? traversalSource]) =>
       DriverRemoteConnection(
@@ -66,9 +66,13 @@ class DriverRemoteConnection extends RemoteConnection
   }
 
   Future<ResultSet<dynamic>> submitInTransactionBuffered(
-      GremlinLang gremlinLang, String transactionId) {
-    final (gremlin, requestOptions) =
-        _buildRequestArgs(gremlinLang, transactionId: transactionId);
+    GremlinLang gremlinLang,
+    String transactionId,
+  ) {
+    final (gremlin, requestOptions) = _buildRequestArgs(
+      gremlinLang,
+      transactionId: transactionId,
+    );
     return _client.submit(gremlin, requestOptions: requestOptions);
   }
 
@@ -76,12 +80,11 @@ class DriverRemoteConnection extends RemoteConnection
     String gremlin, {
     Map<String, dynamic>? bindings,
     RequestOptions? requestOptions,
-  }) =>
-      _client.submit(
-        gremlin,
-        bindings: bindings,
-        requestOptions: requestOptions,
-      );
+  }) => _client.submit(
+    gremlin,
+    bindings: bindings,
+    requestOptions: requestOptions,
+  );
 
   @override
   Transaction tx([String? traversalSource]) =>

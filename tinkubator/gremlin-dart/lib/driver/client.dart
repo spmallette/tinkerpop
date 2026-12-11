@@ -46,8 +46,8 @@ class Client {
   final ConnectionOptions options;
 
   Client(String url, [ConnectionOptions? options])
-      : options = options ?? const ConnectionOptions(),
-        _connection = Connection(url, options);
+    : options = options ?? const ConnectionOptions(),
+      _connection = Connection(url, options);
 
   bool get isOpen => _connection.isOpen;
 
@@ -58,8 +58,13 @@ class Client {
     Map<String, dynamic>? bindings,
     RequestOptions? requestOptions,
   }) {
-    return _connection.submit(_buildRequest(message,
-        bindings: bindings, requestOptions: requestOptions));
+    return _connection.submit(
+      _buildRequest(
+        message,
+        bindings: bindings,
+        requestOptions: requestOptions,
+      ),
+    );
   }
 
   Stream<dynamic> stream(
@@ -67,8 +72,13 @@ class Client {
     Map<String, dynamic>? bindings,
     RequestOptions? requestOptions,
   }) {
-    return _connection.stream(_buildRequest(message,
-        bindings: bindings, requestOptions: requestOptions));
+    return _connection.stream(
+      _buildRequest(
+        message,
+        bindings: bindings,
+        requestOptions: requestOptions,
+      ),
+    );
   }
 
   RequestMessage _buildRequest(
@@ -76,8 +86,9 @@ class Client {
     Map<String, dynamic>? bindings,
     RequestOptions? requestOptions,
   }) {
-    final builder = RequestMessage.build(message)
-        .addG(requestOptions?.traversalSource ?? options.traversalSource);
+    final builder = RequestMessage.build(
+      message,
+    ).addG(requestOptions?.traversalSource ?? options.traversalSource);
 
     if (requestOptions?.language != null) {
       builder.addLanguage(requestOptions!.language!);
