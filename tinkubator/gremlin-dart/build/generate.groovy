@@ -63,7 +63,9 @@ temporaryDartGremlinFile.toFile().withWriter('UTF-8') { Writer writer ->
             '// on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  See the License\n' +
             '// for the specific language governing permissions and limitations under the License.\n' +
             '// ignore_for_file: non_constant_identifier_names\n' +
-            '// AUTO-GENERATED - do not edit. Run build/generate.groovy to regenerate.\n')
+            '// AUTO-GENERATED - do not edit. Run build/generate.groovy to regenerate.\n' +
+            // dart format would rewrap the generated code, so the committed file could no longer match a fresh run
+            '// dart format off\n')
     writer.writeLine("import 'dart:convert';")
     writer.writeLine("import 'package:gremlin_dart/process/anonymous_traversal.dart';")
     writer.writeLine("import 'package:gremlin_dart/process/graph_traversal.dart';")
