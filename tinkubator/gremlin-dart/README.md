@@ -284,6 +284,9 @@ Gremlin-Dart follows canonical Gremlin closely, with a few changes forced by the
   `g.V().repeat(Anon.out('knows')).times(2)`.
 * **Steps that collide with Dart keywords or core members** take a trailing underscore: `as_()`, `in_()`, `is_()`,
   `not_()`, `and_()`, `or_()`, `from_()`, `with_()`, `map_()`, `filter_()` and others.
+* **Steps change the traversal they are called on** and return it, as in the other GLVs: after
+  `final t = g.V(); t.has('name', 'marko');`, `t` renders `g.V().has('name','marko')`. To build two traversals from a
+  shared start, call `clone()` and extend the copy. A step added after a terminal step throws a `StateError`.
 * **Terminal steps are asynchronous.** `toList()`, `next()` and `iterate()` return a `Future`. `toList<T>()` and
   `next<T>()` take a type argument for the result type.
 * **Numeric types.** Dart has a single `int` and `double`, so use `GInt`, `GLong`, `GShort`, `GByte`, `GFloat`,
