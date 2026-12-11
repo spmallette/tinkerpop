@@ -25,24 +25,34 @@ import 'cucumber_world.dart';
 import 'feature_runner.dart';
 import 'gremlin.dart';
 import 'graph_setup.dart';
+import 'ignores.dart';
 import 'value_parser.dart';
 
-const skipTags = <String>{
-  'GraphComputerOnly',
-  'AllowNullPropertyValues',
-  'StepRead',
-  'StepWrite',
-  'DataChar',
-  'WithReservedKeysVerificationStrategy',
-  // These scenarios use gremlin-lang literal forms that the beta.2 server
-  // parser rejects after the driver submits the generated traversal.
-  'SupportsDuration',
-  'SupportsBinary',
-  'SupportsChar',
-  // SupportsBigInteger / SupportsBigDecimal are NOT used as tags in any
-  // feature file — BigInt/BigDecimal scenarios run under DataBigInt /
-  // DataBigDecimal and already pass.  Removed to avoid confusion.
+/// The tags every official GLV skips, with the reason. Every other scenario
+/// runs unless test/feature/ignores.dart names it or one of its tags.
+const skipTags = <String, String>{
+  'AllowNullPropertyValues':
+      'the GLV suites do not test a graph that allows null property values',
+  'MultiLabelDefault':
+      'the GLV suites do not test a graph that defaults to multi-label output',
+  'StepWrite':
+      'io() writes a file on the server, which the GLV suites do not check',
+  'DataGeometry': 'geometry values cannot be serialized by the GLVs',
 };
+
+/// Why a scenario is not run, or null when it runs: one of [skipTags], or its
+/// entry in the ignore registry.
+String? scenarioSkipReason(FeatureScenario scenario) {
+  for (final entry in skipTags.entries) {
+    if (scenario.tags.contains(entry.key)) {
+      return 'tagged @${entry.key}: ${entry.value}';
+    }
+  }
+  final ignore = findIgnore(scenario.name, scenario.tags);
+  if (ignore == null) return null;
+  return 'ignored by ${ignore.key} in test/feature/ignores.dart '
+      '(${ignore.describe})';
+}
 
 class FeatureSteps {
   final CucumberWorld world;
@@ -88,15 +98,19 @@ class FeatureSteps {
       return;
     }
 
-    if (text == 'the traversal of') {
+    // The intent documents the scenario for readers; all four official GLVs
+    // treat it as a no-op.
+    if (text == 'the intent' || text == 'the traversal of') {
       return;
     }
 
     if (text == 'the graph initializer of') {
       await _executeGraphInitializer(step.docString ?? '');
-      // Refresh vertex/edge lookups for empty graph so v[name].id params resolve correctly
-      if (world.graphName == 'empty') {
-        await graphSetup.refreshEmptyGraph(world.graphDataMap['empty']!);
+      // Refresh vertex/edge lookups for an emptied graph so v[name].id params
+      // resolve correctly.
+      if (emptiedGraphs.contains(world.graphName)) {
+        await graphSetup
+            .refreshEmptyGraph(world.graphDataMap[world.graphName]!);
       }
       return;
     }
@@ -203,15 +217,22 @@ class FeatureSteps {
     throw UnsupportedError('Unsupported feature step: $text');
   }
 
-  Future<void> _chooseGraph(String graphName) async {
+  Future<void> _chooseGraph(String name) async {
+    // @MultiLabel scenarios on the empty graph run on gmultilabel, as
+    // gremlin-go and gremlin-python route them.
+    final graphName = name == 'empty' && world.tags.contains('MultiLabel')
+        ? 'multilabel'
+        : name;
     world.graphName = graphName;
     final graph = world.graphDataMap[graphName];
     if (graph == null) throw StateError('Unknown graph: $graphName');
+    // @GraphComputerOnly scenarios are not run yet: the registry ignores the
+    // tag until GraphTraversalSource.withComputer() exists to route them.
     world.g = traversal()
         .withRemote(graph.connection)
         .with_('language', 'gremlin-lang');
-    if (graphName == 'empty') {
-      await graphSetup.cleanEmptyGraph();
+    if (emptiedGraphs.contains(graphName)) {
+      await graphSetup.cleanEmptyGraph(graphTraversalSources[graphName]!);
       graph.vertices = <String, Vertex>{};
       graph.edges = <String, Edge>{};
       graph.vertexProperties = <String, VertexProperty>{};

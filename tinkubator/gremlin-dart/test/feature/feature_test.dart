@@ -22,6 +22,7 @@ import 'package:test/test.dart';
 import 'cucumber_world.dart';
 import 'feature_runner.dart';
 import 'graph_setup.dart';
+import 'ignores.dart';
 import 'steps.dart';
 
 const defaultFeatureDir =
@@ -59,11 +60,18 @@ void main() {
     }
   });
 
+  final skipped = <String>[];
+  tearDownAll(() => _printSkipReport(skipped));
+
   group('Gremlin language feature tests', () {
     for (final file in featureFiles) {
       final feature = runner.parseFile(file);
       for (final scenario in feature.scenarios) {
-        final tag = scenario.tags.firstWhere(skipTags.contains, orElse: () => '');
+        final skipReason = scenarioSkipReason(scenario);
+        if (skipReason != null) {
+          skipped.add(
+              '${_relativePath(file.path)}: ${scenario.name}: $skipReason');
+        }
         test(
           '${_relativePath(file.path)}: ${scenario.name}',
           () async {
@@ -79,10 +87,11 @@ void main() {
           },
           // Reported by the test runner as skipped, not passed, so a green
           // suite cannot hide an untested scenario.
-          skip: tag.isEmpty ? false : 'tagged @$tag, not supported by this driver',
+          skip: skipReason ?? false,
         );
       }
     }
+    _printSkipReport(skipped);
 
     if (featureFiles.isEmpty) {
       test('feature discovery', () {
@@ -94,6 +103,22 @@ void main() {
       });
     }
   });
+}
+
+/// Prints the registry size by kind and every scenario the suite skips, with
+/// its reason. It runs when the suite starts and again when it ends, so the
+/// numbers are next to both the first and the last result in the log.
+void _printSkipReport(List<String> skipped) {
+  final byKind = {
+    for (final kind in IgnoreKind.values)
+      kind.name: featureIgnores.where((entry) => entry.kind == kind).length,
+  };
+  final sizes = byKind.entries.map((e) => '${e.value} ${e.key}').join(', ');
+  print('Feature ignore registry: ${featureIgnores.length} entries ($sizes); '
+      '${skipped.length} scenarios skipped:');
+  for (final line in skipped) {
+    print('  skipped $line');
+  }
 }
 
 List<File> _discoverFeatureFiles(Directory featureDirectory) {

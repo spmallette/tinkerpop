@@ -196,6 +196,13 @@ GREMLIN_SERVER_URL=http://localhost:45940/gremlin dart test test/feature/ --time
 If `GREMLIN_SERVER_URL` is not set and no server is listening on `http://localhost:45940/gremlin`, the feature tests
 are reported as skipped.
 
+A scenario is also reported as skipped when it has one of the tags that every official GLV skips
+(`@AllowNullPropertyValues`, `@MultiLabelDefault`, `@StepWrite`, `@DataGeometry`), or when the registry in
+`test/feature/ignores.dart` lists it or one of its tags. Each registry entry records the failure the scenario showed
+and why it is skipped, and `test/unit/ignores_registry_test.dart` checks that every entry has the fields its kind
+requires. The feature tests print the registry size and every skipped scenario with its reason when they start and
+when they finish.
+
 [tk]: https://tinkerpop.apache.org
 [gremlin]: https://tinkerpop.apache.org/gremlin.html
 [gs]: https://tinkerpop.apache.org/docs/current/reference/#gremlin-server
