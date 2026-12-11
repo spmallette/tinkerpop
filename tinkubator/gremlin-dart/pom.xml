@@ -99,7 +99,9 @@ for (i = 0; i < children.getLength(); i++) {
     if ("version".equals(child.getNodeName())) rootVersion = child.getTextContent().trim();
 }
 matches = "${tinkerpop.version}".equals(rootVersion) && "${project.version}".equals(rootVersion);
-if (!matches) print("Root project version: " + rootVersion);
+if (!matches) print("Version mismatch: root project version " + rootVersion
+        + ", tinkerpop.version ${tinkerpop.version}, gremlin-dart project version ${project.version}"
+        + " (tinkerpop.version and the gremlin-dart version must both equal the root project version)");
 matches
 ]]></condition>
                                     <message>tinkerpop.version ${tinkerpop.version} and project version ${project.version} must both equal the root project version in ../../pom.xml</message>
