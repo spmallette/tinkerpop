@@ -45,9 +45,9 @@ class GraphBinaryWriter {
     if (message.transactionId != null) {
       fields['transactionId'] = message.transactionId;
     }
-    if (message.bindings != null) fields['bindings'] = message.bindings;
-    if (message.timeoutMs != null) {
-      fields['evaluationTimeout'] = message.timeoutMs;
+    if (message.parameters != null) fields['parameters'] = message.parameters;
+    if (message.timeoutMillis != null) {
+      fields['timeoutMillis'] = message.timeoutMillis;
     }
     if (message.materializeProperties != null) {
       fields['materializeProperties'] = message.materializeProperties;

@@ -114,7 +114,7 @@ Future<void> _test(
   Map<String, dynamic>? bindings,
 }) async {
   final builder = RequestMessage.build(gremlin).addG(g).addBulkResults(true);
-  if (bindings != null) builder.addBindings(bindings);
+  if (bindings != null) builder.addParameters(bindings);
   final c = Connection('http://localhost:45940/gremlin');
   try {
     final rs = await c.submit(builder.create());

@@ -158,9 +158,12 @@ class Transaction {
   Future<RemoteTraversal> submit(GremlinLang gremlinLang) async {
     return _enqueue(() async {
       final transactionId = _requireTransactionId();
-      final rs = await _transactionConnection.submitInTransactionBuffered(
-        gremlinLang,
-        transactionId,
+      final rs = await _transactionConnection.submitAsync(
+        gremlinLang.getGremlin(),
+        requestOptions: RequestOptions.fromGremlinLang(
+          gremlinLang,
+          transactionId: transactionId,
+        ),
       );
       return RemoteTraversal(Stream<dynamic>.fromIterable(rs.items));
     });

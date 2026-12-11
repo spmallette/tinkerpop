@@ -134,7 +134,7 @@ class GraphSetup {
         resolved,
       ).addLanguage(language).addG(traversalSource).addBulkResults(true);
       if (params != null && params.isNotEmpty) {
-        builder.addBindings(params);
+        builder.addParameters(params);
       }
       return (await connection.submit(builder.create())).items;
     } finally {

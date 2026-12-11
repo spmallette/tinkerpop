@@ -9,8 +9,10 @@
 //   http://www.apache.org/licenses/LICENSE-2.0
 
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:gremlin_dart/driver/client.dart';
 import 'package:gremlin_dart/driver/request_message.dart';
 import 'package:gremlin_dart/process/traversal.dart';
 import 'package:gremlin_dart/structure/graph.dart';
@@ -46,23 +48,25 @@ void main() {
       expect(fields['language'], 'gremlin-lang');
       expect(fields['g'], 'g');
       expect(fields['transactionId'], 'tx-123');
-      expect(fields['evaluationTimeout'], 1234);
+      expect(fields['timeoutMillis'], 1234);
+      expect(fields.containsKey('evaluationTimeout'), isFalse);
       expect(fields['batchSize'], 64);
       expect(fields['bulkResults'], false);
       expect(fields['materializeProperties'], 'tokens');
     });
 
-    test('writer encodes bindings as a Gremlin map literal string', () {
+    test('writer encodes parameters as a Gremlin map literal string', () {
       final message = RequestMessage.build(
         'g.inject(x)',
-      ).addBinding('x', 1).addBinding('name', 'marko').create();
+      ).addParameter('x', 1).addParameter('name', 'marko').create();
 
       final bytes = GraphBinaryWriter().writeRequest(message);
       final reader = _TestReader(bytes);
       reader.readUint8();
       final fields = reader.readBareMap();
 
-      expect(fields['bindings'], "['x':1,'name':'marko']");
+      expect(fields['parameters'], "['x':1,'name':'marko']");
+      expect(fields.containsKey('bindings'), isFalse);
     });
 
     test('writer encodes typed GraphBinary map values', () {
@@ -339,6 +343,48 @@ void main() {
       final bytes = Uint8List.fromList([0x80, 0x00, 0xFF, 0xFF, 0xFF, 0xFF]);
       expect(() => reader.decodeValue(bytes), throwsA(isA<FormatException>()));
     });
+  });
+
+  // -------------------------------------------------------------------------
+  // Request parameters and option names
+  // -------------------------------------------------------------------------
+  group('Request parameters', () {
+    test('parameters argument wins over RequestOptions.parameters', () {
+      final message = buildRequestMessage(
+        'g.V(x)',
+        'g',
+        parameters: {'x': 3},
+        requestOptions: const RequestOptions(parameters: {'x': 1, 'y': 2}),
+      );
+
+      final bytes = GraphBinaryWriter().writeRequest(message);
+      final text = utf8.decode(bytes, allowMalformed: true);
+      expect(text, contains("['x':3,'y':2]"));
+      final reader = _TestReader(bytes);
+      reader.readUint8();
+      expect(reader.readBareMap()['parameters'], "['x':3,'y':2]");
+    });
+
+    test('each removed request name is an analyzer error', () async {
+      const fixture = 'test/fixtures/removed_api_r1.dart';
+      final lines = File(fixture).readAsLinesSync();
+      final expected = <int>[
+        for (var i = 0; i < lines.length; i++)
+          if (lines[i].endsWith('// removed')) i + 1,
+      ];
+      expect(expected, hasLength(8));
+
+      final result = await Process.run(Platform.resolvedExecutable, [
+        'analyze',
+        '--format=machine',
+        fixture,
+      ]);
+      final errorLines = [
+        for (final line in '${result.stdout}${result.stderr}'.split('\n'))
+          if (line.startsWith('ERROR|')) int.parse(line.split('|')[4]),
+      ]..sort();
+      expect(errorLines, expected, reason: '${result.stdout}${result.stderr}');
+    }, timeout: const Timeout(Duration(minutes: 5)));
   });
 }
 

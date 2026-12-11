@@ -243,11 +243,11 @@ Gremlin-Dart does not support GValue parameterization yet.
 
 ## Submitting Scripts
 
-To send a Gremlin string instead of using the DSL, use `Client`. Bindings are sent to the server with the script:
+To send a Gremlin string instead of using the DSL, use `Client`. Parameters are sent to the server with the script:
 
 ```dart
 final client = Client('http://localhost:8182/gremlin');
-final results = await client.submit('g.V().has("name", n)', bindings: {'n': 'marko'});
+final results = await client.submit('g.V().has("name", n)', parameters: {'n': 'marko'});
 await client.close();
 ```
 
@@ -256,25 +256,28 @@ response carries one. An error status from the server is thrown as a `ResponseEr
 
 ### Per Request Settings
 
-`RequestOptions` sets the traversal source, bindings, language, evaluation timeout in milliseconds, batch size,
+`RequestOptions` sets the traversal source, parameters, language, timeout in milliseconds, batch size,
 bulking, `materializeProperties` and transaction id of a single `Client` request:
 
 ```dart
 final client = Client('http://localhost:8182/gremlin');
 final results = await client.submit(
   'g.V().values("name")',
-  requestOptions: RequestOptions(evaluationTimeout: 5000, batchSize: 64),
+  requestOptions: RequestOptions(timeoutMillis: 5000, batchSize: 64),
 );
 await client.close();
 ```
 
+When `RequestOptions.parameters` and the `parameters:` argument of `submit()` or `stream()` are both given, the
+driver sends one map of parameters, and the argument's value wins for a key that both contain.
+
 For a traversal, `with_()` on the traversal source sets the same kind of settings. The driver sends the keys
-`evaluationTimeout`, `batchSize`, `bulkResults` and `materializeProperties` as settings of the request, and no other
+`timeoutMillis`, `batchSize`, `bulkResults` and `materializeProperties` as settings of the request, and no other
 key becomes a request setting:
 
 ```dart
 final names = await g
-    .with_('evaluationTimeout', 5000)
+    .with_('timeoutMillis', 5000)
     .V()
     .values('name')
     .toList<String>();

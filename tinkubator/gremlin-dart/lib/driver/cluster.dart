@@ -24,6 +24,7 @@ import '../process/gremlin_lang.dart';
 import '../process/traversal.dart';
 import '../process/traversal_strategy.dart';
 import 'auth.dart';
+import 'client.dart';
 import 'connection.dart';
 import 'driver_remote_connection.dart';
 import 'remote_connection.dart';
@@ -306,10 +307,13 @@ class ClusterRemoteConnection extends RemoteConnection
 
   @override
   Future<RemoteTraversal> submit(GremlinLang gremlinLang) {
-    final request = _buildRequest(
-      gremlinLang,
+    final request = buildRequestMessage(
+      gremlinLang.getGremlin(),
       _source,
-      defaultBatchSize: _cluster._resultIterationBatchSize,
+      requestOptions: RequestOptions.fromGremlinLang(
+        gremlinLang,
+        defaultBatchSize: _cluster._resultIterationBatchSize,
+      ),
     );
     return Future.value(RemoteTraversal(_cluster._stream(request)));
   }
@@ -456,50 +460,4 @@ class ClusterBuilder {
       resultIterationBatchSize: _resultIterationBatchSize,
     );
   }
-}
-
-// ---------------------------------------------------------------------------
-// Helpers
-// ---------------------------------------------------------------------------
-
-/// Translates a [GremlinLang] traversal into a [RequestMessage], honouring
-/// any OptionsStrategy hints embedded in the traversal (evaluationTimeout,
-/// bulkResults, batchSize, materializeProperties).
-RequestMessage _buildRequest(
-  GremlinLang gremlinLang,
-  String traversalSource, {
-  int? defaultBatchSize,
-}) {
-  final strategies = gremlinLang.getOptionsStrategies();
-  int? evalTimeout;
-  int? batchSize = defaultBatchSize;
-  bool bulkResults = true;
-  String? materializeProperties;
-
-  for (final s in strategies) {
-    for (final entry in s.configuration.entries) {
-      switch (entry.key) {
-        case 'evaluationTimeout':
-          evalTimeout = asPlainInt(entry.value) as int?;
-        case 'batchSize':
-          batchSize = asPlainInt(entry.value) as int?;
-        case 'bulkResults':
-          bulkResults = (entry.value as bool?) ?? true;
-        case 'materializeProperties':
-          materializeProperties = entry.value as String?;
-      }
-    }
-  }
-
-  final builder = RequestMessage.build(
-    gremlinLang.getGremlin(),
-  ).addG(traversalSource).addBulkResults(bulkResults);
-
-  if (evalTimeout != null) builder.addTimeoutMillis(evalTimeout);
-  if (batchSize != null) builder.addBatchSize(batchSize);
-  if (materializeProperties != null) {
-    builder.addMaterializeProperties(materializeProperties);
-  }
-
-  return builder.create();
 }

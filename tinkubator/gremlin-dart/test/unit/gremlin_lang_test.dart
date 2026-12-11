@@ -113,7 +113,7 @@ void main() {
       final json = msg.toJson();
       expect(json['gremlin'], 'g.V()');
       expect(json['g'], 'g');
-      expect(json['timeoutMs'], 3000);
+      expect(json['timeoutMillis'], 3000);
       expect(json['batchSize'], 64);
     });
   });

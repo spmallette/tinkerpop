@@ -75,13 +75,44 @@ void main() {
       expect(result.items.length, 6);
     });
 
-    test('submit with bindings resolves variable', () async {
-      final result = await conn.submit(
-        RequestMessage.build(
-          'g.V(x).values("name")',
-        ).addG('gmodern').addBindings({'x': 1}).addBulkResults(false).create(),
+    test('submit with parameters resolves variable', () async {
+      final client = Client(
+        url,
+        const ConnectionOptions(traversalSource: 'gmodern'),
+      );
+      addTearDown(client.close);
+
+      final result = await client.submit(
+        'g.V(x).values("name")',
+        parameters: {'x': 1},
       );
       expect(result.items, ['marko']);
+    });
+
+    test('Client request times out after timeoutMillis', () async {
+      final client = Client(
+        url,
+        const ConnectionOptions(traversalSource: 'ggrateful'),
+      );
+      addTearDown(client.close);
+
+      final stopwatch = Stopwatch()..start();
+      await expectLater(
+        client.submit(
+          'g.V().both().both().both().path().count()',
+          requestOptions: const RequestOptions(timeoutMillis: 500),
+        ),
+        throwsA(
+          isA<ResponseError>()
+              .having((e) => e.statusCode, 'statusCode', 500)
+              .having(
+                (e) => '${e.message} ${e.serverMessage}'.toLowerCase(),
+                'message',
+                contains('timeout'),
+              ),
+        ),
+      );
+      expect(stopwatch.elapsed, lessThan(const Duration(seconds: 10)));
     });
 
     test('server error surfaces as ResponseError', () async {
