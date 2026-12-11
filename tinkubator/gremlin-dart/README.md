@@ -184,25 +184,6 @@ final conn = DriverRemoteConnection(
 
 Requests are signed after the interceptors in `interceptors` have run, so the signature covers their changes.
 
-## Serialization
-
-Gremlin-Dart reads and writes GraphBinary 4 only. Every request is sent with `Content-Type` and `Accept` set to
-`application/vnd.graphbinary-v4.0`, and the serializer cannot be replaced. GraphSON is not supported.
-
-### Streaming
-
-`Client.stream()` returns a `Stream` of results, and a remote traversal reads its results from such a stream. The
-driver still reads the whole HTTP response before it decodes the first result, so results arrive only after the
-server has finished the response:
-
-```dart
-final client = Client('http://localhost:8182/gremlin');
-await for (final name in client.stream('g.V().values("name")')) {
-  print(name);
-}
-await client.close();
-```
-
 ## Traversal Strategies
 
 `withStrategies()` adds strategies to the traversal source, and `withoutStrategies()` removes them by class.
@@ -210,6 +191,8 @@ Strategies are applied by the server: Gremlin-Dart sends each one with its confi
 `gremlin-lang` string.
 
 ```dart
+final conn = DriverRemoteConnection('http://localhost:8182/gremlin');
+final g = traversal().withRemote(conn);
 final partitioned = g.withStrategies(
   PartitionStrategy(
     partitionKey: 'partition',
@@ -221,6 +204,7 @@ await partitioned.addV('person').property('name', 'pat').iterate();
 
 final unoptimized = g.withoutStrategies(CountStrategy);
 final count = await unoptimized.V().count().next<int>();
+await conn.close();
 ```
 
 ## Transactions
@@ -228,10 +212,12 @@ final count = await unoptimized.V().count().next<int>();
 On a graph that supports transactions, start one from the connection and use the traversal source it returns:
 
 ```dart
+final conn = DriverRemoteConnection('http://localhost:8182/gremlin');
 final tx = conn.tx();
 final gtx = await tx.begin();
 await gtx.addV('person').property('name', 'pat').iterate();
 await tx.commit();
+await conn.close();
 ```
 
 `tx.rollback()` discards the changes. `tx.close()` commits an open transaction unless `onClose()` sets another
@@ -276,11 +262,14 @@ For a traversal, `with_()` on the traversal source sets the same kind of setting
 key becomes a request setting:
 
 ```dart
+final conn = DriverRemoteConnection('http://localhost:8182/gremlin');
+final g = traversal().withRemote(conn);
 final names = await g
     .with_('timeoutMillis', 5000)
     .V()
     .values('name')
     .toList<String>();
+await conn.close();
 ```
 
 ## Domain Specific Languages
@@ -307,10 +296,6 @@ can only be sent to the server with `Client`. It supports GraphBinary 4 over HTT
 full before returning results (see [Streaming](#streaming)). `SslOptions` and `RetryOptions` are not exported from
 `package:gremlin_dart/gremlin_dart.dart`.
 
-## Provider Defined Types
-
-Gremlin-Dart does not support provider-defined types yet.
-
 ## Application Examples
 
 [example/basic.dart](example/basic.dart) connects to the server at `GREMLIN_SERVER_URL` (by default
@@ -322,6 +307,29 @@ GREMLIN_SERVER_URL=http://localhost:8182/gremlin dart run example/basic.dart
 ```
 
 `mvn verify` runs it against the test server after the feature tests (see [Building and Testing](#building-and-testing)).
+
+## Provider Defined Types
+
+Gremlin-Dart does not support provider-defined types yet.
+
+## Serialization
+
+Gremlin-Dart reads and writes GraphBinary 4 only. Every request is sent with `Content-Type` and `Accept` set to
+`application/vnd.graphbinary-v4.0`, and the serializer cannot be replaced. GraphSON is not supported.
+
+### Streaming
+
+`Client.stream()` returns a `Stream` of results, and a remote traversal reads its results from such a stream. The
+driver still reads the whole HTTP response before it decodes the first result, so results arrive only after the
+server has finished the response:
+
+```dart
+final client = Client('http://localhost:8182/gremlin');
+await for (final name in client.stream('g.V().values("name")')) {
+  print(name);
+}
+await client.close();
+```
 
 ## Building and Testing
 
