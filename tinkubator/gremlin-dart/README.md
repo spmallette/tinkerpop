@@ -356,6 +356,13 @@ The feature tests run the scenarios from `gremlin-test` against a running Gremli
 mvn generate-test-sources -f tinkubator/gremlin-dart/pom.xml
 ```
 
+`DartTranslateVisitor` throws a `TranslatorException` for the Gremlin that Dart cannot express yet, listed with a
+reason and an owner in its `Unsupported` enum. For a scenario that uses one, `build/generate.groovy` writes a
+placeholder that throws `UnsupportedError` with that reason, and lists the scenario in `generatedPlaceholders`.
+`test/unit/placeholders_test.dart` fails when a placeholder is neither skipped by one of the standard tags below nor
+owned by a change that adds the missing API. `mvn test -f tinkubator/gremlin-dart/pom.xml` also runs the translator's
+Java tests in `src/test/java`.
+
 To run all of the tests, including the feature tests and the example, against Gremlin Server in Docker:
 
 ```bash
@@ -380,7 +387,8 @@ A scenario is also reported as skipped when it has one of the tags that every of
 (`@AllowNullPropertyValues`, `@MultiLabelDefault`, `@StepWrite`, `@DataGeometry`), or when the registry in
 `test/feature/ignores.dart` lists it or one of its tags. Each registry entry records the failure the scenario showed
 and why it is skipped, and `test/unit/ignores_registry_test.dart` checks that every entry has the fields its kind
-requires. The feature tests print the registry size and every skipped scenario with its reason when they start and
+requires. A scenario whose traversal is a placeholder is reported as skipped with the placeholder's reason. The
+feature tests print the registry size and every skipped scenario with its reason when they start and
 when they finish.
 
 [tk]: https://tinkerpop.apache.org

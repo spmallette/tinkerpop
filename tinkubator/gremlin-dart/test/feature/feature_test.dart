@@ -29,6 +29,10 @@ const defaultFeatureDir =
     '../../gremlin-test/src/main/resources/org/apache/tinkerpop/gremlin/test/features';
 const defaultServerUrl = 'http://localhost:45940/gremlin';
 
+/// Part of the UnsupportedError message of every translator placeholder in
+/// gremlin.dart.
+const placeholderMarker = ': not translatable to Dart: ';
+
 // Scenarios mutate the server's shared graphs, so never run two suites against
 // the same server at the same time: they corrupt each other's data and produce
 // spurious failures (counts that are 0 instead of 1).
@@ -83,10 +87,22 @@ void main() {
               return;
             }
             final world = CucumberWorld(serverUrl, graphDataMap);
-            await FeatureSteps(world).run(
-              scenario,
-              _scenarioKey(file, featureDirectory, scenario.name),
-            );
+            try {
+              await FeatureSteps(world).run(
+                scenario,
+                _scenarioKey(file, featureDirectory, scenario.name),
+              );
+            } on UnsupportedError catch (error) {
+              // A translator placeholder (build/generate.groovy): the
+              // scenario uses Gremlin that gremlin-dart cannot express yet.
+              final message = error.message ?? '';
+              if (!message.contains(placeholderMarker)) rethrow;
+              skipped.add(
+                '${_relativePath(file.path)}: ${scenario.name}: '
+                'placeholder: $message',
+              );
+              markTestSkipped(message);
+            }
           },
           // Reported by the test runner as skipped, not passed, so a green
           // suite cannot hide an untested scenario.
