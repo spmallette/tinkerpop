@@ -244,8 +244,9 @@ class FeatureSteps {
     world.graphName = graphName;
     final graph = world.graphDataMap[graphName];
     if (graph == null) throw StateError('Unknown graph: $graphName');
-    // @GraphComputerOnly scenarios are not run yet: the registry ignores the
-    // tag until GraphTraversalSource.withComputer() exists to route them.
+    // @GraphComputerOnly scenarios are not routed through withComputer() yet:
+    // GraphTraversalSource has no withComputer(), so the registry lists each
+    // one that fails without it.
     world.g = traversal()
         .withRemote(graph.connection)
         .with_('language', 'gremlin-lang');
