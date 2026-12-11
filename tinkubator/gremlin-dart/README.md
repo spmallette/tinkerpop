@@ -385,6 +385,13 @@ that every overload has exactly one corpus row or exclusion. It also analyzes `t
 which calls the excluded shapes Dart's types reject, and expects one error per call. `DartRenderCorpusTest` parses the
 Dart and the Java gremlin of every corpus row and checks that both build the same traversal.
 
+The token lists check the tokens and strategies the same way. `src/test/resources/java-tokens.txt` lists the constants
+of the token enums the grammar uses, the public static String fields of `WithOptions`, `IO` and the OLAP token classes,
+and the grammar's rule names; `src/test/resources/java-strategies.txt` lists the strategies Java registers by name and
+their configuration keys. `JavaTokenListTest` fails when either list no longer matches Java, and writes the current
+list to `target/`. `test/unit/token_parity_test.dart` maps each entry to its Dart token, constant, method or strategy, or
+finds it in `exclusions.tsv`, in rows of the same columns.
+
 To run all of the tests, including the feature tests and the example, against Gremlin Server in Docker:
 
 ```bash

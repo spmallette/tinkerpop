@@ -429,3 +429,94 @@ __	values(String...)	temporary	A0f
 __	where(P<String>)	temporary	A0f
 __	where(String, P<String>)	temporary	A0f
 __	where(Traversal<?, ?>)	temporary	A0f
+#
+# Token and strategy rows (token_parity_test.dart): entries of java-tokens.txt and java-strategies.txt that have no
+# Dart counterpart, keyed by their first two columns, in the same columns and sorted by class and name.
+ConnectedComponent	component	temporary	A8
+ConnectedComponent	edges	temporary	A8
+ConnectedComponent	propertyName	temporary	A8
+Direction	from	temporary	A6a
+Direction	to	temporary	A6a
+ElementIdStrategy	idMaker	permanent	a JVM Supplier, which no request can carry; gremlin-python's ElementIdStrategy takes no configuration: strategies.py:42-45
+ElementIdStrategy	idPropertyKey	permanent	gremlin-python's ElementIdStrategy takes no configuration: strategies.py:42-45
+GType	CARTESIAN	temporary	A6a
+GType	GEOGRAPHIC	temporary	A6a
+GType	GEOMETRY	temporary	A6a
+GType	GEOMETRYCOLLECTION	temporary	A6a
+GType	LINESTRING	temporary	A6a
+GType	MULTILINESTRING	temporary	A6a
+GType	MULTIPOINT	temporary	A6a
+GType	MULTIPOLYGON	temporary	A6a
+GType	NUMBER	temporary	A6a
+GType	POINT	temporary	A6a
+GType	POLYGON	temporary	A6a
+GremlinParser	connectedComponentConstants	temporary	A8
+GremlinParser	connectedComponentConstants_component	temporary	A8
+GremlinParser	connectedComponentConstants_edges	temporary	A8
+GremlinParser	connectedComponentConstants_propertyName	temporary	A8
+GremlinParser	connectedComponentStringConstant	temporary	A8
+GremlinParser	durationLiteral	temporary	A6a
+GremlinParser	emptyQuery	temporary	A6a
+GremlinParser	genericRangeLiteral	temporary	A6a
+GremlinParser	geoModel	temporary	A6a
+GremlinParser	geometryArgument	temporary	A6a
+GremlinParser	geometryLiteral	temporary	A6a
+GremlinParser	geometryModel	temporary	A6a
+GremlinParser	keyword	temporary	A6a
+GremlinParser	pageRankConstants	temporary	A8
+GremlinParser	pageRankConstants_edges	temporary	A8
+GremlinParser	pageRankConstants_propertyName	temporary	A8
+GremlinParser	pageRankConstants_times	temporary	A8
+GremlinParser	pageRankStringConstant	temporary	A8
+GremlinParser	pdtLiteral	temporary	A6a
+GremlinParser	peerPressureConstants	temporary	A8
+GremlinParser	peerPressureConstants_edges	temporary	A8
+GremlinParser	peerPressureConstants_propertyName	temporary	A8
+GremlinParser	peerPressureConstants_times	temporary	A8
+GremlinParser	peerPressureStringConstant	temporary	A8
+GremlinParser	shortestPathConstants	temporary	A8
+GremlinParser	shortestPathConstants_distance	temporary	A8
+GremlinParser	shortestPathConstants_edges	temporary	A8
+GremlinParser	shortestPathConstants_includeEdges	temporary	A8
+GremlinParser	shortestPathConstants_maxDistance	temporary	A8
+GremlinParser	shortestPathConstants_target	temporary	A8
+GremlinParser	shortestPathStringConstant	temporary	A8
+GremlinParser	traversalMethod_addLabel	temporary	A4a
+GremlinParser	traversalMethod_dropLabel	temporary	A4a
+GremlinParser	traversalMethod_dropLabels	temporary	A4a
+GremlinParser	traversalMethod_labels	temporary	A4a
+GremlinParser	traversalPredicate_geoContains	temporary	A6a
+GremlinParser	traversalPredicate_geoWithin	temporary	A6a
+GremlinParser	traversalSourceSpawnMethod_match	temporary	A4a
+GremlinParser	traversalTerminalMethod_explain	temporary	A6a
+GremlinParser	traversalTerminalMethod_hasNext	temporary	A6a
+GremlinParser	traversalTerminalMethod_toBulkSet	temporary	A6a
+GremlinParser	traversalTerminalMethod_toSet	temporary	A6a
+GremlinParser	traversalTerminalMethod_tryNext	temporary	A6a
+GremlinParser	variable	temporary	A2
+IO	registry	temporary	A6a
+LazyBarrierStrategy	~gremlin.lazyBarrier.copyLabels	permanent	a hidden step label the strategy sets, not a configuration key: LazyBarrierStrategy.java:60; gremlin-python's LazyBarrierStrategy takes no configuration: strategies.py:178-180
+LazyBarrierStrategy	~gremlin.lazyBarrier.position	permanent	a hidden step label the strategy sets, not a configuration key: LazyBarrierStrategy.java:59; gremlin-python's LazyBarrierStrategy takes no configuration: strategies.py:178-180
+PageRank	edges	temporary	A8
+PageRank	propertyName	temporary	A8
+PageRank	times	temporary	A8
+PeerPressure	edges	temporary	A8
+PeerPressure	propertyName	temporary	A8
+PeerPressure	times	temporary	A8
+ProductiveByStrategy	productiveKeys	permanent	Java deprecates the strategy, not replaced: strategies.py:205-208; the Dart class becomes @Deprecated (A6b)
+ShortestPath	distance	temporary	A8
+ShortestPath	edges	temporary	A8
+ShortestPath	includeEdges	temporary	A8
+ShortestPath	maxDistance	temporary	A8
+ShortestPath	target	temporary	A8
+TraversalStrategies	EventStrategy	permanent	listens to JVM graph mutation events; gremlin-python leaves it out: strategies.py:48 (EventStrategy doesn't make sense outside JVM traversal machine)
+TraversalStrategies	GValueReductionStrategy	permanent	no official GLV declares it: none of gremlin-python, gremlin-javascript, gremlin-go or gremlin-dotnet names it
+VertexProgramStrategy	edges	temporary	A3
+VertexProgramStrategy	graphComputer	temporary	A3
+VertexProgramStrategy	persist	temporary	A3
+VertexProgramStrategy	result	temporary	A3
+VertexProgramStrategy	vertices	temporary	A3
+VertexProgramStrategy	workers	temporary	A3
+WithOptions	MULTILABEL_KEY	temporary	A6a
+WithOptions	SINGLELABEL_KEY	temporary	A6a
+WithOptions	queryLanguage	temporary	A6a

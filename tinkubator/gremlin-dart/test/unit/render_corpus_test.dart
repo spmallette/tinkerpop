@@ -446,6 +446,12 @@ void main() {
     for (final cols in readTsv('$_resources/java-overloads.tsv'))
       cols.join('\t'),
   ];
+  // The other rows are token and strategy rows (token_parity_test.dart).
+  final overloadClasses = {for (final o in overloads) o.split('\t').first};
+  final overloadExclusions = [
+    for (final row in exclusions)
+      if (overloadClasses.contains(row.javaClass)) row,
+  ];
 
   group('render corpus', () {
     for (final row in corpus) {
@@ -466,7 +472,7 @@ void main() {
   group('exclusions', () {
     test('every Java overload has exactly one corpus row or exclusion', () {
       expect(overloads, isNotEmpty);
-      expect(coverageProblems(overloads, corpus, exclusions), isEmpty);
+      expect(coverageProblems(overloads, corpus, overloadExclusions), isEmpty);
     });
 
     test('every exclusion has evidence or an accepted owner', () {
