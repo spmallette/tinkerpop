@@ -21,6 +21,7 @@ analyzer:
   exclude:
     - tool/**
     - example/**
+    - test/fixtures/**
 
 linter:
   rules:

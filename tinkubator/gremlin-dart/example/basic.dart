@@ -8,10 +8,14 @@
 //
 //   http://www.apache.org/licenses/LICENSE-2.0
 
+import 'dart:io';
+
 import 'package:gremlin_dart/gremlin_dart.dart';
 
 Future<void> main() async {
-  final conn = DriverRemoteConnection('http://localhost:8182/gremlin');
+  final url = Platform.environment['GREMLIN_SERVER_URL'] ??
+      'http://localhost:8182/gremlin';
+  final conn = DriverRemoteConnection(url);
 
   // g is the graph traversal source — all queries start here
   final g = traversal().withRemote(conn);

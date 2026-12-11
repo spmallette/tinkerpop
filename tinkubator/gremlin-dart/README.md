@@ -26,7 +26,7 @@ under the License.
 data-flow language that enables users to succinctly express complex traversals on (or queries of) their application's
 property graph.
 
-Gremlin-Dart implements Gremlin within the Dart language and can be used with Dart 3.x, including in Flutter
+Gremlin-Dart implements Gremlin within the Dart language and can be used with Dart 3.11 or later, including in Flutter
 applications. It targets TinkerPop 4.x and connects to a [Gremlin Server][gs] or other TinkerPop-enabled graph system
 over HTTP, using GraphBinary 4 (`application/vnd.graphbinary-v4.0`) as its serialization format.
 
@@ -150,8 +150,15 @@ await tx.commit();
 ## Building and Testing
 
 Gremlin-Dart is not part of the main TinkerPop Maven build, so its Maven commands are run with `-f` from the root of
-the repository. The module needs a local `4.0.0-SNAPSHOT` build of TinkerPop. Building with `mvn clean install` from
-the repository root provides the JVM modules and the Gremlin Server Docker image that the integration tests use.
+the repository. The module needs a local `4.0.0-SNAPSHOT` build of the TinkerPop modules it uses. Build them first
+from the repository root:
+
+```bash
+mvn clean install -DskipTests -pl gremlin-server,gremlin-test,gremlin-language -am
+```
+
+This also builds the Gremlin Server test Docker image that `mvn verify` uses. The build fails early if the version in
+`tinkubator/gremlin-dart/pom.xml` differs from the version of the root `pom.xml`.
 
 The unit tests need only the Dart SDK:
 
@@ -176,8 +183,9 @@ mvn verify -f tinkubator/gremlin-dart/pom.xml
 ```
 
 This starts a test server on port 45940 with `docker compose` and runs the unit tests, the feature tests and
-`example/basic.dart` in a `dart:stable` container. Do not run it at the same time as another GLV's integration tests,
-because they all use the same ports and the tests change the server's graphs.
+`example/basic.dart` in a `dart:3.14` container (set `DART_VERSION` to use another Dart image tag). Do not run it at
+the same time as another GLV's integration tests, because they all use the same ports and the tests change the
+server's graphs.
 
 To run the feature tests against a server you started yourself, set `GREMLIN_SERVER_URL`:
 
