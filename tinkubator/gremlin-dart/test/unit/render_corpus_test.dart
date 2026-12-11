@@ -20,6 +20,9 @@ import 'dart:io';
 import 'package:gremlin_dart/gremlin_dart.dart';
 import 'package:test/test.dart';
 
+import '../../tool/gen_anon_corpus.dart' show generateAnonCorpus;
+import 'anon_corpus_cases.dart';
+
 // The render corpus: render-corpus.tsv gives, per Java overload, the gremlin
 // gremlin-dart must send, and DartRenderCorpusTest (src/test/java) checks
 // that the text builds the same traversal as Java's. This test renders each
@@ -346,7 +349,7 @@ final Map<String, Traversal Function(GraphTraversalSource g)> corpusCases = {
   'traversal-with-string-object': (g) => g.V().with_('a', 1),
   'traversal-write-none': (g) => g.io('a.json').write(),
   'traversal-out-string': (g) => g.V().out('a'),
-  'anon-out-string': (g) => g.inject(1).map_(Anon.out('a')),
+  ...anonCorpusCases,
 };
 
 /// The non-comment, non-blank lines of [file], split into columns.
@@ -466,6 +469,17 @@ void main() {
       final ids = [for (final row in corpus) row.caseId];
       expect(ids.toSet(), hasLength(ids.length));
       expect(corpusCases.keys.toSet(), ids.toSet());
+    });
+
+    test('the __ rows are what tool/gen_anon_corpus.dart writes', () {
+      for (final MapEntry(key: path, value: content)
+          in generateAnonCorpus().entries) {
+        expect(
+          File(path).readAsStringSync(),
+          content,
+          reason: '$path differs; run dart run tool/gen_anon_corpus.dart',
+        );
+      }
     });
   });
 

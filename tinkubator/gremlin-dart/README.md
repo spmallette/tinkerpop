@@ -383,7 +383,10 @@ A permanent exclusion gives the evidence that no request can carry the overload;
 removes it. `test/unit/render_corpus_test.dart` renders each corpus row's Dart call, checks the rendering, and checks
 that every overload has exactly one corpus row or exclusion. It also analyzes `test/fixtures/excluded_overloads.dart`,
 which calls the excluded shapes Dart's types reject, and expects one error per call. `DartRenderCorpusTest` parses the
-Dart and the Java gremlin of every corpus row and checks that both build the same traversal.
+Dart and the Java gremlin of every corpus row and checks that both build the same traversal. The `__` rows and their
+Dart calls (`test/unit/anon_corpus_cases.dart`) are generated from the `GraphTraversal` rows by
+`dart run tool/gen_anon_corpus.dart`, which wraps each call as `g.inject(1).map(__.step(...))`, and the Dart test fails
+when either file differs from a fresh run; edit the `GraphTraversal` rows or `exclusions.tsv` and run it again.
 
 The token lists check the tokens and strategies the same way. `src/test/resources/java-tokens.txt` lists the constants
 of the token enums the grammar uses, the public static String fields of `WithOptions`, `IO` and the OLAP token classes,
