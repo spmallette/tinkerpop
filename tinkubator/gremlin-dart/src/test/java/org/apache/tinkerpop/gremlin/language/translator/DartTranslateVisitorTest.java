@@ -58,6 +58,11 @@ public class DartTranslateVisitorTest {
                             "g.V().where(Anon.in_('created').count().is_(GLong(1)))"},
                     {"g.inject(1.5d, 2.5f, 3b, 4s, 5n)",
                             "g.inject(GDouble(1.5), GFloat(2.5), GByte(3), GShort(4), BigInt.parse('5'))"},
+                    {"g.inject(1m, -0.05M, 12E2m)",
+                            "g.inject(GDecimal.parse('1'), GDecimal.parse('-0.05'), GDecimal.parse('12e2'))"},
+                    {"g.inject(Duration(1,500000000,false), Duration(5,0,true))",
+                            "g.inject(-Duration(seconds: 1, microseconds: 500000000 ~/ 1000), " +
+                                    "Duration(seconds: 5, microseconds: 0 ~/ 1000))"},
                     {"g.inject('it\\'s $x')", "g.inject('it\\'s \\$x')"},
                     {"g.V(x).has('name', y)", "g.V(x).has('name', y)"},
                     {"g.V().asNumber(GType.INT)", "g.V().asNumber(gtype.INT)"},

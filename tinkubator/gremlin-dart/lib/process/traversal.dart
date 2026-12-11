@@ -250,7 +250,10 @@ class GByte {
 }
 
 /// Wraps a single Unicode code point so it serialises as GraphBinary `char`
-/// (type 0x80) rather than as a `string`.
+/// (type 0x80) rather than as a `string`. GremlinLang renders it as a char
+/// literal such as `'a'c`, which holds one Java `char`: a code point outside
+/// 0x0000-0xFFFF, or a surrogate (0xD800-0xDFFF), throws an [ArgumentError]
+/// when the step is added.
 class GChar {
   final int codePoint;
   const GChar(this.codePoint);
@@ -261,10 +264,36 @@ class GChar {
   String toString() => toStr();
 }
 
+/// A Gremlin `BigDecimal`: the value is `unscaled * 10^-scale`, as in Java's
+/// `BigDecimal`, so `GDecimal(2, BigInt.from(5))` is `0.05`.
 class GDecimal {
   final int scale;
   final BigInt unscaled;
   const GDecimal(this.scale, this.unscaled);
+
+  static final _decimal = RegExp(
+    r'^[+-]?(?:(\d+)(?:\.(\d*))?|\.(\d+))(?:[eE]([+-]?\d+))?$',
+  );
+
+  /// Parses a decimal such as `123.45`, `-0.05`, `.5` or `12E2` the way Java's
+  /// `new BigDecimal(String)` does: [scale] is the number of fraction digits
+  /// minus the exponent, so `0.00` keeps scale 2 and `12E2` has scale -2.
+  /// Throws a [FormatException] for any other string.
+  static GDecimal parse(String source) {
+    final match = _decimal.firstMatch(source);
+    if (match == null) {
+      throw FormatException('Invalid decimal', source);
+    }
+    final integer = match.group(1) ?? '';
+    final fraction = match.group(2) ?? match.group(3) ?? '';
+    final exponent = match.group(4) == null ? 0 : int.tryParse(match.group(4)!);
+    final scale = exponent == null ? null : fraction.length - exponent;
+    if (scale == null || scale < -2147483648 || scale > 2147483647) {
+      throw FormatException('Decimal exponent out of range', source);
+    }
+    final sign = source.startsWith('-') ? '-' : '';
+    return GDecimal(scale, BigInt.parse('$sign$integer$fraction'));
+  }
 
   double toDouble() => unscaled.toDouble() / _pow10(scale);
 

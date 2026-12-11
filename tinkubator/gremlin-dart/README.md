@@ -291,6 +291,11 @@ Gremlin-Dart follows canonical Gremlin closely, with a few changes forced by the
   `next<T>()` take a type argument for the result type.
 * **Numeric types.** Dart has a single `int` and `double`, so use `GInt`, `GLong`, `GShort`, `GByte`, `GFloat`,
   `GDouble`, `GDecimal` and `GChar` when the exact Gremlin type matters.
+* **BigDecimal, char and Duration values.** `GDecimal.parse('0.05')` builds a `BigDecimal` with the digits and scale
+  of its string, as Java's `new BigDecimal(String)` does, and throws a `FormatException` for a malformed string.
+  `GChar` holds one Java `char`, so a code point above 0xFFFF or a surrogate throws an `ArgumentError` when the step
+  is added. A Dart `Duration` is sent as a Gremlin `Duration`; Dart keeps microseconds, so a duration cannot carry
+  nanoseconds below that precision.
 
 ## Limitations
 

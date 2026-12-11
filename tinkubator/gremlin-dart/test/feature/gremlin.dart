@@ -724,10 +724,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.inject(Duration(seconds: 30, microseconds: 0 ~/ 1000)),
   ],
   'data/Duration.feature::g_injectXDurationX30_0_falseXX': <Function>[
-    (GraphTraversalSource g) => g.inject(Duration(seconds: 30, microseconds: 0 ~/ 1000)),
+    (GraphTraversalSource g) => g.inject(-Duration(seconds: 30, microseconds: 0 ~/ 1000)),
   ],
   'data/Duration.feature::g_injectXDurationX1_500000000_falseXX': <Function>[
-    (GraphTraversalSource g) => g.inject(Duration(seconds: 1, microseconds: 500000000 ~/ 1000)),
+    (GraphTraversalSource g) => g.inject(-Duration(seconds: 1, microseconds: 500000000 ~/ 1000)),
   ],
   'data/Duration.feature::g_valuesXlengthX_isXtypeOfXGType_DURATIONXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('length', Duration(seconds: 9000, microseconds: 0 ~/ 1000)),
@@ -2728,9 +2728,9 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/AddEdge.feature::g_recordPaymentFromAnaToFreshMart': <Function>[
     (GraphTraversalSource g) => g.addV('account').property('holder', 'Ana Ruiz').addV('merchant').property('name', 'FreshMart').property('category', 'grocery'),
-    (GraphTraversalSource g) => g.V().has('account', 'holder', 'Ana Ruiz').addE('payment').to(Anon.V().has('merchant', 'name', 'FreshMart')).property('amount', GDouble(23.45)).property('at', DateTime.parse('2024-04-02T09:15Z')),
+    (GraphTraversalSource g) => g.V().has('account', 'holder', 'Ana Ruiz').addE('payment').to(Anon.V().has('merchant', 'name', 'FreshMart')).property('amount', GDecimal.parse('23.45')).property('at', DateTime.parse('2024-04-02T09:15Z')),
     (GraphTraversalSource g) => g.E(),
-    (GraphTraversalSource g) => g.V().has('account', 'holder', 'Ana Ruiz').outE('payment').has('amount', P.typeOf(gtype.BIGDECIMAL)).has('amount', GDouble(23.45)).has('at', DateTime.parse('2024-04-02T09:15Z')).inV().has('merchant', 'name', 'FreshMart'),
+    (GraphTraversalSource g) => g.V().has('account', 'holder', 'Ana Ruiz').outE('payment').has('amount', P.typeOf(gtype.BIGDECIMAL)).has('amount', GDecimal.parse('23.45')).has('at', DateTime.parse('2024-04-02T09:15Z')).inV().has('merchant', 'name', 'FreshMart'),
   ],
   'map/AddEdge.feature::g_injectX1_1X_addEXknowsX_fromXV_hasXname_markoXX_toXV_hasXname_vadasXX': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').addV('person').property('name', 'vadas'),
@@ -6519,12 +6519,12 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().has('runways', P.eq(GInt(3))).count(),
   ],
   'patterns/Aggregation.feature::g_totalPaidToGroceryMerchants': <Function>[
-    (GraphTraversalSource g) => g.addV('account').property('holder', 'Ana Ruiz').as_('a').addV('account').property('holder', 'Ben Okafor').as_('b').addV('merchant').property('name', 'FreshMart').property('category', 'grocery').as_('m1').addV('merchant').property('name', 'Green Basket').property('category', 'grocery').as_('m2').addV('merchant').property('name', 'FuelUp').property('category', 'fuel').as_('m3').addE('payment').from_('a').to('m1').property('amount', GDouble(12.1)).addE('payment').from_('b').to('m1').property('amount', GDouble(0.2)).addE('payment').from_('b').to('m2').property('amount', GDouble(7.75)).addE('payment').from_('a').to('m3').property('amount', GDouble(40)),
+    (GraphTraversalSource g) => g.addV('account').property('holder', 'Ana Ruiz').as_('a').addV('account').property('holder', 'Ben Okafor').as_('b').addV('merchant').property('name', 'FreshMart').property('category', 'grocery').as_('m1').addV('merchant').property('name', 'Green Basket').property('category', 'grocery').as_('m2').addV('merchant').property('name', 'FuelUp').property('category', 'fuel').as_('m3').addE('payment').from_('a').to('m1').property('amount', GDecimal.parse('12.1')).addE('payment').from_('b').to('m1').property('amount', GDecimal.parse('0.2')).addE('payment').from_('b').to('m2').property('amount', GDecimal.parse('7.75')).addE('payment').from_('a').to('m3').property('amount', GDecimal.parse('40')),
     (GraphTraversalSource g) => g.V().hasLabel('merchant').has('category', 'grocery').inE('payment').values('amount').sum(),
   ],
   'patterns/Aggregation.feature::g_netTransferFlowPerAccount': <Function>[
-    (GraphTraversalSource g) => g.addV('account').property('holder', 'Ana Ruiz').as_('a').addV('account').property('holder', 'Ben Okafor').as_('b').addV('account').property('holder', 'Chen Wei').as_('c').addE('transfer').from_('a').to('b').property('amount', GDouble(100.1)).addE('transfer').from_('b').to('c').property('amount', GDouble(30.2)).addE('transfer').from_('c').to('a').property('amount', GDouble(0.3)).addE('transfer').from_('b').to('a').property('amount', GDouble(0.1)),
-    (GraphTraversalSource g) => g.withSack(GDouble(0)).V().hasLabel('account').sack(operator_.assign).by(Anon.inE('transfer').values('amount').sum()).sack(operator_.minus).by(Anon.outE('transfer').values('amount').sum()).project('holder', 'net').by('holder').by(Anon.sack()),
+    (GraphTraversalSource g) => g.addV('account').property('holder', 'Ana Ruiz').as_('a').addV('account').property('holder', 'Ben Okafor').as_('b').addV('account').property('holder', 'Chen Wei').as_('c').addE('transfer').from_('a').to('b').property('amount', GDecimal.parse('100.1')).addE('transfer').from_('b').to('c').property('amount', GDecimal.parse('30.2')).addE('transfer').from_('c').to('a').property('amount', GDecimal.parse('0.3')).addE('transfer').from_('b').to('a').property('amount', GDecimal.parse('0.1')),
+    (GraphTraversalSource g) => g.withSack(GDecimal.parse('0')).V().hasLabel('account').sack(operator_.assign).by(Anon.inE('transfer').values('amount').sum()).sack(operator_.minus).by(Anon.outE('transfer').values('amount').sum()).project('holder', 'net').by('holder').by(Anon.sack()),
   ],
   'patterns/Aggregation.feature::g_averageTemperaturePerSite': <Function>[
     (GraphTraversalSource g) => g.addV('site').property('name', 'North Plant').as_('n').addV('site').property('name', 'South Plant').as_('s').addV('device').property('model', 'TH-200').as_('d1').addV('device').property('model', 'TH-201').as_('d2').addV('device').property('model', 'TH-300').as_('d3').addV('sensor').property('kind', 'temperature').property('unit', 'C').as_('t1').addV('sensor').property('kind', 'humidity').property('unit', '%').as_('h1').addV('sensor').property('kind', 'temperature').property('unit', 'C').as_('t2').addV('sensor').property('kind', 'temperature').property('unit', 'C').as_('t3').addV('reading').property('value', GFloat(20.5)).as_('r1').addV('reading').property('value', GFloat(21.75)).as_('r2').addV('reading').property('value', GFloat(55.0)).as_('r3').addV('reading').property('value', GFloat(19.25)).as_('r4').addV('reading').property('value', GFloat(24.0)).as_('r5').addV('reading').property('value', GFloat(23.5)).as_('r6').addE('hosts').from_('n').to('d1').addE('hosts').from_('n').to('d2').addE('hosts').from_('s').to('d3').addE('has').from_('d1').to('t1').addE('has').from_('d1').to('h1').addE('has').from_('d2').to('t2').addE('has').from_('d3').to('t3').addE('recorded').from_('t1').to('r1').addE('recorded').from_('t1').to('r2').addE('recorded').from_('h1').to('r3').addE('recorded').from_('t2').to('r4').addE('recorded').from_('t3').to('r5').addE('recorded').from_('t3').to('r6'),
@@ -6569,11 +6569,11 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().has('code', 'NCE').values('region').as_('r').V().hasLabel('airport').as_('a').values('region').where(P.eq('r')).by().local(Anon.select('a').union(Anon.values('city'), Anon.values('code'), Anon.values('region')).fold()),
   ],
   'patterns/Comparison.feature::g_frozenAccountsCreditedSinceMarch2024': <Function>[
-    (GraphTraversalSource g) => g.addV('account').property('holder', 'Ana Ruiz').property('frozen', true).as_('a').addV('account').property('holder', 'Ben Okafor').property('frozen', true).as_('b').addV('account').property('holder', 'Chen Wei').property('frozen', false).as_('c').addV('account').property('holder', 'Dara Novak').property('frozen', true).as_('d').addE('transfer').from_('c').to('a').property('amount', GDouble(75)).property('at', DateTime.parse('2024-03-05T14:20Z')).addE('transfer').from_('c').to('b').property('amount', GDouble(40)).property('at', DateTime.parse('2024-02-10T08:00Z')).addE('transfer').from_('a').to('c').property('amount', GDouble(12.5)).property('at', DateTime.parse('2024-03-20T11:45Z')).addE('transfer').from_('c').to('d').property('amount', GDouble(300)).property('at', DateTime.parse('2024-03-01T00:00Z')),
+    (GraphTraversalSource g) => g.addV('account').property('holder', 'Ana Ruiz').property('frozen', true).as_('a').addV('account').property('holder', 'Ben Okafor').property('frozen', true).as_('b').addV('account').property('holder', 'Chen Wei').property('frozen', false).as_('c').addV('account').property('holder', 'Dara Novak').property('frozen', true).as_('d').addE('transfer').from_('c').to('a').property('amount', GDecimal.parse('75')).property('at', DateTime.parse('2024-03-05T14:20Z')).addE('transfer').from_('c').to('b').property('amount', GDecimal.parse('40')).property('at', DateTime.parse('2024-02-10T08:00Z')).addE('transfer').from_('a').to('c').property('amount', GDecimal.parse('12.5')).property('at', DateTime.parse('2024-03-20T11:45Z')).addE('transfer').from_('c').to('d').property('amount', GDecimal.parse('300')).property('at', DateTime.parse('2024-03-01T00:00Z')),
     (GraphTraversalSource g) => g.V().has('account', 'frozen', true).where(Anon.inE('transfer').has('at', P.gte(DateTime.parse('2024-03-01T00:00Z')))).values('holder'),
   ],
   'patterns/Comparison.feature::g_accountsOpenedIn2023WithoutPayments': <Function>[
-    (GraphTraversalSource g) => g.addV('account').property('holder', 'Ana Ruiz').property('opened', DateTime.parse('2023-02-14T09:00Z')).as_('a').addV('account').property('holder', 'Ben Okafor').property('opened', DateTime.parse('2023-11-30T16:30Z')).addV('account').property('holder', 'Chen Wei').property('opened', DateTime.parse('2022-12-31T23:30Z')).addV('account').property('holder', 'Dara Novak').property('opened', DateTime.parse('2024-01-01T00:00Z')).addV('merchant').property('name', 'FreshMart').property('category', 'grocery').as_('m').addE('payment').from_('a').to('m').property('amount', GDouble(18.4)),
+    (GraphTraversalSource g) => g.addV('account').property('holder', 'Ana Ruiz').property('opened', DateTime.parse('2023-02-14T09:00Z')).as_('a').addV('account').property('holder', 'Ben Okafor').property('opened', DateTime.parse('2023-11-30T16:30Z')).addV('account').property('holder', 'Chen Wei').property('opened', DateTime.parse('2022-12-31T23:30Z')).addV('account').property('holder', 'Dara Novak').property('opened', DateTime.parse('2024-01-01T00:00Z')).addV('merchant').property('name', 'FreshMart').property('category', 'grocery').as_('m').addE('payment').from_('a').to('m').property('amount', GDecimal.parse('18.4')),
     (GraphTraversalSource g) => g.V().hasLabel('account').has('opened', P.between(DateTime.parse('2023-01-01T00:00Z'), DateTime.parse('2024-01-01T00:00Z'))).not_(Anon.outE('payment')).values('holder'),
   ],
   'patterns/Comparison.feature::g_devicesUpMoreThan30Days': <Function>[
@@ -6664,7 +6664,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().has('account', 'number', BigInt.parse('40000000000000000017')).values('holder'),
   ],
   'patterns/Lookup.feature::g_transfersWithMemos': <Function>[
-    (GraphTraversalSource g) => g.addV('account').property('holder', 'Ana Ruiz').as_('a').addV('account').property('holder', 'Ben Okafor').as_('b').addV('account').property('holder', 'Chen Wei').as_('c').addE('transfer').from_('a').to('b').property('amount', GDouble(950)).property('memo', 'rent').addE('transfer').from_('b').to('c').property('amount', GDouble(42.8)).addE('transfer').from_('c').to('a').property('amount', GDouble(61.25)).property('memo', 'dinner'),
+    (GraphTraversalSource g) => g.addV('account').property('holder', 'Ana Ruiz').as_('a').addV('account').property('holder', 'Ben Okafor').as_('b').addV('account').property('holder', 'Chen Wei').as_('c').addE('transfer').from_('a').to('b').property('amount', GDecimal.parse('950')).property('memo', 'rent').addE('transfer').from_('b').to('c').property('amount', GDecimal.parse('42.8')).addE('transfer').from_('c').to('a').property('amount', GDecimal.parse('61.25')).property('memo', 'dinner'),
     (GraphTraversalSource g) => g.E().hasLabel('transfer').project('from', 'to', 'memo').by(Anon.outV().values('holder')).by(Anon.inV().values('holder')).by(Anon.coalesce(Anon.values('memo'), Anon.constant(null))),
   ],
   'patterns/Lookup.feature::g_modelOfDeviceWithSerial': <Function>[
@@ -6752,7 +6752,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().has('city', 'London').has('region', 'GB-ENG').union(Anon.outE().inV().has('city', 'Berlin').outE('route').inV().has('city', 'Lisbon').path().by('code').by('dist').by('code').by('dist'), Anon.outE().inV().has('city', 'Paris').outE('route').inV().has('city', 'Barcelona').path().by('code').by('dist').by('code').by('dist'), Anon.outE().inV().has('city', 'Edinburgh').outE('route').inV().has('city', 'Rome').path().by('code').by('dist').by('code').by('dist')),
   ],
   'patterns/Paths.feature::g_accountsInTransferRings': <Function>[
-    (GraphTraversalSource g) => g.addV('account').property('holder', 'Ana Ruiz').as_('a').addV('account').property('holder', 'Ben Okafor').as_('b').addV('account').property('holder', 'Chen Wei').as_('c').addV('account').property('holder', 'Dara Novak').as_('d').addV('account').property('holder', 'Eli Haddad').as_('e').addV('account').property('holder', 'Farah Kaur').as_('f').addE('transfer').from_('a').to('b').property('amount', GDouble(500)).addE('transfer').from_('b').to('c').property('amount', GDouble(480)).addE('transfer').from_('c').to('a').property('amount', GDouble(470)).addE('transfer').from_('d').to('e').property('amount', GDouble(90)).addE('transfer').from_('e').to('d').property('amount', GDouble(85)).addE('transfer').from_('f').to('a').property('amount', GDouble(60)).addE('transfer').from_('b').to('d').property('amount', GDouble(15)),
+    (GraphTraversalSource g) => g.addV('account').property('holder', 'Ana Ruiz').as_('a').addV('account').property('holder', 'Ben Okafor').as_('b').addV('account').property('holder', 'Chen Wei').as_('c').addV('account').property('holder', 'Dara Novak').as_('d').addV('account').property('holder', 'Eli Haddad').as_('e').addV('account').property('holder', 'Farah Kaur').as_('f').addE('transfer').from_('a').to('b').property('amount', GDecimal.parse('500')).addE('transfer').from_('b').to('c').property('amount', GDecimal.parse('480')).addE('transfer').from_('c').to('a').property('amount', GDecimal.parse('470')).addE('transfer').from_('d').to('e').property('amount', GDecimal.parse('90')).addE('transfer').from_('e').to('d').property('amount', GDecimal.parse('85')).addE('transfer').from_('f').to('a').property('amount', GDecimal.parse('60')).addE('transfer').from_('b').to('d').property('amount', GDecimal.parse('15')),
     (GraphTraversalSource g) => g.V().hasLabel('account').as_('a').where(Anon.repeat(Anon.out('transfer').simplePath()).emit().times(GInt(2)).out('transfer').where(P.eq('a'))).values('holder'),
   ],
   'patterns/Paths.feature::g_uplinkLatencyToGatewayFromTH200': <Function>[
@@ -6779,7 +6779,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().has('code', 'AUS').out().project('ap', 'rw').by('code').by('runways').order().by(Anon.select('rw'), order.desc).limit(GInt(6)),
   ],
   'patterns/Ranking.feature::g_largestTransfer': <Function>[
-    (GraphTraversalSource g) => g.addV('account').property('holder', 'Ana Ruiz').as_('a').addV('account').property('holder', 'Ben Okafor').as_('b').addV('account').property('holder', 'Chen Wei').as_('c').addE('transfer').from_('a').to('b').property('amount', GDouble(250)).addE('transfer').from_('b').to('c').property('amount', GDouble(1250.5)).addE('transfer').from_('c').to('a').property('amount', GDouble(980)).addE('transfer').from_('a').to('c').property('amount', GDouble(1250.49)),
+    (GraphTraversalSource g) => g.addV('account').property('holder', 'Ana Ruiz').as_('a').addV('account').property('holder', 'Ben Okafor').as_('b').addV('account').property('holder', 'Chen Wei').as_('c').addE('transfer').from_('a').to('b').property('amount', GDecimal.parse('250')).addE('transfer').from_('b').to('c').property('amount', GDecimal.parse('1250.5')).addE('transfer').from_('c').to('a').property('amount', GDecimal.parse('980')).addE('transfer').from_('a').to('c').property('amount', GDecimal.parse('1250.49')),
     (GraphTraversalSource g) => g.E().hasLabel('transfer').order().by('amount', order.desc).limit(GInt(1)).project('holder', 'amount').by(Anon.outV().values('holder')).by('amount'),
   ],
   'patterns/Ranking.feature::g_latestReadingOfEachTemperatureSensor': <Function>[
@@ -6818,7 +6818,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().has('airport', 'region', 'US-HI').out().path().by('city'),
   ],
   'patterns/Reachability.feature::g_accountsReachedByMoneyFromFarah': <Function>[
-    (GraphTraversalSource g) => g.addV('account').property('holder', 'Ana Ruiz').as_('a').addV('account').property('holder', 'Ben Okafor').as_('b').addV('account').property('holder', 'Chen Wei').as_('c').addV('account').property('holder', 'Dara Novak').as_('d').addV('account').property('holder', 'Eli Haddad').as_('e').addV('account').property('holder', 'Farah Kaur').as_('f').addE('transfer').from_('f').to('a').property('amount', GDouble(60)).addE('transfer').from_('a').to('b').property('amount', GDouble(500)).addE('transfer').from_('b').to('c').property('amount', GDouble(480)).addE('transfer').from_('c').to('a').property('amount', GDouble(470)).addE('transfer').from_('d').to('e').property('amount', GDouble(90)).addE('transfer').from_('d').to('f').property('amount', GDouble(20)),
+    (GraphTraversalSource g) => g.addV('account').property('holder', 'Ana Ruiz').as_('a').addV('account').property('holder', 'Ben Okafor').as_('b').addV('account').property('holder', 'Chen Wei').as_('c').addV('account').property('holder', 'Dara Novak').as_('d').addV('account').property('holder', 'Eli Haddad').as_('e').addV('account').property('holder', 'Farah Kaur').as_('f').addE('transfer').from_('f').to('a').property('amount', GDecimal.parse('60')).addE('transfer').from_('a').to('b').property('amount', GDecimal.parse('500')).addE('transfer').from_('b').to('c').property('amount', GDecimal.parse('480')).addE('transfer').from_('c').to('a').property('amount', GDecimal.parse('470')).addE('transfer').from_('d').to('e').property('amount', GDecimal.parse('90')).addE('transfer').from_('d').to('f').property('amount', GDecimal.parse('20')),
     (GraphTraversalSource g) => g.V().has('account', 'holder', 'Farah Kaur').repeat(Anon.out('transfer').simplePath()).emit().values('holder').dedup(),
   ],
   'patterns/Reachability.feature::g_gatewayOfEachDevice': <Function>[
@@ -7227,28 +7227,28 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => throw UnsupportedError('semantics/Comparability.feature::g_V_hasXname_PatX_valuesXlocX_isXltXgeographicPointXX: not translatable to Dart: geometry literals have no Dart type; the DataGeometry tag skips these scenarios'),
   ],
   'semantics/Equality.feature::Primitives_Number_eqXbyteX': <Function>[
-    (GraphTraversalSource g, {dynamic xx1}) => g.inject([GByte(1), GShort(1), GInt(1), GLong(1), GFloat(1), GDouble(1), GInt(1000), GDouble(1), BigInt.parse('1')]).unfold().where(Anon.is_(xx1)),
+    (GraphTraversalSource g, {dynamic xx1}) => g.inject([GByte(1), GShort(1), GInt(1), GLong(1), GFloat(1), GDouble(1), GInt(1000), GDecimal.parse('1'), BigInt.parse('1')]).unfold().where(Anon.is_(xx1)),
   ],
   'semantics/Equality.feature::Primitives_Number_eqXshortX': <Function>[
-    (GraphTraversalSource g, {dynamic xx1}) => g.inject([GByte(1), GShort(1), GInt(1), GLong(1), GFloat(1), GDouble(1), GInt(1000), GDouble(1), BigInt.parse('1')]).unfold().where(Anon.is_(xx1)),
+    (GraphTraversalSource g, {dynamic xx1}) => g.inject([GByte(1), GShort(1), GInt(1), GLong(1), GFloat(1), GDouble(1), GInt(1000), GDecimal.parse('1'), BigInt.parse('1')]).unfold().where(Anon.is_(xx1)),
   ],
   'semantics/Equality.feature::Primitives_Number_eqXintX': <Function>[
-    (GraphTraversalSource g, {dynamic xx1}) => g.inject([GByte(1), GShort(1), GInt(1), GLong(1), GFloat(1), GDouble(1), GInt(1000), GDouble(1), BigInt.parse('1')]).unfold().where(Anon.is_(xx1)),
+    (GraphTraversalSource g, {dynamic xx1}) => g.inject([GByte(1), GShort(1), GInt(1), GLong(1), GFloat(1), GDouble(1), GInt(1000), GDecimal.parse('1'), BigInt.parse('1')]).unfold().where(Anon.is_(xx1)),
   ],
   'semantics/Equality.feature::Primitives_Number_eqXlongX': <Function>[
-    (GraphTraversalSource g, {dynamic xx1}) => g.inject([GByte(1), GShort(1), GInt(1), GLong(1), GFloat(1), GDouble(1), GInt(1000), GDouble(1), BigInt.parse('1')]).unfold().where(Anon.is_(xx1)),
+    (GraphTraversalSource g, {dynamic xx1}) => g.inject([GByte(1), GShort(1), GInt(1), GLong(1), GFloat(1), GDouble(1), GInt(1000), GDecimal.parse('1'), BigInt.parse('1')]).unfold().where(Anon.is_(xx1)),
   ],
   'semantics/Equality.feature::Primitives_Number_eqXbigintX': <Function>[
-    (GraphTraversalSource g, {dynamic xx1}) => g.inject([GByte(1), GShort(1), GInt(1), GLong(1), GFloat(1), GDouble(1), GInt(1000), GDouble(1), BigInt.parse('1')]).unfold().where(Anon.is_(xx1)),
+    (GraphTraversalSource g, {dynamic xx1}) => g.inject([GByte(1), GShort(1), GInt(1), GLong(1), GFloat(1), GDouble(1), GInt(1000), GDecimal.parse('1'), BigInt.parse('1')]).unfold().where(Anon.is_(xx1)),
   ],
   'semantics/Equality.feature::Primitives_Number_eqXfloatX': <Function>[
-    (GraphTraversalSource g, {dynamic xx1}) => g.inject([GByte(1), GShort(1), GInt(1), GLong(1), GFloat(1), GDouble(1), GInt(1000), GDouble(1), BigInt.parse('1')]).unfold().where(Anon.is_(xx1)),
+    (GraphTraversalSource g, {dynamic xx1}) => g.inject([GByte(1), GShort(1), GInt(1), GLong(1), GFloat(1), GDouble(1), GInt(1000), GDecimal.parse('1'), BigInt.parse('1')]).unfold().where(Anon.is_(xx1)),
   ],
   'semantics/Equality.feature::Primitives_Number_eqXdoubleX': <Function>[
-    (GraphTraversalSource g, {dynamic xx1}) => g.inject([GByte(1), GShort(1), GInt(1), GLong(1), GFloat(1), GDouble(1), GInt(1000), GDouble(1), BigInt.parse('1')]).unfold().where(Anon.is_(xx1)),
+    (GraphTraversalSource g, {dynamic xx1}) => g.inject([GByte(1), GShort(1), GInt(1), GLong(1), GFloat(1), GDouble(1), GInt(1000), GDecimal.parse('1'), BigInt.parse('1')]).unfold().where(Anon.is_(xx1)),
   ],
   'semantics/Equality.feature::Primitives_Number_eqXbigdecimalX': <Function>[
-    (GraphTraversalSource g, {dynamic xx1}) => g.inject([GByte(1), GShort(1), GInt(1), GLong(1), GFloat(1), GDouble(1), GInt(1000), GDouble(1), BigInt.parse('1')]).unfold().where(Anon.is_(xx1)),
+    (GraphTraversalSource g, {dynamic xx1}) => g.inject([GByte(1), GShort(1), GInt(1), GLong(1), GFloat(1), GDouble(1), GInt(1000), GDecimal.parse('1'), BigInt.parse('1')]).unfold().where(Anon.is_(xx1)),
   ],
   'semantics/Equality.feature::Geometry_eqXstoredPointX': <Function>[
     (GraphTraversalSource g, {dynamic xx1}) => g.V().values('loc').where(Anon.is_(xx1)),

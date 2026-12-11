@@ -191,6 +191,11 @@ public class DartTranslateVisitor extends AbstractTranslateVisitor {
         final char suffix = literal.charAt(lastCharIndex);
         final String value = Character.isAlphabetic(suffix) ? literal.substring(0, lastCharIndex) : literal;
 
+        if (suffix == 'm') {
+            // a BigDecimal keeps its digits and scale, which a double would not
+            sb.append("GDecimal.parse('").append(value).append("')");
+            return null;
+        }
         sb.append(suffix == 'f' ? "GFloat(" : "GDouble(");
         sb.append(value).append(")");
         return null;
@@ -248,10 +253,10 @@ public class DartTranslateVisitor extends AbstractTranslateVisitor {
                 .replace("Duration(", "")
                 .replace(")", "")
                 .split(",");
+        // the optional third argument is false for a negative duration
+        if (parts.length > 2 && parts[2].trim().equals("false")) sb.append("-");
         sb.append("Duration(seconds: ").append(parts[0].trim());
-        if (parts.length > 1) {
-            sb.append(", microseconds: ").append(parts[1].trim()).append(" ~/ 1000");
-        }
+        sb.append(", microseconds: ").append(parts[1].trim()).append(" ~/ 1000");
         sb.append(")");
         return null;
     }

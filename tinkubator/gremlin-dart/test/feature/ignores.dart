@@ -85,149 +85,57 @@ FeatureIgnore? findIgnore(String scenarioName, Set<String> tags) {
 final featureIgnores = <FeatureIgnore>[
   FeatureIgnore(
     scenario: 'g_injectXaX',
-    observed: 'Invalid argument(s): GremlinLang cannot represent type GChar',
-    reason: _charReason,
+    observed:
+        'FormatException: Invalid Unicode code point in GraphBinary char: '
+        '0x61020000',
+    reason: _charWireReason,
     kind: IgnoreKind.temporary,
-    owner: 'A1',
+    owner: 'R3',
   ),
   FeatureIgnore(
     scenario: 'g_injectXescaped_quoteX',
-    observed: 'Invalid argument(s): GremlinLang cannot represent type GChar',
-    reason: _charReason,
+    observed:
+        'FormatException: Invalid Unicode code point in GraphBinary char: '
+        '0x22020000',
+    reason: _charWireReason,
     kind: IgnoreKind.temporary,
-    owner: 'A1',
+    owner: 'R3',
   ),
   FeatureIgnore(
     scenario: 'g_injectXunicodeX',
-    observed: 'Invalid argument(s): GremlinLang cannot represent type GChar',
-    reason: _charReason,
+    observed:
+        'FormatException: Invalid Unicode code point in GraphBinary char: '
+        '0x-3c56fe00',
+    reason: _charWireReason,
     kind: IgnoreKind.temporary,
-    owner: 'A1',
+    owner: 'R3',
   ),
   FeatureIgnore(
     scenario: 'g_valuesXinitialX_isXtypeOfXGType_CHARXX',
-    observed: 'Invalid argument(s): GremlinLang cannot represent type GChar',
-    reason: _charReason,
+    observed:
+        'FormatException: Invalid Unicode code point in GraphBinary char: '
+        '0x61fe0109',
+    reason: _charWireReason,
     kind: IgnoreKind.temporary,
-    owner: 'A1',
+    owner: 'R3',
   ),
   FeatureIgnore(
     scenario: 'g_injectXaX_isXeqXaXX',
-    observed: 'Invalid argument(s): GremlinLang cannot represent type GChar',
-    reason: _charReason,
-    kind: IgnoreKind.temporary,
-    owner: 'A1',
-  ),
-  FeatureIgnore(
-    scenario: 'g_injectXDurationX9000_0XX',
-    observed: 'Invalid argument(s): GremlinLang cannot represent type Duration',
-    reason: _durationReason,
-    kind: IgnoreKind.temporary,
-    owner: 'A1',
-  ),
-  FeatureIgnore(
-    scenario: 'g_injectXDurationX0_0XX',
-    observed: 'Invalid argument(s): GremlinLang cannot represent type Duration',
-    reason: _durationReason,
-    kind: IgnoreKind.temporary,
-    owner: 'A1',
-  ),
-  FeatureIgnore(
-    scenario: 'g_injectXDurationX0_500000000XX',
-    observed: 'Invalid argument(s): GremlinLang cannot represent type Duration',
-    reason: _durationReason,
-    kind: IgnoreKind.temporary,
-    owner: 'A1',
-  ),
-  FeatureIgnore(
-    scenario: 'g_injectXDurationX30_0XX',
-    observed: 'Invalid argument(s): GremlinLang cannot represent type Duration',
-    reason: _durationReason,
-    kind: IgnoreKind.temporary,
-    owner: 'A1',
-  ),
-  FeatureIgnore(
-    scenario: 'g_injectXDurationX30_0_falseXX',
-    observed: 'Invalid argument(s): GremlinLang cannot represent type Duration',
-    reason: _durationReason,
-    kind: IgnoreKind.temporary,
-    owner: 'A1',
-  ),
-  FeatureIgnore(
-    scenario: 'g_injectXDurationX1_500000000_falseXX',
-    observed: 'Invalid argument(s): GremlinLang cannot represent type Duration',
-    reason: _durationReason,
-    kind: IgnoreKind.temporary,
-    owner: 'A1',
-  ),
-  FeatureIgnore(
-    scenario: 'g_valuesXlengthX_isXtypeOfXGType_DURATIONXX',
-    observed: 'Invalid argument(s): GremlinLang cannot represent type Duration',
-    reason: _durationReason,
-    kind: IgnoreKind.temporary,
-    owner: 'A1',
-  ),
-  FeatureIgnore(
-    scenario: 'g_injectXDurationX9000_0XX_isXgtXDurationX3600_0XXX',
-    observed: 'Invalid argument(s): GremlinLang cannot represent type Duration',
-    reason: _durationReason,
-    kind: IgnoreKind.temporary,
-    owner: 'A1',
-  ),
-  FeatureIgnore(
-    scenario: 'g_injectXBinaryXAQIDXX_isXeqXBinaryXAQIDXXX',
-    observed: 'Expected: <1> Actual: <0> result: []',
-    reason:
-        'GremlinLang renders a Uint8List inside a predicate as a list, '
-        'g.inject(Binary("AQID")).is(eq([1,2,3])), because P treats any List '
-        'value as a collection; the inject() argument renders as Binary("AQID") '
-        'and the runner and value parser are not involved',
-    kind: IgnoreKind.temporary,
-    owner: 'A1',
-  ),
-  FeatureIgnore(
-    scenario: 'g_recordPaymentFromAnaToFreshMart',
     observed:
-        'Expected: <1> Actual: <0> in FeatureSteps._assertGraphCount for '
-        'g.V().has("account","holder","Ana Ruiz").outE("payment")'
-        '.has("amount",P.typeOf(GType.BIGDECIMAL)).has("amount",23.45m)...',
-    reason: _bigDecimalReason,
+        'FormatException: Invalid Unicode code point in GraphBinary char: '
+        '0x61020000',
+    reason: _charWireReason,
     kind: IgnoreKind.temporary,
-    owner: 'A1',
-  ),
-  FeatureIgnore(
-    scenario: 'g_totalPaidToGroceryMerchants',
-    observed:
-        'Expected: a non-negative value Actual: <-1>: expected 20.05 in '
-        '[20.049999999999997]',
-    reason: _bigDecimalReason,
-    kind: IgnoreKind.temporary,
-    owner: 'A1',
-  ),
-  FeatureIgnore(
-    scenario: 'g_netTransferFlowPerAccount',
-    observed:
-        'Expected: a non-negative value Actual: <-1>: expected '
-        '{holder: Ana Ruiz, net: -99.7} in [{holder: Ana Ruiz, net: '
-        '-99.69999999999999}, {holder: Ben Okafor, net: 69.8}, '
-        '{holder: Chen Wei, net: 29.9}]',
-    reason: _bigDecimalReason,
-    kind: IgnoreKind.temporary,
-    owner: 'A1',
-  ),
-  FeatureIgnore(
-    scenario: 'g_devicesUpMoreThan30Days',
-    observed: 'Invalid argument(s): GremlinLang cannot represent type Duration',
-    reason: _durationReason,
-    kind: IgnoreKind.temporary,
-    owner: 'A1',
+    owner: 'R3',
   ),
   FeatureIgnore(
     scenario: 'g_employeesWithGradeA',
-    observed: 'Invalid argument(s): GremlinLang cannot represent type GChar',
-    reason: _charReason,
+    observed:
+        'FormatException: Invalid Unicode code point in GraphBinary char: '
+        '0x43fe0109',
+    reason: _charWireReason,
     kind: IgnoreKind.temporary,
-    owner: 'A1',
+    owner: 'R3',
   ),
   for (final name in _multilabelOption)
     FeatureIgnore(
@@ -256,16 +164,11 @@ final featureIgnores = <FeatureIgnore>[
       ),
 ];
 
-const _charReason =
-    'GremlinLang cannot render a GChar argument; the scenario '
-    'passes once char literals render';
-const _durationReason =
-    'GremlinLang cannot render a Duration argument; the '
-    'scenario passes once duration literals render';
-const _bigDecimalReason =
-    'the translator writes GDouble for a BigDecimal literal such as 23.45m, '
-    'so the server stores and sums doubles; the scenario passes once 1m '
-    'translates to a BigDecimal value and GremlinLang renders it';
+const _charWireReason =
+    'the GraphBinary reader reads a char as a 4-byte code point, but the '
+    'server writes it as 1 to 4 UTF-8 bytes; the scenario passes once char '
+    'is read as UTF-8';
+
 const _multilabelReason =
     "with_('multilabel') is not rendered into the gremlin text, so the "
     'server returns single labels; the scenario passes once with_ renders '
