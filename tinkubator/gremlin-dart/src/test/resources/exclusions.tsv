@@ -30,44 +30,12 @@ GraphTraversal	addV(GValue<String>, GValue<String>...)	temporary	A2
 GraphTraversal	addV(String, String...)	temporary	A4a
 # g.V().addV(Anon.out(), Anon.out(), Anon.in_()) does not compile: Too many positional arguments: 1 expected, but 3 found.
 GraphTraversal	addV(Traversal<?, ?>, Traversal<?, ?>...)	temporary	A4a
-GraphTraversal	aggregate(String)	temporary	A0e
-GraphTraversal	as(String, String...)	temporary	A0e
-GraphTraversal	barrier()	temporary	A0e
-GraphTraversal	barrier(Consumer<TraverserSet<Object>>)	temporary	A0e
-GraphTraversal	barrier(int)	temporary	A0e
 GraphTraversal	both(GValue<String>...)	temporary	A2
 GraphTraversal	bothE(GValue<String>...)	temporary	A2
 GraphTraversal	branch(Function<Traverser<E>, M>)	permanent	only a lambda fits; with the token sample Java renders g.V().branch(T.id) and the grammar rejects it: Gremlin.g4:404 (traversal only). The Dart parameter is typed GraphTraversal
-GraphTraversal	branch(Traversal<?, M>)	temporary	A0e
-GraphTraversal	by()	temporary	A0e
-GraphTraversal	by(Comparator<E>)	temporary	A0e
-GraphTraversal	by(Function<U, Object>, Comparator)	temporary	A0e
-GraphTraversal	by(Function<V, Object>)	temporary	A0e
-GraphTraversal	by(Order)	temporary	A0e
-GraphTraversal	by(String)	temporary	A0e
-GraphTraversal	by(String, Comparator<V>)	temporary	A0e
-GraphTraversal	by(T)	temporary	A0e
-GraphTraversal	by(Traversal<?, ?>)	temporary	A0e
-GraphTraversal	by(Traversal<?, ?>, Comparator<V>)	temporary	A0e
-GraphTraversal	call(String)	temporary	A0e
 GraphTraversal	call(String, GValue<Map<?, ?>>)	temporary	A2
 GraphTraversal	call(String, GValue<Map<?, ?>>, Traversal<S, Map<?, ?>>)	temporary	A2
-GraphTraversal	call(String, Map)	temporary	A0e
-GraphTraversal	call(String, Map, Traversal<?, Map<?, ?>>)	temporary	A0e
-GraphTraversal	call(String, Traversal<?, Map<?, ?>>)	temporary	A0e
-GraphTraversal	cap(String, String...)	temporary	A0e
-GraphTraversal	choose(Function<E, M>)	temporary	A0e
-GraphTraversal	choose(P<E>, Traversal<?, E2>)	temporary	A0e
-GraphTraversal	choose(P<E>, Traversal<?, E2>, Traversal<?, E2>)	temporary	A0e
-GraphTraversal	choose(Predicate<E>, Traversal<?, E2>)	temporary	A0e
-GraphTraversal	choose(Predicate<E>, Traversal<?, E2>, Traversal<?, E2>)	temporary	A0e
-GraphTraversal	choose(T)	temporary	A0e
-GraphTraversal	choose(Traversal<?, ?>, Traversal<?, E2>)	temporary	A0e
-GraphTraversal	choose(Traversal<?, ?>, Traversal<?, E2>, Traversal<?, E2>)	temporary	A0e
-GraphTraversal	choose(Traversal<?, M>)	temporary	A0e
-GraphTraversal	coalesce(Traversal<?, E2>...)	temporary	A0e
 GraphTraversal	coin(GValue<Double>)	permanent	Java GValue overload the grammar cannot carry as a variable: Gremlin.g4:445 (numericLiteral only, no variable); a GValue argument here throws ArgumentError in Dart (A2)
-GraphTraversal	connectedComponent()	temporary	A0e
 GraphTraversal	constant(GValue<E2>)	permanent	Java GValue overload the grammar cannot carry as a variable: Gremlin.g4:466 (genericLiteral only, no variable); a GValue argument here throws ArgumentError in Dart (A2)
 # g.V().dropLabel('a', 'b', 'c') does not compile: The method 'dropLabel' isn't defined for the type 'GraphTraversal'.
 GraphTraversal	dropLabel(String, String...)	temporary	A4a
@@ -75,11 +43,6 @@ GraphTraversal	dropLabel(String, String...)	temporary	A4a
 GraphTraversal	dropLabel(Traversal<?, String>, Traversal<?, String>...)	temporary	A4a
 # g.V().dropLabels() does not compile: The method 'dropLabels' isn't defined for the type 'GraphTraversal'.
 GraphTraversal	dropLabels()	temporary	A4a
-GraphTraversal	emit()	temporary	A0e
-GraphTraversal	emit(Predicate<Traverser<E>>)	temporary	A0e
-GraphTraversal	emit(Traversal<?, ?>)	temporary	A0e
-GraphTraversal	fail()	temporary	A0e
-GraphTraversal	fail(String)	temporary	A0e
 GraphTraversal	flatMap(Function<Traverser<E>, Iterator<E2>>)	permanent	only a lambda fits; with the token sample Java renders g.V().flatMap(T.id) and the grammar rejects it: Gremlin.g4:533 (traversal only). The Dart parameter is typed GraphTraversal
 GraphTraversal	from(GValue<?>)	permanent	Java GValue overload the grammar cannot carry as a variable: Gremlin.g4:546-547 (string or traversal only); a GValue argument here throws ArgumentError in Dart (A2)
 # g.addE('x').from_(Vertex(1, 'v')) renders g.addE('x').from(1), which the grammar rejects: no viable alternative at input 'g.addE('x').from(1'.
@@ -89,61 +52,31 @@ GraphTraversal	has(GValue<String>, String, P<?>)	temporary	A2
 GraphTraversal	hasLabel(GValue<String>, GValue<String>...)	temporary	A2
 GraphTraversal	in(GValue<String>...)	temporary	A2
 GraphTraversal	inE(GValue<String>...)	temporary	A2
-GraphTraversal	inject(E...)	temporary	A0e
 # g.V().labels() does not compile: The method 'labels' isn't defined for the type 'GraphTraversal'.
 GraphTraversal	labels()	temporary	A4a
 GraphTraversal	limit(GValue<Long>)	temporary	A2
 GraphTraversal	limit(Scope, GValue<Long>)	temporary	A2
-GraphTraversal	local(Traversal<?, E2>)	temporary	A0e
 GraphTraversal	map(Function<Traverser<E>, E2>)	permanent	only a lambda fits; with the token sample Java renders g.V().map(T.id) and the grammar rejects it: Gremlin.g4:688 (traversal only). The Dart parameter is typed GraphTraversal
-GraphTraversal	match(String)	temporary	A0e
-GraphTraversal	match(String, Map<String, Object>)	temporary	A0e
-GraphTraversal	match(Traversal<?, ?>...)	temporary	A0e
 GraphTraversal	mergeE(GValue<Map<Object, Object>>)	temporary	A2
 GraphTraversal	mergeV(GValue<Map<Object, Object>>)	temporary	A2
 GraphTraversal	option(M, GValue<Map<?, ?>>)	temporary	A2
-GraphTraversal	option(M, Map<Object, Object>)	temporary	A0e
-GraphTraversal	option(M, Traversal<?, E2>)	temporary	A0e
-GraphTraversal	option(Merge, Map<Object, Object>, VertexProperty.Cardinality)	temporary	A0e
-GraphTraversal	option(Traversal<?, E2>)	temporary	A0e
-GraphTraversal	optional(Traversal<?, E2>)	temporary	A0e
 GraphTraversal	out(GValue<String>...)	temporary	A2
 GraphTraversal	outE(GValue<String>...)	temporary	A2
-GraphTraversal	pageRank()	temporary	A0e
-GraphTraversal	pageRank(double)	temporary	A0e
-GraphTraversal	peerPressure()	temporary	A0e
-GraphTraversal	profile()	temporary	A0e
-GraphTraversal	profile(String)	temporary	A0e
 GraphTraversal	program(VertexProgram<?>)	permanent	no program rule in the grammar (Gremlin.g4:184-330); no GLV has it
 GraphTraversal	range(GValue<Long>, GValue<Long>)	temporary	A2
 GraphTraversal	range(Scope, GValue<Long>, GValue<Long>)	temporary	A2
-GraphTraversal	read()	temporary	A0e
-GraphTraversal	repeat(String, Traversal<?, E>)	temporary	A0e
-GraphTraversal	repeat(Traversal<?, E>)	temporary	A0e
-GraphTraversal	sack()	temporary	A0e
-GraphTraversal	sack(BiFunction<V, U, V>)	temporary	A0e
 # g.V().select(pop.last, 'a', 'b', 'c', 'd') does not compile: Too many positional arguments: 4 expected, but 5 found.
 GraphTraversal	select(Pop, String, String, String...)	temporary	A5c
-GraphTraversal	shortestPath()	temporary	A0e
 GraphTraversal	sideEffect(Consumer<Traverser<E>>)	permanent	only a lambda fits; with the token sample Java renders g.V().sideEffect(Barrier.normSack) and the grammar rejects it: Gremlin.g4:875 (traversal only). The Dart parameter is typed GraphTraversal
-GraphTraversal	sideEffect(Traversal<?, ?>)	temporary	A0e
 GraphTraversal	skip(GValue<Long>)	temporary	A2
 GraphTraversal	skip(Scope, GValue<Long>)	temporary	A2
-GraphTraversal	subgraph(String)	temporary	A0e
 GraphTraversal	tail(GValue<Long>)	temporary	A2
 GraphTraversal	tail(Scope, GValue<Long>)	temporary	A2
-GraphTraversal	times(int)	temporary	A0e
 GraphTraversal	to(Direction, GValue<String>...)	temporary	A2
 GraphTraversal	to(GValue<?>)	permanent	Java GValue overload the grammar cannot carry as a variable: Gremlin.g4:924-926 (direction, string or traversal only); a GValue argument here throws ArgumentError in Dart (A2)
 # g.addE('x').to(Vertex(1, 'v')) renders g.addE('x').to(1), which the grammar rejects: no viable alternative at input 'g.addE('x').to(1'.
 GraphTraversal	to(Vertex)	temporary	A5b
 GraphTraversal	toE(Direction, GValue<String>...)	temporary	A2
-GraphTraversal	union(Traversal<?, E2>...)	temporary	A0e
-GraphTraversal	until(Predicate<Traverser<E>>)	temporary	A0e
-GraphTraversal	until(Traversal<?, ?>)	temporary	A0e
-GraphTraversal	with(String)	temporary	A0e
-GraphTraversal	with(String, Object)	temporary	A0e
-GraphTraversal	write()	temporary	A0e
 GraphTraversalSource	addE(GValue<String>)	temporary	A2
 GraphTraversalSource	addV(GValue<String>, GValue<String>...)	temporary	A2
 # g.addV('a', 'b', 'c') does not compile: Too many positional arguments: 1 expected, but 3 found.
