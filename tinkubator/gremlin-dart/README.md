@@ -790,6 +790,17 @@ dart pub get
 dart test test/unit/
 ```
 
+`test/unit/CHECKLIST.md` lists the behaviors the unit tests must cover (strategies, tokens and predicates, graph
+elements and paths, `ResultSet`, `RequestMessage`) and names the test of each.
+
+To print the line coverage of `lib/` by the unit tests (there is no threshold):
+
+```bash
+dart test test/unit --coverage=coverage
+dart run coverage:format_coverage --lcov --in=coverage --out=coverage/lcov.info --report-on=lib
+dart run tool/coverage_summary.dart coverage/lcov.info
+```
+
 `test/unit/readme_snippets_test.dart` checks the Dart examples in this README. It writes every `dart` code block to
 `.dart_tool/readme_snippets/` and runs `dart analyze --fatal-infos` on the files. A block without an `import` or a
 `main` function is placed in an `async` function, with `g` and `conn` declared for it.
@@ -844,7 +855,7 @@ mvn verify -f tinkubator/gremlin-dart/pom.xml
 This starts a test server on port 45940 and `gremlin-socket-server` on port 45943 with `docker compose` and, in a
 `dart:3.14` container, runs
 `dart format --output=none --set-exit-if-changed lib test example tool`, `dart analyze --fatal-infos`, the unit
-tests, the integration tests in `test/integration`, the feature tests and `example/basic.dart` (set `DART_VERSION` to
+tests (with the coverage commands above, so the log prints the line coverage), the integration tests in `test/integration`, the feature tests and `example/basic.dart` (set `DART_VERSION` to
 use another Dart image tag). The feature tests run twice: the second run sets `PARAMETERIZE=true`, which passes each
 scenario parameter as a `GValue` so that it is sent in the request's parameters (a `P` or `TextP` parameter is passed
 as it is), and logs how many requests carried parameters. A file that `dart format` would change, or any analyzer error, warning or info, fails the

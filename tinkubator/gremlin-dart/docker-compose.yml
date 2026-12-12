@@ -75,7 +75,10 @@ services:
       bash -c "dart pub get --enforce-lockfile
       && dart format --output=none --set-exit-if-changed lib test example tool
       && dart analyze --fatal-infos
-      && dart test test/unit/
+      && rm -rf coverage
+      && dart test test/unit --coverage=coverage
+      && dart run coverage:format_coverage --lcov --in=coverage --out=coverage/lcov.info --report-on=lib
+      && dart run tool/coverage_summary.dart coverage/lcov.info
       && dart test test/integration/
       && dart test test/feature/ --timeout=120s
       && PARAMETERIZE=true dart test test/feature/ --timeout=120s
