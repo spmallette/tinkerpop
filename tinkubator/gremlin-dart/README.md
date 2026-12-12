@@ -213,7 +213,10 @@ map for other graph computer settings. Without `graphComputer` it asks for the g
 `withComputer()` does. A `configuration` key that repeats a named parameter throws an `ArgumentError`.
 
 ```dart
+final conn = DriverRemoteConnection('http://localhost:8182/gremlin');
+final g = traversal().withRemote(conn);
 final count = await g.withComputer(workers: 2).V().count().next<int>();
+await conn.close();
 ```
 
 ## Transactions
