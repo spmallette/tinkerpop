@@ -71,15 +71,5 @@ class DriverRemoteConnection extends RemoteConnection
       Transaction(_spawnDedicated(traversalSource));
 
   @override
-  Future<void> commit() async {
-    await _client.submit('g.tx().commit()');
-  }
-
-  @override
-  Future<void> rollback() async {
-    await _client.submit('g.tx().rollback()');
-  }
-
-  @override
   Future<void> close() => _client.close();
 }

@@ -47,12 +47,6 @@ class _CountingConnection extends RemoteConnection {
   bool get isOpen => true;
 
   @override
-  Future<void> commit() async {}
-
-  @override
-  Future<void> rollback() async {}
-
-  @override
   Future<void> close() async {}
 }
 

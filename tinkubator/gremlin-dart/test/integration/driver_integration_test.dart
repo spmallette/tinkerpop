@@ -513,5 +513,78 @@ void main() {
         await remote.close();
       }
     });
+
+    test('close rolls back an open transaction', () async {
+      final remote = DriverRemoteConnection(
+        url,
+        const ConnectionOptions(traversalSource: 'gtx'),
+      );
+      try {
+        final g = traversal().with_(remote);
+        final name = 'carol-${DateTime.now().microsecondsSinceEpoch}';
+
+        final tx = remote.tx();
+        final gtx = await tx.begin();
+        await gtx.addV('person').property('name', name).iterate();
+        await tx.close();
+
+        expect(tx.isOpen, isFalse);
+        expect(await g.V().has('name', name).count().next(), 0);
+      } finally {
+        await remote.close();
+      }
+    });
+
+    test('a second begin joins the open transaction', () async {
+      final remote = DriverRemoteConnection(
+        url,
+        const ConnectionOptions(traversalSource: 'gtx'),
+      );
+      try {
+        final g = traversal().with_(remote);
+        final name = 'dave-${DateTime.now().microsecondsSinceEpoch}';
+
+        final tx = remote.tx();
+        final first = await tx.begin();
+        await first.addV('person').property('name', name).iterate();
+        final second = await tx.begin();
+        expect(tx.isOpen, isTrue);
+        expect(await second.V().has('name', name).count().next(), 1);
+        expect(await g.V().has('name', name).count().next(), 0);
+        await tx.commit();
+
+        expect(await g.V().has('name', name).count().next(), 1);
+        await g.V().has('name', name).drop().iterate();
+      } finally {
+        await remote.close();
+      }
+    });
+
+    test('a closed transaction cannot begin again', () async {
+      final remote = DriverRemoteConnection(
+        url,
+        const ConnectionOptions(traversalSource: 'gtx'),
+      );
+      try {
+        final tx = remote.tx();
+        await tx.begin();
+        await tx.commit();
+
+        await expectLater(
+          tx.begin(),
+          throwsA(
+            isA<StateError>().having(
+              (e) => e.message,
+              'message',
+              'Transaction is closed and cannot be reused; begin a new transaction',
+            ),
+          ),
+        );
+        await tx.close();
+        expect(tx.isOpen, isFalse);
+      } finally {
+        await remote.close();
+      }
+    });
   });
 }

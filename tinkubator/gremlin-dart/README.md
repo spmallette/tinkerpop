@@ -262,8 +262,32 @@ await tx.commit();
 await conn.close();
 ```
 
-`tx.rollback()` discards the changes. `tx.close()` commits an open transaction unless `onClose()` sets another
-`TransactionCloseBehavior`.
+`begin()` sends `g.tx().begin()` once. Calling it again on an open transaction sends nothing and returns another
+traversal source bound to the same transaction. A transaction is used once: after `commit()`, `rollback()`, `close()`
+or a failed `begin()`, `begin()` throws a `StateError`. Call `conn.tx()` for a new transaction.
+
+`tx.commit()` saves the changes and `tx.rollback()` discards them. If the server rejects either, it throws a
+`ResponseException` and the transaction stays open, so you can retry or roll back.
+
+`tx.close()` rolls back an open transaction, as the other Gremlin drivers do, and does nothing on a closed one.
+`onClose(TransactionCloseBehavior.commit)` makes it commit instead, and `TransactionCloseBehavior.manual` makes it
+throw a `StateError` while the transaction is open.
+
+Transactions belong to the traversal API. `RemoteConnection`, `DriverRemoteConnection` and `ClusterRemoteConnection`
+have no `commit()` or `rollback()`; use the `Transaction` that `tx()` returns. `ClusterRemoteConnection.tx()` pins
+the transaction to one host, and `Cluster.close()` rolls back any transaction still open.
+
+With the driver API, send the transaction scripts through a `Client` yourself. The server returns the transaction ID
+in the result of `g.tx().begin()`; pass it on every later request, including the one that ends the transaction:
+
+```dart
+final client = Client('http://localhost:8182/gremlin');
+final begun = await client.submit('g.tx().begin()');
+final inTx = RequestOptions(transactionId: begun[0]['transactionId'] as String);
+await client.submit("g.addV('person').property('name', 'pat')", requestOptions: inTx);
+await client.submit('g.tx().commit()', requestOptions: inTx);
+await client.close();
+```
 
 ## GValue Parameterization
 

@@ -329,18 +329,6 @@ class ClusterRemoteConnection extends RemoteConnection
     return transaction;
   }
 
-  /// Cluster-level commit/rollback are not supported — they have no meaning
-  /// outside of an explicit transaction.  Use [tx()] to obtain a [Transaction].
-  @override
-  Future<void> commit() => throw UnsupportedError(
-    'Use tx() to get a Transaction for commit/rollback.',
-  );
-
-  @override
-  Future<void> rollback() => throw UnsupportedError(
-    'Use tx() to get a Transaction for commit/rollback.',
-  );
-
   // The cluster manages its own connection lifecycle.
   @override
   Future<void> close() async {}
