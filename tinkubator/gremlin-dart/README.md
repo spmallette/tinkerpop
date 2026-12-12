@@ -102,18 +102,16 @@ await cluster.close();
 ```
 
 `ClusterBuilder` also sets the path, TLS, the reconnect interval, the result batch size, the load balancing strategy,
-authentication, retries and the `ConnectionOptions` used for every host.
+authentication and the `ConnectionOptions` used for every host.
 
 ## Common Imports
 
 The library `package:gremlin_dart/gremlin_dart.dart` exports the traversal API (`traversal()`, `Anon`, `P`,
 `TextP`, the tokens and the strategies), the structure types, and the driver classes, including `SslOptions`.
-`RetryOptions` is not exported from it yet, so import it from `driver/connection.dart`. Request interceptors are
-[Dio](https://pub.dev/packages/dio) interceptors, so writing one needs the `dio` package:
+Request interceptors are [Dio](https://pub.dev/packages/dio) interceptors, so writing one needs the `dio` package:
 
 ```dart
 import 'package:dio/dio.dart' show Interceptor;
-import 'package:gremlin_dart/driver/connection.dart' show RetryOptions;
 import 'package:gremlin_dart/gremlin_dart.dart';
 ```
 
@@ -132,7 +130,6 @@ import 'package:gremlin_dart/gremlin_dart.dart';
 | `idleTimeout` | 180 seconds | Time an unused connection stays open. Must be greater than zero. |
 | `maxConnections` | 128 | Most connections open to one host at a time. At least 1. |
 | `ssl` | `null` | `SslOptions`: trusted certificates, a client certificate and key, or skipping certificate verification. |
-| `retryOptions` | `null` | `RetryOptions`: number of attempts, delay, exponential backoff and a retry condition. |
 | `enableUserAgentOnConnect` | `true` | Sends the `x-gremlin-useragent` header. |
 
 `SslOptions` takes each of the trusted certificates, the client certificate and the private key either as PEM bytes
@@ -147,7 +144,6 @@ IPv4 address or an IPv6 address in brackets (`[::1]`), with no scheme, port or p
 `port()` and `path()`.
 
 ```dart
-import 'package:gremlin_dart/driver/connection.dart' show RetryOptions;
 import 'package:gremlin_dart/gremlin_dart.dart';
 
 final conn = DriverRemoteConnection(
@@ -157,7 +153,6 @@ final conn = DriverRemoteConnection(
     auth: BasicAuth(username: 'stephen', password: 'password'),
     ssl: SslOptions(trustedCertificatesPath: 'ca.pem'),
     readTimeout: Duration(seconds: 30),
-    retryOptions: RetryOptions(maxAttempts: 5, useExponentialBackoff: true),
   ),
 );
 ```
@@ -452,8 +447,9 @@ Gremlin-Dart follows canonical Gremlin closely, with a few changes forced by the
 
 Gremlin-Dart has no release and is not published to pub.dev. It does not parse Gremlin strings, so a Gremlin string
 can only be sent to the server with `Client`. It supports GraphBinary 4 over HTTP only, and it reads each response in
-full before returning results (see [Streaming](#streaming)). `RetryOptions` is not exported from
-`package:gremlin_dart/gremlin_dart.dart`.
+full before returning results (see [Streaming](#streaming)). The driver never resends a request: a request that
+fails, for example with an HTTP 503 or a connection error, throws to the caller, as in every official Gremlin language
+variant.
 
 ## Application Examples
 

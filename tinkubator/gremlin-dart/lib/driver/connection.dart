@@ -95,47 +95,6 @@ class SslOptions {
   });
 }
 
-// ---------------------------------------------------------------------------
-// RetryOptions  (configured per-Connection; wires a RetryInterceptor into Dio)
-// ---------------------------------------------------------------------------
-
-/// Controls automatic retry behaviour on transient errors.
-///
-/// By default retries connection errors, timeouts, and 503 responses up to
-/// 3 times with a 500 ms fixed delay.
-///
-/// ```dart
-/// ConnectionOptions(
-///   retryOptions: RetryOptions(
-///     maxAttempts: 5,
-///     delay: Duration(seconds: 1),
-///     useExponentialBackoff: true,
-///   ),
-/// )
-/// ```
-class RetryOptions {
-  /// Total number of attempts (first try + retries).  Must be ≥ 1.
-  final int maxAttempts;
-
-  /// Base delay between attempts.  Doubles on each attempt when
-  /// [useExponentialBackoff] is true.
-  final Duration delay;
-
-  /// Double the delay on each successive retry.
-  final bool useExponentialBackoff;
-
-  /// Custom predicate — return true to retry the given error.  When null the
-  /// default policy applies (connection errors, timeouts, HTTP 503).
-  final bool Function(DioException)? retryWhen;
-
-  const RetryOptions({
-    this.maxAttempts = 3,
-    this.delay = const Duration(milliseconds: 500),
-    this.useExponentialBackoff = false,
-    this.retryWhen,
-  });
-}
-
 class ConnectionOptions {
   final bool enableUserAgentOnConnect;
   final Map<String, String> headers;
@@ -156,7 +115,6 @@ class ConnectionOptions {
   /// Most connections open to one host at a time.
   final int maxConnections;
   final SslOptions? ssl;
-  final RetryOptions? retryOptions;
 
   const ConnectionOptions({
     this.enableUserAgentOnConnect = true,
@@ -169,7 +127,6 @@ class ConnectionOptions {
     this.idleTimeout = const Duration(seconds: 180),
     this.maxConnections = 128,
     this.ssl,
-    this.retryOptions,
   });
 
   ConnectionOptions copyWith({
@@ -183,7 +140,6 @@ class ConnectionOptions {
     Duration? idleTimeout,
     int? maxConnections,
     SslOptions? ssl,
-    RetryOptions? retryOptions,
   }) => ConnectionOptions(
     enableUserAgentOnConnect:
         enableUserAgentOnConnect ?? this.enableUserAgentOnConnect,
@@ -196,7 +152,6 @@ class ConnectionOptions {
     idleTimeout: idleTimeout ?? this.idleTimeout,
     maxConnections: maxConnections ?? this.maxConnections,
     ssl: ssl ?? this.ssl,
-    retryOptions: retryOptions ?? this.retryOptions,
   );
 }
 
@@ -254,15 +209,9 @@ class Connection {
       _dio.interceptors.add(interceptor);
     }
 
-    // SigV4 runs after user interceptors but before Retry so each attempt
-    // (including retries) gets a fresh signature and timestamp.
+    // SigV4 runs after user interceptors so it signs the final request.
     if (this.options.auth is SigV4Auth) {
       _dio.interceptors.add(SigV4Interceptor(this.options.auth as SigV4Auth));
-    }
-
-    // Retry interceptor is added last so it wraps the full request pipeline.
-    if (this.options.retryOptions != null) {
-      _dio.interceptors.add(RetryInterceptor(_dio, this.options.retryOptions!));
     }
   }
 
@@ -312,46 +261,27 @@ class Connection {
       reqHeaders[transactionIdHeader] = request.transactionId!;
     }
 
-    // validateStatus always accepts, so a non-2xx response never becomes a
-    // DioException and RetryInterceptor's onError never sees it. 503 is the
-    // one status this class retries, so that specific case is handled here,
-    // sharing the same RetryOptions the caller configured.
-    var attempt = 0;
-    while (true) {
-      final Response<Uint8List> response;
-      try {
-        response = await _dio.post<Uint8List>(
-          url,
-          data: body,
-          cancelToken: cancelToken,
-          options: Options(
-            headers: reqHeaders,
-            responseType: ResponseType.bytes,
-            // sendTimeout per-request if needed in future
-          ),
-        );
-      } on DioException catch (e) {
-        throw _connectionException(e);
-      }
-
-      final statusCode = response.statusCode ?? 0;
-      final retry = options.retryOptions;
-      if (statusCode == 503 &&
-          retry != null &&
-          attempt < retry.maxAttempts - 1) {
-        final wait = retry.useExponentialBackoff
-            ? retry.delay * (1 << attempt.clamp(0, 30))
-            : retry.delay;
-        await Future<void>.delayed(wait);
-        attempt++;
-        continue;
-      }
-
-      final contentType = response.headers['content-type']?.firstOrNull;
-      final transactionId = response.headers.value(_transactionIdHeaderLower);
-      final bytes = response.data ?? Uint8List(0);
-      return _RawResponse(statusCode, contentType, transactionId, bytes);
+    final Response<Uint8List> response;
+    try {
+      response = await _dio.post<Uint8List>(
+        url,
+        data: body,
+        cancelToken: cancelToken,
+        options: Options(
+          headers: reqHeaders,
+          responseType: ResponseType.bytes,
+          // sendTimeout per-request if needed in future
+        ),
+      );
+    } on DioException catch (e) {
+      throw _connectionException(e);
     }
+
+    final statusCode = response.statusCode ?? 0;
+    final contentType = response.headers['content-type']?.firstOrNull;
+    final transactionId = response.headers.value(_transactionIdHeaderLower);
+    final bytes = response.data ?? Uint8List(0);
+    return _RawResponse(statusCode, contentType, transactionId, bytes);
   }
 
   // Keeps Dio's error type away from callers: the error Dio wrapped becomes
@@ -663,64 +593,5 @@ class _TrailerTolerantAdapter implements HttpClientAdapter {
 
     final result = out.takeBytes();
     return result.isEmpty ? raw : result;
-  }
-}
-
-// ---------------------------------------------------------------------------
-// RetryInterceptor
-// ---------------------------------------------------------------------------
-
-/// Dio interceptor that transparently retries requests on transient errors.
-/// Added automatically by [Connection] when [ConnectionOptions.retryOptions]
-/// is non-null.
-///
-/// **Warning:** retries replay the entire Gremlin request.  Non-idempotent
-/// mutations (e.g. `addV`, `addE`, `property`) may be executed more than once
-/// if the server processed the first attempt but the response was lost in
-/// transit.  Only enable retries when your traversals are idempotent or the
-/// server enforces exactly-once semantics.
-class RetryInterceptor extends Interceptor {
-  final Dio _dio;
-  final RetryOptions options;
-
-  RetryInterceptor(this._dio, this.options);
-
-  @override
-  Future<void> onError(
-    DioException err,
-    ErrorInterceptorHandler handler,
-  ) async {
-    final attempt = (err.requestOptions.extra['_attempt'] as int?) ?? 0;
-    if (attempt < options.maxAttempts - 1 && _shouldRetry(err)) {
-      final wait = options.useExponentialBackoff
-          ? options.delay * (1 << attempt.clamp(0, 30))
-          : options.delay;
-      await Future<void>.delayed(wait);
-      final cloned = err.requestOptions.copyWith(
-        extra: {...err.requestOptions.extra, '_attempt': attempt + 1},
-      );
-      try {
-        handler.resolve(await _dio.fetch<dynamic>(cloned));
-      } catch (e) {
-        handler.next(
-          e is DioException
-              ? e
-              : DioException(requestOptions: cloned, error: e),
-        );
-      }
-      return;
-    }
-    handler.next(err);
-  }
-
-  bool shouldRetry(DioException err) => _shouldRetry(err);
-
-  bool _shouldRetry(DioException err) {
-    if (options.retryWhen != null) return options.retryWhen!(err);
-    return err.type == DioExceptionType.connectionError ||
-        err.type == DioExceptionType.connectionTimeout ||
-        err.type == DioExceptionType.receiveTimeout ||
-        err.type == DioExceptionType.sendTimeout ||
-        (err.response?.statusCode == 503);
   }
 }

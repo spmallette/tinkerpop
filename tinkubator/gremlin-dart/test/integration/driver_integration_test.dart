@@ -514,29 +514,4 @@ void main() {
       }
     });
   });
-
-  // ---------------------------------------------------------------------------
-  // Retry
-  // ---------------------------------------------------------------------------
-  group('RetryInterceptor', () {
-    test('query succeeds without retry on stable server', () async {
-      final conn = Connection(
-        url,
-        ConnectionOptions(
-          traversalSource: 'gmodern',
-          retryOptions: RetryOptions(maxAttempts: 3, delay: Duration.zero),
-        ),
-      );
-      try {
-        final result = await conn.submit(
-          RequestMessage.build(
-            'g.inject(42)',
-          ).addG('gmodern').addBulkResults(false).create(),
-        );
-        expect(result.items.length, 1);
-      } finally {
-        await conn.close();
-      }
-    });
-  });
 }

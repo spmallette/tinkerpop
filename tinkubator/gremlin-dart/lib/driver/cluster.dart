@@ -431,12 +431,6 @@ class ClusterBuilder {
     return this;
   }
 
-  /// Automatic retry policy for transient errors on each host.
-  ClusterBuilder retry(RetryOptions retry) {
-    _options = _options.copyWith(retryOptions: retry);
-    return this;
-  }
-
   /// Builds the cluster. Throws an [ArgumentError] naming the field, before
   /// any socket is opened, when a contact point is not a host name, an IPv4
   /// address or a bracketed IPv6 address, when the URL built from it is not

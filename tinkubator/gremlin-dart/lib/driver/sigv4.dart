@@ -230,8 +230,7 @@ class SigV4Signer {
 /// Dio [Interceptor] that signs every outbound request with AWS SigV4.
 ///
 /// Added automatically by [Connection] when [ConnectionOptions.auth] is a
-/// [SigV4Auth].  It runs before [RetryInterceptor] so every retry attempt
-/// receives a fresh timestamp and signature.
+/// [SigV4Auth].
 class SigV4Interceptor extends Interceptor {
   final SigV4Auth _auth;
   final SigV4Signer _signer;

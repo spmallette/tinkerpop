@@ -19,7 +19,6 @@ import 'dart:io';
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:dio/dio.dart';
 import 'package:test/test.dart';
 
 import 'package:gremlin_dart/driver/auth.dart';
@@ -29,156 +28,6 @@ import 'package:gremlin_dart/driver/request_message.dart';
 import 'package:gremlin_dart/driver/response_error.dart';
 
 void main() {
-  // -------------------------------------------------------------------------
-  // RetryOptions
-  // -------------------------------------------------------------------------
-  group('RetryOptions defaults', () {
-    test('maxAttempts=3, delay=500ms, no exponential backoff', () {
-      const opts = RetryOptions();
-      expect(opts.maxAttempts, 3);
-      expect(opts.delay, const Duration(milliseconds: 500));
-      expect(opts.useExponentialBackoff, isFalse);
-      expect(opts.retryWhen, isNull);
-    });
-
-    test('custom values are stored', () {
-      final opts = RetryOptions(
-        maxAttempts: 5,
-        delay: const Duration(seconds: 2),
-        useExponentialBackoff: true,
-        retryWhen: (e) => e.type == DioExceptionType.connectionError,
-      );
-      expect(opts.maxAttempts, 5);
-      expect(opts.delay, const Duration(seconds: 2));
-      expect(opts.useExponentialBackoff, isTrue);
-      expect(opts.retryWhen, isNotNull);
-    });
-  });
-
-  // -------------------------------------------------------------------------
-  // RetryInterceptor behaviour  (uses a fake HttpClientAdapter)
-  // -------------------------------------------------------------------------
-  group('RetryInterceptor', () {
-    // Builds a Dio instance with a fake adapter and RetryInterceptor wired.
-    // The fake adapter fails [failCount] times, then succeeds.
-    ({Dio dio, _FakeAdapter adapter}) build(int failCount, RetryOptions opts) {
-      final dio = Dio(BaseOptions(validateStatus: (_) => true));
-      final adapter = _FakeAdapter(failCount);
-      dio.httpClientAdapter = adapter;
-      dio.interceptors.add(RetryInterceptor(dio, opts));
-      return (dio: dio, adapter: adapter);
-    }
-
-    test('retries on connection error and succeeds on third attempt', () async {
-      final (:dio, :adapter) = build(
-        2,
-        RetryOptions(maxAttempts: 3, delay: Duration.zero),
-      );
-      await dio.get('http://x/');
-      expect(adapter.calls, 3);
-      dio.close(force: true);
-    });
-
-    test('stops retrying after maxAttempts', () async {
-      final (:dio, :adapter) = build(
-        10,
-        RetryOptions(maxAttempts: 2, delay: Duration.zero),
-      );
-      try {
-        await dio.get('http://x/');
-      } catch (_) {}
-      expect(adapter.calls, 2);
-      dio.close(force: true);
-    });
-
-    test('no retry when maxAttempts=1', () async {
-      final (:dio, :adapter) = build(
-        10,
-        RetryOptions(maxAttempts: 1, delay: Duration.zero),
-      );
-      try {
-        await dio.get('http://x/');
-      } catch (_) {}
-      expect(adapter.calls, 1);
-      dio.close(force: true);
-    });
-
-    test('custom retryWhen predicate controls which errors are retried', () {
-      final opts = RetryOptions(
-        retryWhen: (e) => e.type == DioExceptionType.connectionTimeout,
-      );
-      final dio = Dio();
-      final interceptor = RetryInterceptor(dio, opts);
-
-      // Connection errors should NOT be retried by this custom predicate
-      final connErr = DioException(
-        requestOptions: RequestOptions(path: '/'),
-        type: DioExceptionType.connectionError,
-      );
-      expect(interceptor.shouldRetry(connErr), isFalse);
-
-      // Timeouts SHOULD be retried
-      final timeoutErr = DioException(
-        requestOptions: RequestOptions(path: '/'),
-        type: DioExceptionType.connectionTimeout,
-      );
-      expect(interceptor.shouldRetry(timeoutErr), isTrue);
-      dio.close(force: true);
-    });
-
-    test('default policy retries connection errors and timeouts', () {
-      const opts = RetryOptions();
-      final dio = Dio();
-      final interceptor = RetryInterceptor(dio, opts);
-
-      for (final type in [
-        DioExceptionType.connectionError,
-        DioExceptionType.connectionTimeout,
-        DioExceptionType.receiveTimeout,
-        DioExceptionType.sendTimeout,
-      ]) {
-        final err = DioException(
-          requestOptions: RequestOptions(path: '/'),
-          type: type,
-        );
-        expect(
-          interceptor.shouldRetry(err),
-          isTrue,
-          reason: '$type should be retried',
-        );
-      }
-
-      // 4xx errors should NOT be retried
-      final clientErr = DioException(
-        requestOptions: RequestOptions(path: '/'),
-        type: DioExceptionType.badResponse,
-        response: Response(
-          requestOptions: RequestOptions(path: '/'),
-          statusCode: 400,
-        ),
-      );
-      expect(interceptor.shouldRetry(clientErr), isFalse);
-      dio.close(force: true);
-    });
-
-    test('503 is retried by default policy', () {
-      const opts = RetryOptions();
-      final dio = Dio();
-      final interceptor = RetryInterceptor(dio, opts);
-
-      final err = DioException(
-        requestOptions: RequestOptions(path: '/'),
-        type: DioExceptionType.badResponse,
-        response: Response(
-          requestOptions: RequestOptions(path: '/'),
-          statusCode: 503,
-        ),
-      );
-      expect(interceptor.shouldRetry(err), isTrue);
-      dio.close(force: true);
-    });
-  });
-
   // -------------------------------------------------------------------------
   // SslOptions
   // -------------------------------------------------------------------------
@@ -233,9 +82,9 @@ void main() {
   });
 
   // -------------------------------------------------------------------------
-  // ClusterBuilder ssl/retry helpers
+  // ClusterBuilder ssl helpers
   // -------------------------------------------------------------------------
-  group('ClusterBuilder ssl/retry', () {
+  group('ClusterBuilder ssl', () {
     test('ssl() sets options.ssl on cluster', () {
       final cluster = Cluster.build()
           .ssl(const SslOptions(skipCertificateVerification: true))
@@ -244,21 +93,10 @@ void main() {
       cluster.close();
     });
 
-    test('retry() sets options.retryOptions on cluster', () {
-      final cluster = Cluster.build()
-          .retry(const RetryOptions(maxAttempts: 5))
-          .create();
-      expect(cluster.hosts, isNotEmpty);
-      cluster.close();
-    });
-
-    test('ssl and retry can be chained together', () {
+    test('ssl and enableSsl can be chained together', () {
       final cluster = Cluster.build()
           .addContactPoint('myhost')
           .ssl(const SslOptions(skipCertificateVerification: true))
-          .retry(
-            const RetryOptions(maxAttempts: 2, delay: Duration(seconds: 1)),
-          )
           .enableSsl(true)
           .create();
       expect(cluster.toString(), contains('https://myhost'));
@@ -287,62 +125,10 @@ void main() {
   });
 
   // -------------------------------------------------------------------------
-  // Exponential backoff
+  // The driver never resends a request
   // -------------------------------------------------------------------------
-  // Connection-level 503 retry (end-to-end: validateStatus accepts 503, so it
-  // never becomes a DioException; the retry must happen in Connection itself)
-  // -------------------------------------------------------------------------
-  group('Connection retries on 503', () {
-    test('a 503 followed by success is retried transparently', () async {
-      final server = await _StatusThenOkServer.start(
-        failStatus: 503,
-        failCount: 2,
-      );
-      addTearDown(server.close);
-      final connection = Connection(
-        server.url,
-        const ConnectionOptions(
-          retryOptions: RetryOptions(maxAttempts: 3, delay: Duration.zero),
-        ),
-      );
-      addTearDown(connection.close);
-
-      final result = await connection.submit(
-        RequestMessage.build('g.V()').addG('g').create(),
-      );
-
-      expect(result.items, isEmpty);
-      expect(server.calls, 3);
-    });
-
-    test('503 exhausts retries and surfaces as a ResponseException', () async {
-      final server = await _StatusThenOkServer.start(
-        failStatus: 503,
-        failCount: 10,
-      );
-      addTearDown(server.close);
-      final connection = Connection(
-        server.url,
-        const ConnectionOptions(
-          retryOptions: RetryOptions(maxAttempts: 2, delay: Duration.zero),
-        ),
-      );
-      addTearDown(connection.close);
-
-      await expectLater(
-        connection.submit(RequestMessage.build('g.V()').addG('g').create()),
-        throwsA(
-          isA<ResponseException>().having(
-            (e) => e.statusCode,
-            'statusCode',
-            503,
-          ),
-        ),
-      );
-      expect(server.calls, 2);
-    });
-
-    test('without retryOptions, a 503 is not retried', () async {
+  group('Connection does not resend a request', () {
+    test('a 503 is not retried', () async {
       final server = await _StatusThenOkServer.start(
         failStatus: 503,
         failCount: 10,
@@ -359,32 +145,26 @@ void main() {
     });
   });
 
-  // -------------------------------------------------------------------------
-  group('RetryInterceptor exponential backoff', () {
-    ({Dio dio, _FakeAdapter adapter}) build(int failCount, RetryOptions opts) {
-      final dio = Dio(BaseOptions(validateStatus: (_) => true));
-      final adapter = _FakeAdapter(failCount);
-      dio.httpClientAdapter = adapter;
-      dio.interceptors.add(RetryInterceptor(dio, opts));
-      return (dio: dio, adapter: adapter);
-    }
+  test('each removed retry name is an analyzer error', () async {
+    const fixture = 'test/fixtures/removed_api_r8r.dart';
+    final lines = File(fixture).readAsLinesSync();
+    final expected = <int>[
+      for (var i = 0; i < lines.length; i++)
+        if (lines[i].endsWith('// removed')) i + 1,
+    ];
+    expect(expected, hasLength(4));
 
-    test('high attempt count does not overflow (clamp at 30)', () async {
-      // 35 failures forces attempt indices > 30, which would overflow 1 << attempt
-      // without the clamp. delay: Duration.zero makes the test instant.
-      final (:dio, :adapter) = build(
-        35,
-        RetryOptions(
-          maxAttempts: 36,
-          delay: Duration.zero,
-          useExponentialBackoff: true,
-        ),
-      );
-      await dio.get('http://x/');
-      expect(adapter.calls, 36);
-      dio.close(force: true);
-    });
-  });
+    final result = await Process.run(Platform.resolvedExecutable, [
+      'analyze',
+      '--format=machine',
+      fixture,
+    ]);
+    final errorLines = [
+      for (final line in '${result.stdout}${result.stderr}'.split('\n'))
+        if (line.startsWith('ERROR|')) int.parse(line.split('|')[4]),
+    ]..sort();
+    expect(errorLines, expected, reason: '${result.stdout}${result.stderr}');
+  }, timeout: const Timeout(Duration(minutes: 5)));
 }
 
 // ---------------------------------------------------------------------------
@@ -454,35 +234,4 @@ Uint8List _statusResponse(int code, String? message) {
   }
   b.addByte(0x01); // null exception
   return b.takeBytes();
-}
-
-/// Fake [HttpClientAdapter] that throws [DioExceptionType.connectionError]
-/// for the first [failCount] calls, then returns an empty 200 response.
-class _FakeAdapter implements HttpClientAdapter {
-  final int failCount;
-  int _calls = 0;
-
-  _FakeAdapter(this.failCount);
-
-  int get calls => _calls;
-
-  @override
-  Future<ResponseBody> fetch(
-    RequestOptions options,
-    Stream<Uint8List>? requestStream,
-    Future<dynamic>? cancelFuture,
-  ) async {
-    _calls++;
-    if (_calls <= failCount) {
-      throw DioException(
-        requestOptions: options,
-        type: DioExceptionType.connectionError,
-        error: const SocketException('Connection refused (fake)'),
-      );
-    }
-    return ResponseBody.fromBytes(Uint8List(0), 200);
-  }
-
-  @override
-  void close({bool force = false}) {}
 }
