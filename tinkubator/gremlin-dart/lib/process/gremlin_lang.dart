@@ -261,7 +261,21 @@ class GremlinLang {
       final options = args.whereType<OptionsStrategy>().toList();
       final nonOptions = args.where((s) => s is! OptionsStrategy).toList();
       final argsStr = nonOptions.map(_argAsString).join(',');
+      // multilabel and singlelabel change what the server returns, so they
+      // are rendered into the gremlin text, as Java's GremlinLang does. Each is
+      // rendered by the call that first adds it to the options; every other
+      // option key is sent as a request field or not at all.
+      final labels = StringBuffer();
+      for (final key in const ['multilabel', 'singlelabel']) {
+        final present = _optionsStrategies.any(
+          (s) => s.configuration.containsKey(key),
+        );
+        if (!present && options.any((s) => s.configuration.containsKey(key))) {
+          labels.write('.with("$key")');
+        }
+      }
       _optionsStrategies.addAll(options);
+      _gremlin += labels.toString();
       if (nonOptions.isNotEmpty) {
         _gremlin += '.withStrategies($argsStr)';
       }

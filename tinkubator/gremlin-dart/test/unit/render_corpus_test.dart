@@ -94,6 +94,10 @@ final Map<String, Traversal Function(GraphTraversalSource g)> corpusCases = {
   'source-union-traversals': (g) => g.union(Anon.out(), Anon.in_()),
   'source-union-list': (g) => g.union([Anon.out(), Anon.in_()]),
   'source-with-string': (g) => g.with_('a').V(),
+  'source-with-multilabel': (g) => g.with_('multilabel').V(),
+  'source-with-multilabel-once': (g) =>
+      g.with_('multilabel').with_('batchSize', 1).V(),
+  'source-with-singlelabel': (g) => g.with_('singlelabel').V(),
   'source-with-string-object': (g) => g.with_('a', 1).V(),
   'source-with-string-null': (g) => g.with_('a', null).V(),
   'source-withBulk-boolean': (g) => g.withBulk(true).V(),

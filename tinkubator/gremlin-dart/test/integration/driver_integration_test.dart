@@ -26,6 +26,8 @@ import 'package:gremlin_dart/driver/driver_remote_connection.dart';
 import 'package:gremlin_dart/driver/request_message.dart';
 import 'package:gremlin_dart/driver/response_error.dart';
 import 'package:gremlin_dart/process/anonymous_traversal.dart';
+import 'package:gremlin_dart/process/graph_traversal.dart';
+import 'package:gremlin_dart/structure/graph.dart';
 
 // Tests in this file require a live Gremlin Server at GREMLIN_SERVER_URL
 // (e.g. http://localhost:45940/gremlin). docker compose always sets it.
@@ -261,6 +263,104 @@ void main() {
       final g = traversal().withRemote(remote);
       final results = await g.V().has('name', 'nobody').toList();
       expect(results, isEmpty);
+    });
+  });
+
+  // ---------------------------------------------------------------------------
+  // with_() options sent as request fields
+  // ---------------------------------------------------------------------------
+  group('with_ options', () {
+    late DriverRemoteConnection remote;
+    late GraphTraversalSource g;
+
+    setUp(() {
+      remote = DriverRemoteConnection(
+        url,
+        const ConnectionOptions(traversalSource: 'gmodern'),
+      );
+      g = traversal().withRemote(remote);
+    });
+
+    tearDown(() => remote.close());
+
+    test('timeoutMillis times the traversal out', () async {
+      final grateful = DriverRemoteConnection(
+        url,
+        const ConnectionOptions(traversalSource: 'ggrateful'),
+      );
+      addTearDown(grateful.close);
+
+      final stopwatch = Stopwatch()..start();
+      await expectLater(
+        traversal()
+            .withRemote(grateful)
+            .with_('timeoutMillis', 500)
+            .V()
+            .both()
+            .both()
+            .both()
+            .path()
+            .count()
+            .next(),
+        throwsA(
+          isA<ResponseError>()
+              .having((e) => e.statusCode, 'statusCode', 500)
+              .having(
+                (e) => '${e.message} ${e.serverMessage}'.toLowerCase(),
+                'message',
+                contains('timeout'),
+              ),
+        ),
+      );
+      expect(stopwatch.elapsed, lessThan(const Duration(seconds: 10)));
+    });
+
+    test('batchSize 1 still returns every vertex', () async {
+      // bulkResults false: with bulking, gremlin-server counts each traverser
+      // as two entries of a batch, so it never completes a batch of an odd
+      // size (HttpGremlinEndpointHandler.handleIterator) and the request
+      // times out.
+      expect(
+        await g.with_('bulkResults', false).with_('batchSize', 1).V().toList(),
+        hasLength(6),
+      );
+    });
+
+    test(
+      'materializeProperties chooses whether properties come back',
+      () async {
+        final tokens = await g
+            .with_('materializeProperties', 'tokens')
+            .V()
+            .toList();
+        expect(tokens, hasLength(6));
+        expect(tokens.cast<Vertex>().every((v) => v.properties.isEmpty), true);
+        final all = await g.with_('materializeProperties', 'all').V().toList();
+        expect(all.cast<Vertex>().every((v) => v.properties.isNotEmpty), true);
+      },
+    );
+
+    test('bulkResults false returns every result', () async {
+      expect(
+        await g.with_('bulkResults', false).V().both().toList(),
+        hasLength(12),
+      );
+    });
+
+    test('language selects the script engine', () async {
+      expect(await g.with_('language', 'gremlin-groovy').V().count().toList(), [
+        6,
+      ]);
+      await expectLater(
+        g.with_('language', 'gremlin-nope').V().count().toList(),
+        throwsA(
+          isA<ResponseError>().having((e) => e.statusCode, 'statusCode', 400),
+        ),
+      );
+    });
+
+    test('an unknown key is not sent', () async {
+      expect(await g.with_('providerKey', 1).V().count().next(), 6);
     });
   });
 

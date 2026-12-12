@@ -269,9 +269,22 @@ await client.close();
 When `RequestOptions.parameters` and the `parameters:` argument of `submit()` or `stream()` are both given, the
 driver sends one map of parameters, and the argument's value wins for a key that both contain.
 
-For a traversal, `with_()` on the traversal source sets the same kind of settings. The driver sends the keys
-`timeoutMillis`, `batchSize`, `bulkResults` and `materializeProperties` as settings of the request, and no other
-key becomes a request setting:
+For a traversal, `with_()` on the traversal source, or an `OptionsStrategy` given to `withStrategies()`, sets the
+same kind of settings. The driver sends these keys as fields of the request, a later value winning for a key set
+more than once:
+
+| Key | Value |
+|---|---|
+| `timeoutMillis` | an `int`, `GInt` or `GLong` of 0 or more |
+| `batchSize` | an `int`, `GInt` or `GLong` from 1 to 2147483647 |
+| `materializeProperties` | `'tokens'` or `'all'` |
+| `bulkResults` | a `bool`; the driver sends `true` when no value is set |
+| `language` | a non-empty `String`, such as `'gremlin-groovy'` |
+
+A value of the wrong type or out of range throws an `ArgumentError` before anything is sent. `multilabel` and
+`singlelabel` take any value and are written into the gremlin text as `.with("multilabel")` and
+`.with("singlelabel")`. Every other key is accepted and dropped: it is neither sent nor written into the gremlin
+text, as in the other Gremlin drivers.
 
 ```dart
 final conn = DriverRemoteConnection('http://localhost:8182/gremlin');
@@ -282,6 +295,23 @@ final names = await g
     .values('name')
     .toList<String>();
 await conn.close();
+```
+
+A provider option reaches the server through a provider strategy class: a `TraversalStrategy` subclass with a
+`strategyName` and a `configuration`, which the driver writes as `new Name(key:value)` in `withStrategies()`, the
+way a strategy class of the other Gremlin drivers carries it:
+
+```dart
+import 'package:gremlin_dart/gremlin_dart.dart';
+
+class ProviderStrategy extends TraversalStrategy {
+  ProviderStrategy(int k)
+    : super(strategyName: 'ProviderStrategy', configuration: {'k': k});
+}
+
+// Sends g.withStrategies(new ProviderStrategy(k:1)).V()
+GraphTraversal withProviderOption(GraphTraversalSource g) =>
+    g.withStrategies(ProviderStrategy(1)).V();
 ```
 
 ## Domain Specific Languages

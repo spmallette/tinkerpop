@@ -122,18 +122,14 @@ class GraphTraversalSource {
 
   GraphTraversalSource with_(String key, [dynamic value = _unspecified]) {
     final val = identical(value, _unspecified) ? true : value;
-    final gl = GremlinLang(gremlinLang);
-    final opts = gl.getOptionsStrategies();
-    if (opts.isEmpty) {
-      opts.add(OptionsStrategy({key: val}));
-    } else {
-      // Replace the last entry in the clone's list with a new merged copy,
-      // so the original source's OptionsStrategy object is never mutated.
-      final merged = Map<String, dynamic>.from(opts.last.configuration)
-        ..[key] = val;
-      opts[opts.length - 1] = OptionsStrategy(merged);
-    }
-    return _spawn(gl);
+    // As Java's TraversalSource.with: a new OptionsStrategy holding the earlier
+    // options and this one, so no earlier OptionsStrategy is mutated.
+    final opts = gremlinLang.getOptionsStrategies();
+    final merged = <String, dynamic>{
+      if (opts.isNotEmpty) ...opts.last.configuration,
+      key: val,
+    };
+    return withStrategies(OptionsStrategy(merged));
   }
 
   GraphTraversalSource withBulk(bool useBulk) =>

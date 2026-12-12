@@ -43,9 +43,10 @@ class RequestOptions {
   });
 
   /// The options for a request that submits [gremlinLang]. The keys
-  /// `timeoutMillis`, `bulkResults`, `materializeProperties` and `batchSize` of
-  /// its OptionsStrategy entries become request settings, a later strategy
-  /// winning for a key that more than one sets; every other key is ignored.
+  /// `timeoutMillis`, `bulkResults`, `materializeProperties`, `batchSize` and
+  /// `language` of its OptionsStrategy entries become request settings, a
+  /// later strategy winning for a key that more than one sets; every other key
+  /// is not sent.
   /// `bulkResults` defaults to `true` and `batchSize` to [defaultBatchSize].
   factory RequestOptions.fromGremlinLang(
     GremlinLang gremlinLang, {
@@ -56,6 +57,7 @@ class RequestOptions {
     bool? bulkResults;
     String? materializeProperties;
     int? batchSize = defaultBatchSize;
+    String? language;
 
     for (final s in gremlinLang.getOptionsStrategies()) {
       for (final entry in s.configuration.entries) {
@@ -68,11 +70,14 @@ class RequestOptions {
             materializeProperties = entry.value as String?;
           case 'batchSize':
             batchSize = asPlainInt(entry.value) as int?;
+          case 'language':
+            language = entry.value as String?;
         }
       }
     }
 
     return RequestOptions(
+      language: language,
       timeoutMillis: timeoutMillis,
       bulkResults: bulkResults ?? true,
       materializeProperties: materializeProperties,
