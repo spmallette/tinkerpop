@@ -37,6 +37,7 @@ CompositePdt
 Compression
 ComputerFinalizationStrategy
 ComputerVerificationStrategy
+ConnectedComponent
 ConnectionException
 ConnectionOptions
 ConnectiveStrategy
@@ -88,11 +89,13 @@ OptionsStrategy
 Order
 OrderLimitStrategy
 P
+PageRank
 PartitionStrategy
 Path
 PathProcessorStrategy
 PathRetractionStrategy
 PdtRegistry
+PeerPressure
 Pick
 Pop
 PrimitivePdt
@@ -114,6 +117,7 @@ ResponseException
 ResultSet
 Scope
 SeedStrategy
+ShortestPath
 SslOptions
 StandardVerificationStrategy
 StaticCredentialsProvider

@@ -59,7 +59,11 @@ export 'src/process/traversal.dart'
         Scope,
         T,
         WithOptions,
-        IO;
+        IO,
+        ConnectedComponent,
+        PageRank,
+        PeerPressure,
+        ShortestPath;
 export 'src/process/traversal_strategy.dart'
     show
         TraversalStrategies,

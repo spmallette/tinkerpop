@@ -487,6 +487,8 @@ final Map<String, Traversal Function(GraphTraversalSource g)> corpusCases = {
   'traversal-option-m-null': (g) =>
       g.V().choose(Anon.out()).option(Merge.onCreate, null),
   'traversal-with-string-null': (g) => g.V().with_('a', null),
+  'traversal-with-shortestPath-target': (g) =>
+      g.V().identity().shortestPath().with_(ShortestPath.target, Anon.hasId(1)),
   'p-between': (g) => g.V().is_(P.between(1, 2)),
   'p-between-null': (g) => g.V().is_(P.between(1, null)),
   'p-inside': (g) => g.V().is_(P.inside(1, 2)),

@@ -313,6 +313,24 @@ final count = await g.withComputer(workers: 2).V().count().next<int>();
 await conn.close();
 ```
 
+The OLAP steps `connectedComponent()`, `pageRank()`, `peerPressure()` and `shortestPath()` take their options
+through `with_()`. Their keys are constants of `ConnectedComponent`, `PageRank`, `PeerPressure` and `ShortestPath`,
+with lowerCamel names and the same strings as the other GLVs: `ConnectedComponent.component`, `.edges` and
+`.propertyName`; `PageRank.edges`, `.propertyName` and `.times`, and the same for `PeerPressure`; `ShortestPath.target`,
+`.edges`, `.distance`, `.maxDistance` and `.includeEdges`.
+
+```dart
+final conn = DriverRemoteConnection('http://localhost:8182/gremlin');
+final g = traversal().with_(conn);
+final paths = await g
+    .withComputer()
+    .V()
+    .shortestPath()
+    .with_(ShortestPath.target, Anon.hasId(6))
+    .toList<Path>();
+await conn.close();
+```
+
 ## Transactions
 
 On a graph that supports transactions, start one from the connection and use the traversal source it returns:

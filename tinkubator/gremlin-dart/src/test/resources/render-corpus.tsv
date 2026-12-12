@@ -364,6 +364,7 @@ GraphTraversal	where(Traversal<?, ?>)	traversal-where-traversal	g.V().where(__.o
 GraphTraversal	with(String)	traversal-with-string	g.V().with('a')	g.V().with("a")
 GraphTraversal	with(String, Object)	traversal-with-string-object	g.V().with('a',1)	g.V().with("a",1)
 GraphTraversal	with(String, Object)	traversal-with-string-null	g.V().with('a',null)	g.V().with("a",null)
+GraphTraversal	with(String, Object)	traversal-with-shortestPath-target	g.V().identity().shortestPath().with('~tinkerpop.shortestPath.target',__.hasId(1))	g.V().identity().shortestPath().with(ShortestPath.target,__.hasId(1))
 GraphTraversal	write()	traversal-write-none	g.io('a.json').write()	g.io("a.json").write()
 GraphTraversalSource	E(Object...)	source-E-objects	g.E(1,1)	g.E(1,1)
 GraphTraversalSource	E(Traversal<?, ?>)	source-E-traversal	g.E(__.out())	g.E(__.out())
