@@ -298,6 +298,13 @@ Gremlin-Dart follows canonical Gremlin closely, with a few changes forced by the
   shared start, call `clone()` and extend the copy. A step added after a terminal step throws a `StateError`.
 * **Terminal steps are asynchronous.** `toList()`, `next()` and `iterate()` return a `Future`. `toList<T>()` and
   `next<T>()` take a type argument for the result type.
+* **Varargs steps take a fixed number of positional arguments, or a List.** Dart has no varargs, so a step that takes
+  Java varargs declares a fixed number of optional positional parameters. On `GraphTraversalSource`, `V()` and `E()`
+  take up to 6 ids, `union()` and `withStrategies()`/`withoutStrategies()` up to 4, `addV()` one label and `inject()`
+  up to 30 values. For more, pass one `List` instead: `g.V([1, 2, 3, 4, 5, 6, 7])` sends `g.V(1,2,3,4,5,6,7)`, as Java
+  unrolls a collection passed to a varargs parameter. `inject()` never spreads a `List`, because there a list is one
+  value: `g.inject([1, 2])` sends `g.inject([1,2])`. An argument left out is not sent, and an explicit `null` is
+  sent as `null`: `g.addV(null)` sends `g.addV(null)`, not `g.addV()`.
 * **Numeric types.** Dart has a single `int` and `double`, so use `GInt`, `GLong`, `GShort`, `GByte`, `GFloat`,
   `GDouble`, `GDecimal` and `GChar` when the exact Gremlin type matters.
 * **BigDecimal, char and Duration values.** `GDecimal.parse('0.05')` builds a `BigDecimal` with the digits and scale
@@ -384,6 +391,8 @@ mvn generate-test-sources -f tinkubator/gremlin-dart/pom.xml
 `DartTranslateVisitor` throws a `TranslatorException` for the Gremlin that Dart cannot express yet, listed with a
 reason and an owner in its `Unsupported` enum. For a scenario that uses one, `build/generate.groovy` writes a
 placeholder that throws `UnsupportedError` with that reason, and lists the scenario in `generatedPlaceholders`.
+A varargs call with more arguments than the Dart step takes positionally is written in the List form, and when the
+step does not spread a List (`inject()`, `hasValue()`, `property()`) the generation fails and names the scenario.
 `test/unit/placeholders_test.dart` fails when a placeholder is neither skipped by one of the standard tags below nor
 owned by a change that adds the missing API. `mvn test -f tinkubator/gremlin-dart/pom.xml` also runs the translator's
 Java tests in `src/test/java`.

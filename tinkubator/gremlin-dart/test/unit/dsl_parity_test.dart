@@ -96,6 +96,113 @@ void main() {
   });
 
   // ---------------------------------------------------------------------------
+  // GraphTraversalSource varargs steps: each takes its full positional count,
+  // and a lone List is spread only where the step's declaration spreads it.
+  // ---------------------------------------------------------------------------
+  group('GraphTraversalSource varargs steps', () {
+    String render(Object traversal) => switch (traversal) {
+      GraphTraversal t => t.gremlinLang.getGremlin(),
+      GraphTraversalSource s => s.gremlinLang.getGremlin(),
+      _ => throw ArgumentError(traversal),
+    };
+
+    test('V and E take 6 ids and spread a lone List', () {
+      expect(render(g().V(1, 2, 3, 4, 5, 6)), 'g.V(1,2,3,4,5,6)');
+      expect(render(g().V([1, 2])), 'g.V(1,2)');
+      expect(render(g().E(1, 2, 3, 4, 5, 6)), 'g.E(1,2,3,4,5,6)');
+      expect(render(g().E([1, 2])), 'g.E(1,2)');
+    });
+
+    test('inject takes 30 values and does not spread a lone List', () {
+      final values = List<int>.generate(30, (i) => i);
+      expect(
+        render(Function.apply(g().inject, values) as GraphTraversal),
+        'g.inject(${values.join(',')})',
+      );
+      expect(render(g().inject([1, 2])), 'g.inject([1,2])');
+    });
+
+    test('union takes 4 traversals and spreads a lone List', () {
+      expect(
+        render(g().union(Anon.out(), Anon.in_(), Anon.both(), Anon.out())),
+        'g.union(__.out(),__.in(),__.both(),__.out())',
+      );
+      expect(
+        render(g().union([Anon.out(), Anon.in_()])),
+        'g.union(__.out(),__.in())',
+      );
+    });
+
+    test('addV takes 1 label and spreads a lone List', () {
+      expect(render(g().addV('a')), "g.addV('a')");
+      expect(render(g().addV(['a', 'b'])), "g.addV('a','b')");
+    });
+
+    test('withStrategies takes 4 strategies and spreads a lone List', () {
+      final strategies = [
+        ReadOnlyStrategy(),
+        ReadOnlyStrategy(),
+        ReadOnlyStrategy(),
+        ReadOnlyStrategy(),
+      ];
+      expect(
+        render(Function.apply(g().withStrategies, strategies)),
+        'g.withStrategies(ReadOnlyStrategy,ReadOnlyStrategy,'
+        'ReadOnlyStrategy,ReadOnlyStrategy)',
+      );
+      expect(
+        render(g().withStrategies(strategies)),
+        'g.withStrategies(ReadOnlyStrategy,ReadOnlyStrategy,'
+        'ReadOnlyStrategy,ReadOnlyStrategy)',
+      );
+    });
+
+    test('withoutStrategies takes 4 classes and spreads a lone List', () {
+      expect(
+        render(
+          g().withoutStrategies(
+            ReadOnlyStrategy,
+            SeedStrategy,
+            RepeatUnrollStrategy,
+            ReadOnlyStrategy,
+          ),
+        ),
+        'g.withoutStrategies(ReadOnlyStrategy,SeedStrategy,'
+        'RepeatUnrollStrategy,ReadOnlyStrategy)',
+      );
+      expect(
+        render(g().withoutStrategies([ReadOnlyStrategy, SeedStrategy])),
+        'g.withoutStrategies(ReadOnlyStrategy,SeedStrategy)',
+      );
+    });
+
+    test('an explicit null is sent as null', () {
+      expect(render(g().addV(null)), 'g.addV(null)');
+      expect(render(g().call(null)), 'g.call(null)');
+      expect(render(g().call('a', null)), "g.call('a',null)");
+      expect(
+        render(g().call('a', null, Anon.out())),
+        "g.call('a',null,__.out())",
+      );
+      expect(render(g().union(null)), 'g.union(null)');
+      expect(render(g().union(Anon.out(), null)), 'g.union(__.out(),null)');
+      expect(render(g().V(1, null)), 'g.V(1,null)');
+      expect(render(g().withSack(1, null).V()), 'g.withSack(1,null).V()');
+      expect(
+        render(g().withSideEffect('a', 1, null).V()),
+        "g.withSideEffect('a',1,null).V()",
+      );
+    });
+
+    test('an omitted argument is not sent', () {
+      expect(render(g().addV()), 'g.addV()');
+      expect(render(g().call()), 'g.call()');
+      expect(render(g().union()), 'g.union()');
+      expect(render(g().withPath().V()), 'g.withPath().V()');
+    });
+  });
+
+  // ---------------------------------------------------------------------------
   // Code-generation regressions
   // ---------------------------------------------------------------------------
   group('Generated traversal regressions', () {
@@ -400,10 +507,8 @@ void main() {
       expect(generated, contains(r'MatchStep\$CountMatchAlgorithm'));
     });
 
-    test('merge source steps distinguish an omitted argument from null', () {
-      expect(g().mergeV().gremlinLang.getGremlin(), 'g.mergeV()');
+    test('merge source steps preserve an explicit null argument', () {
       expect(g().mergeV(null).gremlinLang.getGremlin(), 'g.mergeV(null)');
-      expect(g().mergeE().gremlinLang.getGremlin(), 'g.mergeE()');
       expect(g().mergeE(null).gremlinLang.getGremlin(), 'g.mergeE(null)');
     });
 

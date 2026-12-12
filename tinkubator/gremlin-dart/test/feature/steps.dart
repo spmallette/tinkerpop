@@ -296,7 +296,7 @@ class FeatureSteps {
   GraphTraversalSource _sourceWithSideEffects() {
     var source = world.g!;
     for (final entry in world.sideEffects.entries) {
-      source = source.withSideEffect([entry.key, entry.value]);
+      source = source.withSideEffect(entry.key, entry.value);
     }
     return source;
   }
