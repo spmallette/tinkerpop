@@ -495,7 +495,51 @@ GraphTraversal withProviderOption(GraphTraversalSource g) =>
 
 ## Domain Specific Languages
 
-Gremlin-Dart does not support Domain Specific Languages yet.
+A Domain Specific Language (DSL) adds steps named for an application's domain to Gremlin. In Gremlin-Dart a DSL is a
+set of extension methods: an `extension` on `GraphTraversalSource` holds the start steps, an `extension` on
+`GraphTraversal` holds the steps that chain after others, and a class of static methods spawns anonymous traversals
+that begin with a DSL step, as `Anon` does for the standard steps. Each DSL step is built from standard steps, so the
+server receives ordinary Gremlin. The social DSL below works on the "modern" toy graph:
+
+```dart
+import 'package:gremlin_dart/gremlin_dart.dart';
+
+extension SocialTraversalSourceDsl on GraphTraversalSource {
+  GraphTraversal persons([List<String> names = const []]) {
+    final traversal = V().hasLabel('person');
+    return names.isEmpty ? traversal : traversal.has('name', P.within(names));
+  }
+}
+
+extension SocialTraversalDsl on GraphTraversal {
+  GraphTraversal knows(String personName) =>
+      out('knows').hasLabel('person').has('name', personName);
+
+  GraphTraversal createdAtLeast(int number) =>
+      outE('created').count().is_(P.gte(number));
+}
+
+class Social {
+  Social._();
+
+  static GraphTraversal _start() => GraphTraversal(null, null, GremlinLang());
+
+  static GraphTraversal createdAtLeast(int number) =>
+      _start().createdAtLeast(number);
+}
+
+Future<void> query(GraphTraversalSource g) async {
+  final friend = await g.persons(['marko']).knows('josh').toList();
+  final creators = await g
+      .persons()
+      .where(Social.createdAtLeast(2))
+      .values('name')
+      .toList<String>();
+}
+```
+
+The extensions apply wherever their library is imported. [`example/dsl.dart`](example/dsl.dart) is the complete
+example.
 
 ## Differences
 
