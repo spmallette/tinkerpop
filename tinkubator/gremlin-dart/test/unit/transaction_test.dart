@@ -252,7 +252,7 @@ void main() {
       );
 
       final tx = connection.tx();
-      await expectLater(tx.begin(), throwsA(isA<ResponseError>()));
+      await expectLater(tx.begin(), throwsA(isA<ResponseException>()));
       expect(tx.isOpen, isFalse);
       expect(tx.transactionId, isNull);
       await expectLater(tx.begin(), throwsStateError);

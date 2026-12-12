@@ -26,6 +26,7 @@ import 'package:test/test.dart';
 import 'package:gremlin_dart/driver/cluster.dart';
 import 'package:gremlin_dart/driver/connection.dart';
 import 'package:gremlin_dart/driver/request_message.dart';
+import 'package:gremlin_dart/driver/response_error.dart';
 import 'package:gremlin_dart/driver/transaction.dart';
 import 'package:gremlin_dart/process/gremlin_lang.dart';
 
@@ -345,24 +346,21 @@ void main() {
   // -------------------------------------------------------------------------
   group('ConnectionOptions.copyWith', () {
     test('overrides only specified fields', () {
-      const base = ConnectionOptions(
-        traversalSource: 'g',
-        maxConnectionsPerHost: 4,
-      );
+      const base = ConnectionOptions(traversalSource: 'g', maxConnections: 4);
       final copy = base.copyWith(traversalSource: 'gx');
       expect(copy.traversalSource, 'gx');
-      expect(copy.maxConnectionsPerHost, 4);
+      expect(copy.maxConnections, 4);
     });
 
     test('all fields can be overridden', () {
       const base = ConnectionOptions();
       final copy = base.copyWith(
         traversalSource: 'tx',
-        maxConnectionsPerHost: 2,
+        maxConnections: 2,
         connectTimeout: Duration(seconds: 5),
       );
       expect(copy.traversalSource, 'tx');
-      expect(copy.maxConnectionsPerHost, 2);
+      expect(copy.maxConnections, 2);
       expect(copy.connectTimeout, const Duration(seconds: 5));
     });
   });
@@ -398,11 +396,9 @@ void main() {
       await expectLater(
         future,
         throwsA(
-          isA<DioException>().having(
-            (e) => e.type,
-            'type',
-            DioExceptionType.cancel,
-          ),
+          isA<ConnectionException>()
+              .having((e) => e.message, 'message', 'request cancelled')
+              .having((e) => e.cause, 'cause', 'test cancellation'),
         ),
       ).timeout(const Duration(seconds: 5));
 

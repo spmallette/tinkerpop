@@ -185,7 +185,7 @@ void main() {
               .readResponseStream(Stream.value(response))
               .toList(),
           throwsA(
-            isA<ResponseError>()
+            isA<ResponseException>()
                 .having((e) => e.statusCode, 'statusCode', 500)
                 .having(
                   (e) => e.serverMessage,

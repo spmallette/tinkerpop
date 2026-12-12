@@ -107,13 +107,13 @@ authentication, retries and the `ConnectionOptions` used for every host.
 ## Common Imports
 
 The library `package:gremlin_dart/gremlin_dart.dart` exports the traversal API (`traversal()`, `Anon`, `P`,
-`TextP`, the tokens and the strategies), the structure types, and the driver classes. `SslOptions` and
-`RetryOptions` are not exported from it yet, so import them from `driver/connection.dart`. Request interceptors are
+`TextP`, the tokens and the strategies), the structure types, and the driver classes, including `SslOptions`.
+`RetryOptions` is not exported from it yet, so import it from `driver/connection.dart`. Request interceptors are
 [Dio](https://pub.dev/packages/dio) interceptors, so writing one needs the `dio` package:
 
 ```dart
 import 'package:dio/dio.dart' show Interceptor;
-import 'package:gremlin_dart/driver/connection.dart' show SslOptions, RetryOptions;
+import 'package:gremlin_dart/driver/connection.dart' show RetryOptions;
 import 'package:gremlin_dart/gremlin_dart.dart';
 ```
 
@@ -127,17 +127,27 @@ import 'package:gremlin_dart/gremlin_dart.dart';
 | `headers` | `{}` | HTTP headers added to every request. |
 | `auth` | `null` | `BasicAuth` or `SigV4Auth`, see [Request Interceptors and Authentication](#request-interceptors-and-authentication). |
 | `interceptors` | `[]` | Dio interceptors that see every request. |
-| `connectTimeout` | 30 seconds | Time allowed to open a connection. |
-| `receiveTimeout` | 30 seconds | Time allowed to receive a response. |
-| `idleTimeout` | 30 seconds | Time an unused connection stays open. |
-| `maxConnectionsPerHost` | 8 | Size of the connection pool for each host. |
+| `connectTimeout` | 5 seconds | Time allowed to open a connection, including the TLS handshake. Must be greater than zero. |
+| `readTimeout` | `null` (no limit) | Longest wait for the next bytes of a response: the headers, then each part of the body. `null` or greater than zero. |
+| `idleTimeout` | 180 seconds | Time an unused connection stays open. Must be greater than zero. |
+| `maxConnections` | 128 | Most connections open to one host at a time. At least 1. |
 | `ssl` | `null` | `SslOptions`: trusted certificates, a client certificate and key, or skipping certificate verification. |
 | `retryOptions` | `null` | `RetryOptions`: number of attempts, delay, exponential backoff and a retry condition. |
 | `enableUserAgentOnConnect` | `true` | Sends the `x-gremlin-useragent` header. |
-| `httpClientAdapter` | `null` | A Dio `HttpClientAdapter` that replaces the default transport. |
+
+`SslOptions` takes each of the trusted certificates, the client certificate and the private key either as PEM bytes
+or as a file path, not both. A client certificate needs a private key and the other way round,
+`privateKeyPassword` needs a private key, and `skipCertificateVerification: true` cannot be combined with trusted
+certificates.
+
+The `Client`, `DriverRemoteConnection` and `Connection` constructors and `ClusterBuilder.create()` check the settings
+before they open any connection, and throw an `ArgumentError` naming the field that is wrong. The URL must be an
+absolute `http` or `https` URL with a host and no fragment. A `ClusterBuilder` contact point must be a host name, an
+IPv4 address or an IPv6 address in brackets (`[::1]`), with no scheme, port or path; the port and path are set with
+`port()` and `path()`.
 
 ```dart
-import 'package:gremlin_dart/driver/connection.dart' show SslOptions, RetryOptions;
+import 'package:gremlin_dart/driver/connection.dart' show RetryOptions;
 import 'package:gremlin_dart/gremlin_dart.dart';
 
 final conn = DriverRemoteConnection(
@@ -146,10 +156,24 @@ final conn = DriverRemoteConnection(
     traversalSource: 'g',
     auth: BasicAuth(username: 'stephen', password: 'password'),
     ssl: SslOptions(trustedCertificatesPath: 'ca.pem'),
+    readTimeout: Duration(seconds: 30),
     retryOptions: RetryOptions(maxAttempts: 5, useExponentialBackoff: true),
   ),
 );
 ```
+
+### Errors
+
+A request that fails throws one of two exceptions:
+
+* `ResponseException` when the server answers with an error status, either an HTTP status that is not 2xx or a
+  failure status at the end of the results. It carries the `statusCode`, the server's `serverMessage` and, when the
+  server names one, its `serverException`. The connection stays usable.
+* `ConnectionException` when the server could not be reached or the response could not be read: a refused
+  connection, an unknown host, a failed TLS handshake, a connect or read timeout, or a reset. It carries the `uri`,
+  a `message` and the original error as `cause`.
+
+Invalid settings throw an `ArgumentError` when the connection is created, as described above.
 
 ## Request Interceptors and Authentication
 
@@ -283,7 +307,7 @@ await client.close();
 ```
 
 `submit()` returns a `ResultSet` whose `items` hold the results. Its `attributes` hold the transaction id when the
-response carries one. An error status from the server is thrown as a `ResponseError`.
+response carries one. An error status from the server is thrown as a `ResponseException` (see [Errors](#errors)).
 
 ### Per Request Settings
 
@@ -428,7 +452,7 @@ Gremlin-Dart follows canonical Gremlin closely, with a few changes forced by the
 
 Gremlin-Dart has no release and is not published to pub.dev. It does not parse Gremlin strings, so a Gremlin string
 can only be sent to the server with `Client`. It supports GraphBinary 4 over HTTP only, and it reads each response in
-full before returning results (see [Streaming](#streaming)). `SslOptions` and `RetryOptions` are not exported from
+full before returning results (see [Streaming](#streaming)). `RetryOptions` is not exported from
 `package:gremlin_dart/gremlin_dart.dart`.
 
 ## Application Examples

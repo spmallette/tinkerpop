@@ -294,60 +294,68 @@ void main() {
   // -------------------------------------------------------------------------
   group('Connection retries on 503', () {
     test('a 503 followed by success is retried transparently', () async {
-      final adapter = _StatusThenOkAdapter(failStatus: 503, failCount: 2);
+      final server = await _StatusThenOkServer.start(
+        failStatus: 503,
+        failCount: 2,
+      );
+      addTearDown(server.close);
       final connection = Connection(
-        'http://x/',
-        ConnectionOptions(
-          httpClientAdapter: adapter,
-          retryOptions: const RetryOptions(
-            maxAttempts: 3,
-            delay: Duration.zero,
-          ),
+        server.url,
+        const ConnectionOptions(
+          retryOptions: RetryOptions(maxAttempts: 3, delay: Duration.zero),
         ),
       );
+      addTearDown(connection.close);
 
       final result = await connection.submit(
         RequestMessage.build('g.V()').addG('g').create(),
       );
 
       expect(result.items, isEmpty);
-      expect(adapter.calls, 3);
+      expect(server.calls, 3);
     });
 
-    test('503 exhausts retries and surfaces as a ResponseError', () async {
-      final adapter = _StatusThenOkAdapter(failStatus: 503, failCount: 10);
+    test('503 exhausts retries and surfaces as a ResponseException', () async {
+      final server = await _StatusThenOkServer.start(
+        failStatus: 503,
+        failCount: 10,
+      );
+      addTearDown(server.close);
       final connection = Connection(
-        'http://x/',
-        ConnectionOptions(
-          httpClientAdapter: adapter,
-          retryOptions: const RetryOptions(
-            maxAttempts: 2,
-            delay: Duration.zero,
-          ),
+        server.url,
+        const ConnectionOptions(
+          retryOptions: RetryOptions(maxAttempts: 2, delay: Duration.zero),
         ),
       );
+      addTearDown(connection.close);
 
       await expectLater(
         connection.submit(RequestMessage.build('g.V()').addG('g').create()),
         throwsA(
-          isA<ResponseError>().having((e) => e.statusCode, 'statusCode', 503),
+          isA<ResponseException>().having(
+            (e) => e.statusCode,
+            'statusCode',
+            503,
+          ),
         ),
       );
-      expect(adapter.calls, 2);
+      expect(server.calls, 2);
     });
 
     test('without retryOptions, a 503 is not retried', () async {
-      final adapter = _StatusThenOkAdapter(failStatus: 503, failCount: 10);
-      final connection = Connection(
-        'http://x/',
-        ConnectionOptions(httpClientAdapter: adapter),
+      final server = await _StatusThenOkServer.start(
+        failStatus: 503,
+        failCount: 10,
       );
+      addTearDown(server.close);
+      final connection = Connection(server.url);
+      addTearDown(connection.close);
 
       await expectLater(
         connection.submit(RequestMessage.build('g.V()').addG('g').create()),
-        throwsA(isA<ResponseError>()),
+        throwsA(isA<ResponseException>()),
       );
-      expect(adapter.calls, 1);
+      expect(server.calls, 1);
     });
   });
 
@@ -383,45 +391,46 @@ void main() {
 // Helpers
 // ---------------------------------------------------------------------------
 
-/// Fake [HttpClientAdapter] that returns HTTP [failStatus] (with an empty
-/// GraphBinary error body) for the first [failCount] calls, then a real
-/// GraphBinary v4 empty-list success response.
-class _StatusThenOkAdapter implements HttpClientAdapter {
+/// In-process server that answers HTTP [failStatus] (with a GraphBinary error
+/// body) to the first [failCount] requests, then a GraphBinary v4 empty-list
+/// success response.
+class _StatusThenOkServer {
+  final HttpServer _server;
   final int failStatus;
   final int failCount;
-  int _calls = 0;
+  int calls = 0;
 
-  _StatusThenOkAdapter({required this.failStatus, required this.failCount});
-
-  int get calls => _calls;
-
-  @override
-  Future<ResponseBody> fetch(
-    RequestOptions options,
-    Stream<Uint8List>? requestStream,
-    Future<dynamic>? cancelFuture,
-  ) async {
-    _calls++;
-    if (_calls <= failCount) {
-      return ResponseBody.fromBytes(
-        _statusResponse(failStatus, 'Service Unavailable'),
-        failStatus,
-        headers: {
-          'content-type': ['application/vnd.graphbinary-v4.0'],
-        },
-      );
-    }
-    return ResponseBody.fromBytes(
-      _statusResponse(200, null),
-      200,
-      headers: {
-        'content-type': ['application/vnd.graphbinary-v4.0'],
-      },
-    );
+  _StatusThenOkServer(this._server, this.failStatus, this.failCount) {
+    _server.listen((req) async {
+      calls++;
+      await req.drain<void>();
+      final failing = calls <= failCount;
+      final body = failing
+          ? _statusResponse(failStatus, 'Service Unavailable')
+          : _statusResponse(200, null);
+      req.response
+        ..statusCode = failing ? failStatus : 200
+        ..headers.contentType = ContentType.parse(
+          'application/vnd.graphbinary-v4.0',
+        )
+        ..headers.contentLength = body.length
+        ..add(body);
+      await req.response.close();
+    });
   }
 
-  @override
-  void close({bool force = false}) {}
+  static Future<_StatusThenOkServer> start({
+    required int failStatus,
+    required int failCount,
+  }) async => _StatusThenOkServer(
+    await HttpServer.bind(InternetAddress.loopbackIPv4, 0),
+    failStatus,
+    failCount,
+  );
+
+  String get url => 'http://127.0.0.1:${_server.port}/';
+
+  Future<void> close() => _server.close(force: true);
 }
 
 /// A minimal GraphBinary v4 response envelope: no result data, just a status.

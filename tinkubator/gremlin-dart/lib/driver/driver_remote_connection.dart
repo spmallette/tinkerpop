@@ -36,19 +36,8 @@ class DriverRemoteConnection extends RemoteConnection
   DriverRemoteConnection _spawnDedicated([String? traversalSource]) =>
       DriverRemoteConnection(
         url,
-        ConnectionOptions(
-          enableUserAgentOnConnect: options.enableUserAgentOnConnect,
-          headers: options.headers,
+        options.copyWith(
           traversalSource: traversalSource ?? options.traversalSource,
-          auth: options.auth,
-          interceptors: options.interceptors,
-          connectTimeout: options.connectTimeout,
-          receiveTimeout: options.receiveTimeout,
-          idleTimeout: options.idleTimeout,
-          maxConnectionsPerHost: options.maxConnectionsPerHost,
-          ssl: options.ssl,
-          retryOptions: options.retryOptions,
-          httpClientAdapter: options.httpClientAdapter,
         ),
       );
 

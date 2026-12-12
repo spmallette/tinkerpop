@@ -25,6 +25,7 @@ import 'package:dio/dio.dart';
 import '../structure/io/graph_binary/graph_binary_reader.dart';
 import '../structure/io/graph_binary/graph_binary_writer.dart';
 import 'auth.dart';
+import 'options_validation.dart';
 import 'request_message.dart';
 import 'sigv4.dart';
 import 'response_error.dart';
@@ -36,8 +37,12 @@ import 'result_set.dart';
 
 /// TLS/SSL configuration for a [Connection].
 ///
-/// Pass bytes (in-memory PEM) or a file path for each credential.  Bytes take
-/// precedence when both are supplied for the same field.
+/// Pass bytes (in-memory PEM) or a file path for each credential, not both.
+/// A client certificate needs a private key and the other way round,
+/// [privateKeyPassword] needs a private key, and
+/// [skipCertificateVerification] cannot be combined with trusted
+/// certificates. A connection given settings that break these rules throws an
+/// [ArgumentError] naming the fields.
 ///
 /// ```dart
 /// // Self-signed server cert — skip verification (dev only!)
@@ -137,12 +142,19 @@ class ConnectionOptions {
   final String traversalSource;
   final AuthOptions? auth;
   final List<Interceptor> interceptors;
+
+  /// Time allowed to open a TCP connection, including the TLS handshake.
   final Duration connectTimeout;
-  final Duration receiveTimeout;
+
+  /// Longest time to wait for the next bytes of a response, or null for no
+  /// limit.
+  final Duration? readTimeout;
+
+  /// Time an unused pooled connection stays open.
   final Duration idleTimeout;
-  final int maxConnectionsPerHost;
-  // Provide a custom adapter to override SSL, proxy, or transport behaviour.
-  final HttpClientAdapter? httpClientAdapter;
+
+  /// Most connections open to one host at a time.
+  final int maxConnections;
   final SslOptions? ssl;
   final RetryOptions? retryOptions;
 
@@ -152,11 +164,10 @@ class ConnectionOptions {
     this.traversalSource = 'g',
     this.auth,
     this.interceptors = const [],
-    this.connectTimeout = const Duration(seconds: 30),
-    this.receiveTimeout = const Duration(seconds: 30),
-    this.idleTimeout = const Duration(seconds: 30),
-    this.maxConnectionsPerHost = 8,
-    this.httpClientAdapter,
+    this.connectTimeout = const Duration(seconds: 5),
+    this.readTimeout,
+    this.idleTimeout = const Duration(seconds: 180),
+    this.maxConnections = 128,
     this.ssl,
     this.retryOptions,
   });
@@ -168,10 +179,9 @@ class ConnectionOptions {
     AuthOptions? auth,
     List<Interceptor>? interceptors,
     Duration? connectTimeout,
-    Duration? receiveTimeout,
+    Duration? readTimeout,
     Duration? idleTimeout,
-    int? maxConnectionsPerHost,
-    HttpClientAdapter? httpClientAdapter,
+    int? maxConnections,
     SslOptions? ssl,
     RetryOptions? retryOptions,
   }) => ConnectionOptions(
@@ -182,10 +192,9 @@ class ConnectionOptions {
     auth: auth ?? this.auth,
     interceptors: interceptors ?? this.interceptors,
     connectTimeout: connectTimeout ?? this.connectTimeout,
-    receiveTimeout: receiveTimeout ?? this.receiveTimeout,
+    readTimeout: readTimeout ?? this.readTimeout,
     idleTimeout: idleTimeout ?? this.idleTimeout,
-    maxConnectionsPerHost: maxConnectionsPerHost ?? this.maxConnectionsPerHost,
-    httpClientAdapter: httpClientAdapter ?? this.httpClientAdapter,
+    maxConnections: maxConnections ?? this.maxConnections,
     ssl: ssl ?? this.ssl,
     retryOptions: retryOptions ?? this.retryOptions,
   );
@@ -209,6 +218,7 @@ class Connection {
   static const String _transactionIdHeaderLower = 'x-transaction-id';
 
   final String url;
+  final Uri _uri;
   final ConnectionOptions options;
   final GraphBinaryReader _reader;
   final GraphBinaryWriter _writer;
@@ -216,27 +226,29 @@ class Connection {
 
   bool isOpen = true;
 
+  /// Throws an [ArgumentError] naming the field when [url] is not an absolute
+  /// `http` or `https` URI with a host and no fragment, or when [options]
+  /// holds an invalid setting.
   Connection(this.url, [ConnectionOptions? options])
-    : options = options ?? const ConnectionOptions(),
+    : _uri = validateConnectionUrl(url),
+      options = _validated(options ?? const ConnectionOptions()),
       _reader = GraphBinaryReader(),
       _writer = GraphBinaryWriter() {
     _dio = Dio(
       BaseOptions(
         connectTimeout: this.options.connectTimeout,
-        receiveTimeout: this.options.receiveTimeout,
         // Let our own _handleResponse deal with non-2xx status codes.
         validateStatus: (_) => true,
       ),
     );
 
-    _dio.httpClientAdapter =
-        this.options.httpClientAdapter ??
-        _TrailerTolerantAdapter(
-          idleTimeout: this.options.idleTimeout,
-          connectTimeout: this.options.connectTimeout,
-          maxConnectionsPerHost: this.options.maxConnectionsPerHost,
-          ssl: this.options.ssl,
-        );
+    _dio.httpClientAdapter = _TrailerTolerantAdapter(
+      idleTimeout: this.options.idleTimeout,
+      connectTimeout: this.options.connectTimeout,
+      readTimeout: this.options.readTimeout,
+      maxConnections: this.options.maxConnections,
+      ssl: this.options.ssl,
+    );
 
     for (final interceptor in this.options.interceptors) {
       _dio.interceptors.add(interceptor);
@@ -252,6 +264,11 @@ class Connection {
     if (this.options.retryOptions != null) {
       _dio.interceptors.add(RetryInterceptor(_dio, this.options.retryOptions!));
     }
+  }
+
+  static ConnectionOptions _validated(ConnectionOptions options) {
+    validateConnectionOptions(options);
+    return options;
   }
 
   Future<void> open() async {}
@@ -301,16 +318,21 @@ class Connection {
     // sharing the same RetryOptions the caller configured.
     var attempt = 0;
     while (true) {
-      final response = await _dio.post<Uint8List>(
-        url,
-        data: body,
-        cancelToken: cancelToken,
-        options: Options(
-          headers: reqHeaders,
-          responseType: ResponseType.bytes,
-          // sendTimeout per-request if needed in future
-        ),
-      );
+      final Response<Uint8List> response;
+      try {
+        response = await _dio.post<Uint8List>(
+          url,
+          data: body,
+          cancelToken: cancelToken,
+          options: Options(
+            headers: reqHeaders,
+            responseType: ResponseType.bytes,
+            // sendTimeout per-request if needed in future
+          ),
+        );
+      } on DioException catch (e) {
+        throw _connectionException(e);
+      }
 
       final statusCode = response.statusCode ?? 0;
       final retry = options.retryOptions;
@@ -332,9 +354,29 @@ class Connection {
     }
   }
 
+  // Keeps Dio's error type away from callers: the error Dio wrapped becomes
+  // the cause.
+  ConnectionException _connectionException(DioException e) {
+    Object cause = e;
+    while (cause is DioException && cause.error != null) {
+      cause = cause.error!;
+    }
+    final String message;
+    if (e.type == DioExceptionType.cancel) {
+      message = 'request cancelled';
+    } else if (cause is TimeoutException) {
+      message =
+          'no response bytes within the read timeout of '
+          '${options.readTimeout?.inMilliseconds} ms';
+    } else {
+      message = 'request failed: $cause';
+    }
+    return ConnectionException(_uri, message, cause);
+  }
+
   Future<ResultSet<dynamic>> _handleResponse(_RawResponse response) async {
     if (response.statusCode < 200 || response.statusCode >= 300) {
-      await _throwResponseError(
+      await _throwResponseException(
         response.statusCode,
         response.contentType,
         response.bodyBytes,
@@ -346,7 +388,7 @@ class Connection {
 
     final deserialized = await _reader.readResponse(response.bodyBytes);
 
-    ResponseError.throwIfFailed(
+    ResponseException.throwIfFailed(
       deserialized['status'] as Map<String, dynamic>?,
     );
 
@@ -369,7 +411,7 @@ class Connection {
 
   Stream<dynamic> _streamResponse(_RawResponse response) async* {
     if (response.statusCode < 200 || response.statusCode >= 300) {
-      await _throwResponseError(
+      await _throwResponseException(
         response.statusCode,
         response.contentType,
         response.bodyBytes,
@@ -380,7 +422,7 @@ class Connection {
     yield* _reader.readResponseStream(Stream.value(response.bodyBytes));
   }
 
-  Future<void> _throwResponseError(
+  Future<void> _throwResponseException(
     int statusCode,
     String? contentType,
     Uint8List body,
@@ -391,27 +433,25 @@ class Connection {
       if (contentType != null && contentType.startsWith(_reader.mimeType)) {
         final decoded = await _reader.readResponse(body);
         final status = decoded['status'] as Map<String, dynamic>?;
-        throw ResponseError(
-          message,
-          statusCode: statusCode,
-          serverMessage: status?['message'] as String? ?? reasonPhrase,
-          exception: status?['exception'] as String?,
+        throw ResponseException(
+          statusCode,
+          status?['message'] as String? ?? message,
+          status?['exception'] as String?,
         );
       }
       final decoded = jsonDecode(utf8.decode(body)) as Map<String, dynamic>;
       final status = decoded['status'] as Map<String, dynamic>?;
-      throw ResponseError(
-        message,
-        statusCode: statusCode,
-        serverMessage:
-            status?['message'] as String? ??
+      throw ResponseException(
+        statusCode,
+        status?['message'] as String? ??
             decoded['message'] as String? ??
             decoded['error'] as String? ??
-            reasonPhrase,
+            message,
+        null,
       );
     } catch (e) {
-      if (e is ResponseError) rethrow;
-      throw ResponseError(message, statusCode: statusCode);
+      if (e is ResponseException) rethrow;
+      throw ResponseException(statusCode, message, null);
     }
   }
 
@@ -432,23 +472,21 @@ class Connection {
 // ---------------------------------------------------------------------------
 class _TrailerTolerantAdapter implements HttpClientAdapter {
   final io.HttpClient _client;
+  final Duration? _readTimeout;
 
   _TrailerTolerantAdapter({
     required Duration idleTimeout,
     required Duration connectTimeout,
-    required int maxConnectionsPerHost,
+    required Duration? readTimeout,
+    required int maxConnections,
     SslOptions? ssl,
-  }) : _client = _buildClient(
-         idleTimeout,
-         connectTimeout,
-         maxConnectionsPerHost,
-         ssl,
-       );
+  }) : _readTimeout = readTimeout,
+       _client = _buildClient(idleTimeout, connectTimeout, maxConnections, ssl);
 
   static io.HttpClient _buildClient(
     Duration idleTimeout,
     Duration connectTimeout,
-    int maxConnectionsPerHost,
+    int maxConnections,
     SslOptions? ssl,
   ) {
     io.SecurityContext? ctx;
@@ -496,7 +534,7 @@ class _TrailerTolerantAdapter implements HttpClientAdapter {
     client
       ..idleTimeout = idleTimeout
       ..connectionTimeout = connectTimeout
-      ..maxConnectionsPerHost = maxConnectionsPerHost;
+      ..maxConnectionsPerHost = maxConnections;
 
     if (ssl?.skipCertificateVerification == true) {
       client.badCertificateCallback = (_, __, ___) => true;
@@ -537,12 +575,26 @@ class _TrailerTolerantAdapter implements HttpClientAdapter {
       if (requestStream != null) {
         await requestStream.forEach(ioReq.add);
       }
-      final ioResp = await ioReq.close();
+      // readTimeout bounds every wait for response bytes: the status line
+      // and headers, then each chunk of the body.
+      final readTimeout = _readTimeout;
+      final ioResp = readTimeout == null
+          ? await ioReq.close()
+          : await ioReq.close().timeout(
+              readTimeout,
+              onTimeout: () {
+                ioReq.abort();
+                throw TimeoutException('no response headers', readTimeout);
+              },
+            );
+      final Stream<List<int>> body = readTimeout == null
+          ? ioResp
+          : ioResp.timeout(readTimeout);
 
       final bodyBytes = BytesBuilder(copy: false);
       bool trailerException = false;
       try {
-        await for (final chunk in ioResp) {
+        await for (final chunk in body) {
           bodyBytes.add(chunk);
         }
       } on io.HttpException catch (_) {

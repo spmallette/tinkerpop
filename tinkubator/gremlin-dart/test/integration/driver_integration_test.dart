@@ -106,10 +106,10 @@ void main() {
           requestOptions: const RequestOptions(timeoutMillis: 500),
         ),
         throwsA(
-          isA<ResponseError>()
+          isA<ResponseException>()
               .having((e) => e.statusCode, 'statusCode', 500)
               .having(
-                (e) => '${e.message} ${e.serverMessage}'.toLowerCase(),
+                (e) => e.serverMessage.toLowerCase(),
                 'message',
                 contains('timeout'),
               ),
@@ -118,14 +118,14 @@ void main() {
       expect(stopwatch.elapsed, lessThan(const Duration(seconds: 10)));
     });
 
-    test('server error surfaces as ResponseError', () async {
+    test('server error surfaces as ResponseException', () async {
       await expectLater(
         conn.submit(
           RequestMessage.build(
             'g.V().not_a_real_step()',
           ).addG('gmodern').create(),
         ),
-        throwsA(isA<ResponseError>()),
+        throwsA(isA<ResponseException>()),
       );
     });
 
@@ -340,10 +340,10 @@ void main() {
             .count()
             .next(),
         throwsA(
-          isA<ResponseError>()
+          isA<ResponseException>()
               .having((e) => e.statusCode, 'statusCode', 500)
               .having(
-                (e) => '${e.message} ${e.serverMessage}'.toLowerCase(),
+                (e) => e.serverMessage.toLowerCase(),
                 'message',
                 contains('timeout'),
               ),
@@ -391,7 +391,11 @@ void main() {
       await expectLater(
         g.with_('language', 'gremlin-nope').V().count().toList(),
         throwsA(
-          isA<ResponseError>().having((e) => e.statusCode, 'statusCode', 400),
+          isA<ResponseException>().having(
+            (e) => e.statusCode,
+            'statusCode',
+            400,
+          ),
         ),
       );
     });

@@ -81,7 +81,9 @@ class GraphBinaryReader {
       chunks.addAll(chunk);
     }
     final response = await readResponse(Uint8List.fromList(chunks));
-    ResponseError.throwIfFailed(response['status'] as Map<String, dynamic>?);
+    ResponseException.throwIfFailed(
+      response['status'] as Map<String, dynamic>?,
+    );
     final result = response['result'] as Map<String, dynamic>;
     final data = result['data'] as List;
     if (result['bulked'] == true) {

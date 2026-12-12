@@ -18,8 +18,6 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:dio/dio.dart' show DioException, DioExceptionType;
-
 import '../process/gremlin_lang.dart';
 import '../process/traversal.dart';
 import '../process/traversal_strategy.dart';
@@ -27,8 +25,10 @@ import 'auth.dart';
 import 'client.dart';
 import 'connection.dart';
 import 'driver_remote_connection.dart';
+import 'options_validation.dart';
 import 'remote_connection.dart';
 import 'request_message.dart';
+import 'response_error.dart';
 import 'transaction.dart';
 
 // ---------------------------------------------------------------------------
@@ -215,15 +215,7 @@ class Cluster {
     );
   }
 
-  static bool _isTransportError(Object e) {
-    if (e is DioException) {
-      return e.type == DioExceptionType.connectionError ||
-          e.type == DioExceptionType.connectionTimeout ||
-          e.type == DioExceptionType.receiveTimeout ||
-          e.type == DioExceptionType.sendTimeout;
-    }
-    return false;
-  }
+  static bool _isTransportError(Object e) => e is ConnectionException;
 
   void _markUnavailable(HostEntry host) {
     _lb.onUnavailable(host);
@@ -388,8 +380,7 @@ class ClusterBuilder {
     return this;
   }
 
-  /// Enable HTTPS.  For custom cert validation supply an [HttpClientAdapter]
-  /// via [options] instead of (or in addition to) this flag.
+  /// Enable HTTPS.  For custom certificate validation use [ssl].
   ClusterBuilder enableSsl(bool enable) {
     _enableSsl = enable;
     return this;
@@ -446,12 +437,21 @@ class ClusterBuilder {
     return this;
   }
 
+  /// Builds the cluster. Throws an [ArgumentError] naming the field, before
+  /// any socket is opened, when a contact point is not a host name, an IPv4
+  /// address or a bracketed IPv6 address, when the URL built from it is not
+  /// valid, or when [options] holds an invalid setting.
   Cluster create() {
+    validateConnectionOptions(_options);
     final points = _contactPoints.isEmpty ? ['localhost'] : _contactPoints;
     final scheme = _enableSsl ? 'https' : 'http';
-    final hosts = points
-        .map((addr) => HostEntry('$scheme://$addr:$_port$_path'))
-        .toList();
+    final hosts = <HostEntry>[];
+    for (final addr in points) {
+      validateContactPoint(addr);
+      final url = '$scheme://$addr:$_port$_path';
+      validateConnectionUrl(url);
+      hosts.add(HostEntry(url));
+    }
     return Cluster._(
       hosts: hosts,
       lb: _lb,
