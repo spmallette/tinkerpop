@@ -20,6 +20,7 @@
 // caller: every transport failure becomes a ConnectionException.
 
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io' as io;
 import 'dart:typed_data';
 
@@ -40,7 +41,12 @@ class HttpSenderResponse {
 /// The pool keeps at most `maxConnections` sockets to the host; a request
 /// beyond that waits in the client's queue for a free socket. A socket goes
 /// back to the pool once its response body has been read to the end, whatever
-/// the status. A socket whose response exceeds the read timeout is destroyed.
+/// the status. A socket whose response exceeds the read timeout or cannot be
+/// inflated is destroyed.
+///
+/// The client never negotiates compression by itself: it sends no
+/// `Accept-Encoding` or `User-Agent` of its own, and a body the server marks
+/// `Content-Encoding: deflate` is inflated here.
 class HttpSender {
   final Duration? _readTimeout;
   final io.HttpClient _client;
@@ -106,6 +112,8 @@ class HttpSender {
     final client = ctx != null ? io.HttpClient(context: ctx) : io.HttpClient();
 
     client
+      ..autoUncompress = false
+      ..userAgent = null
       ..idleTimeout = idleTimeout
       ..connectionTimeout = connectTimeout
       ..maxConnectionsPerHost = maxConnections;
@@ -177,6 +185,8 @@ class HttpSender {
     }
     _inFlight.add(request);
     try {
+      // dart:io adds `Accept-Encoding: gzip` to every request.
+      request.headers.removeAll(io.HttpHeaders.acceptEncodingHeader);
       headers.forEach(request.headers.set);
       request.contentLength = body.length;
       request.add(body);
@@ -199,6 +209,29 @@ class HttpSender {
       }
 
       final bytes = BytesBuilder(copy: false);
+      // A deflated body runs through one streaming zlib inflater as it
+      // arrives.
+      final deflated =
+          response.headers
+              .value(io.HttpHeaders.contentEncodingHeader)
+              ?.trim()
+              .toLowerCase() ==
+          'deflate';
+      final ByteConversionSink? inflater = deflated
+          ? io.ZLibDecoder().startChunkedConversion(_BytesSink(bytes))
+          : null;
+      void addChunk(List<int> chunk) {
+        if (inflater == null) {
+          bytes.add(chunk);
+          return;
+        }
+        try {
+          inflater.add(chunk);
+        } catch (e) {
+          throw _InflateException(e);
+        }
+      }
+
       final Stream<List<int>> chunks = readTimeout == null
           ? response
           : response.timeout(
@@ -212,7 +245,14 @@ class HttpSender {
               },
             );
       try {
-        await chunks.forEach(bytes.add);
+        await chunks.forEach(addChunk);
+      } on _InflateException catch (e) {
+        request.abort();
+        throw ConnectionException(
+          uri,
+          'the deflated response body could not be inflated: ${e.cause}',
+          e.cause,
+        );
       } on io.HttpException catch (e) {
         // Gremlin Server ends every chunked response with trailing headers
         // (HttpResponseCoordinator.writeTerminal), and dart:io's parser
@@ -222,6 +262,16 @@ class HttpSender {
             !e.message.startsWith('Failed to parse HTTP')) {
           rethrow;
         }
+      }
+      try {
+        inflater?.close();
+      } catch (e) {
+        request.abort();
+        throw ConnectionException(
+          uri,
+          'the deflated response body could not be inflated: $e',
+          e,
+        );
       }
 
       final responseHeaders = <String, String>{};
@@ -255,4 +305,20 @@ class HttpSender {
       }
     });
   }
+}
+
+class _InflateException implements Exception {
+  final Object cause;
+  _InflateException(this.cause);
+}
+
+class _BytesSink implements Sink<List<int>> {
+  final BytesBuilder _bytes;
+  _BytesSink(this._bytes);
+
+  @override
+  void add(List<int> data) => _bytes.add(data);
+
+  @override
+  void close() {}
 }

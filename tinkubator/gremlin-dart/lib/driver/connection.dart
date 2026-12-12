@@ -17,10 +17,12 @@
 
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io' show Platform;
 import 'dart:typed_data';
 
 import '../structure/io/graph_binary/graph_binary_reader.dart';
 import '../structure/io/graph_binary/graph_binary_writer.dart';
+import '../version.dart';
 import 'http_request.dart';
 import 'http_sender.dart';
 import 'options_validation.dart';
@@ -92,8 +94,23 @@ class SslOptions {
   });
 }
 
+/// How a response body may be compressed on the wire.
+enum Compression {
+  /// Asks the server for a deflate-compressed response
+  /// (`Accept-Encoding: deflate`) and inflates it.
+  deflate,
+
+  /// Asks for an uncompressed response.
+  none,
+}
+
 class ConnectionOptions {
+  /// Sends a `User-Agent` header naming the driver, the Dart version, the
+  /// operating system and the CPU architecture.
   final bool enableUserAgentOnConnect;
+
+  /// Whether responses are requested deflate-compressed.
+  final Compression compression;
   final Map<String, String> headers;
   final String traversalSource;
 
@@ -120,6 +137,7 @@ class ConnectionOptions {
 
   const ConnectionOptions({
     this.enableUserAgentOnConnect = true,
+    this.compression = Compression.deflate,
     this.headers = const {},
     this.traversalSource = 'g',
     this.auth,
@@ -133,6 +151,7 @@ class ConnectionOptions {
 
   ConnectionOptions copyWith({
     bool? enableUserAgentOnConnect,
+    Compression? compression,
     Map<String, String>? headers,
     String? traversalSource,
     RequestInterceptor? auth,
@@ -145,6 +164,7 @@ class ConnectionOptions {
   }) => ConnectionOptions(
     enableUserAgentOnConnect:
         enableUserAgentOnConnect ?? this.enableUserAgentOnConnect,
+    compression: compression ?? this.compression,
     headers: headers ?? this.headers,
     traversalSource: traversalSource ?? this.traversalSource,
     auth: auth ?? this.auth,
@@ -226,8 +246,11 @@ class Connection {
       'content-type': _writer.mimeType,
       'accept': _reader.mimeType,
     };
+    if (options.compression == Compression.deflate) {
+      reqHeaders['accept-encoding'] = 'deflate';
+    }
     if (options.enableUserAgentOnConnect) {
-      reqHeaders['x-gremlin-useragent'] = _userAgent();
+      reqHeaders['user-agent'] = userAgent;
     }
     final request = HttpRequest('POST', _uri, reqHeaders, message);
     request.headers.addAll(options.headers);
@@ -347,5 +370,31 @@ class Connection {
     _sender.close();
   }
 
-  static String _userAgent() => 'gremlin-dart/0.1.0 Dart/unknown';
+  /// The `User-Agent` value: `NotAvailable Gremlin-Dart.<version> <Dart
+  /// version> <os>.<os version> <arch>`, with spaces in each part replaced
+  /// by `_`, as the Python driver builds it.
+  static final String userAgent = _buildUserAgent();
+
+  static String _buildUserAgent() {
+    String part(String Function() read) {
+      try {
+        final value = read().trim();
+        return value.isEmpty ? 'NotAvailable' : value.replaceAll(' ', '_');
+      } catch (_) {
+        return 'NotAvailable';
+      }
+    }
+
+    // Platform.version reads like `3.14.0 (stable) (...) on "linux_x64"`.
+    final runtimeVersion = part(() => Platform.version.split(' ').first);
+    final osName = part(() => Platform.operatingSystem);
+    final osVersion = part(() => Platform.operatingSystemVersion);
+    final arch = part(() {
+      final abi = RegExp(r'on "([^"]+)"').firstMatch(Platform.version);
+      final name = abi?.group(1) ?? '';
+      return name.substring(name.indexOf('_') + 1);
+    });
+    return 'NotAvailable Gremlin-Dart.$gremlinDartVersion $runtimeVersion '
+        '$osName.$osVersion $arch';
+  }
 }

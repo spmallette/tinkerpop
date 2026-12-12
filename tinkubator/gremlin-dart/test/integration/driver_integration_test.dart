@@ -177,6 +177,26 @@ void main() {
       expect(vertex.labels, {'habitat', 'aquatic'});
     });
 
+    test('a deflated response gives the same results as a plain one', () async {
+      final plain = Connection(
+        url,
+        const ConnectionOptions(
+          traversalSource: 'gmodern',
+          compression: Compression.none,
+        ),
+      );
+      addTearDown(plain.close);
+      RequestMessage message() => RequestMessage.build(
+        'g.V().order().by(id).valueMap(true)',
+      ).addG('gmodern').addBulkResults(false).create();
+
+      // conn uses the default, Compression.deflate.
+      final deflated = await conn.submit(message());
+      final uncompressed = await plain.submit(message());
+      expect(deflated.items, hasLength(6));
+      expect(deflated.items, uncompressed.items);
+    });
+
     test('Client submits a batchSize request option', () async {
       final client = Client(
         url,

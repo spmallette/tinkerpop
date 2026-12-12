@@ -132,7 +132,8 @@ example `import 'dart:io' hide HttpRequest;`.
 | `idleTimeout` | 180 seconds | Time an unused connection stays open. Must be greater than zero. |
 | `maxConnections` | 128 | Most connections open to one host at a time; a request beyond it waits for a free one. At least 1. |
 | `ssl` | `null` | `SslOptions`: trusted certificates, a client certificate and key, or skipping certificate verification. |
-| `enableUserAgentOnConnect` | `true` | Sends the `x-gremlin-useragent` header. |
+| `compression` | `Compression.deflate` | `Compression.deflate` asks the server to deflate each response (`Accept-Encoding: deflate`) and inflates it as it arrives; `Compression.none` asks for no compression. |
+| `enableUserAgentOnConnect` | `true` | Sends a `User-Agent` header such as `NotAvailable Gremlin-Dart.0.1.0 3.14.0 linux.<os version> x64`: the driver version, the Dart version, the operating system and its version, and the CPU architecture. |
 
 Each `Connection` keeps its own pool of HTTP connections, so the limits apply per host. A connection goes back to
 the pool once its response has been read to the end, whatever the status code; one whose response exceeds
