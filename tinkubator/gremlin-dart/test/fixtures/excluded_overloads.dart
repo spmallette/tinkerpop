@@ -45,11 +45,11 @@ void excludedOverloads(GraphTraversalSource g) {
   // GraphTraversal.sideEffect(Consumer<Traverser<E>>)
   g.V().sideEffect((x) => x); // rejected
   // __.branch(Function<Traverser<A>, M>)
-  Anon.branch((x) => x); // accepted until A5e
+  Anon.branch((x) => x); // rejected
   // __.flatMap(Function<Traverser<A>, Iterator<B>>)
-  Anon.flatMap((x) => x); // accepted until A5e
+  Anon.flatMap((x) => x); // rejected
   // __.map(Function<Traverser<A>, B>)
   Anon.map((x) => x); // rejected
   // __.sideEffect(Consumer<Traverser<A>>)
-  Anon.sideEffect((x) => x); // accepted until A5e
+  Anon.sideEffect((x) => x); // rejected
 }

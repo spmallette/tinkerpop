@@ -529,6 +529,52 @@ void main() {
     });
   });
 
+  group('anonymous statics', () {
+    test(
+      'cap sends only the keys passed and spreads a List after the first',
+      () {
+        expect(_anon(Anon.cap('x')), "__.cap('x')");
+        expect(_anon(Anon.cap('a', ['b', 'c'])), "__.cap('a','b','c')");
+        expect(_anon(Anon.cap('a', null)), "__.cap('a',null)");
+      },
+    );
+
+    test('V and E take 6 ids and spread a lone List', () {
+      expect(_anon(Anon.V(1, 2, 3, 4, 5, 6)), '__.V(1,2,3,4,5,6)');
+      expect(_anon(Anon.V([1, 2])), '__.V(1,2)');
+      expect(_anon(Anon.V(null)), '__.V(null)');
+      expect(_anon(Anon.E([1, 2])), '__.E(1,2)');
+    });
+
+    test('inject and property never spread a List', () {
+      expect(_anon(Anon.inject([1, 2])), '__.inject([1,2])');
+      expect(_anon(Anon.property('a', [1, 2])), "__.property('a',[1,2])");
+      expect(_anon(Anon.property(['a', 1])), "__.property(['a',1])");
+    });
+
+    test('the map steps take their keys as one List', () {
+      expect(_anon(Anon.elementMap(['a', 'b'])), "__.elementMap('a','b')");
+      expect(_anon(Anon.propertyMap(['a', 'b'])), "__.propertyMap('a','b')");
+      expect(_anon(Anon.valueMap(['a', 'b'])), "__.valueMap('a','b')");
+      expect(
+        _anon(Anon.valueMap(true, ['a', 'b'])),
+        "__.valueMap(true,'a','b')",
+      );
+      expect(_anon(Anon.valueMap(true, null)), '__.valueMap(true,null)');
+    });
+
+    test('union, coalesce and concat take no required argument', () {
+      expect(_anon(Anon.union()), '__.union()');
+      expect(_anon(Anon.coalesce()), '__.coalesce()');
+      expect(_anon(Anon.concat()), '__.concat()');
+    });
+
+    test('filter is the step name', () {
+      expect(_anon(Anon.filter(P.gt(1))), '__.filter(gt(1))');
+      expect(_anon(Anon.filter(Anon.out())), '__.filter(__.out())');
+    });
+  });
+
   group('from and to', () {
     test('a Vertex is sent as __.V(id)', () {
       final g = GraphTraversalSource(Graph(), TraversalStrategies());

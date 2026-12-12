@@ -153,8 +153,6 @@ __	bothE(GValue<String>...)	temporary	A2
 __	branch(Function<Traverser<A>, M>)	permanent	only a lambda fits; with the token sample Java renders g.inject(1).map(__.branch(T.id)) and the grammar rejects it: Gremlin.g4:404 (traversal only). The Dart parameter is typed GraphTraversal
 __	call(String, GValue<Map<?, ?>>)	temporary	A2
 __	call(String, GValue<Map<?, ?>>, Traversal<A, Map<?, ?>>)	temporary	A2
-# g.inject(1).map_(Anon.cap('a', 'b', 'c')) does not compile: The argument type 'String' can't be assigned to the parameter type 'List<String>?'. Too many positional arguments: 2 expected, but 3 found.
-__	cap(String, String...)	temporary	A5e
 __	coin(GValue<Double>)	permanent	Java GValue overload the grammar cannot carry as a variable: Gremlin.g4:445 (numericLiteral only, no variable); a GValue argument here throws ArgumentError in Dart (A2)
 # g.inject(1).map_(Anon.coin(0.5)) does not compile: The method 'coin' isn't defined for the type 'Anon'.
 __	coin(double)	temporary	A4b-2
@@ -175,12 +173,6 @@ __	dropLabel(Traversal<?, String>, Traversal<?, String>...)	temporary	A4a
 __	dropLabels()	temporary	A4a
 # g.inject(1).map_(Anon.element()) does not compile: The method 'element' isn't defined for the type 'Anon'.
 __	element()	temporary	A4b-2
-# g.inject(1).map_(Anon.elementMap('a', 'b')) does not compile: Too many positional arguments: 1 expected, but 2 found.
-__	elementMap(String...)	temporary	A5e
-# g.inject(1).map_(Anon.filter(P.gt(1))) does not compile: The method 'filter' isn't defined for the type 'Anon'.
-__	filter(Predicate<Traverser<A>>)	temporary	A5e
-# g.inject(1).map_(Anon.filter(Anon.out())) does not compile: The method 'filter' isn't defined for the type 'Anon'.
-__	filter(Traversal<?, ?>)	temporary	A5e
 __	flatMap(Function<Traverser<A>, Iterator<B>>)	permanent	only a lambda fits; with the token sample Java renders g.inject(1).map(__.flatMap(T.id)) and the grammar rejects it: Gremlin.g4:533 (traversal only). The Dart parameter is typed GraphTraversal
 # g.inject(1).map_(Anon.format_('a')) does not compile: The method 'format_' isn't defined for the type 'Anon'.
 __	format(String)	temporary	A4b-2
@@ -224,8 +216,6 @@ __	out(GValue<String>...)	temporary	A2
 __	outE(GValue<String>...)	temporary	A2
 # g.inject(1).map_(Anon.product(1)) does not compile: The method 'product' isn't defined for the type 'Anon'.
 __	product(Object)	temporary	A4b-2
-# g.inject(1).map_(Anon.propertyMap('a', 'b')) does not compile: Too many positional arguments: 1 expected, but 2 found.
-__	propertyMap(String...)	temporary	A5e
 # g.inject(1).map_(Anon.rTrim()) does not compile: The method 'rTrim' isn't defined for the type 'Anon'.
 __	rTrim()	temporary	A4b-2
 # g.inject(1).map_(Anon.rTrim(scope.local)) does not compile: The method 'rTrim' isn't defined for the type 'Anon'.
@@ -238,8 +228,6 @@ __	replace(Scope, String, String)	temporary	A4b-2
 __	replace(String, String)	temporary	A4b-2
 # g.inject(1).map_(Anon.reverse()) does not compile: The method 'reverse' isn't defined for the type 'Anon'.
 __	reverse()	temporary	A4b-2
-# g.inject(1).map_(Anon.select(pop.last, 'a', 'b', 'c', 'd')) does not compile: Too many positional arguments: 4 expected, but 5 found.
-__	select(Pop, String, String, String...)	temporary	A5e
 __	sideEffect(Consumer<Traverser<A>>)	permanent	only a lambda fits; with the token sample Java renders g.inject(1).map(__.sideEffect(Barrier.normSack)) and the grammar rejects it: Gremlin.g4:875 (traversal only). The Dart parameter is typed GraphTraversal
 __	skip(GValue<Long>)	temporary	A2
 __	skip(Scope, GValue<Long>)	temporary	A2
@@ -283,10 +271,6 @@ __	trim()	temporary	A4b-2
 __	trim(Scope)	temporary	A4b-2
 # g.inject(1).map_(Anon.value_()) does not compile: The method 'value_' isn't defined for the type 'Anon'.
 __	value()	temporary	A4a
-# g.inject(1).map_(Anon.valueMap('a', 'b')) does not compile: Too many positional arguments: 1 expected, but 2 found.
-__	valueMap(String...)	temporary	A5e
-# g.inject(1).map_(Anon.valueMap(true, 'a', 'b')) does not compile: Too many positional arguments: 1 expected, but 3 found.
-__	valueMap(boolean, String...)	temporary	A5e
 #
 # Token and strategy rows (token_parity_test.dart): entries of java-tokens.txt and java-strategies.txt that have no
 # Dart counterpart, keyed by their first two columns, in the same columns and sorted by class and name.

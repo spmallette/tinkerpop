@@ -312,7 +312,10 @@ Gremlin-Dart follows canonical Gremlin closely, with a few changes forced by the
   `match_()` 6, `as_()` and `cap()` a label and 2 more, and a `List` after the first label is spread:
   `as_('a', ['b', 'c', 'd'])`. `match_()` with a `String` query takes only a params map. `inject()`, `hasValue()`,
   `has()`, `property()`, `option()` and `with_()` never spread a `List`, because there a list is one value:
-  `g.inject([1, 2])` sends `g.inject([1,2])`. An argument left out is not sent, and an explicit `null` is sent as `null`: `g.addV(null)` sends
+  `g.inject([1, 2])` sends `g.inject([1,2])`. Each `Anon` method takes the arguments of the `GraphTraversal` step
+  it starts, except that `propertyMap()` and `elementMap()` take one argument, `valueMap()` two and `cap()` a key
+  and one more, so pass the keys as one `List`: `Anon.valueMap(true, ['a', 'b'])` sends `__.valueMap(true,'a','b')`.
+  An argument left out is not sent, and an explicit `null` is sent as `null`: `g.addV(null)` sends
   `g.addV(null)`, not `g.addV()`.
 * **A `Vertex` passed to `from_()` or `to()`** is sent as `__.V(id)`, as Java does.
 * **Predicates compare by value.** `P` and `TextP` implement `==` and `hashCode` on the operator and the operands,
@@ -422,7 +425,8 @@ that every overload has exactly one corpus row or exclusion. It also analyzes `t
 which calls the excluded shapes Dart's types reject, and expects one error per call. `DartRenderCorpusTest` parses the
 Dart and the Java gremlin of every corpus row and checks that both build the same traversal. The `__` rows and their
 Dart calls (`test/unit/anon_corpus_cases.dart`) are generated from the `GraphTraversal` rows by
-`dart run tool/gen_anon_corpus.dart`, which wraps each call as `g.inject(1).map(__.step(...))`, and the Dart test fails
+`dart run tool/gen_anon_corpus.dart`, which wraps each call as `g.inject(1).map(__.step(...))` (for the steps whose
+`Anon` method takes fewer arguments, it wraps the overload's `-list` row instead), and the Dart test fails
 when either file differs from a fresh run; edit the `GraphTraversal` rows or `exclusions.tsv` and run it again.
 
 The token lists check the tokens and strategies the same way. `src/test/resources/java-tokens.txt` lists the constants
