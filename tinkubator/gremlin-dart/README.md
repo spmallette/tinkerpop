@@ -812,8 +812,7 @@ elements and paths, `ResultSet`, `RequestMessage`) and names the test of each.
 To print the line coverage of `lib/` by the unit tests (there is no threshold):
 
 ```bash
-dart test test/unit --coverage=coverage
-dart run coverage:format_coverage --lcov --in=coverage --out=coverage/lcov.info --report-on=lib
+dart run coverage:test_with_coverage --out coverage -- test/unit
 dart run tool/coverage_summary.dart coverage/lcov.info
 ```
 
@@ -871,7 +870,8 @@ mvn verify -f tinkubator/gremlin-dart/pom.xml
 This starts a test server on port 45940 and `gremlin-socket-server` on port 45943 with `docker compose` and, in a
 `dart:3.14` container, runs
 `dart format --output=none --set-exit-if-changed lib test example tool`, `dart analyze --fatal-infos`, the unit
-tests (with the coverage commands above, so the log prints the line coverage), the integration tests in `test/integration`, the feature tests and `example/basic.dart` (set `DART_VERSION` to
+tests, the coverage commands above (they only report: a failure to collect coverage prints a notice and does not fail
+the run), the integration tests in `test/integration`, the feature tests and `example/basic.dart` (set `DART_VERSION` to
 use another Dart image tag). The feature tests run twice: the second run sets `PARAMETERIZE=true`, which passes each
 scenario parameter as a `GValue` so that it is sent in the request's parameters (a `P` or `TextP` parameter is passed
 as it is), and logs how many requests carried parameters. A file that `dart format` would change, or any analyzer error, warning or info, fails the

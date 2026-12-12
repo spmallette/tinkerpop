@@ -71,14 +71,17 @@ services:
       - CUCUMBER_FEATURE_FOLDER=/gremlin-test
       - GREMLIN_TEST_GRAPHBINARY=/gremlin-test-graphbinary
     working_dir: /dart_app
+    # The unit tests gate the run on their own; the coverage pass after them only reports, so a failure to collect
+    # coverage cannot fail or hang the build. The timeouts make the container exit, and fail, if a step hangs.
     command: >
-      bash -c "dart pub get --enforce-lockfile
+      timeout -k 30s 25m bash -c "dart pub get --enforce-lockfile
       && dart format --output=none --set-exit-if-changed lib test example tool
       && dart analyze --fatal-infos
+      && timeout -k 30s 10m dart test test/unit
       && rm -rf coverage
-      && dart test test/unit --coverage=coverage
-      && dart run coverage:format_coverage --lcov --in=coverage --out=coverage/lcov.info --report-on=lib
+      && { timeout -k 30s 10m dart run coverage:test_with_coverage --out coverage -- test/unit --reporter=failures-only
       && dart run tool/coverage_summary.dart coverage/lcov.info
+      || echo 'No unit-test coverage report: collecting coverage failed, see above. The unit tests passed.'; }
       && dart test test/integration/
       && dart test test/feature/ --timeout=120s
       && PARAMETERIZE=true dart test test/feature/ --timeout=120s
