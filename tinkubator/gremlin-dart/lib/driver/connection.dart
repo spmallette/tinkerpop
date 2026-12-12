@@ -221,6 +221,7 @@ class Connection {
   // Builds the request, runs the interceptors and then auth, checking the
   // request after each, and sends it. A failed check sends nothing.
   Future<_RawResponse> _makeHttpRequest(RequestMessage message) async {
+    if (!isOpen) throw StateError('Connection to $url is closed');
     final reqHeaders = <String, String>{
       'content-type': _writer.mimeType,
       'accept': _reader.mimeType,
@@ -338,6 +339,9 @@ class Connection {
     }
   }
 
+  /// Closes every HTTP connection to the server. A request in flight ends
+  /// with a [ConnectionException]; a request made after this throws a
+  /// [StateError].
   Future<void> close() async {
     isOpen = false;
     _sender.close();

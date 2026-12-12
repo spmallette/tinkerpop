@@ -130,9 +130,16 @@ example `import 'dart:io' hide HttpRequest;`.
 | `connectTimeout` | 5 seconds | Time allowed to open a connection, including the TLS handshake. Must be greater than zero. |
 | `readTimeout` | `null` (no limit) | Longest wait for the next bytes of a response: the headers, then each part of the body. `null` or greater than zero. |
 | `idleTimeout` | 180 seconds | Time an unused connection stays open. Must be greater than zero. |
-| `maxConnections` | 128 | Most connections open to one host at a time. At least 1. |
+| `maxConnections` | 128 | Most connections open to one host at a time; a request beyond it waits for a free one. At least 1. |
 | `ssl` | `null` | `SslOptions`: trusted certificates, a client certificate and key, or skipping certificate verification. |
 | `enableUserAgentOnConnect` | `true` | Sends the `x-gremlin-useragent` header. |
+
+Each `Connection` keeps its own pool of HTTP connections, so the limits apply per host. A connection goes back to
+the pool once its response has been read to the end, whatever the status code; one whose response exceeds
+`readTimeout` is closed instead. Gremlin Server ends each response with HTTP trailing headers, which `dart:io` does
+not read, so a connection to Gremlin Server is closed after each response rather than reused. `close()` closes every
+connection: a request in flight ends with a
+`ConnectionException`, and a request made afterwards throws a `StateError`.
 
 `SslOptions` takes each of the trusted certificates, the client certificate and the private key either as PEM bytes
 or as a file path, not both. A client certificate needs a private key and the other way round,

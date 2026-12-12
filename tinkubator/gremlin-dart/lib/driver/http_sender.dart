@@ -15,15 +15,13 @@
 // specific language governing permissions and limitations
 // under the License.
 
-// Sends the final request bytes over HTTP. The package barrel does not export
-// this file, and no other file uses the HTTP package behind it, so its types
-// never reach a caller: every transport failure becomes a ConnectionException.
+// Sends the final request bytes over HTTP with dart:io's HttpClient. The
+// package barrel does not export this file, so its types never reach a
+// caller: every transport failure becomes a ConnectionException.
 
 import 'dart:async';
 import 'dart:io' as io;
 import 'dart:typed_data';
-
-import 'package:dio/dio.dart';
 
 import 'connection.dart' show SslOptions;
 import 'response_error.dart';
@@ -38,103 +36,22 @@ class HttpSenderResponse {
 }
 
 /// Owns the HTTP client and its connection pool for one `Connection`.
+///
+/// The pool keeps at most `maxConnections` sockets to the host; a request
+/// beyond that waits in the client's queue for a free socket. A socket goes
+/// back to the pool once its response body has been read to the end, whatever
+/// the status. A socket whose response exceeds the read timeout is destroyed.
 class HttpSender {
   final Duration? _readTimeout;
-  final Dio _dio;
+  final io.HttpClient _client;
+  final Set<io.HttpClientRequest> _inFlight = {};
+  final Map<Completer<HttpSenderResponse>, Uri> _pending = {};
+  bool _closed = false;
 
   HttpSender({
     required Duration connectTimeout,
     required Duration? readTimeout,
     required Duration idleTimeout,
-    required int maxConnections,
-    SslOptions? ssl,
-  }) : _readTimeout = readTimeout,
-       _dio = Dio(
-         BaseOptions(
-           connectTimeout: connectTimeout,
-           // Connection deals with non-2xx status codes itself.
-           validateStatus: (_) => true,
-         ),
-       ) {
-    _dio.httpClientAdapter = _TrailerTolerantAdapter(
-      idleTimeout: idleTimeout,
-      connectTimeout: connectTimeout,
-      readTimeout: readTimeout,
-      maxConnections: maxConnections,
-      ssl: ssl,
-    );
-  }
-
-  /// Sends [body] with [method] to [uri] with exactly [headers].
-  ///
-  /// Throws a [ConnectionException] when the server cannot be reached or the
-  /// response cannot be read.
-  Future<HttpSenderResponse> send(
-    String method,
-    Uri uri,
-    Map<String, String> headers,
-    Uint8List body,
-  ) async {
-    final Response<Uint8List> response;
-    try {
-      response = await _dio.requestUri<Uint8List>(
-        uri,
-        data: body,
-        options: Options(
-          method: method,
-          headers: headers,
-          responseType: ResponseType.bytes,
-        ),
-      );
-    } on DioException catch (e) {
-      throw _connectionException(uri, e);
-    }
-    final responseHeaders = <String, String>{};
-    response.headers.forEach((name, values) {
-      responseHeaders[name.toLowerCase()] = values.join(', ');
-    });
-    return HttpSenderResponse(
-      response.statusCode ?? 0,
-      responseHeaders,
-      response.data ?? Uint8List(0),
-    );
-  }
-
-  // The error Dio wrapped becomes the cause.
-  ConnectionException _connectionException(Uri uri, DioException e) {
-    Object cause = e;
-    while (cause is DioException && cause.error != null) {
-      cause = cause.error!;
-    }
-    final String message;
-    if (cause is TimeoutException) {
-      message =
-          'no response bytes within the read timeout of '
-          '${_readTimeout?.inMilliseconds} ms';
-    } else {
-      message = 'request failed: $cause';
-    }
-    return ConnectionException(uri, message, cause);
-  }
-
-  void close() => _dio.close(force: true);
-}
-
-// ---------------------------------------------------------------------------
-// Custom HTTP adapter — wraps dart:io so we can tolerate the non-standard
-// HTTP trailers that TinkerPop's Netty server appends after the final 0\r\n
-// chunk.  Dart's built-in HTTP parser throws HttpException when it sees those
-// trailer bytes; we catch it (after the body is already fully buffered) and
-// fall back to manual chunked-encoding decoding when needed.
-// ---------------------------------------------------------------------------
-class _TrailerTolerantAdapter implements HttpClientAdapter {
-  final io.HttpClient _client;
-  final Duration? _readTimeout;
-
-  _TrailerTolerantAdapter({
-    required Duration idleTimeout,
-    required Duration connectTimeout,
-    required Duration? readTimeout,
     required int maxConnections,
     SslOptions? ssl,
   }) : _readTimeout = readTimeout,
@@ -200,104 +117,142 @@ class _TrailerTolerantAdapter implements HttpClientAdapter {
     return client;
   }
 
-  @override
-  Future<ResponseBody> fetch(
-    RequestOptions options,
-    Stream<Uint8List>? requestStream,
-    Future<dynamic>? cancelFuture,
+  /// Sends [body] with [method] to [uri] with exactly [headers].
+  ///
+  /// Throws a [ConnectionException] when the server cannot be reached, the
+  /// response cannot be read, or [close] is called before the response is
+  /// read.
+  Future<HttpSenderResponse> send(
+    String method,
+    Uri uri,
+    Map<String, String> headers,
+    Uint8List body,
   ) async {
-    final ioReq = await _client.openUrl(options.method, options.uri);
-    options.headers.forEach((name, value) {
-      if (value != null) ioReq.headers.set(name, value.toString());
-    });
-
-    if (requestStream != null) {
-      await requestStream.forEach(ioReq.add);
+    if (_closed) {
+      throw ConnectionException(uri, 'connection closed', null);
     }
-    // readTimeout bounds every wait for response bytes: the status line
-    // and headers, then each chunk of the body.
-    final readTimeout = _readTimeout;
-    final ioResp = readTimeout == null
-        ? await ioReq.close()
-        : await ioReq.close().timeout(
-            readTimeout,
-            onTimeout: () {
-              ioReq.abort();
-              throw TimeoutException('no response headers', readTimeout);
-            },
-          );
-    final Stream<List<int>> body = readTimeout == null
-        ? ioResp
-        : ioResp.timeout(readTimeout);
-
-    final bodyBytes = BytesBuilder(copy: false);
-    bool trailerException = false;
-    try {
-      await for (final chunk in body) {
-        bodyBytes.add(chunk);
-      }
-    } on io.HttpException catch (_) {
-      if (bodyBytes.isEmpty) rethrow;
-      trailerException = true;
-    } on StateError catch (_) {
-      if (bodyBytes.isEmpty) rethrow;
-      trailerException = true;
-    }
-
-    final raw = bodyBytes.takeBytes();
-    final decoded = trailerException ? _decodeChunked(raw) : raw;
-
-    final headersMap = <String, List<String>>{};
-    ioResp.headers.forEach((name, values) => headersMap[name] = values);
-
-    return ResponseBody.fromBytes(
-      decoded,
-      ioResp.statusCode,
-      headers: headersMap,
+    // close() completes this with a ConnectionException, so a request still
+    // waiting for a free socket ends too.
+    final result = Completer<HttpSenderResponse>();
+    _pending[result] = uri;
+    unawaited(
+      _send(method, uri, headers, body).then(
+        (response) {
+          if (!result.isCompleted) result.complete(response);
+        },
+        onError: (Object e, StackTrace s) {
+          if (!result.isCompleted) result.completeError(e, s);
+        },
+      ),
     );
+    try {
+      return await result.future;
+    } on ConnectionException {
+      rethrow;
+    } on TimeoutException catch (e) {
+      throw ConnectionException(
+        uri,
+        'no response bytes within the read timeout of '
+        '${_readTimeout?.inMilliseconds} ms',
+        e,
+      );
+    } catch (e) {
+      if (_closed) throw ConnectionException(uri, 'connection closed', e);
+      throw ConnectionException(uri, 'request failed: $e', e);
+    } finally {
+      _pending.remove(result);
+    }
   }
 
-  @override
-  void close({bool force = false}) => _client.close(force: force);
-
-  // Decodes HTTP chunked transfer encoding manually. When dart:io throws an
-  // HttpException due to trailing headers, the stream may yield raw wire bytes
-  // (chunk-size CRLF chunk-data CRLF ... 0 CRLF) instead of decoded payload.
-  // If the buffer doesn't look like chunked encoding, return it unchanged.
-  static Uint8List _decodeChunked(Uint8List raw) {
-    if (raw.isEmpty) return raw;
-    final first = raw[0];
-    final isHex =
-        (first >= 0x30 && first <= 0x39) ||
-        (first >= 0x41 && first <= 0x46) ||
-        (first >= 0x61 && first <= 0x66);
-    if (!isHex) return raw;
-
-    final out = BytesBuilder();
-    int pos = 0;
-    while (pos < raw.length) {
-      int crPos = pos;
-      while (crPos < raw.length - 1 &&
-          !(raw[crPos] == 0x0D && raw[crPos + 1] == 0x0A)) {
-        crPos++;
-      }
-      if (crPos >= raw.length - 1) break;
-
-      final sizeHex = String.fromCharCodes(raw.sublist(pos, crPos));
-      final chunkSize = int.tryParse(sizeHex.trim(), radix: 16);
-      if (chunkSize == null) return raw;
-      if (chunkSize == 0) break;
-
-      pos = crPos + 2;
-      if (pos + chunkSize > raw.length) {
-        out.add(raw.sublist(pos));
-        break;
-      }
-      out.add(raw.sublist(pos, pos + chunkSize));
-      pos += chunkSize + 2;
+  Future<HttpSenderResponse> _send(
+    String method,
+    Uri uri,
+    Map<String, String> headers,
+    Uint8List body,
+  ) async {
+    final request = await _client.openUrl(method, uri);
+    if (_closed) {
+      request.abort();
+      throw ConnectionException(uri, 'connection closed', null);
     }
+    _inFlight.add(request);
+    try {
+      headers.forEach(request.headers.set);
+      request.contentLength = body.length;
+      request.add(body);
 
-    final result = out.takeBytes();
-    return result.isEmpty ? raw : result;
+      // readTimeout bounds every wait for response bytes: the status line
+      // and headers, then each chunk of the body. On a timeout the request
+      // is aborted, which destroys its socket instead of pooling it.
+      final readTimeout = _readTimeout;
+      final io.HttpClientResponse response;
+      if (readTimeout == null) {
+        response = await request.close();
+      } else {
+        response = await request.close().timeout(
+          readTimeout,
+          onTimeout: () {
+            request.abort();
+            throw TimeoutException('no response headers', readTimeout);
+          },
+        );
+      }
+
+      final bytes = BytesBuilder(copy: false);
+      final Stream<List<int>> chunks = readTimeout == null
+          ? response
+          : response.timeout(
+              readTimeout,
+              onTimeout: (sink) {
+                request.abort();
+                sink.addError(
+                  TimeoutException('no response body bytes', readTimeout),
+                );
+                sink.close();
+              },
+            );
+      try {
+        await chunks.forEach(bytes.add);
+      } on io.HttpException catch (e) {
+        // Gremlin Server ends every chunked response with trailing headers
+        // (HttpResponseCoordinator.writeTerminal), and dart:io's parser
+        // fails on them after the last chunk, when the body is complete.
+        // dart:io then destroys the socket instead of pooling it.
+        if (!response.headers.chunkedTransferEncoding ||
+            !e.message.startsWith('Failed to parse HTTP')) {
+          rethrow;
+        }
+      }
+
+      final responseHeaders = <String, String>{};
+      response.headers.forEach((name, values) {
+        responseHeaders[name.toLowerCase()] = values.join(', ');
+      });
+      return HttpSenderResponse(
+        response.statusCode,
+        responseHeaders,
+        bytes.takeBytes(),
+      );
+    } finally {
+      _inFlight.remove(request);
+    }
+  }
+
+  /// Closes every socket, idle or in use. Requests in flight end with a
+  /// [ConnectionException].
+  void close() {
+    if (_closed) return;
+    _closed = true;
+    for (final request in _inFlight.toList()) {
+      request.abort();
+    }
+    _client.close(force: true);
+    _pending.forEach((result, uri) {
+      if (!result.isCompleted) {
+        result.completeError(
+          ConnectionException(uri, 'connection closed', null),
+        );
+      }
+    });
   }
 }
