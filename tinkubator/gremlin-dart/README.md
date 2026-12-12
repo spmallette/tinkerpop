@@ -827,8 +827,8 @@ overload of `GraphTraversal`, `GraphTraversalSource` and `__` and every public s
 `JavaOverloadListTest` fails when the Java API no longer matches it; the current list is then written to
 `target/java-overloads.actual.tsv`. Each listed overload has either a row in `src/test/resources/render-corpus.tsv`,
 with the gremlin Dart must send and Java's gremlin for the same call, or a row in `src/test/resources/exclusions.tsv`.
-A permanent exclusion gives the evidence that no request can carry the overload; a temporary one names the change that
-removes it. `test/unit/render_corpus_test.dart` renders each corpus row's Dart call, checks the rendering and the
+A permanent exclusion gives the evidence that no request can carry the overload; a temporary one names the JIRA issue
+(TINKERPOP-<n>) whose work removes it. `test/unit/render_corpus_test.dart` renders each corpus row's Dart call, checks the rendering and the
 parameters it uses, and checks
 that every overload has exactly one corpus row or exclusion. It also analyzes `test/fixtures/excluded_overloads.dart`,
 which calls the excluded shapes Dart's types reject, and expects one error per call. `DartRenderCorpusTest` parses the
@@ -889,7 +889,8 @@ A scenario is also reported as skipped when it has one of the tags that every of
 (`@AllowNullPropertyValues`, `@MultiLabelDefault`, `@StepWrite`, `@DataGeometry`), or when the registry in
 `test/feature/ignores.dart` lists it or one of its tags. Each registry entry records the failure the scenario showed
 and why it is skipped, and `test/unit/ignores_registry_test.dart` checks that every entry has the fields its kind
-requires. A scenario whose traversal is a placeholder is reported as skipped with the placeholder's reason. The
+requires: a temporary entry names a JIRA issue (TINKERPOP-<n>) as its owner, an inherent one an official GLV's
+precedent. A scenario whose traversal is a placeholder is reported as skipped with the placeholder's reason. The
 feature tests print the registry size and every skipped scenario with its reason when they start and
 when they finish.
 
