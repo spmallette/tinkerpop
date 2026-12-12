@@ -141,7 +141,7 @@ void main() {
       final vertex = (decoded['result']['data'] as List).single as Vertex;
 
       expect(vertex.id, 1);
-      expect(vertex.label, 'person');
+      expect(vertex.labels, {'person'});
     });
 
     test('reader decodes extended scalar GraphBinary values', () async {
@@ -235,12 +235,22 @@ void main() {
     });
 
     test('writer and reader round-trip Graph values', () {
-      final marko = Vertex(1, 'person', [VertexProperty(11, 'name', 'marko')]);
-      final vadas = Vertex(2, 'person');
+      final marko = Vertex(
+        1,
+        labels: ['person'],
+        properties: [VertexProperty(11, 'name', 'marko')],
+      );
+      final vadas = Vertex(2, labels: ['person']);
       final graph = Graph(
         [marko, vadas],
         [
-          Edge(7, marko, 'knows', vadas, [const Property('weight', 0.5)]),
+          Edge(
+            7,
+            marko,
+            vadas,
+            labels: ['knows'],
+            properties: [const Property('weight', 0.5)],
+          ),
         ],
       );
 
@@ -348,6 +358,178 @@ void main() {
       final bytes = Uint8List.fromList([0x70, 0x00]);
       expect(() => reader.decodeValue(bytes), throwsA(isA<FormatException>()));
     });
+  });
+
+  // -------------------------------------------------------------------------
+  // Element labels
+  // -------------------------------------------------------------------------
+  group('Element labels', () {
+    final reader = GraphBinaryReader();
+    final writer = GraphBinaryWriter();
+
+    // The bytes of the shared *-v4.gbin fixtures in gremlin-test
+    // (structure/io/graphbinary/) and the labels each vertex holds.
+    final fixtures = <String, (List<int>, Set<String>)>{
+      'multi-label-vertex': (
+        [
+          ...[0x11, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00],
+          ...[0x00, 0x02, 0x03, 0x00, 0x00, 0x00, 0x00, 0x06, 0x70, 0x65],
+          ...[0x72, 0x73, 0x6F, 0x6E, 0x03, 0x00, 0x00, 0x00, 0x00, 0x08],
+          ...[0x65, 0x6D, 0x70, 0x6C, 0x6F, 0x79, 0x65, 0x65, 0x09, 0x00],
+          ...[0x00, 0x00, 0x00, 0x00],
+        ],
+        {'person', 'employee'},
+      ),
+      'empty-label-vertex': (
+        [
+          ...[0x11, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00],
+          ...[0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x00, 0x00],
+        ],
+        <String>{},
+      ),
+    };
+
+    fixtures.forEach((name, fixture) {
+      final (bytes, labels) = fixture;
+      test('$name keeps its labels and re-encodes byte for byte', () {
+        final decoded = reader.decodeValue(Uint8List.fromList(bytes));
+        expect(decoded, isA<Vertex>());
+        expect((decoded as Vertex).id, 1);
+        expect(decoded.labels.toList(), labels.toList());
+        expect(writer.encodeValue(decoded), bytes);
+      });
+    });
+
+    test('the fixture bytes match the files in gremlin-test', () {
+      final dir = Directory(
+        '../../gremlin-test/src/main/resources/org/apache/tinkerpop/gremlin/'
+        'structure/io/graphbinary',
+      );
+      if (!dir.existsSync()) {
+        markTestSkipped('gremlin-test is not mounted here');
+        return;
+      }
+      fixtures.forEach((name, fixture) {
+        expect(
+          File('${dir.path}/$name-v4.gbin').readAsBytesSync(),
+          fixture.$1,
+          reason: name,
+        );
+      });
+    });
+
+    test('an edge keeps every label of the edge and its vertices', () {
+      final edge = Edge(
+        7,
+        Vertex(1, labels: ['person', 'employee']),
+        Vertex(2, labels: const []),
+        labels: ['knows', 'likes'],
+      );
+      final decoded = reader.decodeValue(writer.encodeValue(edge)) as Edge;
+      expect(decoded.labels.toList(), ['knows', 'likes']);
+      expect(decoded.outV.labels.toList(), ['person', 'employee']);
+      expect(decoded.inV.labels, isEmpty);
+    });
+
+    test('a Graph keeps every vertex and edge label', () {
+      final a = Vertex(1, labels: ['person', 'employee']);
+      final b = Vertex(2, labels: const []);
+      final graph = Graph(
+        [a, b],
+        [
+          Edge(7, a, b, labels: ['knows', 'likes']),
+        ],
+      );
+      final decoded = reader.decodeValue(writer.encodeValue(graph)) as Graph;
+      expect(decoded.vertices[0].labels.toList(), ['person', 'employee']);
+      expect(decoded.vertices[1].labels, isEmpty);
+      expect(decoded.edges.single.labels.toList(), ['knows', 'likes']);
+    });
+
+    test('a vertex property with no label is a FormatException', () {
+      final bytes = [
+        ...[0x12, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x05], // id 5
+        ...[0x00, 0x00, 0x00, 0x00], // no labels
+        ...[0x03, 0x00, 0x00, 0x00, 0x00, 0x01, 0x76], // value 'v'
+        ...[0xFE, 0x01], // parent: null
+        ...[0x09, 0x00, 0x00, 0x00, 0x00, 0x00], // no properties
+      ];
+      expect(
+        () => reader.decodeValue(Uint8List.fromList(bytes)),
+        throwsFormatException,
+      );
+    });
+
+    test('a vertex property reads the first label as its key', () {
+      final bytes = [
+        ...[0x12, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x05], // id 5
+        ...[0x00, 0x00, 0x00, 0x02], // two labels
+        ...[0x03, 0x00, 0x00, 0x00, 0x00, 0x01, 0x6B], // 'k'
+        ...[0x03, 0x00, 0x00, 0x00, 0x00, 0x01, 0x6A], // 'j'
+        ...[0x03, 0x00, 0x00, 0x00, 0x00, 0x01, 0x76], // value 'v'
+        ...[0xFE, 0x01], // parent: null
+        ...[0x09, 0x00, 0x00, 0x00, 0x00, 0x00], // no properties
+      ];
+      final decoded =
+          reader.decodeValue(Uint8List.fromList(bytes)) as VertexProperty;
+      expect(decoded.key, 'k');
+      expect(decoded.labels, {'k'});
+      expect(decoded.value, 'v');
+    });
+
+    test('labels are a copy of the constructor argument', () {
+      final input = ['a', 'b'];
+      final vertex = Vertex(1, labels: input);
+      input
+        ..add('c')
+        ..remove('a');
+      expect(vertex.labels.toList(), ['a', 'b']);
+    });
+
+    test('labels cannot be modified', () {
+      final vertex = Vertex(1, labels: ['a']);
+      expect(() => vertex.labels.add('x'), throwsUnsupportedError);
+      expect(() => vertex.labels.remove('a'), throwsUnsupportedError);
+      final edge = Edge(2, vertex, vertex, labels: ['e']);
+      expect(() => edge.labels.add('x'), throwsUnsupportedError);
+      final property = VertexProperty(3, 'k', 'v');
+      expect(() => property.labels.add('x'), throwsUnsupportedError);
+    });
+
+    test('label is the first label in constructor order, or empty', () {
+      // ignore: deprecated_member_use_from_same_package
+      expect(Vertex(1, labels: ['b', 'a']).label, 'b');
+      // ignore: deprecated_member_use_from_same_package
+      expect(Vertex(1, labels: const []).label, '');
+      expect(Vertex(1, labels: ['b', 'a', 'b']).labels.toList(), ['b', 'a']);
+      final property = VertexProperty(3, 'k', 'v');
+      expect(property.labels, {'k'});
+      expect(property.key, 'k');
+    });
+
+    test('the old constructor shapes are compile errors', () async {
+      const fixture = 'test/fixtures/removed_api_r4.dart';
+      final lines = File(fixture).readAsLinesSync();
+      final expected = <int>[
+        for (var i = 0; i < lines.length; i++)
+          if (lines[i].endsWith('// removed')) i + 1,
+      ];
+      expect(expected, hasLength(3));
+
+      final result = await Process.run(Platform.resolvedExecutable, [
+        'analyze',
+        '--format=machine',
+        fixture,
+      ]);
+      // An old call can draw more than one diagnostic (a missing `labels`
+      // and an extra positional argument), so this compares the lines that
+      // have errors: each old shape, and no new one.
+      final errorLines = {
+        for (final line in '${result.stdout}${result.stderr}'.split('\n'))
+          if (line.startsWith('ERROR|')) int.parse(line.split('|')[4]),
+      }.toList()..sort();
+      expect(errorLines, expected, reason: '${result.stdout}${result.stderr}');
+    }, timeout: const Timeout(Duration(minutes: 5)));
   });
 
   // -------------------------------------------------------------------------

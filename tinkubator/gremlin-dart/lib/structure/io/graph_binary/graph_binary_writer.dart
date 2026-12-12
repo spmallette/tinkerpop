@@ -375,18 +375,18 @@ class _GraphBinaryValueWriter {
   void writeVertex(Vertex value, {bool fullyQualified = true}) {
     _writeHeader(DataType.vertex, fullyQualified);
     writeAny(value.id);
-    writeList([value.label], fullyQualified: false);
+    writeList(value.labels.toList(), fullyQualified: false);
     writeList(value.properties, fullyQualified: true);
   }
 
   void writeEdge(Edge value, {bool fullyQualified = true}) {
     _writeHeader(DataType.edge, fullyQualified);
     writeAny(value.id);
-    writeList([value.label], fullyQualified: false);
+    writeList(value.labels.toList(), fullyQualified: false);
     writeAny(value.inV.id);
-    writeList([value.inV.label], fullyQualified: false);
+    writeList(value.inV.labels.toList(), fullyQualified: false);
     writeAny(value.outV.id);
-    writeList([value.outV.label], fullyQualified: false);
+    writeList(value.outV.labels.toList(), fullyQualified: false);
     writeAny(null);
     writeList(value.properties, fullyQualified: true);
   }
@@ -394,7 +394,7 @@ class _GraphBinaryValueWriter {
   void writeVertexProperty(VertexProperty value, {bool fullyQualified = true}) {
     _writeHeader(DataType.vertexProperty, fullyQualified);
     writeAny(value.id);
-    writeList([value.label], fullyQualified: false);
+    writeList([value.key], fullyQualified: false);
     writeAny(value.value);
     writeAny(null);
     writeList(value.properties, fullyQualified: true);
@@ -440,12 +440,12 @@ class _GraphBinaryValueWriter {
 
   void _writeGraphVertex(Vertex value) {
     writeAny(value.id);
-    writeList([value.label], fullyQualified: false);
+    writeList(value.labels.toList(), fullyQualified: false);
     final properties = value.properties.whereType<VertexProperty>().toList();
     _writeInt32Bare(properties.length);
     for (final property in properties) {
       writeAny(property.id);
-      writeList([property.label], fullyQualified: false);
+      writeList([property.key], fullyQualified: false);
       writeAny(property.value);
       writeAny(null);
       writeList(property.properties, fullyQualified: false);
@@ -454,7 +454,7 @@ class _GraphBinaryValueWriter {
 
   void _writeGraphEdge(Edge value) {
     writeAny(value.id);
-    writeList([value.label], fullyQualified: false);
+    writeList(value.labels.toList(), fullyQualified: false);
     writeAny(value.inV.id);
     writeAny(null);
     writeAny(value.outV.id);

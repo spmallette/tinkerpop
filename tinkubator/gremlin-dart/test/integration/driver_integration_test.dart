@@ -161,6 +161,16 @@ void main() {
       expect((result.items[3] as DateTime).isUtc, isTrue);
     });
 
+    test('a vertex with two labels is read with both', () async {
+      final result = await conn.submit(
+        RequestMessage.build(
+          'g.V().has("name","lagoon")',
+        ).addG('gzoo').addBulkResults(false).create(),
+      );
+      final vertex = result.items.single as Vertex;
+      expect(vertex.labels, {'habitat', 'aquatic'});
+    });
+
     test('Client submits a batchSize request option', () async {
       final client = Client(
         url,

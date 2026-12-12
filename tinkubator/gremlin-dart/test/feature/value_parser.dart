@@ -170,7 +170,7 @@ class ValueParser {
 
   Vertex _vertex(String name) {
     final graph = world.graphDataMap[world.graphName];
-    return graph?.vertices[name] ?? Vertex(name, 'vertex');
+    return graph?.vertices[name] ?? Vertex(name, labels: const ['vertex']);
   }
 
   Edge _edge(String name) {

@@ -516,6 +516,13 @@ A `DateTime` read from the server is the UTC `DateTime` of the same instant, and
 `2024-01-01T10:00:00+02:00` is read as `DateTime.utc(2024, 1, 1, 8)`. A `DateTime` is written with offset 0. Only a
 `GDateTime` keeps its offset, both when read and when written.
 
+A `Vertex` or an `Edge` is read with every label it has on the wire, in wire order, and none when the list is empty;
+a vertex property reads the first label as its key, and a vertex property with no label is a `FormatException`. The
+writer writes every label, an empty set as an empty list. `Element.labels` is an
+unmodifiable copy of the labels the element was built with, in their order: `Vertex(1, labels: ['person', 'employee'])`,
+`Edge(7, outV, inV, labels: ['knows'])` and `VertexProperty(11, 'name', 'marko')`, whose label is its key. The
+deprecated `label` is the first label, or `''` when there is none, as Java's `label()` returns.
+
 ### Streaming
 
 `Client.stream()` returns a `Stream` of results, and a remote traversal reads its results from such a stream, which

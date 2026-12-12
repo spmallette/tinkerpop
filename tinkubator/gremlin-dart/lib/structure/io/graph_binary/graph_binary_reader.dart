@@ -368,36 +368,36 @@ class _GraphBinaryValueReader {
 
   Vertex _readVertex() {
     final id = readAny();
-    final label = _firstLabel(_readList(false));
+    final labels = _labels(_readList(false));
     final properties = _asElementProperties(readAny());
-    return Vertex(id, label, properties);
+    return Vertex(id, labels: labels, properties: properties);
   }
 
   Edge _readEdge() {
     final id = readAny();
-    final label = _firstLabel(_readList(false));
+    final labels = _labels(_readList(false));
     final inVId = readAny();
-    final inVLabel = _firstLabel(_readList(false));
+    final inVLabels = _labels(_readList(false));
     final outVId = readAny();
-    final outVLabel = _firstLabel(_readList(false));
+    final outVLabels = _labels(_readList(false));
     readAny();
     final properties = _asProperties(readAny());
     return Edge(
       id,
-      Vertex(outVId, outVLabel),
-      label,
-      Vertex(inVId, inVLabel),
-      properties,
+      Vertex(outVId, labels: outVLabels),
+      Vertex(inVId, labels: inVLabels),
+      labels: labels,
+      properties: properties,
     );
   }
 
   VertexProperty _readVertexProperty() {
     final id = readAny();
-    final label = _firstLabel(_readList(false));
+    final key = _firstLabel(_readList(false));
     final value = readAny();
     readAny();
     final properties = _asProperties(readAny());
-    return VertexProperty(id, label, value, properties);
+    return VertexProperty(id, key, value, properties: properties);
   }
 
   Graph _readGraph() {
@@ -410,7 +410,7 @@ class _GraphBinaryValueReader {
     final verticesById = <dynamic, Vertex>{};
     for (var i = 0; i < vertexCount; i++) {
       final id = readAny();
-      final label = _firstLabel(_readList(false));
+      final labels = _labels(_readList(false));
       final propertyCount = readInt32();
       if (propertyCount < 0) {
         throw FormatException(
@@ -421,7 +421,7 @@ class _GraphBinaryValueReader {
       for (var j = 0; j < propertyCount; j++) {
         properties.add(_readGraphVertexProperty());
       }
-      final vertex = Vertex(id, label, properties);
+      final vertex = Vertex(id, labels: labels, properties: properties);
       vertices.add(vertex);
       verticesById[id] = vertex;
     }
@@ -433,7 +433,7 @@ class _GraphBinaryValueReader {
     final edges = <Edge>[];
     for (var i = 0; i < edgeCount; i++) {
       final id = readAny();
-      final label = _firstLabel(_readList(false));
+      final labels = _labels(_readList(false));
       final inVId = readAny();
       readAny();
       final outVId = readAny();
@@ -445,18 +445,18 @@ class _GraphBinaryValueReader {
       if (inV == null || outV == null) {
         throw FormatException('Graph edge $id references an unknown vertex');
       }
-      edges.add(Edge(id, outV, label, inV, properties));
+      edges.add(Edge(id, outV, inV, labels: labels, properties: properties));
     }
     return Graph(vertices, edges);
   }
 
   VertexProperty _readGraphVertexProperty() {
     final id = readAny();
-    final label = _firstLabel(_readList(false));
+    final key = _firstLabel(_readList(false));
     final value = readAny();
     readAny();
     final properties = _asProperties(_readList(false));
-    return VertexProperty(id, label, value, properties);
+    return VertexProperty(id, key, value, properties: properties);
   }
 
   Property _readProperty() {
@@ -623,8 +623,17 @@ class _GraphBinaryValueReader {
     throw FormatException('Unknown GraphBinary $type value: $name');
   }
 
+  /// Every label of a vertex or an edge, in wire order; an empty list is a
+  /// zero-label element.
+  List<String> _labels(List<dynamic> labels) => [
+    for (final label in labels) label.toString(),
+  ];
+
+  /// The key of a vertex property: the first of its labels, as Java reads it.
   String _firstLabel(List<dynamic> labels) {
-    if (labels.isEmpty) return '';
+    if (labels.isEmpty) {
+      throw const FormatException('A vertex property has no label');
+    }
     return labels.first.toString();
   }
 
