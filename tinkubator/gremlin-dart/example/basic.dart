@@ -42,18 +42,9 @@ Future<void> main() async {
   print('Reachable from marko in 2 hops: $reachable');
 
   // Streaming query
-  await for (final item in g.V().hasLabel('software').stream()) {
+  await for (final item in g.V().hasLabel('software').toStream()) {
     print('  software: $item');
   }
 
   await conn.close();
-}
-
-extension StreamingTraversal on GraphTraversal {
-  // Convenience extension so callers can do g.V()...stream()
-  Stream<dynamic> stream() {
-    return Stream.fromFuture(applyStrategies()).asyncExpand((_) {
-      return resultsStream ?? const Stream.empty();
-    });
-  }
 }

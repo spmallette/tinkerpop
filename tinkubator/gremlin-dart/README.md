@@ -58,11 +58,22 @@ Future<void> main() async {
   final names = await g.V().hasLabel('person').values('name').toList<String>();
   print(names);
 
+  final people = g.V().hasLabel('person');
+  while (await people.hasNext()) {
+    print(await people.next<Vertex>());
+  }
+
+  await for (final name in g.V().values('name').toStream<String>()) {
+    print(name);
+  }
+
   await conn.close();
 }
 ```
 
-A longer example is described in [Application Examples](#application-examples).
+A traversal is read with `hasNext()`, `next()`, `nextN()`, `toList()`, `toSet()`, `iterate()` or `toStream()`; see
+[Differences](#differences) for how they behave. A longer example is described in
+[Application Examples](#application-examples).
 
 ## Connecting
 
@@ -364,9 +375,19 @@ Gremlin-Dart follows canonical Gremlin closely, with a few changes forced by the
   `Direction.out` and `Direction.in_`, as in Java. A token is sent under its Java name, so `GType.int` sends
   `GType.INT` and `Direction.from` sends `Direction.OUT`. `WithOptions` and `IO` are classes of constants:
   `WithOptions.tokens`, `IO.reader`.
-* **Terminal steps are asynchronous.** `toList()`, `next()` and `iterate()` return a `Future`. `toList<R>()` and
-  `next<R>()` take a type argument for the result type. A type parameter named `T` in your own code hides the token
-  `T`, so there import the library with a prefix and write the token through it:
+* **Terminal steps are asynchronous.** `hasNext()`, `next()`, `nextN(n)`, `toList()`, `toSet()` and `iterate()` return
+  a `Future`, and `toStream()` returns a `Stream`. All but `hasNext()` and `iterate()` take a type argument for the
+  result type, as in `next<int>()` and `toStream<String>()`; a result that is not of that type throws a `TypeError`
+  (an error event in a stream), and the results after it stay available. A traversal's results are read once: the
+  first terminal step sends the request, and the next ones read on from where the last one stopped, with a traverser
+  of bulk 3 read as three results. `next()` throws a `StateError` when no result is left, as Java's throws
+  `NoSuchElementException`, so test with `hasNext()` first; `nextN(n)`, Java's `next(int)` under another name because
+  Dart has no overloads, returns up to `n` results, an empty list at the end. `iterate()` called first sends the
+  traversal with `discard()` appended, so no results come back; the traversal itself does not change. `toStream()`
+  must be the first terminal step: it sends the request when the stream is listened to, the stream can be listened to
+  once, and every other terminal step on the traversal then throws a `StateError`. A server or transport error is
+  thrown by the call that met it and again by every later terminal step. A type parameter named `T` in your own code
+  hides the token `T`, so there import the library with a prefix and write the token through it:
   `import 'package:gremlin_dart/gremlin_dart.dart' as gd;` and `gd.T.id`.
 * **Varargs steps take a fixed number of positional arguments, or a List.** Dart has no varargs, so a step that takes
   Java varargs declares a fixed number of optional positional parameters. On `GraphTraversalSource`, `V()` and `E()`
@@ -432,9 +453,9 @@ Gremlin-Dart reads and writes GraphBinary 4 only. Every request is sent with `Co
 
 ### Streaming
 
-`Client.stream()` returns a `Stream` of results, and a remote traversal reads its results from such a stream. The
-driver still reads the whole HTTP response before it decodes the first result, so results arrive only after the
-server has finished the response:
+`Client.stream()` returns a `Stream` of results, and a remote traversal reads its results from such a stream, which
+`toStream()` hands to the caller (see [Differences](#differences)). The driver still reads the whole HTTP response
+before it decodes the first result, so results arrive only after the server has finished the response:
 
 ```dart
 final client = Client('http://localhost:8182/gremlin');

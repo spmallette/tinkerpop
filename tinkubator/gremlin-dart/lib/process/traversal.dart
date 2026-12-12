@@ -15,6 +15,10 @@
 // specific language governing permissions and limitations
 // under the License.
 
+import 'dart:async';
+
+import 'package:meta/meta.dart';
+
 import '../structure/graph.dart';
 import 'gremlin_lang.dart';
 import 'gvalue.dart';
@@ -22,23 +26,48 @@ import 'traversal_strategy.dart';
 
 const Object _predicateUnspecified = Object();
 
+enum _ResultsState { fresh, pulling, claimed, failed }
+
+/// A traversal that can be submitted to a remote source and iterated.
+///
+/// The results are read once. The first terminal call submits the request;
+/// [hasNext], [next], [nextN], [toList], [toSet] and [iterate] then share one
+/// iterator over the results, with each traverser expanded to its bulk.
+/// [toStream] hands the results to a stream instead, after which every other
+/// terminal call throws a [StateError]. When the server or the transport
+/// reports an error, the call that hit it and every later terminal call
+/// throw that error.
+///
+/// Each terminal call casts each result with `as R`. A result that is not an
+/// `R` throws a [TypeError]; that result is consumed and the rest stay
+/// available.
 class Traversal {
   final Graph? graph;
   final TraversalStrategies? traversalStrategies;
   final GremlinLang gremlinLang;
 
-  // Non-private so subclasses and strategies in other files can set them.
+  /// The raw results, set by the strategy that submits the traversal. Read
+  /// them through the terminal methods.
+  @internal
   Stream<dynamic>? resultsStream;
   Future<void>? _strategiesApplied;
+
+  _ResultsState _state = _ResultsState.fresh;
+  StreamIterator<dynamic>? _results;
+  dynamic _pendingValue;
+  int _pendingBulk = 0;
+  Object? _error;
+  StackTrace? _errorStackTrace;
 
   Traversal(this.graph, this.traversalStrategies, [GremlinLang? gremlinLang])
     : gremlinLang = gremlinLang ?? GremlinLang();
 
   GremlinLang getGremlinLang() => gremlinLang;
 
-  /// Whether the traversal has been submitted. No step can be added to a
-  /// submitted traversal.
-  bool get isLocked => _strategiesApplied != null;
+  /// Whether the traversal has been submitted or its results claimed. No step
+  /// can be added to such a traversal.
+  bool get isLocked =>
+      _strategiesApplied != null || _state != _ResultsState.fresh;
 
   Future<void> applyStrategies() {
     _strategiesApplied ??=
@@ -46,34 +75,221 @@ class Traversal {
     return _strategiesApplied!;
   }
 
-  Future<List<R>> toList<R>() async {
-    await applyStrategies();
+  /// Whether a result is left. The first call submits the traversal.
+  Future<bool> hasNext() async {
+    await _startPulling();
+    return _advance();
+  }
+
+  /// The next result. Throws a [StateError] when no result is left.
+  Future<R> next<R>() async {
+    await _startPulling();
+    if (!await _advance()) {
+      throw StateError('The traversal has no more results');
+    }
+    return _take() as R;
+  }
+
+  /// Up to [n] of the remaining results, or an empty list when none is left.
+  /// Throws an [ArgumentError] when [n] is negative.
+  Future<List<R>> nextN<R>(int n) async {
+    if (n < 0) {
+      throw ArgumentError.value(n, 'n', 'must not be negative');
+    }
+    await _startPulling();
     final result = <R>[];
-    await for (final item in resultsStream ?? const Stream.empty()) {
-      if (item is Traverser) {
-        for (int i = 0; i < item.bulk; i++) {
-          result.add(item.object as R);
-        }
-      } else {
-        result.add(item as R);
-      }
+    while (result.length < n && await _advance()) {
+      result.add(_take() as R);
     }
     return result;
   }
 
-  Future<R?> next<R>() async {
-    await applyStrategies();
-    if (resultsStream == null) return null;
-    // For one-off next(), collect into list then take first; streaming
-    // callers should use toList() or iterate() for efficiency.
-    final items = await toList<R>();
-    return items.isEmpty ? null : items.first;
+  /// The remaining results.
+  Future<List<R>> toList<R>() async {
+    await _startPulling();
+    final result = <R>[];
+    while (await _advance()) {
+      result.add(_take() as R);
+    }
+    return result;
   }
 
+  /// The remaining results, without duplicates.
+  Future<Set<R>> toSet<R>() async {
+    await _startPulling();
+    final result = <R>{};
+    while (await _advance()) {
+      result.add(_take() as R);
+    }
+    return result;
+  }
+
+  /// Reads and discards the remaining results. Called first, it submits a
+  /// copy of the traversal with `discard()` appended, so the server sends no
+  /// results; the traversal itself is left unchanged.
   Future<void> iterate() async {
-    if (!isLocked) gremlinLang.addStep('discard');
-    await applyStrategies();
-    await resultsStream?.drain<void>();
+    if (_state == _ResultsState.fresh && _strategiesApplied == null) {
+      final copy = Traversal(
+        graph,
+        traversalStrategies,
+        GremlinLang(gremlinLang),
+      );
+      copy.gremlinLang.addStep('discard');
+      _strategiesApplied = copy.applyStrategies().then((_) {
+        resultsStream = copy.resultsStream;
+      });
+    }
+    await _startPulling();
+    while (await _advance()) {
+      _take();
+    }
+  }
+
+  /// The results as a single-subscription stream, each traverser expanded to
+  /// its bulk. Nothing is sent until the stream is listened to. A result that
+  /// is not an `R` is a [TypeError] error event, and the stream goes on; a
+  /// server or transport error is one error event, after which the stream
+  /// closes. After this call every other terminal call throws a
+  /// [StateError]. Throws a [StateError] when results were already read.
+  Stream<R> toStream<R>() {
+    _checkUsable();
+    if (_state == _ResultsState.pulling) {
+      throw StateError('results already read; toStream() must come first');
+    }
+    _state = _ResultsState.claimed;
+    StreamSubscription<dynamic>? subscription;
+    var cancelled = false;
+    late final StreamController<R> controller;
+
+    void fail(Object error, StackTrace stackTrace) {
+      _fail(error, stackTrace);
+      controller.addError(error, stackTrace);
+      subscription?.cancel();
+      controller.close();
+    }
+
+    void emit(dynamic value) {
+      try {
+        controller.add(value as R);
+      } on TypeError catch (error, stackTrace) {
+        controller.addError(error, stackTrace);
+      }
+    }
+
+    controller = StreamController<R>(
+      onListen: () async {
+        try {
+          await applyStrategies();
+        } catch (error, stackTrace) {
+          if (!cancelled) fail(error, stackTrace);
+          return;
+        }
+        final source = resultsStream ?? const Stream<dynamic>.empty();
+        if (cancelled) {
+          await source.listen(null).cancel();
+          return;
+        }
+        subscription = source.listen(
+          (item) {
+            if (item is Traverser) {
+              for (var i = 0; i < item.bulk; i++) {
+                emit(item.object);
+              }
+            } else {
+              emit(item);
+            }
+          },
+          onError: fail,
+          onDone: controller.close,
+          cancelOnError: true,
+        );
+        if (controller.isPaused) subscription!.pause();
+      },
+      onPause: () => subscription?.pause(),
+      onResume: () => subscription?.resume(),
+      onCancel: () {
+        cancelled = true;
+        return subscription?.cancel();
+      },
+    );
+    return controller.stream;
+  }
+
+  /// Throws when the results were claimed by [toStream] or failed.
+  void _checkUsable() {
+    switch (_state) {
+      case _ResultsState.claimed:
+        throw StateError('results already claimed by toStream()');
+      case _ResultsState.failed:
+        Error.throwWithStackTrace(_error!, _errorStackTrace!);
+      case _ResultsState.fresh:
+      case _ResultsState.pulling:
+        break;
+    }
+  }
+
+  /// Submits the traversal on the first call and opens the result iterator.
+  Future<void> _startPulling() async {
+    _checkUsable();
+    if (_state == _ResultsState.pulling) return;
+    _state = _ResultsState.pulling;
+    try {
+      await applyStrategies();
+    } catch (error, stackTrace) {
+      _fail(error, stackTrace);
+      rethrow;
+    }
+    _results = StreamIterator<dynamic>(
+      resultsStream ?? const Stream<dynamic>.empty(),
+    );
+  }
+
+  /// Whether a result is left, reading the next traverser when needed.
+  Future<bool> _advance() async {
+    _checkUsable();
+    while (_pendingBulk <= 0) {
+      final results = _results;
+      if (results == null) {
+        // Another call is still submitting the traversal.
+        await applyStrategies();
+        continue;
+      }
+      final bool more;
+      try {
+        more = await results.moveNext();
+      } catch (error, stackTrace) {
+        _fail(error, stackTrace);
+        rethrow;
+      }
+      if (!more) return false;
+      final item = results.current;
+      if (item is Traverser) {
+        _pendingValue = item.object;
+        _pendingBulk = item.bulk;
+      } else {
+        _pendingValue = item;
+        _pendingBulk = 1;
+      }
+    }
+    return true;
+  }
+
+  /// Consumes one result; call only after [_advance] returned true.
+  dynamic _take() {
+    _pendingBulk--;
+    final value = _pendingValue;
+    if (_pendingBulk <= 0) _pendingValue = null;
+    return value;
+  }
+
+  void _fail(Object error, StackTrace stackTrace) {
+    if (_state == _ResultsState.failed) return;
+    _state = _ResultsState.failed;
+    _error = error;
+    _errorStackTrace = stackTrace;
+    _pendingBulk = 0;
+    _pendingValue = null;
+    _results?.cancel();
   }
 
   @override

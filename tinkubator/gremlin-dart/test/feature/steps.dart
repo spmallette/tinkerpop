@@ -276,7 +276,7 @@ class FeatureSteps {
   Future<void> _iterateNext() async {
     final traversal = _buildPendingTraversal();
     try {
-      final value = await traversal.next();
+      final value = await traversal.hasNext() ? await traversal.next() : null;
       if (value == null) {
         world.result = <dynamic>[];
       } else if (value is Iterable && value is! String && value is! Map) {

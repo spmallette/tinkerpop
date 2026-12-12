@@ -233,6 +233,24 @@ void main() {
       expect(names, containsAll(['vadas', 'josh']));
     });
 
+    test('hasNext/next over g.V() and toStream over values', () async {
+      final g = traversal().with_(remote);
+      final vertices = g.V();
+      final seen = <Vertex>[];
+      while (await vertices.hasNext()) {
+        seen.add(await vertices.next<Vertex>());
+      }
+      expect(seen.length, 6);
+      expect(await vertices.hasNext(), isFalse);
+      await expectLater(vertices.next<Vertex>(), throwsStateError);
+
+      final names = await g.V().values(['name']).toStream<String>().toList();
+      expect(
+        names,
+        unorderedEquals(['marko', 'vadas', 'josh', 'peter', 'lop', 'ripple']),
+      );
+    });
+
     test('g.E().count() returns 6 edges on modern graph', () async {
       final g = traversal().with_(remote);
       final count = await g.E().count().next();
@@ -453,8 +471,7 @@ void main() {
       try {
         final g = traversal().with_(remote);
         final name = 'alice-${DateTime.now().microsecondsSinceEpoch}';
-        final startCount =
-            await g.V().has('name', name).count().next<int>() ?? 0;
+        final startCount = await g.V().has('name', name).count().next<int>();
 
         final tx = remote.tx();
         final gtx = await tx.begin();
@@ -479,8 +496,7 @@ void main() {
       try {
         final g = traversal().with_(remote);
         final name = 'bob-${DateTime.now().microsecondsSinceEpoch}';
-        final startCount =
-            await g.V().has('name', name).count().next<int>() ?? 0;
+        final startCount = await g.V().has('name', name).count().next<int>();
 
         final tx = remote.tx();
         final gtx = await tx.begin();
