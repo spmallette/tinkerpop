@@ -121,7 +121,7 @@ class GremlinLang {
 
     if (arg is P) return _predicateAsString(arg);
 
-    if (arg is EnumValue) return arg.toString();
+    if (arg is GremlinEnum) return arg.toString();
 
     if (arg is CardinalityValue) {
       return '${arg.cardinality}(${_argAsString(arg.value)})';

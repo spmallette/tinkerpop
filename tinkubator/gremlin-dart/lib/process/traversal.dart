@@ -45,27 +45,27 @@ class Traversal {
     return _strategiesApplied!;
   }
 
-  Future<List<T>> toList<T>() async {
+  Future<List<R>> toList<R>() async {
     await applyStrategies();
-    final result = <T>[];
+    final result = <R>[];
     await for (final item in resultsStream ?? const Stream.empty()) {
       if (item is Traverser) {
         for (int i = 0; i < item.bulk; i++) {
-          result.add(item.object as T);
+          result.add(item.object as R);
         }
       } else {
-        result.add(item as T);
+        result.add(item as R);
       }
     }
     return result;
   }
 
-  Future<T?> next<T>() async {
+  Future<R?> next<R>() async {
     await applyStrategies();
     if (resultsStream == null) return null;
     // For one-off next(), collect into list then take first; streaming
     // callers should use toList() or iterate() for efficiency.
-    final items = await toList<T>();
+    final items = await toList<R>();
     return items.isEmpty ? null : items.first;
   }
 
@@ -85,8 +85,8 @@ class RemoteTraversal extends Traversal {
   }
 }
 
-class Traverser<T> {
-  final T object;
+class Traverser<R> {
+  final R object;
   int bulk;
 
   Traverser(this.object, [int? bulk]) : bulk = bulk ?? 1;
@@ -261,33 +261,13 @@ List<dynamic> _normalizePredicateArgs(List<dynamic> args) {
 }
 
 // ---------------------------------------------------------------------------
-// EnumValue
+// CardinalityValue
 // ---------------------------------------------------------------------------
 
-class EnumValue {
-  final String typeName;
-  final String elementName;
-
-  const EnumValue(this.typeName, this.elementName);
-
-  dynamic call(dynamic value) =>
-      typeName == 'Cardinality' ? CardinalityValue(this, value) : {this: value};
-
-  @override
-  String toString() => '$typeName.$elementName';
-
-  @override
-  bool operator ==(Object other) =>
-      other is EnumValue &&
-      typeName == other.typeName &&
-      elementName == other.elementName;
-
-  @override
-  int get hashCode => Object.hash(typeName, elementName);
-}
-
+/// A value with the cardinality it is written with, as `Cardinality.single(v)`
+/// builds it.
 class CardinalityValue {
-  final EnumValue cardinality;
+  final Cardinality cardinality;
   final dynamic value;
 
   const CardinalityValue(this.cardinality, this.value);
@@ -388,159 +368,322 @@ class GDecimal {
 }
 
 // ---------------------------------------------------------------------------
-// Enum singletons (mirrors JS driver exports)
+// Tokens
 // ---------------------------------------------------------------------------
 
-EnumValue _e(String type, String name) => EnumValue(type, name);
+/// A Gremlin token: an enum value that renders and serializes as
+/// `typeName.gremlinName`, the name Java gives it.
+abstract interface class GremlinEnum {
+  /// The Java enum name, such as `Direction`.
+  String get typeName;
 
-final barrier = (normSack: _e('Barrier', 'normSack'));
-final cardinality = (
-  list: _e('Cardinality', 'list'),
-  set_: _e('Cardinality', 'set'),
-  single: _e('Cardinality', 'single'),
-);
-final column = (keys: _e('Column', 'keys'), values: _e('Column', 'values'));
-final direction = (
-  // ignore: non_constant_identifier_names
-  BOTH: _e('Direction', 'BOTH'),
-  // ignore: non_constant_identifier_names
-  IN: _e('Direction', 'IN'),
-  // ignore: non_constant_identifier_names
-  OUT: _e('Direction', 'OUT'),
-  both: _e('Direction', 'BOTH'),
-  in_: _e('Direction', 'IN'),
-  out: _e('Direction', 'OUT'),
-);
-final gtype = (
-  // ignore: non_constant_identifier_names
-  BOOLEAN: _e('GType', 'BOOLEAN'),
-  // ignore: non_constant_identifier_names
-  BIGDECIMAL: _e('GType', 'BIGDECIMAL'),
-  // ignore: non_constant_identifier_names
-  BIGINT: _e('GType', 'BIGINT'),
-  // ignore: non_constant_identifier_names
-  BINARY: _e('GType', 'BINARY'),
-  // ignore: non_constant_identifier_names
-  BYTE: _e('GType', 'BYTE'),
-  // ignore: non_constant_identifier_names
-  CHAR: _e('GType', 'CHAR'),
-  // ignore: non_constant_identifier_names
-  DATETIME: _e('GType', 'DATETIME'),
-  // ignore: non_constant_identifier_names
-  DOUBLE: _e('GType', 'DOUBLE'),
-  // ignore: non_constant_identifier_names
-  DURATION: _e('GType', 'DURATION'),
-  // ignore: non_constant_identifier_names
-  FLOAT: _e('GType', 'FLOAT'),
-  // ignore: non_constant_identifier_names
-  GRAPH: _e('GType', 'GRAPH'),
-  // ignore: non_constant_identifier_names
-  INTEGER: _e('GType', 'INTEGER'),
-  // ignore: non_constant_identifier_names
-  INT: _e('GType', 'INT'),
-  // ignore: non_constant_identifier_names
-  LIST: _e('GType', 'LIST'),
-  // ignore: non_constant_identifier_names
-  LONG: _e('GType', 'LONG'),
-  // ignore: non_constant_identifier_names
-  MAP: _e('GType', 'MAP'),
-  // ignore: non_constant_identifier_names
-  NULL: _e('GType', 'NULL'),
-  // ignore: non_constant_identifier_names
-  PATH: _e('GType', 'PATH'),
-  // ignore: non_constant_identifier_names
-  PROPERTY: _e('GType', 'PROPERTY'),
-  // ignore: non_constant_identifier_names
-  SET: _e('GType', 'SET'),
-  // ignore: non_constant_identifier_names
-  SHORT: _e('GType', 'SHORT'),
-  // ignore: non_constant_identifier_names
-  STRING: _e('GType', 'STRING'),
-  // ignore: non_constant_identifier_names
-  TREE: _e('GType', 'TREE'),
-  // ignore: non_constant_identifier_names
-  UUID: _e('GType', 'UUID'),
-  // ignore: non_constant_identifier_names
-  VPROPERTY: _e('GType', 'VPROPERTY'),
-  // ignore: non_constant_identifier_names
-  VERTEX: _e('GType', 'VERTEX'),
-  // ignore: non_constant_identifier_names
-  VERTEXPROPERTY: _e('GType', 'VERTEXPROPERTY'),
-  // ignore: non_constant_identifier_names
-  EDGE: _e('GType', 'EDGE'),
-);
-final dt = (
-  second: _e('DT', 'second'),
-  minute: _e('DT', 'minute'),
-  hour: _e('DT', 'hour'),
-  day: _e('DT', 'day'),
-);
-final merge = (
-  onCreate: _e('Merge', 'onCreate'),
-  onMatch: _e('Merge', 'onMatch'),
-  outV: _e('Merge', 'outV'),
-  inV: _e('Merge', 'inV'),
-);
-final operator_ = (
-  addAll: _e('Operator', 'addAll'),
-  and_: _e('Operator', 'and'),
-  assign: _e('Operator', 'assign'),
-  div: _e('Operator', 'div'),
-  max: _e('Operator', 'max'),
-  min: _e('Operator', 'min'),
-  minus: _e('Operator', 'minus'),
-  mult: _e('Operator', 'mult'),
-  or_: _e('Operator', 'or'),
-  sum: _e('Operator', 'sum'),
-  sumLong: _e('Operator', 'sumLong'),
-);
-final order = (
-  asc: _e('Order', 'asc'),
-  desc: _e('Order', 'desc'),
-  shuffle: _e('Order', 'shuffle'),
-);
-final pop = (
-  all: _e('Pop', 'all'),
-  first: _e('Pop', 'first'),
-  last: _e('Pop', 'last'),
-  mixed: _e('Pop', 'mixed'),
-);
-final scope = (global: _e('Scope', 'global'), local: _e('Scope', 'local'));
-final t = (
-  id: _e('T', 'id'),
-  key: _e('T', 'key'),
-  key_: _e('T', 'key'),
-  label: _e('T', 'label'),
-  value: _e('T', 'value'),
-  value_: _e('T', 'value'),
-);
-final pick = (
-  any: _e('Pick', 'any'),
-  none: _e('Pick', 'none'),
-  unproductive: _e('Pick', 'unproductive'),
-);
+  /// The Java constant name, such as `OUT`.
+  String get gremlinName;
+}
 
-const withOptions = (
-  tokens: '~tinkerpop.valueMap.tokens',
-  none: 0,
-  ids: 1,
-  labels: 2,
-  keys: 4,
-  values: 8,
-  all: 15,
-  indexer: '~tinkerpop.index.indexer',
-  list: 0,
-  map: 1,
-  map_: 1,
-);
-// ignore: constant_identifier_names
-const WithOptions = withOptions;
+/// The barrier consumers of `barrier()`.
+enum Barrier implements GremlinEnum {
+  normSack('normSack');
 
-// ignore: constant_identifier_names
-const IO = (
-  reader: '~tinkerpop.io.reader',
-  writer: '~tinkerpop.io.writer',
-  gryo: 'gryo',
-  graphson: 'graphson',
-  graphml: 'graphml',
-);
+  const Barrier(this.gremlinName);
+
+  @override
+  final String gremlinName;
+
+  @override
+  String get typeName => 'Barrier';
+
+  @override
+  String toString() => '$typeName.$gremlinName';
+}
+
+/// The cardinality of a vertex property. Call a value to give a property value the cardinality it is
+/// written with: `Cardinality.single(v)`.
+enum Cardinality implements GremlinEnum {
+  list('list'),
+  set('set'),
+  single('single');
+
+  const Cardinality(this.gremlinName);
+
+  @override
+  final String gremlinName;
+
+  @override
+  String get typeName => 'Cardinality';
+
+  /// The [value] with this cardinality, rendered as `Cardinality.single(v)`.
+  CardinalityValue call(dynamic value) => CardinalityValue(this, value);
+
+  @override
+  String toString() => '$typeName.$gremlinName';
+}
+
+/// The columns of a map entry or path. `values_` takes the underscore because an enum cannot declare a
+/// member named `values`.
+enum Column implements GremlinEnum {
+  keys('keys'),
+  values_('values');
+
+  const Column(this.gremlinName);
+
+  @override
+  final String gremlinName;
+
+  @override
+  String get typeName => 'Column';
+
+  @override
+  String toString() => '$typeName.$gremlinName';
+}
+
+/// The direction of an edge. [from] and [to] are the same values as [out] and [in_], as in Java, so
+/// `Direction.from` renders `Direction.OUT`.
+enum Direction implements GremlinEnum {
+  out('OUT'),
+  in_('IN'),
+  both('BOTH');
+
+  const Direction(this.gremlinName);
+
+  @override
+  final String gremlinName;
+
+  @override
+  String get typeName => 'Direction';
+
+  /// The same value as [out].
+  static const from = out;
+
+  /// The same value as [in_].
+  static const to = in_;
+
+  @override
+  String toString() => '$typeName.$gremlinName';
+}
+
+/// The date units of `dateAdd()` and `dateDiff()`.
+enum DT implements GremlinEnum {
+  second('second'),
+  minute('minute'),
+  hour('hour'),
+  day('day');
+
+  const DT(this.gremlinName);
+
+  @override
+  final String gremlinName;
+
+  @override
+  String get typeName => 'DT';
+
+  @override
+  String toString() => '$typeName.$gremlinName';
+}
+
+/// The Gremlin types of `asNumber()` and `P.typeOf()`. A member renders as Java's upper case name:
+/// `GType.int` renders `GType.INT`.
+enum GType implements GremlinEnum {
+  bigDecimal('BIGDECIMAL'),
+  bigInt('BIGINT'),
+  binary('BINARY'),
+  boolean('BOOLEAN'),
+  byte('BYTE'),
+  char('CHAR'),
+  datetime('DATETIME'),
+  double('DOUBLE'),
+  duration('DURATION'),
+  edge('EDGE'),
+  float('FLOAT'),
+  graph('GRAPH'),
+  int('INT'),
+  list('LIST'),
+  long('LONG'),
+  map('MAP'),
+  null_('NULL'),
+  number('NUMBER'),
+  path('PATH'),
+  property('PROPERTY'),
+  set('SET'),
+  short('SHORT'),
+  string('STRING'),
+  tree('TREE'),
+  uuid('UUID'),
+  vertex('VERTEX'),
+  vproperty('VPROPERTY');
+
+  const GType(this.gremlinName);
+
+  @override
+  final String gremlinName;
+
+  @override
+  String get typeName => 'GType';
+
+  @override
+  String toString() => '$typeName.$gremlinName';
+}
+
+/// The option keys of `mergeV()` and `mergeE()`.
+enum Merge implements GremlinEnum {
+  onCreate('onCreate'),
+  onMatch('onMatch'),
+  outV('outV'),
+  inV('inV');
+
+  const Merge(this.gremlinName);
+
+  @override
+  final String gremlinName;
+
+  @override
+  String get typeName => 'Merge';
+
+  @override
+  String toString() => '$typeName.$gremlinName';
+}
+
+/// The operators of `sack()` and `fold()`.
+enum Operator implements GremlinEnum {
+  addAll('addAll'),
+  and('and'),
+  assign('assign'),
+  div('div'),
+  max('max'),
+  min('min'),
+  minus('minus'),
+  mult('mult'),
+  or('or'),
+  sum('sum'),
+  sumLong('sumLong');
+
+  const Operator(this.gremlinName);
+
+  @override
+  final String gremlinName;
+
+  @override
+  String get typeName => 'Operator';
+
+  @override
+  String toString() => '$typeName.$gremlinName';
+}
+
+/// The orders of `order().by()`.
+enum Order implements GremlinEnum {
+  asc('asc'),
+  desc('desc'),
+  shuffle('shuffle');
+
+  const Order(this.gremlinName);
+
+  @override
+  final String gremlinName;
+
+  @override
+  String get typeName => 'Order';
+
+  @override
+  String toString() => '$typeName.$gremlinName';
+}
+
+/// The special option keys of `choose()`.
+enum Pick implements GremlinEnum {
+  any('any'),
+  none('none'),
+  unproductive('unproductive');
+
+  const Pick(this.gremlinName);
+
+  @override
+  final String gremlinName;
+
+  @override
+  String get typeName => 'Pick';
+
+  @override
+  String toString() => '$typeName.$gremlinName';
+}
+
+/// Which of several values with one label `select()` takes.
+enum Pop implements GremlinEnum {
+  all('all'),
+  first('first'),
+  last('last'),
+  mixed('mixed');
+
+  const Pop(this.gremlinName);
+
+  @override
+  final String gremlinName;
+
+  @override
+  String get typeName => 'Pop';
+
+  @override
+  String toString() => '$typeName.$gremlinName';
+}
+
+/// Whether a step applies to the traversal stream or to each object.
+enum Scope implements GremlinEnum {
+  global('global'),
+  local('local');
+
+  const Scope(this.gremlinName);
+
+  @override
+  final String gremlinName;
+
+  @override
+  String get typeName => 'Scope';
+
+  @override
+  String toString() => '$typeName.$gremlinName';
+}
+
+/// The element tokens.
+enum T implements GremlinEnum {
+  id('id'),
+  key('key'),
+  label('label'),
+  value('value');
+
+  const T(this.gremlinName);
+
+  @override
+  final String gremlinName;
+
+  @override
+  String get typeName => 'T';
+
+  @override
+  String toString() => '$typeName.$gremlinName';
+}
+
+/// The keys and values of the `with_()` options of `valueMap()`, `index()`,
+/// `match()` and the multi-label steps.
+abstract final class WithOptions {
+  static const tokens = '~tinkerpop.valueMap.tokens';
+  static const none = 0;
+  static const ids = 1;
+  static const labels = 2;
+  static const keys = 4;
+  static const values = 8;
+  static const all = 15;
+  static const indexer = '~tinkerpop.index.indexer';
+  static const list = 0;
+  static const map = 1;
+  static const queryLanguage = 'queryLanguage';
+  static const multiLabelKey = 'multilabel';
+  static const singleLabelKey = 'singlelabel';
+}
+
+/// The keys and values of the `with_()` options of `io()`.
+abstract final class IO {
+  static const reader = '~tinkerpop.io.reader';
+  static const writer = '~tinkerpop.io.writer';
+  static const registry = '~tinkerpop.io.registry';
+  static const gryo = 'gryo';
+  static const graphson = 'graphson';
+  static const graphml = 'graphml';
+}

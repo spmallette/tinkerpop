@@ -26,10 +26,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V().branch(Anon.label().is_('person').count()).option(xx1, Anon.values('age')).option(xx2, Anon.values('lang')).option(xx2, Anon.values('name')),
   ],
   'branch/Branch.feature::g_V_branchXlabel_isXpersonX_countX_optionX1__ageX_optionX0__langX_optionX0__nameX_optionXany__labelX': <Function>[
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V().branch(Anon.label().is_('person').count()).option(xx1, Anon.values('age')).option(xx2, Anon.values('lang')).option(xx2, Anon.values('name')).option(pick.any, Anon.label()),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V().branch(Anon.label().is_('person').count()).option(xx1, Anon.values('age')).option(xx2, Anon.values('lang')).option(xx2, Anon.values('name')).option(Pick.any, Anon.label()),
   ],
   'branch/Branch.feature::g_V_branchXageX_optionXltX30X__youngX_optionXgtX30X__oldX_optionXnone__on_the_edgeX': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('person').branch(Anon.values('age')).option(P.lt(GInt(30)), Anon.constant('young')).option(P.gt(GInt(30)), Anon.constant('old')).option(pick.none, Anon.constant('on the edge')),
+    (GraphTraversalSource g) => g.V().hasLabel('person').branch(Anon.values('age')).option(P.lt(GInt(30)), Anon.constant('young')).option(P.gt(GInt(30)), Anon.constant('old')).option(Pick.none, Anon.constant('on the edge')),
   ],
   'branch/Branch.feature::g_V_branchXidentityX_optionXhasLabelXsoftwareX__inXcreatedX_name_order_foldX_optionXhasXname_vadasX__ageX_optionXneqX123X__bothE_countX': <Function>[
     (GraphTraversalSource g) => g.V().branch(Anon.identity()).option(Anon.hasLabel('software'), Anon.in_('created').values('name').order().fold()).option(Anon.has('name', 'vadas'), Anon.values('age')).option(P.neq(GInt(123)), Anon.bothE().count()),
@@ -41,7 +41,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V().choose(Anon.out().count()).option(xx1, Anon.values('name')).option(xx2, Anon.values('age')),
   ],
   'branch/Choose.feature::g_V_chooseXout_countX_optionX2L_nameX_optionX3L_ageX_optionXnone_discardX': <Function>[
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V().choose(Anon.out().count()).option(xx1, Anon.values('name')).option(xx2, Anon.values('age')).option(pick.none, Anon.discard()),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V().choose(Anon.out().count()).option(xx1, Anon.values('name')).option(xx2, Anon.values('age')).option(Pick.none, Anon.discard()),
   ],
   'branch/Choose.feature::g_V_chooseXhasLabelXpersonX_and_outXcreatedX__outXknowsX_identityX_name': <Function>[
     (GraphTraversalSource g) => g.V().choose(Anon.hasLabel('person').and_().out('created'), Anon.out('knows'), Anon.identity()).values('name'),
@@ -50,16 +50,16 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().choose(Anon.hasLabel('person').and_().out('created'), Anon.out('knows')).values('name'),
   ],
   'branch/Choose.feature::g_V_chooseXlabelX_optionXblah__outXknowsXX_optionXbleep__outXcreatedXX_optionXnone__identityX_name': <Function>[
-    (GraphTraversalSource g) => g.V().choose(Anon.label()).option('blah', Anon.out('knows')).option('bleep', Anon.out('created')).option(pick.none, Anon.identity()).values('name'),
+    (GraphTraversalSource g) => g.V().choose(Anon.label()).option('blah', Anon.out('knows')).option('bleep', Anon.out('created')).option(Pick.none, Anon.identity()).values('name'),
   ],
   'branch/Choose.feature::g_V_chooseXTlabelX_optionXperson__outXknowsX_nameX_optionXbleep_constantXbleepXX': <Function>[
-    (GraphTraversalSource g) => g.V().choose(t.label).option('person', Anon.out('knows').values('name')).option('bleep', Anon.constant('bleep')),
+    (GraphTraversalSource g) => g.V().choose(T.label).option('person', Anon.out('knows').values('name')).option('bleep', Anon.constant('bleep')),
   ],
   'branch/Choose.feature::g_V_chooseXTlabelX_optionXblah__outXknowsXX_optionXbleep__outXcreatedXX_optionXnone__identityX_name': <Function>[
-    (GraphTraversalSource g) => g.V().choose(t.label).option('blah', Anon.out('knows')).option('bleep', Anon.out('created')).option(pick.none, Anon.identity()).values('name'),
+    (GraphTraversalSource g) => g.V().choose(T.label).option('blah', Anon.out('knows')).option('bleep', Anon.out('created')).option(Pick.none, Anon.identity()).values('name'),
   ],
   'branch/Choose.feature::g_V_chooseXTlabelX_optionXblah__outXknowsXX_optionXbleep__outXcreatedXX_optionXnone_discardX_name': <Function>[
-    (GraphTraversalSource g) => g.V().choose(t.label).option('blah', Anon.out('knows')).option('bleep', Anon.out('created')).option(pick.none, Anon.discard()).values('name'),
+    (GraphTraversalSource g) => g.V().choose(T.label).option('blah', Anon.out('knows')).option('bleep', Anon.out('created')).option(Pick.none, Anon.discard()).values('name'),
   ],
   'branch/Choose.feature::g_V_chooseXoutXknowsX_count_isXgtX0XX__outXknowsXX_name': <Function>[
     (GraphTraversalSource g) => g.V().choose(Anon.out('knows').count().is_(P.gt(GInt(0))), Anon.out('knows')).values('name'),
@@ -68,7 +68,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().hasLabel('person').as_('p1').choose(Anon.outE('knows'), Anon.out('knows')).as_('p2').select('p1', 'p2').by('name'),
   ],
   'branch/Choose.feature::g_V_hasLabelXpersonX_chooseXageX__optionX27L__constantXyoungXX_optionXnone__constantXoldXX_groupCount': <Function>[
-    (GraphTraversalSource g, {dynamic xx1}) => g.V().hasLabel('person').choose(Anon.values('age')).option(xx1, Anon.constant('young')).option(pick.none, Anon.constant('old')).groupCount(),
+    (GraphTraversalSource g, {dynamic xx1}) => g.V().hasLabel('person').choose(Anon.values('age')).option(xx1, Anon.constant('young')).option(Pick.none, Anon.constant('old')).groupCount(),
   ],
   'branch/Choose.feature::g_injectX1X_chooseXisX1X__constantX10Xfold__foldX': <Function>[
     (GraphTraversalSource g, {dynamic xx1}) => g.inject(GInt(1)).choose(Anon.is_(xx1), Anon.constant(GInt(10)).fold(), Anon.fold()),
@@ -77,43 +77,43 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g, {dynamic xx1}) => g.inject(GInt(2)).choose(Anon.is_(xx1), Anon.constant(GInt(10)).fold(), Anon.fold()),
   ],
   'branch/Choose.feature::g_V_chooseXhasLabelXpersonX_chooseXageX_optionXbetweenX26_30X_constantXxXX_optionXbetweenX20_30X_constantXyXX_optionXnone_constantXzXX': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('person').choose(Anon.values('age')).option(P.between(GInt(26), GInt(30)), Anon.constant('x')).option(P.between(GInt(20), GInt(30)), Anon.constant('y')).option(pick.none, Anon.constant('z')),
+    (GraphTraversalSource g) => g.V().hasLabel('person').choose(Anon.values('age')).option(P.between(GInt(26), GInt(30)), Anon.constant('x')).option(P.between(GInt(20), GInt(30)), Anon.constant('y')).option(Pick.none, Anon.constant('z')),
   ],
   'branch/Choose.feature::g_V_chooseXhasLabelXpersonX_chooseXageX_optionXbetweenX26_30X_orXgtX34XX_constantXxXX_optionXgtX34X_constantXyXX_optionXnone_constantXzXX': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('person').choose(Anon.values('age')).option(P.between(GInt(26), GInt(30)).or_(P.gt(GInt(34))), Anon.constant('x')).option(P.gt(GInt(34)), Anon.constant('y')).option(pick.none, Anon.constant('z')),
+    (GraphTraversalSource g) => g.V().hasLabel('person').choose(Anon.values('age')).option(P.between(GInt(26), GInt(30)).or_(P.gt(GInt(34))), Anon.constant('x')).option(P.gt(GInt(34)), Anon.constant('y')).option(Pick.none, Anon.constant('z')),
   ],
   'branch/Choose.feature::g_V_hasLabelXpersonX_chooseXageX_optionXbetweenX26_30X_nameX_optionXnone_nameX': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('person').choose(Anon.values('age')).option(P.between(GInt(26), GInt(30)), Anon.values('name')).option(pick.none, Anon.values('name')),
+    (GraphTraversalSource g) => g.V().hasLabel('person').choose(Anon.values('age')).option(P.between(GInt(26), GInt(30)), Anon.values('name')).option(Pick.none, Anon.values('name')),
   ],
   'branch/Choose.feature::g_V_chooseXhasLabelXpersonX_localXchooseXageX_optionXbetweenX26_30X_name_foldX_optionXnone_name_foldXX': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('person').local(Anon.choose(Anon.values('age')).option(P.between(GInt(26), GInt(30)), Anon.values('name').fold()).option(pick.none, Anon.values('name').fold())),
+    (GraphTraversalSource g) => g.V().hasLabel('person').local(Anon.choose(Anon.values('age')).option(P.between(GInt(26), GInt(30)), Anon.values('name').fold()).option(Pick.none, Anon.values('name').fold())),
   ],
   'branch/Choose.feature::g_V_chooseXhasLabelXpersonX_mapXchooseXageX_optionXbetweenX26_30X_name_foldX_optionXnone_name_foldXX': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('person').map_(Anon.choose(Anon.values('age')).option(P.between(GInt(26), GInt(30)), Anon.values('name').fold()).option(pick.none, Anon.values('name').fold())),
+    (GraphTraversalSource g) => g.V().hasLabel('person').map_(Anon.choose(Anon.values('age')).option(P.between(GInt(26), GInt(30)), Anon.values('name').fold()).option(Pick.none, Anon.values('name').fold())),
   ],
   'branch/Choose.feature::g_unionXV_VXhasLabelXpersonX_barrier_localXchooseXageX_optionXbetweenX26_30X_name_foldX_optionXnone_name_foldXX': <Function>[
-    (GraphTraversalSource g) => g.union(Anon.V(), Anon.V()).hasLabel('person').barrier().local(Anon.choose(Anon.values('age')).option(P.between(GInt(26), GInt(30)), Anon.values('name').fold()).option(pick.none, Anon.values('name').fold())),
+    (GraphTraversalSource g) => g.union(Anon.V(), Anon.V()).hasLabel('person').barrier().local(Anon.choose(Anon.values('age')).option(P.between(GInt(26), GInt(30)), Anon.values('name').fold()).option(Pick.none, Anon.values('name').fold())),
   ],
   'branch/Choose.feature::g_unionXV_VXhasLabelXpersonX_barrier_mapXchooseXageX_optionXbetweenX26_30X_name_foldX_optionXnone_name_foldXX': <Function>[
-    (GraphTraversalSource g) => g.union(Anon.V(), Anon.V()).hasLabel('person').barrier().map_(Anon.choose(Anon.values('age')).option(P.between(GInt(26), GInt(30)), Anon.values('name').fold()).option(pick.none, Anon.values('name').fold())),
+    (GraphTraversalSource g) => g.union(Anon.V(), Anon.V()).hasLabel('person').barrier().map_(Anon.choose(Anon.values('age')).option(P.between(GInt(26), GInt(30)), Anon.values('name').fold()).option(Pick.none, Anon.values('name').fold())),
   ],
   'branch/Choose.feature::g_V_chooseXageX_optionXbetweenX26_30X_nameX_optionXnone_nameX': <Function>[
-    (GraphTraversalSource g) => g.V().choose(Anon.values('age')).option(P.between(GInt(26), GInt(30)), Anon.values('name')).option(pick.none, Anon.values('name')),
+    (GraphTraversalSource g) => g.V().choose(Anon.values('age')).option(P.between(GInt(26), GInt(30)), Anon.values('name')).option(Pick.none, Anon.values('name')),
   ],
   'branch/Choose.feature::g_V_chooseXageX_optionXbetweenX26_30X_nameX_optionXnone_nameX_optionXunproductive_labelX': <Function>[
-    (GraphTraversalSource g) => g.V().choose(Anon.values('age')).option(P.between(GInt(26), GInt(30)), Anon.values('name')).option(pick.none, Anon.values('name')).option(pick.unproductive, Anon.label()),
+    (GraphTraversalSource g) => g.V().choose(Anon.values('age')).option(P.between(GInt(26), GInt(30)), Anon.values('name')).option(Pick.none, Anon.values('name')).option(Pick.unproductive, Anon.label()),
   ],
   'branch/Choose.feature::g_V_chooseXageX_optionXbetweenX26_30X_nameX_optionXnone_nameX_optionXnone_identityX_optionXnone_failX_optionXunproductive_identityX_optionXunproductive_labelX_optionXnone_failX': <Function>[
-    (GraphTraversalSource g) => g.V().choose(Anon.values('age')).option(P.between(GInt(26), GInt(30)), Anon.values('name')).option(pick.none, Anon.values('name')).option(pick.none, Anon.identity()).option(pick.none, Anon.fail()).option(pick.unproductive, Anon.label()).option(pick.unproductive, Anon.identity()).option(pick.unproductive, Anon.fail()),
+    (GraphTraversalSource g) => g.V().choose(Anon.values('age')).option(P.between(GInt(26), GInt(30)), Anon.values('name')).option(Pick.none, Anon.values('name')).option(Pick.none, Anon.identity()).option(Pick.none, Anon.fail()).option(Pick.unproductive, Anon.label()).option(Pick.unproductive, Anon.identity()).option(Pick.unproductive, Anon.fail()),
   ],
   'branch/Choose.feature::g_V_chooseXage_nameX': <Function>[
     (GraphTraversalSource g) => g.V().choose(Anon.values('age'), Anon.values('name')),
   ],
   'branch/Choose.feature::g_V_chooseXageX_optionXbetweenX26_30X_nameX_optionXnone_discardX': <Function>[
-    (GraphTraversalSource g) => g.V().choose(Anon.values('age')).option(P.between(GInt(26), GInt(30)), Anon.values('name')).option(pick.none, Anon.discard()),
+    (GraphTraversalSource g) => g.V().choose(Anon.values('age')).option(P.between(GInt(26), GInt(30)), Anon.values('name')).option(Pick.none, Anon.discard()),
   ],
   'branch/Choose.feature::g_V_chooseXnameX_optionXneqXyX_ageX_optionXnone_constantXxXX': <Function>[
-    (GraphTraversalSource g) => g.V().choose(Anon.values('name')).option(P.neq('y'), Anon.values('age')).option(pick.none, Anon.constant('x')),
+    (GraphTraversalSource g) => g.V().choose(Anon.values('name')).option(P.neq('y'), Anon.values('age')).option(Pick.none, Anon.constant('x')),
   ],
   'branch/Choose.feature::g_V_hasLabelXpersonX_chooseXoutXcreatedX_count_isXeqX0XX__constantXdidnt_createX__constantXcreatedXX': <Function>[
     (GraphTraversalSource g) => g.V().hasLabel('person').choose(Anon.out('created').count().is_(P.eq(GInt(0))), Anon.constant('didnt_create'), Anon.constant('created')),
@@ -131,13 +131,13 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g, {dynamic xx1, dynamic xx0, dynamic xx2}) => g.V().hasLabel('person').choose(Anon.out('created').count()).option(xx0, Anon.constant('none')).option(xx1, Anon.constant('one')).option(xx2, Anon.constant('many')),
   ],
   'branch/Choose.feature::g_V_hasLabelXpersonX_chooseXlocalXoutXknowsX_countX__optionX0__constantXnoFriendsXX__optionXnone__constantXhasFriendsXXX': <Function>[
-    (GraphTraversalSource g, {dynamic xx0}) => g.V().hasLabel('person').choose(Anon.local(Anon.out('knows').count())).option(xx0, Anon.constant('noFriends')).option(pick.none, Anon.constant('hasFriends')),
+    (GraphTraversalSource g, {dynamic xx0}) => g.V().hasLabel('person').choose(Anon.local(Anon.out('knows').count())).option(xx0, Anon.constant('noFriends')).option(Pick.none, Anon.constant('hasFriends')),
   ],
   'branch/Choose.feature::g_V_chooseXoutE_countX_optionX0__constantXnoneXX_optionXnone__constantXsomeXX': <Function>[
-    (GraphTraversalSource g, {dynamic xx0}) => g.V().choose(Anon.outE().count()).option(xx0, Anon.constant('none')).option(pick.none, Anon.constant('some')),
+    (GraphTraversalSource g, {dynamic xx0}) => g.V().choose(Anon.outE().count()).option(xx0, Anon.constant('none')).option(Pick.none, Anon.constant('some')),
   ],
   'branch/Choose.feature::g_V_chooseXlabelX_optionXperson__chooseXageX_optionXP_lt_30__constantXyoungXX_optionXP_gte_30__constantXoldXXX_optionXsoftware__constantXprogramXX_optionXnone__constantXunknownXX': <Function>[
-    (GraphTraversalSource g) => g.V().choose(Anon.label()).option('person', Anon.choose(Anon.values('age')).option(P.lt(GInt(30)), Anon.constant('young')).option(P.gte(GInt(30)), Anon.constant('old'))).option('software', Anon.constant('program')).option(pick.none, Anon.constant('unknown')),
+    (GraphTraversalSource g) => g.V().choose(Anon.label()).option('person', Anon.choose(Anon.values('age')).option(P.lt(GInt(30)), Anon.constant('young')).option(P.gte(GInt(30)), Anon.constant('old'))).option('software', Anon.constant('program')).option(Pick.none, Anon.constant('unknown')),
   ],
   'branch/Choose.feature::g_V_chooseXhasXname_vadasX__valuesXnameXX': <Function>[
     (GraphTraversalSource g) => g.V().choose(Anon.has('name', 'vadas'), Anon.values('name')),
@@ -149,31 +149,31 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().hasLabel('person').values('age').choose(P.eq(GInt(29)), Anon.constant('matched')),
   ],
   'branch/Choose.feature::g_V_hasLabelXpersonX_chooseX_valuesXnameX_option1X_isXmarkoX_valuesXageXX_option2Xnone_valuesXnameXX': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('person').choose(Anon.values('name')).option(Anon.is_('marko'), Anon.values('age')).option(pick.none, Anon.values('name')),
+    (GraphTraversalSource g) => g.V().hasLabel('person').choose(Anon.values('name')).option(Anon.is_('marko'), Anon.values('age')).option(Pick.none, Anon.values('name')),
   ],
   'branch/Choose.feature::g_V_hasLabelXpersonX_chooseX_valuesXnameX_option1X_PeqXmarkoX_valuesXageXX_option2Xnone_valuesXnameXX': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('person').choose(Anon.values('name')).option(P.eq('marko'), Anon.values('age')).option(pick.none, Anon.values('name')),
+    (GraphTraversalSource g) => g.V().hasLabel('person').choose(Anon.values('name')).option(P.eq('marko'), Anon.values('age')).option(Pick.none, Anon.values('name')),
   ],
   'branch/Choose.feature::g_V_hasLabelXhabitat_reptileX_chooseXhasLabelXaquaticX_constantXwetX_constantXdryXX_multilabel': <Function>[
     (GraphTraversalSource g) => g.V().hasLabel('habitat', 'reptile').choose(Anon.hasLabel('aquatic'), Anon.constant('wet'), Anon.constant('dry')),
   ],
   'branch/Choose.feature::g_V_hasXname_tuxX_chooseXlabelX_optionXanimal_bird_aquatic_endangeredX_multilabel': <Function>[
-    (GraphTraversalSource g) => g.V().has('name', 'tux').choose(t.label).option('animal', Anon.constant('is-animal')).option('bird', Anon.constant('is-bird')).option('aquatic', Anon.constant('is-aquatic')).option('endangered', Anon.constant('is-endangered')),
+    (GraphTraversalSource g) => g.V().has('name', 'tux').choose(T.label).option('animal', Anon.constant('is-animal')).option('bird', Anon.constant('is-bird')).option('aquatic', Anon.constant('is-aquatic')).option('endangered', Anon.constant('is-endangered')),
   ],
   'branch/Choose.feature::g_V_hasLabelXpersonX_groupCount_byXvaluesXageX_chooseXisXltX28XX_constantXyoungX_chooseXisXltX30XX_constantXoldX_constantXvery_oldXXXX': <Function>[
     (GraphTraversalSource g) => g.V().hasLabel('person').groupCount().by(Anon.values('age').choose(Anon.is_(P.lt(GInt(28))), Anon.constant('young'), Anon.choose(Anon.is_(P.lt(GInt(30))), Anon.constant('old'), Anon.constant('very old')))),
   ],
   'branch/Choose.feature::g_V_chooseXlabelX_optionXperson_projectXpersonX_byXnameXX_optionXsoftware_projectXproductX_byXnameXX': <Function>[
-    (GraphTraversalSource g) => g.V().choose(t.label).option('person', Anon.project('person').by(Anon.values('name'))).option('software', Anon.project('product').by(Anon.values('name'))),
+    (GraphTraversalSource g) => g.V().choose(T.label).option('person', Anon.project('person').by(Anon.values('name'))).option('software', Anon.project('product').by(Anon.values('name'))),
   ],
   'branch/Choose.feature::g_V_chooseXlabelX_optionXperson_outXcreatedXX_optionXsoftware_inXcreatedXX_name': <Function>[
-    (GraphTraversalSource g) => g.V().choose(t.label).option('person', Anon.out('created')).option('software', Anon.in_('created')).values('name'),
+    (GraphTraversalSource g) => g.V().choose(T.label).option('person', Anon.out('created')).option('software', Anon.in_('created')).values('name'),
   ],
   'branch/Local.feature::g_V_localXpropertiesXlocationX_order_byXvalueX_limitX2XX_value': <Function>[
-    (GraphTraversalSource g) => g.V().local(Anon.properties('location').order().by(t.value_, order.asc).range(GInt(0), GInt(2))).value_(),
+    (GraphTraversalSource g) => g.V().local(Anon.properties('location').order().by(T.value, Order.asc).range(GInt(0), GInt(2))).value_(),
   ],
   'branch/Local.feature::g_V_hasXlabel_personX_asXaX_localXoutXcreatedX_asXbXX_selectXa_bX_byXnameX_byXidX': <Function>[
-    (GraphTraversalSource g) => g.V().has(t.label, 'person').as_('a').local(Anon.out('created').as_('b')).select('a', 'b').by('name').by(t.id),
+    (GraphTraversalSource g) => g.V().has(T.label, 'person').as_('a').local(Anon.out('created').as_('b')).select('a', 'b').by('name').by(T.id),
   ],
   'branch/Local.feature::g_V_localXoutE_countX': <Function>[
     (GraphTraversalSource g) => g.V().local(Anon.outE().count()),
@@ -209,7 +209,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().local(Anon.out().in_().simplePath()).path(),
   ],
   'branch/Local.feature::g_withSackX0LX_V_in_barrier_localXsackXsumX_byXageXX_sack': <Function>[
-    (GraphTraversalSource g) => g.withSack(GLong(0)).V().in_().barrier().local(Anon.sack(operator_.sum).by('age')).sack(),
+    (GraphTraversalSource g) => g.withSack(GLong(0)).V().in_().barrier().local(Anon.sack(Operator.sum).by('age')).sack(),
   ],
   'branch/Local.feature::g_V_localXout_localXcountXX': <Function>[
     (GraphTraversalSource g) => g.V().local(Anon.out().local(Anon.count())),
@@ -221,10 +221,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().local(Anon.union(Anon.identity(), Anon.bothE().count()).fold()),
   ],
   'branch/Local.feature::g_V_asXpersonX_localXpropertiesXlocationX_order_byXstartTime_ascX_limitX2XX_value_asXlocationX_selectXperson_locationX_byXnameX_by': <Function>[
-    (GraphTraversalSource g) => g.V().as_('person').local(Anon.properties('location').order().by('startTime', order.asc).limit(GInt(2))).value_().as_('location').select('person', 'location').by('name').by(),
+    (GraphTraversalSource g) => g.V().as_('person').local(Anon.properties('location').order().by('startTime', Order.asc).limit(GInt(2))).value_().as_('location').select('person', 'location').by('name').by(),
   ],
   'branch/Local.feature::g_V_hasXname_markoX_unionXprojectXdegreeX_byXbothE_countX_valueMap_withXtokensXX_unfold_group_byXkeysX_byXselectXvaluesX_unfoldX': <Function>[
-    (GraphTraversalSource g) => g.V().has('name', 'marko').union(Anon.project('degree').by(Anon.bothE().count()), Anon.valueMap().with_(WithOptions.tokens)).unfold().group().by(column.keys).by(Anon.select(column.values).unfold()),
+    (GraphTraversalSource g) => g.V().has('name', 'marko').union(Anon.project('degree').by(Anon.bothE().count()), Anon.valueMap().with_(WithOptions.tokens)).unfold().group().by(Column.keys).by(Anon.select(Column.values_).unfold()),
   ],
   'branch/Optional.feature::g_VX2X_optionalXoutXknowsXX': <Function>[
     (GraphTraversalSource g, {dynamic vid2}) => g.V(vid2).optional(Anon.out('knows')),
@@ -250,7 +250,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().repeat(Anon.out()).times(2).repeat(Anon.in_()).times(2).values('name'),
   ],
   'branch/Repeat.feature::g_V_repeatXoutE_inVX_timesX2X_path_by_name_by_label': <Function>[
-    (GraphTraversalSource g) => g.V().repeat(Anon.outE().inV()).times(2).path().by('name').by(t.label),
+    (GraphTraversalSource g) => g.V().repeat(Anon.outE().inV()).times(2).path().by('name').by(T.label),
   ],
   'branch/Repeat.feature::g_V_repeatXoutX_timesX2X': <Function>[
     (GraphTraversalSource g) => g.V().repeat(Anon.out()).times(2),
@@ -268,7 +268,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().emit().repeat(Anon.out()).times(2).path(),
   ],
   'branch/Repeat.feature::g_VX1X_emitXhasXlabel_personXX_repeatXoutX_name': <Function>[
-    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).emit(Anon.has(t.label, 'person')).repeat(Anon.out()).values('name'),
+    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).emit(Anon.has(T.label, 'person')).repeat(Anon.out()).values('name'),
   ],
   'branch/Repeat.feature::g_V_repeatXgroupCountXmX_byXnameX_outX_timesX2X_capXmX': <Function>[
     (GraphTraversalSource g) => g.V().repeat(Anon.groupCount('m').by('name').out()).times(2).cap('m'),
@@ -283,13 +283,13 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).repeat(Anon.out()).until(Anon.outE().count().is_(GInt(0))).values('name'),
   ],
   'branch/Repeat.feature::g_V_hasXname_markoX_repeatXoutE_inV_simplePathX_untilXhasXname_rippleXX_path_byXnameX_byXlabelX': <Function>[
-    (GraphTraversalSource g) => g.V().has('name', 'marko').repeat(Anon.outE().inV().simplePath()).until(Anon.has('name', 'ripple')).path().by('name').by(t.label),
+    (GraphTraversalSource g) => g.V().has('name', 'marko').repeat(Anon.outE().inV().simplePath()).until(Anon.has('name', 'ripple')).path().by('name').by(T.label),
   ],
   'branch/Repeat.feature::g_V_hasXloop_name_loopX_repeatXinX_timesX5X_path_by_name': <Function>[
     (GraphTraversalSource g) => g.V().has('loops', 'name', 'loop').repeat(Anon.in_()).times(5).path().by('name'),
   ],
   'branch/Repeat.feature::g_V_repeatXout_repeatXout_order_byXname_descXX_timesX1XX_timesX1X_limitX1X_path_byXnameX': <Function>[
-    (GraphTraversalSource g) => g.V().repeat(Anon.out().repeat(Anon.out().order().by('name', order.desc)).times(1)).times(1).limit(GInt(1)).path().by('name'),
+    (GraphTraversalSource g) => g.V().repeat(Anon.out().repeat(Anon.out().order().by('name', Order.desc)).times(1)).times(1).limit(GInt(1)).path().by('name'),
   ],
   'branch/Repeat.feature::g_V_repeatXoutXknowsXX_untilXrepeatXoutXcreatedXX_emitXhasXname_lopXXX_path_byXnameX': <Function>[
     (GraphTraversalSource g) => g.V().repeat(Anon.out('knows')).until(Anon.repeat(Anon.out('created')).emit(Anon.has('name', 'lop'))).path().by('name'),
@@ -349,13 +349,13 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g, {dynamic vid3, dynamic vid2, dynamic vid1}) => g.V(vid1, vid2, vid3).repeat(Anon.both().barrier()).emit().times(2).path(),
   ],
   'branch/Repeat.feature::g_V_order_byXname_descX_repeatXboth_simplePath_order_byXname_descXX_timesX2X_path': <Function>[
-    (GraphTraversalSource g) => g.V().order().by('name', order.desc).repeat(Anon.both().simplePath().order().by('name', order.desc)).times(2).path(),
+    (GraphTraversalSource g) => g.V().order().by('name', Order.desc).repeat(Anon.both().simplePath().order().by('name', Order.desc)).times(2).path(),
   ],
   'branch/Repeat.feature::g_V_repeatXboth_repeatXorder_byXnameXX_timesX1XX_timesX1X': <Function>[
     (GraphTraversalSource g) => g.V().repeat(Anon.both().repeat(Anon.order().by('name')).times(1)).times(1),
   ],
   'branch/Repeat.feature::g_V_order_byXname_descX_repeatXlocalXout_order_byXnameXXX_timesX1X': <Function>[
-    (GraphTraversalSource g) => g.V().order().by('name', order.desc).repeat(Anon.local(Anon.out().order().by('name'))).times(1),
+    (GraphTraversalSource g) => g.V().order().by('name', Order.desc).repeat(Anon.local(Anon.out().order().by('name'))).times(1),
   ],
   'branch/Repeat.feature::g_V_order_byXnameX_repeatXlocalXboth_simplePath_order_byXnameXXX_timesX2X_path': <Function>[
     (GraphTraversalSource g) => g.V().order().by('name').repeat(Anon.local(Anon.both().simplePath().order().by('name'))).times(2).path(),
@@ -380,7 +380,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().values('str').repeat(Anon.split('abc').conjoin('')).times(2),
   ],
   'branch/Repeat.feature::g_withSackX0X_V_repeatXsackXsumX_byXageX_whereXsack_isXltX59XXXX_timesX2X': <Function>[
-    (GraphTraversalSource g) => g.withSack(GLong(0)).V().repeat(Anon.sack(operator_.sum).by('age').where(Anon.sack().is_(P.lt(GInt(59))))).times(2),
+    (GraphTraversalSource g) => g.withSack(GLong(0)).V().repeat(Anon.sack(Operator.sum).by('age').where(Anon.sack().is_(P.lt(GInt(59))))).times(2),
   ],
   'branch/Repeat.feature::g_V_repeatXinjectXyXX_timesX2X': <Function>[
     (GraphTraversalSource g) => g.V().repeat(Anon.inject('y')).times(2),
@@ -404,13 +404,13 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g, {dynamic vid3}) => g.V(vid3).repeat(Anon.out().order().by('performances').tail(GInt(3)).limit(GInt(1))).times(2).values('name'),
   ],
   'branch/Repeat.feature::g_VX3X_repeatXout_order_byXperformances_descX_limitX5X_tailX1XX_timesX2X_valuesXnameX': <Function>[
-    (GraphTraversalSource g, {dynamic vid3}) => g.V(vid3).repeat(Anon.out().order().by('performances', order.desc).limit(GInt(5)).tail(GInt(1))).times(2).values('name'),
+    (GraphTraversalSource g, {dynamic vid3}) => g.V(vid3).repeat(Anon.out().order().by('performances', Order.desc).limit(GInt(5)).tail(GInt(1))).times(2).values('name'),
   ],
   'branch/Repeat.feature::g_VX3X_repeatXoutE_order_byXweightX_tailX2X_inVX_timesX2X_valuesXnameX': <Function>[
     (GraphTraversalSource g, {dynamic vid3}) => g.V(vid3).repeat(Anon.outE().order().by('weight').tail(GInt(2)).inV()).times(2).values('name'),
   ],
   'branch/Repeat.feature::g_VX3X_repeatXoutE_order_byXweight_descX_limitX2X_inVX_timesX2X_valuesXnameX': <Function>[
-    (GraphTraversalSource g, {dynamic vid3}) => g.V(vid3).repeat(Anon.outE().order().by('weight', order.desc).limit(GInt(2)).inV()).times(2).values('name'),
+    (GraphTraversalSource g, {dynamic vid3}) => g.V(vid3).repeat(Anon.outE().order().by('weight', Order.desc).limit(GInt(2)).inV()).times(2).values('name'),
   ],
   'branch/Repeat.feature::g_V_emit_repeatXout_order_byXnameXX_timesX2X_valuesXnameX': <Function>[
     (GraphTraversalSource g) => g.V().emit().repeat(Anon.out().order().by('name')).times(2).values('name'),
@@ -504,79 +504,79 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'data/BigDecimal.feature::g_V_valuesXintX_asNumberXGType_BIGDECIMALX_isXtypeOfXGType_BIGDECIMALXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(123)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.BIGDECIMAL).is_(P.typeOf(gtype.BIGDECIMAL)),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.bigDecimal).is_(P.typeOf(GType.bigDecimal)),
   ],
   'data/BigDecimal.feature::g_V_valuesXintX_asNumberXGType_BIGDECIMALX_negative_isXtypeOfXGType_BIGDECIMALXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(-456)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.BIGDECIMAL).is_(P.typeOf(gtype.BIGDECIMAL)),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.bigDecimal).is_(P.typeOf(GType.bigDecimal)),
   ],
   'data/BigDecimal.feature::g_V_valuesXintX_asNumberXGType_BIGDECIMALX_isXtypeOfXGType_BIGDECIMALXX_mathXaddX0_5XX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(10)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.BIGDECIMAL).is_(P.typeOf(gtype.BIGDECIMAL)).math_('_ + 0.5'),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.bigDecimal).is_(P.typeOf(GType.bigDecimal)).math_('_ + 0.5'),
   ],
   'data/BigDecimal.feature::g_V_valuesXintX_asNumberXGType_BIGDECIMALX_isXtypeOfXGType_BIGDECIMALXX_isXgtX0XX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(5)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.BIGDECIMAL).is_(P.typeOf(gtype.BIGDECIMAL)).is_(P.gt(GInt(0))),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.bigDecimal).is_(P.typeOf(GType.bigDecimal)).is_(P.gt(GInt(0))),
   ],
   'data/BigDecimal.feature::g_V_valuesXintX_asNumberXGType_BIGDECIMALX_isXtypeOfXGType_BIGDECIMALXX_sumX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(2)).addV('data').property('int', GInt(3)).addV('data').property('int', GInt(4)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.BIGDECIMAL).is_(P.typeOf(gtype.BIGDECIMAL)).sum(),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.bigDecimal).is_(P.typeOf(GType.bigDecimal)).sum(),
   ],
   'data/BigDecimal.feature::g_V_valuesXintX_asNumberXGType_BIGDECIMALX_isXtypeOfXGType_BIGDECIMALXX_minX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(1)).addV('data').property('int', GInt(5)).addV('data').property('int', GInt(10)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.BIGDECIMAL).is_(P.typeOf(gtype.BIGDECIMAL)).min(),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.bigDecimal).is_(P.typeOf(GType.bigDecimal)).min(),
   ],
   'data/BigDecimal.feature::g_V_valuesXintX_asNumberXGType_BIGDECIMALX_isXtypeOfXGType_BIGDECIMALXX_maxX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(7)).addV('data').property('int', GInt(14)).addV('data').property('int', GInt(21)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.BIGDECIMAL).is_(P.typeOf(gtype.BIGDECIMAL)).max(),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.bigDecimal).is_(P.typeOf(GType.bigDecimal)).max(),
   ],
   'data/BigDecimal.feature::g_V_valuesXintX_asNumberXGType_BIGDECIMALX_isXtypeOfXGType_BIGDECIMALXX_project_byXidentityX_byXmathXmulX10XXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(6)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.BIGDECIMAL).is_(P.typeOf(gtype.BIGDECIMAL)).project('original', 'multiplied').by(Anon.identity()).by(Anon.math_('_ * 10')),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.bigDecimal).is_(P.typeOf(GType.bigDecimal)).project('original', 'multiplied').by(Anon.identity()).by(Anon.math_('_ * 10')),
   ],
   'data/BigDecimal.feature::g_injectX99X_asNumberXGType_BIGDECIMALX_isXtypeOfXGType_BIGDECIMALXX_groupCount': <Function>[
-    (GraphTraversalSource g) => g.inject(GInt(99)).asNumber(gtype.BIGDECIMAL).is_(P.typeOf(gtype.BIGDECIMAL)).groupCount(),
+    (GraphTraversalSource g) => g.inject(GInt(99)).asNumber(GType.bigDecimal).is_(P.typeOf(GType.bigDecimal)).groupCount(),
   ],
   'data/BigDecimal.feature::g_V_valuesXageX_isXtypeOfXGType_BIGDECIMALXX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.BIGDECIMAL)),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.bigDecimal)),
   ],
   'data/BigInt.feature::g_V_valuesXintX_asNumberXGType_BIGINTX_isXtypeOfXGType_BIGINTXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(456)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.BIGINT).is_(P.typeOf(gtype.BIGINT)),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.bigInt).is_(P.typeOf(GType.bigInt)),
   ],
   'data/BigInt.feature::g_V_valuesXintX_asNumberXGType_BIGINTX_negative_isXtypeOfXGType_BIGINTXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(-456)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.BIGINT).is_(P.typeOf(gtype.BIGINT)),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.bigInt).is_(P.typeOf(GType.bigInt)),
   ],
   'data/BigInt.feature::g_V_valuesXintX_asNumberXGType_BIGINTX_isXtypeOfXGType_BIGINTXX_mathXmulX1000XX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(100)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.BIGINT).is_(P.typeOf(gtype.BIGINT)).math_('_ * 1000'),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.bigInt).is_(P.typeOf(GType.bigInt)).math_('_ * 1000'),
   ],
   'data/BigInt.feature::g_V_valuesXintX_asNumberXGType_BIGINTX_isXtypeOfXGType_BIGINTXX_isXeqX42XX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(42)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.BIGINT).is_(P.typeOf(gtype.BIGINT)).is_(P.eq(GInt(42))),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.bigInt).is_(P.typeOf(GType.bigInt)).is_(P.eq(GInt(42))),
   ],
   'data/BigInt.feature::g_V_valuesXintX_asNumberXGType_BIGINTX_isXtypeOfXGType_BIGINTXX_sumX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(10)).addV('data').property('int', GInt(20)).addV('data').property('int', GInt(30)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.BIGINT).is_(P.typeOf(gtype.BIGINT)).sum(),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.bigInt).is_(P.typeOf(GType.bigInt)).sum(),
   ],
   'data/BigInt.feature::g_V_valuesXintX_asNumberXGType_BIGINTX_isXtypeOfXGType_BIGINTXX_minX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(5)).addV('data').property('int', GInt(15)).addV('data').property('int', GInt(25)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.BIGINT).is_(P.typeOf(gtype.BIGINT)).min(),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.bigInt).is_(P.typeOf(GType.bigInt)).min(),
   ],
   'data/BigInt.feature::g_V_valuesXintX_asNumberXGType_BIGINTX_isXtypeOfXGType_BIGINTXX_maxX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(100)).addV('data').property('int', GInt(200)).addV('data').property('int', GInt(300)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.BIGINT).is_(P.typeOf(gtype.BIGINT)).max(),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.bigInt).is_(P.typeOf(GType.bigInt)).max(),
   ],
   'data/BigInt.feature::g_V_valuesXintX_asNumberXGType_BIGINTX_isXtypeOfXGType_BIGINTXX_project_byXidentityX_byXmathXaddX999XXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(50)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.BIGINT).is_(P.typeOf(gtype.BIGINT)).project('original', 'added').by(Anon.identity()).by(Anon.math_('_ + 999')),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.bigInt).is_(P.typeOf(GType.bigInt)).project('original', 'added').by(Anon.identity()).by(Anon.math_('_ + 999')),
   ],
   'data/BigInt.feature::g_injectX777X_asNumberXGType_BIGINTX_isXtypeOfXGType_BIGINTXX_groupCount': <Function>[
-    (GraphTraversalSource g) => g.inject(GInt(777)).asNumber(gtype.BIGINT).is_(P.typeOf(gtype.BIGINT)).groupCount(),
+    (GraphTraversalSource g) => g.inject(GInt(777)).asNumber(GType.bigInt).is_(P.typeOf(GType.bigInt)).groupCount(),
   ],
   'data/BigInt.feature::g_V_valuesXageX_isXtypeOfXGType_BIGINTXX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.BIGINT)),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.bigInt)),
   ],
   'data/Binary.feature::g_injectXBinaryXAQIDXX': <Function>[
     (GraphTraversalSource g) => g.inject(base64Decode('AQID')),
@@ -589,40 +589,40 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'data/Binary.feature::g_valuesXblobX_isXtypeOfXGType_BINARYXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('blob', base64Decode('AQID')),
-    (GraphTraversalSource g) => g.V().values('blob').is_(P.typeOf(gtype.BINARY)),
+    (GraphTraversalSource g) => g.V().values('blob').is_(P.typeOf(GType.binary)),
   ],
   'data/Binary.feature::g_injectXBinaryXAQIDXX_isXeqXBinaryXAQIDXXX': <Function>[
     (GraphTraversalSource g) => g.inject(base64Decode('AQID')).is_(P.eq(base64Decode('AQID'))),
   ],
   'data/Byte.feature::g_V_valuesXintX_asNumberXGType_BYTEX_isXtypeOfXGType_BYTEXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(5)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.BYTE).is_(P.typeOf(gtype.BYTE)),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.byte).is_(P.typeOf(GType.byte)),
   ],
   'data/Byte.feature::g_V_valuesXintX_asNumberXGType_BYTEX_isXtypeOfXGType_BYTEXX_mathXaddX20XX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(10)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.BYTE).is_(P.typeOf(gtype.BYTE)).math_('_ + 20'),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.byte).is_(P.typeOf(GType.byte)).math_('_ + 20'),
   ],
   'data/Byte.feature::g_V_valuesXintX_asNumberXGType_BYTEX_isXtypeOfXGType_BYTEXX_isXltX10XX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(7)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.BYTE).is_(P.typeOf(gtype.BYTE)).is_(P.lt(GInt(10))),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.byte).is_(P.typeOf(GType.byte)).is_(P.lt(GInt(10))),
   ],
   'data/Byte.feature::g_V_valuesXintX_asNumberXGType_BYTEX_isXtypeOfXGType_BYTEXX_sumX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(1)).addV('data').property('int', GInt(2)).addV('data').property('int', GInt(3)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.BYTE).is_(P.typeOf(gtype.BYTE)).sum(),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.byte).is_(P.typeOf(GType.byte)).sum(),
   ],
   'data/Byte.feature::g_V_valuesXintX_asNumberXGType_BYTEX_isXtypeOfXGType_BYTEXX_project_byXidentityX_byXmathXmulX2XXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(8)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.BYTE).is_(P.typeOf(gtype.BYTE)).project('original', 'doubled').by(Anon.identity()).by(Anon.math_('_ * 2')),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.byte).is_(P.typeOf(GType.byte)).project('original', 'doubled').by(Anon.identity()).by(Anon.math_('_ * 2')),
   ],
   'data/Byte.feature::g_V_valuesXintX_asNumberXGType_BYTEX_isXtypeOfXGType_BYTEXX_chooseXisXeqX12XX_constantXtwelveX_constantXotherXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(12)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.BYTE).is_(P.typeOf(gtype.BYTE)).choose(Anon.is_(P.eq(GInt(12))), Anon.constant('twelve'), Anon.constant('other')),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.byte).is_(P.typeOf(GType.byte)).choose(Anon.is_(P.eq(GInt(12))), Anon.constant('twelve'), Anon.constant('other')),
   ],
   'data/Byte.feature::g_injectX15X_asNumberXGType_BYTEX_isXtypeOfXGType_BYTEXX_groupCount': <Function>[
-    (GraphTraversalSource g) => g.inject(GInt(15)).asNumber(gtype.BYTE).is_(P.typeOf(gtype.BYTE)).groupCount(),
+    (GraphTraversalSource g) => g.inject(GInt(15)).asNumber(GType.byte).is_(P.typeOf(GType.byte)).groupCount(),
   ],
   'data/Byte.feature::g_V_valuesXageX_isXtypeOfXGType_BYTEXX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.BYTE)),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.byte)),
   ],
   'data/Char.feature::g_injectXaX': <Function>[
     (GraphTraversalSource g) => g.inject(GChar('a'.runes.single)),
@@ -635,81 +635,81 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'data/Char.feature::g_valuesXinitialX_isXtypeOfXGType_CHARXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('initial', GChar('a'.runes.single)),
-    (GraphTraversalSource g) => g.V().values('initial').is_(P.typeOf(gtype.CHAR)),
+    (GraphTraversalSource g) => g.V().values('initial').is_(P.typeOf(GType.char)),
   ],
   'data/Char.feature::g_injectXaX_isXeqXaXX': <Function>[
     (GraphTraversalSource g) => g.inject(GChar('a'.runes.single)).is_(P.eq(GChar('a'.runes.single))),
   ],
   'data/DateTime.feature::g_V_valuesXdatetimeX_isXtypeOfXGType_DATETIMEXX': <Function>[
     (GraphTraversalSource g) => g.addV('event').property('datetime', DateTime.parse('2023-08-08T00:00Z')),
-    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(gtype.DATETIME)),
+    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(GType.datetime)),
   ],
   'data/DateTime.feature::g_V_valuesXdatetimeX_isXtypeOfXGType_DATETIMEXX_project_byXidentityX_byXdateAddXDT_dayX1XX': <Function>[
     (GraphTraversalSource g) => g.addV('event').property('datetime', DateTime.parse('2023-08-08T00:00Z')),
-    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(gtype.DATETIME)).project('original', 'nextDay').by(Anon.identity()).by(Anon.dateAdd(dt.day, 1)),
+    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(GType.datetime)).project('original', 'nextDay').by(Anon.identity()).by(Anon.dateAdd(DT.day, 1)),
   ],
   'data/DateTime.feature::g_V_valuesXdatetimeX_isXtypeOfXGType_DATETIMEXX_dateDiffXdatetimeX2023_08_10XX': <Function>[
     (GraphTraversalSource g) => g.addV('event').property('datetime', DateTime.parse('2023-08-08T00:00Z')),
-    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(gtype.DATETIME)).dateDiff(DateTime.parse('2023-08-08T00:00:30Z')),
+    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(GType.datetime)).dateDiff(DateTime.parse('2023-08-08T00:00:30Z')),
   ],
   'data/DateTime.feature::g_V_valuesXdatetimeX_isXtypeOfXGType_DATETIMEXX_whereXisXgtXdatetimeX2020_01_01XXXX': <Function>[
     (GraphTraversalSource g) => g.addV('event').property('datetime', DateTime.parse('2023-08-08T12:34:56Z')),
-    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(gtype.DATETIME)).where(Anon.is_(P.gt(DateTime.parse('2020-01-01T00:00Z')))),
+    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(GType.datetime)).where(Anon.is_(P.gt(DateTime.parse('2020-01-01T00:00Z')))),
   ],
   'data/DateTime.feature::g_V_valuesXdatetimeX_isXtypeOfXGType_DATETIMEXX_chooseXisXeqXdatetimeX2023_08_08XXXX_constantXmatchX_constantXnoMatchXX': <Function>[
     (GraphTraversalSource g) => g.addV('event').property('datetime', DateTime.parse('2023-08-08T00:00Z')),
-    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(gtype.DATETIME)).choose(Anon.is_(P.eq(DateTime.parse('2023-08-08T00:00Z'))), Anon.constant('match'), Anon.constant('noMatch')),
+    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(GType.datetime)).choose(Anon.is_(P.eq(DateTime.parse('2023-08-08T00:00Z'))), Anon.constant('match'), Anon.constant('noMatch')),
   ],
   'data/DateTime.feature::g_V_valuesXdatetimeX_isXtypeOfXGType_DATETIMEXX_localXaggregateXaX_capXaX': <Function>[
     (GraphTraversalSource g) => g.addV('event').property('datetime', DateTime.parse('2023-08-08T00:00Z')),
-    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(gtype.DATETIME)).local(Anon.aggregate('a')).cap('a'),
+    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(GType.datetime)).local(Anon.aggregate('a')).cap('a'),
   ],
   'data/DateTime.feature::g_injectXdatetimeX_isXtypeOfXGType_DATETIMEXX_aggregateXaX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-08T00:00Z')).is_(P.typeOf(gtype.DATETIME)).aggregate('a').cap('a'),
+    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-08T00:00Z')).is_(P.typeOf(GType.datetime)).aggregate('a').cap('a'),
   ],
   'data/DateTime.feature::g_injectXdatetimeX_isXtypeOfXGType_DATETIMEXX_groupCount': <Function>[
-    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-08T12:34:56Z')).is_(P.typeOf(gtype.DATETIME)).groupCount(),
+    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-08T12:34:56Z')).is_(P.typeOf(GType.datetime)).groupCount(),
   ],
   'data/Double.feature::g_V_valuesXdoubleX_isXtypeOfXGType_DOUBLEXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('double', GDouble(1.5)),
-    (GraphTraversalSource g) => g.V().values('double').is_(P.typeOf(gtype.DOUBLE)),
+    (GraphTraversalSource g) => g.V().values('double').is_(P.typeOf(GType.double)),
   ],
   'data/Double.feature::g_E_valuesXweightX_isXtypeOfXGType_DOUBLEXX': <Function>[
-    (GraphTraversalSource g) => g.E().values('weight').is_(P.typeOf(gtype.DOUBLE)),
+    (GraphTraversalSource g) => g.E().values('weight').is_(P.typeOf(GType.double)),
   ],
   'data/Double.feature::g_V_valuesXdoubleX_isXtypeOfXGType_DOUBLEXX_mathXceilX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('double', GDouble(2.7)),
-    (GraphTraversalSource g) => g.V().values('double').is_(P.typeOf(gtype.DOUBLE)).math_('ceil _'),
+    (GraphTraversalSource g) => g.V().values('double').is_(P.typeOf(GType.double)).math_('ceil _'),
   ],
   'data/Double.feature::g_V_valuesXdoubleX_isXtypeOfXGType_DOUBLEXX_isXgtX1_0XX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('double', GDouble(0.8)).addV('data').property('double', GDouble(1.2)),
-    (GraphTraversalSource g) => g.V().values('double').is_(P.typeOf(gtype.DOUBLE)).is_(P.gt(GDouble(1.0))),
+    (GraphTraversalSource g) => g.V().values('double').is_(P.typeOf(GType.double)).is_(P.gt(GDouble(1.0))),
   ],
   'data/Double.feature::g_V_valuesXdoubleX_isXtypeOfXGType_DOUBLEXX_sumX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('double', GDouble(1.5)).addV('data').property('double', GDouble(2.5)).addV('data').property('double', GDouble(3.5)),
-    (GraphTraversalSource g) => g.V().values('double').is_(P.typeOf(gtype.DOUBLE)).sum(),
+    (GraphTraversalSource g) => g.V().values('double').is_(P.typeOf(GType.double)).sum(),
   ],
   'data/Double.feature::g_V_valuesXdoubleX_isXtypeOfXGType_DOUBLEXX_minX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('double', GDouble(0.1)).addV('data').property('double', GDouble(0.5)).addV('data').property('double', GDouble(0.9)),
-    (GraphTraversalSource g) => g.V().values('double').is_(P.typeOf(gtype.DOUBLE)).min(),
+    (GraphTraversalSource g) => g.V().values('double').is_(P.typeOf(GType.double)).min(),
   ],
   'data/Double.feature::g_V_valuesXdoubleX_isXtypeOfXGType_DOUBLEXX_maxX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('double', GDouble(2.1)).addV('data').property('double', GDouble(3.7)).addV('data').property('double', GDouble(1.9)),
-    (GraphTraversalSource g) => g.V().values('double').is_(P.typeOf(gtype.DOUBLE)).max(),
+    (GraphTraversalSource g) => g.V().values('double').is_(P.typeOf(GType.double)).max(),
   ],
   'data/Double.feature::g_V_valuesXdoubleX_isXtypeOfXGType_DOUBLEXX_meanX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('double', GDouble(2.1)).addV('data').property('double', GDouble(4.1)).addV('data').property('double', GDouble(6.1)),
-    (GraphTraversalSource g) => g.V().values('double').is_(P.typeOf(gtype.DOUBLE)).mean(),
+    (GraphTraversalSource g) => g.V().values('double').is_(P.typeOf(GType.double)).mean(),
   ],
   'data/Double.feature::g_V_valuesXdoubleX_isXtypeOfXGType_DOUBLEXX_order_byXascX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('double', GDouble(3.2)).addV('data').property('double', GDouble(1.8)).addV('data').property('double', GDouble(2.5)),
-    (GraphTraversalSource g) => g.V().values('double').is_(P.typeOf(gtype.DOUBLE)).order().by(order.asc),
+    (GraphTraversalSource g) => g.V().values('double').is_(P.typeOf(GType.double)).order().by(Order.asc),
   ],
   'data/Double.feature::g_injectX5_5dX_isXtypeOfXGType_DOUBLEXX_groupCount': <Function>[
-    (GraphTraversalSource g) => g.inject(GDouble(5.5)).is_(P.typeOf(gtype.DOUBLE)).groupCount(),
+    (GraphTraversalSource g) => g.inject(GDouble(5.5)).is_(P.typeOf(GType.double)).groupCount(),
   ],
   'data/Double.feature::g_V_valuesXageX_isXtypeOfXGType_DOUBLEXX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.DOUBLE)),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.double)),
   ],
   'data/Duration.feature::g_injectXDurationX9000_0XX': <Function>[
     (GraphTraversalSource g) => g.inject(Duration(seconds: 9000, microseconds: 0 ~/ 1000)),
@@ -731,44 +731,44 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'data/Duration.feature::g_valuesXlengthX_isXtypeOfXGType_DURATIONXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('length', Duration(seconds: 9000, microseconds: 0 ~/ 1000)),
-    (GraphTraversalSource g) => g.V().values('length').is_(P.typeOf(gtype.DURATION)),
+    (GraphTraversalSource g) => g.V().values('length').is_(P.typeOf(GType.duration)),
   ],
   'data/Duration.feature::g_injectXDurationX9000_0XX_isXgtXDurationX3600_0XXX': <Function>[
     (GraphTraversalSource g) => g.inject(Duration(seconds: 9000, microseconds: 0 ~/ 1000)).is_(P.gt(Duration(seconds: 3600, microseconds: 0 ~/ 1000))),
   ],
   'data/Float.feature::g_V_valuesXfloatX_isXtypeOfXGType_FLOATXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('float', GDouble(2.5)),
-    (GraphTraversalSource g) => g.V().values('float').asNumber(gtype.FLOAT).is_(P.typeOf(gtype.FLOAT)),
+    (GraphTraversalSource g) => g.V().values('float').asNumber(GType.float).is_(P.typeOf(GType.float)),
   ],
   'data/Float.feature::g_V_valuesXfloatX_isXtypeOfXGType_FLOATXX_mathXmulX2XX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('float', GDouble(3.0)),
-    (GraphTraversalSource g) => g.V().values('float').asNumber(gtype.FLOAT).is_(P.typeOf(gtype.FLOAT)).math_('_ * 2'),
+    (GraphTraversalSource g) => g.V().values('float').asNumber(GType.float).is_(P.typeOf(GType.float)).math_('_ * 2'),
   ],
   'data/Float.feature::g_V_valuesXfloatX_isXtypeOfXGType_FLOATXX_isXeqX1_5XX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('float', GDouble(1.5)),
-    (GraphTraversalSource g) => g.V().values('float').asNumber(gtype.FLOAT).is_(P.typeOf(gtype.FLOAT)).is_(P.eq(GDouble(1.5))),
+    (GraphTraversalSource g) => g.V().values('float').asNumber(GType.float).is_(P.typeOf(GType.float)).is_(P.eq(GDouble(1.5))),
   ],
   'data/Float.feature::g_V_valuesXfloatX_isXtypeOfXGType_FLOATXX_sumX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('float', GDouble(1.5)).addV('data').property('float', GDouble(2.5)).addV('data').property('float', GDouble(3.0)),
-    (GraphTraversalSource g) => g.V().values('float').asNumber(gtype.FLOAT).is_(P.typeOf(gtype.FLOAT)).sum(),
+    (GraphTraversalSource g) => g.V().values('float').asNumber(GType.float).is_(P.typeOf(GType.float)).sum(),
   ],
   'data/Float.feature::g_V_valuesXfloatX_isXtypeOfXGType_FLOATXX_project_byXidentityX_byXmathXmulX10XXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('float', GDouble(4.5)),
-    (GraphTraversalSource g) => g.V().values('float').asNumber(gtype.FLOAT).is_(P.typeOf(gtype.FLOAT)).project('original', 'multiplied').by(Anon.identity()).by(Anon.math_('_ * 10')),
+    (GraphTraversalSource g) => g.V().values('float').asNumber(GType.float).is_(P.typeOf(GType.float)).project('original', 'multiplied').by(Anon.identity()).by(Anon.math_('_ * 10')),
   ],
   'data/Float.feature::g_V_valuesXfloatX_isXtypeOfXGType_FLOATXX_whereXisXgtX1_0XXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('float', GDouble(0.5)).addV('data').property('float', GDouble(1.5)),
-    (GraphTraversalSource g) => g.V().values('float').asNumber(gtype.FLOAT).is_(P.typeOf(gtype.FLOAT)).where(Anon.is_(P.gt(GDouble(1.0)))),
+    (GraphTraversalSource g) => g.V().values('float').asNumber(GType.float).is_(P.typeOf(GType.float)).where(Anon.is_(P.gt(GDouble(1.0)))),
   ],
   'data/Float.feature::g_V_valuesXfloatX_isXtypeOfXGType_FLOATXX_chooseXisXeqX3_0XX_constantXthreeX_constantXotherXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('float', GDouble(3.0)),
-    (GraphTraversalSource g) => g.V().values('float').asNumber(gtype.FLOAT).is_(P.typeOf(gtype.FLOAT)).choose(Anon.is_(P.eq(GDouble(3.0))), Anon.constant('three'), Anon.constant('other')),
+    (GraphTraversalSource g) => g.V().values('float').asNumber(GType.float).is_(P.typeOf(GType.float)).choose(Anon.is_(P.eq(GDouble(3.0))), Anon.constant('three'), Anon.constant('other')),
   ],
   'data/Float.feature::g_injectX2_0fX_isXtypeOfXGType_FLOATXX_groupCount': <Function>[
-    (GraphTraversalSource g) => g.inject(GDouble(2.0)).asNumber(gtype.FLOAT).is_(P.typeOf(gtype.FLOAT)).groupCount(),
+    (GraphTraversalSource g) => g.inject(GDouble(2.0)).asNumber(GType.float).is_(P.typeOf(GType.float)).groupCount(),
   ],
   'data/Float.feature::g_V_valuesXageX_isXtypeOfXGType_FLOATXX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.FLOAT)),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.float)),
   ],
   'data/Geometry.feature::g_injectXGeometryXofEachKindXX': <Function>[
     (GraphTraversalSource g) => throw UnsupportedError('data/Geometry.feature::g_injectXGeometryXofEachKindXX: not translatable to Dart: geometry literals have no Dart type; the DataGeometry tag skips these scenarios'),
@@ -810,221 +810,221 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().hasLabel('hub').values('loc'),
   ],
   'data/Int.feature::g_V_valuesXageX_isXtypeOfXGType_INTXX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.INT)),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.int)),
   ],
   'data/Int.feature::g_V_hasXage_typeOfXGType_INTXX_valuesXnameX': <Function>[
-    (GraphTraversalSource g) => g.V().has('age', P.typeOf(gtype.INT)).values('name'),
+    (GraphTraversalSource g) => g.V().has('age', P.typeOf(GType.int)).values('name'),
   ],
   'data/Int.feature::g_V_whereXvaluesXageX_isXtypeOfXGType_INTXXX_valuesXnameX': <Function>[
-    (GraphTraversalSource g) => g.V().where(Anon.values('age').is_(P.typeOf(gtype.INT))).values('name'),
+    (GraphTraversalSource g) => g.V().where(Anon.values('age').is_(P.typeOf(GType.int))).values('name'),
   ],
   'data/Int.feature::g_V_valuesXageX_isXtypeOfXGType_INTXX_mathXincX': <Function>[
-    (GraphTraversalSource g) => g.V().values('name', 'age').is_(P.typeOf(gtype.INT)).math_('_ + 1'),
+    (GraphTraversalSource g) => g.V().values('name', 'age').is_(P.typeOf(GType.int)).math_('_ + 1'),
   ],
   'data/Int.feature::g_V_valuesXageX_isXtypeOfXGType_INTXX_sumX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.INT)).sum(),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.int)).sum(),
   ],
   'data/Int.feature::g_V_valuesXageX_isXtypeOfXGType_INTXX_minX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.INT)).min(),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.int)).min(),
   ],
   'data/Int.feature::g_V_valuesXageX_isXtypeOfXGType_INTXX_maxX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.INT)).max(),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.int)).max(),
   ],
   'data/Int.feature::g_V_valuesXageX_isXtypeOfXGType_INTXX_meanX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.INT)).mean(),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.int)).mean(),
   ],
   'data/Int.feature::g_V_valuesXageX_isXtypeOfXGType_INTXX_order_byXdescX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.INT)).order().by(order.desc),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.int)).order().by(Order.desc),
   ],
   'data/Int.feature::g_V_valuesXageX_isXtypeOfXGType_INTXX_groupCount': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.INT)).groupCount(),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.int)).groupCount(),
   ],
   'data/List.feature::g_V_valuesXnameX_fold_isXtypeOfXGType_LISTXX_count': <Function>[
-    (GraphTraversalSource g) => g.V().values('name').fold().is_(P.typeOf(gtype.LIST)).count(),
+    (GraphTraversalSource g) => g.V().values('name').fold().is_(P.typeOf(GType.list)).count(),
   ],
   'data/List.feature::g_V_valuesXageX_isXtypeOfXGType_LISTXX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.LIST)),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.list)),
   ],
   'data/List.feature::g_V_valuesXlistX_isXtypeOfXGType_LISTXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('list', ['a', 'b', 'c']),
-    (GraphTraversalSource g) => g.V().values('list').is_(P.typeOf(gtype.LIST)),
+    (GraphTraversalSource g) => g.V().values('list').is_(P.typeOf(GType.list)),
   ],
   'data/List.feature::g_V_hasXlist_typeOfXGType_LISTXX_valuesXnameX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('name', 'test').property('list', [GInt(1), GInt(2), GInt(3)]),
-    (GraphTraversalSource g) => g.V().has('list', P.typeOf(gtype.LIST)).values('name'),
+    (GraphTraversalSource g) => g.V().has('list', P.typeOf(GType.list)).values('name'),
   ],
   'data/List.feature::g_V_valuesXlistX_isXtypeOfXGType_LISTXX_unfold': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('list', ['x', 'y', 'z']),
-    (GraphTraversalSource g) => g.V().values('list').is_(P.typeOf(gtype.LIST)).unfold(),
+    (GraphTraversalSource g) => g.V().values('list').is_(P.typeOf(GType.list)).unfold(),
   ],
   'data/List.feature::g_V_valuesXlistX_isXtypeOfXGType_LISTXX_countXlocalX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('list', [GInt(1), GInt(2), GInt(3), GInt(4), GInt(5)]),
-    (GraphTraversalSource g) => g.V().values('list').is_(P.typeOf(gtype.LIST)).count(scope.local),
+    (GraphTraversalSource g) => g.V().values('list').is_(P.typeOf(GType.list)).count(Scope.local),
   ],
   'data/List.feature::g_V_valuesXlistX_isXtypeOfXGType_LISTXX_unfold_rangeX1_3X': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('list', ['first', 'second', 'third', 'fourth']),
-    (GraphTraversalSource g) => g.V().values('list').is_(P.typeOf(gtype.LIST)).unfold().range(GInt(1), GInt(3)),
+    (GraphTraversalSource g) => g.V().values('list').is_(P.typeOf(GType.list)).unfold().range(GInt(1), GInt(3)),
   ],
   'data/List.feature::g_V_valuesXlistX_isXtypeOfXGType_LISTXX_project_byXidentityX_byXcountXlocalX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('list', ['apple', 'banana']),
-    (GraphTraversalSource g) => g.V().values('list').is_(P.typeOf(gtype.LIST)).project('original', 'size').by(Anon.identity()).by(Anon.count(scope.local)),
+    (GraphTraversalSource g) => g.V().values('list').is_(P.typeOf(GType.list)).project('original', 'size').by(Anon.identity()).by(Anon.count(Scope.local)),
   ],
   'data/List.feature::g_V_valuesXlistX_isXtypeOfXGType_LISTXX_whereXcountXlocalX_isXgtX2XXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('list', [GInt(1)]).addV('data').property('list', [GInt(1), GInt(2), GInt(3)]),
-    (GraphTraversalSource g) => g.V().values('list').is_(P.typeOf(gtype.LIST)).where(Anon.count(scope.local).is_(P.gt(GInt(2)))),
+    (GraphTraversalSource g) => g.V().values('list').is_(P.typeOf(GType.list)).where(Anon.count(Scope.local).is_(P.gt(GInt(2)))),
   ],
   'data/List.feature::g_injectXlistX_isXtypeOfXGType_LISTXX_groupCount': <Function>[
-    (GraphTraversalSource g) => g.inject(['test']).is_(P.typeOf(gtype.LIST)).groupCount(),
+    (GraphTraversalSource g) => g.inject(['test']).is_(P.typeOf(GType.list)).groupCount(),
   ],
   'data/Long.feature::g_V_valuesXlongX_isXtypeOfXGType_LONGXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('long', GLong(1)),
-    (GraphTraversalSource g) => g.V().values('long').is_(P.typeOf(gtype.LONG)),
+    (GraphTraversalSource g) => g.V().values('long').is_(P.typeOf(GType.long)),
   ],
   'data/Long.feature::g_V_hasXlong_typeOfXGType_LONGXX_valuesXnameX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('name', 'test').property('long', GLong(1)),
-    (GraphTraversalSource g) => g.V().has('long', P.typeOf(gtype.LONG)).values('name'),
+    (GraphTraversalSource g) => g.V().has('long', P.typeOf(GType.long)).values('name'),
   ],
   'data/Long.feature::g_V_valuesXlongX_isXtypeOfXGType_LONGXX_mathXmulX2XX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('long', GLong(5)),
-    (GraphTraversalSource g) => g.V().values('long').is_(P.typeOf(gtype.LONG)).math_('_ * 2'),
+    (GraphTraversalSource g) => g.V().values('long').is_(P.typeOf(GType.long)).math_('_ * 2'),
   ],
   'data/Long.feature::g_V_valuesXlongX_isXtypeOfXGType_LONGXX_isXgtX5XX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('long', GLong(10)),
-    (GraphTraversalSource g) => g.V().values('long').is_(P.typeOf(gtype.LONG)).is_(P.gt(GLong(5))),
+    (GraphTraversalSource g) => g.V().values('long').is_(P.typeOf(GType.long)).is_(P.gt(GLong(5))),
   ],
   'data/Long.feature::g_V_valuesXlongX_isXtypeOfXGType_LONGXX_sumX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('long', GLong(1)).addV('data').property('long', GLong(2)).addV('data').property('long', GLong(3)),
-    (GraphTraversalSource g) => g.V().values('long').is_(P.typeOf(gtype.LONG)).sum(),
+    (GraphTraversalSource g) => g.V().values('long').is_(P.typeOf(GType.long)).sum(),
   ],
   'data/Long.feature::g_V_valuesXlongX_isXtypeOfXGType_LONGXX_localXaggregateXaXX_capXaX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('long', GLong(100)),
-    (GraphTraversalSource g) => g.V().values('long').is_(P.typeOf(gtype.LONG)).local(Anon.aggregate('a')).cap('a'),
+    (GraphTraversalSource g) => g.V().values('long').is_(P.typeOf(GType.long)).local(Anon.aggregate('a')).cap('a'),
   ],
   'data/Map.feature::g_V_hasLabelXpersonX_valueMap_isXtypeOfXGType_MAPXX_count': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('person').valueMap().is_(P.typeOf(gtype.MAP)).count(),
+    (GraphTraversalSource g) => g.V().hasLabel('person').valueMap().is_(P.typeOf(GType.map)).count(),
   ],
   'data/Map.feature::g_V_groupCount_byXlabelX_isXtypeOfXGType_MAPX': <Function>[
-    (GraphTraversalSource g) => g.V().groupCount().by(t.label).is_(P.typeOf(gtype.MAP)),
+    (GraphTraversalSource g) => g.V().groupCount().by(T.label).is_(P.typeOf(GType.map)),
   ],
   'data/Map.feature::g_V_valuesXageX_isXtypeOfXGType_MAPXX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.MAP)),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.map)),
   ],
   'data/Map.feature::g_V_valuesXmapX_isXtypeOfXGType_MAPXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('map', {'key1': '1', 'key2': '2'}),
-    (GraphTraversalSource g) => g.V().values('map').is_(P.typeOf(gtype.MAP)),
+    (GraphTraversalSource g) => g.V().values('map').is_(P.typeOf(GType.map)),
   ],
   'data/Map.feature::g_V_hasXmap_typeOfXGType_MAPXX_valuesXnameX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('name', 'test').property('map', {'a': GInt(1), 'b': GInt(2)}),
-    (GraphTraversalSource g) => g.V().has('map', P.typeOf(gtype.MAP)).values('name'),
+    (GraphTraversalSource g) => g.V().has('map', P.typeOf(GType.map)).values('name'),
   ],
   'data/Map.feature::g_V_valuesXmapX_isXtypeOfXGType_MAPXX_countXlocalX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('map', {'a': GInt(1), 'b': GInt(2), 'c': GInt(3)}),
-    (GraphTraversalSource g) => g.V().values('map').is_(P.typeOf(gtype.MAP)).count(scope.local),
+    (GraphTraversalSource g) => g.V().values('map').is_(P.typeOf(GType.map)).count(Scope.local),
   ],
   'data/Map.feature::g_V_valuesXmapX_isXtypeOfXGType_MAPXX_selectXvaluesX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('map', {'city': 'NYC', 'country': 'USA'}),
-    (GraphTraversalSource g) => g.V().values('map').is_(P.typeOf(gtype.MAP)).select(column.values),
+    (GraphTraversalSource g) => g.V().values('map').is_(P.typeOf(GType.map)).select(Column.values_),
   ],
   'data/Map.feature::g_V_valuesXmapX_isXtypeOfXGType_MAPXX_whereX_countXlocalX_isXgtX1XXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('map', {'single': 'value'}).addV('data').property('map', {'key1': '1', 'key2': '2'}),
-    (GraphTraversalSource g) => g.V().values('map').is_(P.typeOf(gtype.MAP)).where(Anon.count(scope.local).is_(P.gt(GInt(1)))),
+    (GraphTraversalSource g) => g.V().values('map').is_(P.typeOf(GType.map)).where(Anon.count(Scope.local).is_(P.gt(GInt(1)))),
   ],
   'data/Map.feature::g_V_valuesXmapX_isXtypeOfXGType_MAPXX_foldX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('map', {'a': GInt(1)}).addV('data').property('map', {'b': GInt(2), 'c': GInt(3)}),
-    (GraphTraversalSource g) => g.V().values('map').is_(P.typeOf(gtype.MAP)).fold(),
+    (GraphTraversalSource g) => g.V().values('map').is_(P.typeOf(GType.map)).fold(),
   ],
   'data/Set.feature::g_V_valueXnameX_aggregateXxX_capXxX_isXtypeOfXGType_SETX': <Function>[
-    (GraphTraversalSource g) => g.V().values('name').aggregate('x').cap('x').is_(P.typeOf(gtype.SET)),
+    (GraphTraversalSource g) => g.V().values('name').aggregate('x').cap('x').is_(P.typeOf(GType.set)),
   ],
   'data/Set.feature::g_V_valuesXageX_isXtypeOfXGType_SETXX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.SET)),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.set)),
   ],
   'data/Set.feature::g_V_valueMap_selectXkeysX_dedup_isXtypeOfXGType_SETXX': <Function>[
-    (GraphTraversalSource g) => g.V().valueMap().select(column.keys).dedup().is_(P.typeOf(gtype.SET)),
+    (GraphTraversalSource g) => g.V().valueMap().select(Column.keys).dedup().is_(P.typeOf(GType.set)),
   ],
   'data/Set.feature::g_V_valuesXsetX_isXtypeOfXGType_SETXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('set', <dynamic>{'a', 'b', 'c'}),
-    (GraphTraversalSource g) => g.V().values('set').is_(P.typeOf(gtype.SET)),
+    (GraphTraversalSource g) => g.V().values('set').is_(P.typeOf(GType.set)),
   ],
   'data/Set.feature::g_V_hasXset_typeOfXGType_SETXX_valuesXnameX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('name', 'test').property('set', <dynamic>{GInt(1), GInt(2), GInt(3)}),
-    (GraphTraversalSource g) => g.V().has('set', P.typeOf(gtype.SET)).values('name'),
+    (GraphTraversalSource g) => g.V().has('set', P.typeOf(GType.set)).values('name'),
   ],
   'data/Set.feature::g_V_valuesXsetX_isXtypeOfXGType_SETXX_unfold': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('set', <dynamic>{'x', 'y', 'z'}),
-    (GraphTraversalSource g) => g.V().values('set').is_(P.typeOf(gtype.SET)).unfold(),
+    (GraphTraversalSource g) => g.V().values('set').is_(P.typeOf(GType.set)).unfold(),
   ],
   'data/Set.feature::g_V_valuesXsetX_isXtypeOfXGType_SETXX_countXlocalX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('set', <dynamic>{GInt(1), GInt(2), GInt(3), GInt(4), GInt(5)}),
-    (GraphTraversalSource g) => g.V().values('set').is_(P.typeOf(gtype.SET)).count(scope.local),
+    (GraphTraversalSource g) => g.V().values('set').is_(P.typeOf(GType.set)).count(Scope.local),
   ],
   'data/Set.feature::g_V_valuesXsetX_isXtypeOfXGType_SETXX_whereXcountXlocalX_isXeqX3XXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('set', <dynamic>{GInt(1), GInt(2)}).addV('data').property('set', <dynamic>{GInt(1), GInt(2), GInt(3)}),
-    (GraphTraversalSource g) => g.V().values('set').is_(P.typeOf(gtype.SET)).where(Anon.count(scope.local).is_(P.eq(GInt(3)))),
+    (GraphTraversalSource g) => g.V().values('set').is_(P.typeOf(GType.set)).where(Anon.count(Scope.local).is_(P.eq(GInt(3)))),
   ],
   'data/Set.feature::g_V_valuesXsetX_isXtypeOfXGType_SETXX_unfold_limitX2X': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('set', <dynamic>{'first', 'second', 'third', 'fourth'}),
-    (GraphTraversalSource g) => g.V().values('set').is_(P.typeOf(gtype.SET)).unfold().limit(GInt(2)),
+    (GraphTraversalSource g) => g.V().values('set').is_(P.typeOf(GType.set)).unfold().limit(GInt(2)),
   ],
   'data/Set.feature::g_injectXsetX_isXtypeOfXGType_SETXX_groupCount': <Function>[
-    (GraphTraversalSource g) => g.inject(<dynamic>{'test'}).is_(P.typeOf(gtype.SET)).groupCount(),
+    (GraphTraversalSource g) => g.inject(<dynamic>{'test'}).is_(P.typeOf(GType.set)).groupCount(),
   ],
   'data/Short.feature::g_V_valuesXintX_asNumberXGType_SHORTX_isXtypeOfXGType_SHORTXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(100)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.SHORT).is_(P.typeOf(gtype.SHORT)),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.short).is_(P.typeOf(GType.short)),
   ],
   'data/Short.feature::g_V_valuesXintX_asNumberXGType_SHORTX_isXtypeOfXGType_SHORTXX_mathXmulX10XX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(50)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.SHORT).is_(P.typeOf(gtype.SHORT)).math_('_ * 10'),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.short).is_(P.typeOf(GType.short)).math_('_ * 10'),
   ],
   'data/Short.feature::g_V_valuesXintX_asNumberXGType_SHORTX_isXtypeOfXGType_SHORTXX_isXbetweenX20_30XX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(25)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.SHORT).is_(P.typeOf(gtype.SHORT)).is_(P.between(GInt(20), GInt(30))),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.short).is_(P.typeOf(GType.short)).is_(P.between(GInt(20), GInt(30))),
   ],
   'data/Short.feature::g_V_valuesXintX_asNumberXGType_SHORTX_isXtypeOfXGType_SHORTXX_minX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(10)).addV('data').property('int', GInt(20)).addV('data').property('int', GInt(30)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.SHORT).is_(P.typeOf(gtype.SHORT)).min(),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.short).is_(P.typeOf(GType.short)).min(),
   ],
   'data/Short.feature::g_V_valuesXintX_asNumberXGType_SHORTX_isXtypeOfXGType_SHORTXX_maxX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('int', GInt(15)).addV('data').property('int', GInt(25)).addV('data').property('int', GInt(35)),
-    (GraphTraversalSource g) => g.V().values('int').asNumber(gtype.SHORT).is_(P.typeOf(gtype.SHORT)).max(),
+    (GraphTraversalSource g) => g.V().values('int').asNumber(GType.short).is_(P.typeOf(GType.short)).max(),
   ],
   'data/Short.feature::g_injectX42X_asNumberXGType_SHORTX_isXtypeOfXGType_SHORTXX_storeXaX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.inject(GInt(42)).asNumber(gtype.SHORT).is_(P.typeOf(gtype.SHORT)),
+    (GraphTraversalSource g) => g.inject(GInt(42)).asNumber(GType.short).is_(P.typeOf(GType.short)),
   ],
   'data/Short.feature::g_V_valuesXageX_isXtypeOfXGType_SHORTXX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.SHORT)),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.short)),
   ],
   'data/UUID.feature::g_V_valuesXuuidX_isXtypeOfXGType_UUIDXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('uuid', UuidValue.fromString('f47af10b-58cc-4372-a567-0f02b2f3d479')),
-    (GraphTraversalSource g) => g.V().values('uuid').is_(P.typeOf(gtype.UUID)),
+    (GraphTraversalSource g) => g.V().values('uuid').is_(P.typeOf(GType.uuid)),
   ],
   'data/UUID.feature::g_V_hasXuuid_typeOfXGType_UUIDXX_valuesXnameX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('name', 'test').property('uuid', UuidValue.fromString('f47af10b-58cc-4372-a567-0f02b2f3d479')),
-    (GraphTraversalSource g) => g.V().has('uuid', P.typeOf(gtype.UUID)).values('name'),
+    (GraphTraversalSource g) => g.V().has('uuid', P.typeOf(GType.uuid)).values('name'),
   ],
   'data/UUID.feature::g_V_valuesXuuidX_isXtypeOfXGType_UUIDXX_project_byXidentityX_byXconstantXuuidXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('uuid', UuidValue.fromString('f47af10b-58cc-4372-a567-0f02b2f3d479')),
-    (GraphTraversalSource g) => g.V().values('uuid').is_(P.typeOf(gtype.UUID)).project('original', 'type').by(Anon.identity()).by(Anon.constant('uuid')),
+    (GraphTraversalSource g) => g.V().values('uuid').is_(P.typeOf(GType.uuid)).project('original', 'type').by(Anon.identity()).by(Anon.constant('uuid')),
   ],
   'data/UUID.feature::g_V_valuesXuuidX_isXtypeOfXGType_UUIDXX_whereXisXeqXuuidXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('uuid', UuidValue.fromString('f47af10b-58cc-4372-a567-0f02b2f3d479')),
-    (GraphTraversalSource g) => g.V().values('uuid').is_(P.typeOf(gtype.UUID)).where(Anon.is_(P.eq(UuidValue.fromString('f47af10b-58cc-4372-a567-0f02b2f3d479')))),
+    (GraphTraversalSource g) => g.V().values('uuid').is_(P.typeOf(GType.uuid)).where(Anon.is_(P.eq(UuidValue.fromString('f47af10b-58cc-4372-a567-0f02b2f3d479')))),
   ],
   'data/UUID.feature::g_V_valuesXuuidX_isXtypeOfXGType_UUIDXX_chooseXisXeqXuuidXX_constantXmatchX_constantXnoMatchXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('uuid', UuidValue.fromString('f47af10b-58cc-4372-a567-0f02b2f3d479')),
-    (GraphTraversalSource g) => g.V().values('uuid').is_(P.typeOf(gtype.UUID)).choose(Anon.is_(P.eq(UuidValue.fromString('f47af10b-58cc-4372-a567-0f02b2f3d479'))), Anon.constant('match'), Anon.constant('noMatch')),
+    (GraphTraversalSource g) => g.V().values('uuid').is_(P.typeOf(GType.uuid)).choose(Anon.is_(P.eq(UuidValue.fromString('f47af10b-58cc-4372-a567-0f02b2f3d479'))), Anon.constant('match'), Anon.constant('noMatch')),
   ],
   'data/UUID.feature::g_V_valuesXuuidX_isXtypeOfXGType_UUIDXX_localXaggregateXaXX_capXaX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('uuid', UuidValue.fromString('f47af10b-58cc-4372-a567-0f02b2f3d479')),
-    (GraphTraversalSource g) => g.V().values('uuid').is_(P.typeOf(gtype.UUID)).local(Anon.aggregate('a')).cap('a'),
+    (GraphTraversalSource g) => g.V().values('uuid').is_(P.typeOf(GType.uuid)).local(Anon.aggregate('a')).cap('a'),
   ],
   'data/UUID.feature::g_V_valuesXuuidX_isXtypeOfXGType_UUIDXX_aggregateXaX_capXaX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('uuid', UuidValue.fromString('f47af10b-58cc-4372-a567-0f02b2f3d479')),
-    (GraphTraversalSource g) => g.V().values('uuid').is_(P.typeOf(gtype.UUID)).aggregate('a').cap('a'),
+    (GraphTraversalSource g) => g.V().values('uuid').is_(P.typeOf(GType.uuid)).aggregate('a').cap('a'),
   ],
   'data/UUID.feature::g_injectXuuidX_isXtypeOfXGType_UUIDXX_groupCount': <Function>[
-    (GraphTraversalSource g) => g.inject(UuidValue.fromString('f47af10b-58cc-4372-a567-0f02b2f3d479')).is_(P.typeOf(gtype.UUID)).groupCount(),
+    (GraphTraversalSource g) => g.inject(UuidValue.fromString('f47af10b-58cc-4372-a567-0f02b2f3d479')).is_(P.typeOf(GType.uuid)).groupCount(),
   ],
   'data/UUID.feature::g_injectXUUIDX47af10b_58cc_4372_a567_0f02b2f3d479XX': <Function>[
     (GraphTraversalSource g) => g.inject(UuidValue.fromString('f47af10b-58cc-4372-a567-0f02b2f3d479')),
@@ -1045,10 +1045,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().values('age').where(Anon.is_(P.gt(GInt(33)))).fold().all(P.gt(GInt(33))),
   ],
   'filter/All.feature::g_V_valuesXageX_order_byXdescX_fold_allXgtX10XX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').order().by(order.desc).fold().all(P.gt(GInt(10))),
+    (GraphTraversalSource g) => g.V().values('age').order().by(Order.desc).fold().all(P.gt(GInt(10))),
   ],
   'filter/All.feature::g_V_valuesXageX_order_byXdescX_fold_allXgtX30XX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').order().by(order.desc).fold().all(P.gt(GInt(30))),
+    (GraphTraversalSource g) => g.V().values('age').order().by(Order.desc).fold().all(P.gt(GInt(30))),
   ],
   'filter/All.feature::g_injectXabc_bcdX_allXeqXbcdXX': <Function>[
     (GraphTraversalSource g) => g.inject(['abc', 'bcd']).all(P.eq('bcd')),
@@ -1081,7 +1081,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().and_(Anon.has('age', P.gt(GInt(27))), Anon.outE().count().is_(P.gte(GInt(2)))).values('name'),
   ],
   'filter/And.feature::g_V_andXoutE__hasXlabel_personX_and_hasXage_gte_32XX_name': <Function>[
-    (GraphTraversalSource g) => g.V().and_(Anon.outE(), Anon.has(t.label, 'person').and_().has('age', P.gte(GInt(32)))).values('name'),
+    (GraphTraversalSource g) => g.V().and_(Anon.outE(), Anon.has(T.label, 'person').and_().has('age', P.gte(GInt(32)))).values('name'),
   ],
   'filter/And.feature::g_V_asXaX_outXknowsX_and_outXcreatedX_inXcreatedX_asXaX_name': <Function>[
     (GraphTraversalSource g) => g.V().as_('a').out('knows').and_().out('created').in_('created').as_('a').values('name'),
@@ -1105,13 +1105,13 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().values('age').any(P.gt(GInt(32))),
   ],
   'filter/Any.feature::g_V_valuesXageX_order_byXdescX_fold_anyXeqX29XX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').order().by(order.desc).fold().any(P.eq(GInt(29))),
+    (GraphTraversalSource g) => g.V().values('age').order().by(Order.desc).fold().any(P.eq(GInt(29))),
   ],
   'filter/Any.feature::g_V_valuesXageX_order_byXdescX_fold_anyXgtX10XX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').order().by(order.desc).fold().any(P.gt(GInt(10))),
+    (GraphTraversalSource g) => g.V().values('age').order().by(Order.desc).fold().any(P.gt(GInt(10))),
   ],
   'filter/Any.feature::g_V_valuesXageX_order_byXdescX_fold_anyXgtX42XX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').order().by(order.desc).fold().any(P.gt(GInt(42))),
+    (GraphTraversalSource g) => g.V().values('age').order().by(Order.desc).fold().any(P.gt(GInt(42))),
   ],
   'filter/Any.feature::g_injectXabc_cdeX_anyXeqXbcdXX': <Function>[
     (GraphTraversalSource g) => g.inject(['abc', 'cde']).any(P.eq('bcd')),
@@ -1171,19 +1171,19 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').both().both().cyclicPath().path(),
   ],
   'filter/Dedup.feature::g_V_out_in_valuesXnameX_fold_dedupXlocalX_unfold': <Function>[
-    (GraphTraversalSource g) => g.V().out().in_().values('name').fold().dedup(scope.local).unfold(),
+    (GraphTraversalSource g) => g.V().out().in_().values('name').fold().dedup(Scope.local).unfold(),
   ],
   'filter/Dedup.feature::g_V_out_in_valuesXnameX_fold_dedupXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().out().map_(Anon.in_().values('name').fold().dedup(scope.local)),
+    (GraphTraversalSource g) => g.V().out().map_(Anon.in_().values('name').fold().dedup(Scope.local)),
   ],
   'filter/Dedup.feature::g_V_out_asXxX_in_asXyX_selectXx_yX_byXnameX_fold_dedupXlocal_x_yX_unfold': <Function>[
-    (GraphTraversalSource g) => g.V().out().as_('x').in_().as_('y').select('x', 'y').by('name').fold().dedup(scope.local, 'x', 'y').unfold(),
+    (GraphTraversalSource g) => g.V().out().as_('x').in_().as_('y').select('x', 'y').by('name').fold().dedup(Scope.local, 'x', 'y').unfold(),
   ],
   'filter/Dedup.feature::g_V_both_dedup_name': <Function>[
     (GraphTraversalSource g) => g.V().both().dedup().values('name'),
   ],
   'filter/Dedup.feature::g_V_both_hasXlabel_softwareX_dedup_byXlangX_name': <Function>[
-    (GraphTraversalSource g) => g.V().both().has(t.label, 'software').dedup().by('lang').values('name'),
+    (GraphTraversalSource g) => g.V().both().has(T.label, 'software').dedup().by('lang').values('name'),
   ],
   'filter/Dedup.feature::g_V_both_both_name_dedup': <Function>[
     (GraphTraversalSource g) => g.V().both().both().values('name').dedup(),
@@ -1192,35 +1192,35 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().both().both().dedup(),
   ],
   'filter/Dedup.feature::g_V_both_both_dedup_byXlabelX': <Function>[
-    (GraphTraversalSource g) => g.V().both().both().dedup().by(t.label),
+    (GraphTraversalSource g) => g.V().both().both().dedup().by(T.label),
   ],
   'filter/Dedup.feature::g_V_group_byXlabelX_byXbothE_weight_dedup_foldX': <Function>[
-    (GraphTraversalSource g) => g.V().group().by(t.label).by(Anon.bothE().values('weight').dedup().order().by(order.asc).fold()),
+    (GraphTraversalSource g) => g.V().group().by(T.label).by(Anon.bothE().values('weight').dedup().order().by(Order.asc).fold()),
   ],
   'filter/Dedup.feature::g_V_asXaX_both_asXbX_dedupXa_bX_byXlabelX_selectXa_bX': <Function>[
-    (GraphTraversalSource g) => g.V().as_('a').both().as_('b').dedup('a', 'b').by(t.label).select('a', 'b'),
+    (GraphTraversalSource g) => g.V().as_('a').both().as_('b').dedup('a', 'b').by(T.label).select('a', 'b'),
   ],
   'filter/Dedup.feature::g_V_asXaX_out_asXbX_in_asXcX_dedupXa_bX_path_byXnameX': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'alice').as_('a').addV('person').property('name', 'bob').as_('b').addV('person').property('name', 'carol').as_('c').addE('knows').from_('a').to('b').addE('likes').from_('a').to('b').addE('likes').from_('a').to('c'),
     (GraphTraversalSource g) => g.V().as_('a').out().as_('b').in_().as_('c').dedup('a', 'b').path().by('name'),
   ],
   'filter/Dedup.feature::g_V_outE_asXeX_inV_asXvX_selectXeX_order_byXweight_ascX_selectXvX_valuesXnameX_dedup': <Function>[
-    (GraphTraversalSource g) => g.V().outE().as_('e').inV().as_('v').select('e').order().by('weight', order.asc).select('v').values('name').dedup(),
+    (GraphTraversalSource g) => g.V().outE().as_('e').inV().as_('v').select('e').order().by('weight', Order.asc).select('v').values('name').dedup(),
   ],
   'filter/Dedup.feature::g_V_both_both_dedup_byXoutE_countX_name': <Function>[
     (GraphTraversalSource g) => g.V().both().both().dedup().by(Anon.outE().count()).values('name'),
   ],
   'filter/Dedup.feature::g_V_groupCount_selectXvaluesX_unfold_dedup': <Function>[
-    (GraphTraversalSource g) => g.V().groupCount().select(column.values).unfold().dedup(),
+    (GraphTraversalSource g) => g.V().groupCount().select(Column.values_).unfold().dedup(),
   ],
   'filter/Dedup.feature::g_V_asXaX_repeatXbothX_timesX3X_emit_name_asXbX_group_byXselectXaXX_byXselectXbX_dedup_order_foldX_selectXvaluesX_unfold_dedup': <Function>[
-    (GraphTraversalSource g) => g.V().as_('a').repeat(Anon.both()).times(3).emit().values('name').as_('b').group().by(Anon.select('a')).by(Anon.select('b').dedup().order().fold()).select(column.values).unfold().dedup(),
+    (GraphTraversalSource g) => g.V().as_('a').repeat(Anon.both()).times(3).emit().values('name').as_('b').group().by(Anon.select('a')).by(Anon.select('b').dedup().order().fold()).select(Column.values_).unfold().dedup(),
   ],
   'filter/Dedup.feature::g_V_repeatXdedupX_timesX2X_count': <Function>[
     (GraphTraversalSource g) => g.V().repeat(Anon.dedup()).times(2).count(),
   ],
   'filter/Dedup.feature::g_V_both_group_by_byXout_dedup_foldX_unfold_selectXvaluesX_unfold_out_order_byXnameX_limitX1X_valuesXnameX': <Function>[
-    (GraphTraversalSource g) => g.V().both().group().by().by(Anon.out().dedup().fold()).unfold().select(column.values).unfold().out().order().by('name').limit(GInt(1)).values('name'),
+    (GraphTraversalSource g) => g.V().both().group().by().by(Anon.out().dedup().fold()).unfold().select(Column.values_).unfold().out().order().by('name').limit(GInt(1)).values('name'),
   ],
   'filter/Dedup.feature::g_V_bothE_properties_dedup_count': <Function>[
     (GraphTraversalSource g) => g.V().bothE().properties().dedup().count(),
@@ -1232,10 +1232,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().both().properties().properties().dedup().count(),
   ],
   'filter/Dedup.feature::g_V_order_byXname_descX_barrier_dedup_age_name': <Function>[
-    (GraphTraversalSource g) => g.V().order().by('name', order.desc).barrier().dedup().by('age').values('name'),
+    (GraphTraversalSource g) => g.V().order().by('name', Order.desc).barrier().dedup().by('age').values('name'),
   ],
   'filter/Dedup.feature::g_withStrategiesXProductiveByStrategyX_V_order_byXname_descX_barrier_dedup_age_name': <Function>[
-    (GraphTraversalSource g) => g.withStrategies(ProductiveByStrategy()).V().order().by('name', order.desc).barrier().dedup().by('age').values('name'),
+    (GraphTraversalSource g) => g.withStrategies(ProductiveByStrategy()).V().order().by('name', Order.desc).barrier().dedup().by('age').values('name'),
   ],
   'filter/Dedup.feature::g_V_both_dedup_age_name': <Function>[
     (GraphTraversalSource g) => g.V().both().dedup().by('age').values('name'),
@@ -1244,7 +1244,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).as_('a').both().as_('b').both().as_('c').dedup('a', 'b').by('age').select('a', 'b', 'c').by('name'),
   ],
   'filter/Dedup.feature::g_VX1X_valuesXageX_dedupXlocalX_unfold': <Function>[
-    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).values('age').dedup(scope.local).unfold(),
+    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).values('age').dedup(Scope.local).unfold(),
   ],
   'filter/Dedup.feature::g_V_properties_dedup_count': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'josh').addV('person').property('name', 'josh').addV('person').property('name', 'josh'),
@@ -1252,10 +1252,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'filter/Dedup.feature::g_V_properties_dedup_byXvalueX_count': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'josh').addV('person').property('name', 'josh').addV('person').property('name', 'josh'),
-    (GraphTraversalSource g) => g.V().properties('name').dedup().by(t.value_).count(),
+    (GraphTraversalSource g) => g.V().properties('name').dedup().by(T.value).count(),
   ],
   'filter/Dedup.feature::g_V_both_hasXlabel_softwareX_dedup_byXlangX_byXnameX_name': <Function>[
-    (GraphTraversalSource g) => g.V().both().has(t.label, 'software').dedup().by('lang').by('name').values('name'),
+    (GraphTraversalSource g) => g.V().both().has(T.label, 'software').dedup().by('lang').by('name').values('name'),
   ],
   'filter/Dedup.feature::g_V_hasLabelXhabitatX_dedup_byXlabels_order_foldX_localXlabels_order_foldX_multilabel': <Function>[
     (GraphTraversalSource g) => throw UnsupportedError('filter/Dedup.feature::g_V_hasLabelXhabitatX_dedup_byXlabels_order_foldX_localXlabels_order_foldX_multilabel: not translatable to Dart: labels(), addLabel(), dropLabel() and dropLabels() are not in the Dart API yet'),
@@ -1311,7 +1311,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.E().properties(),
   ],
   'filter/Drop.feature::g_V_properties_propertiesXstartTimeX_drop': <Function>[
-    (GraphTraversalSource g) => g.addV().property('name', 'bob').property(cardinality.list, 'location', 'ny', 'startTime', GInt(2014), 'endTime', GInt(2016)).property(cardinality.list, 'location', 'va', 'startTime', GInt(2016)).addV().property('name', 'alice').property(cardinality.list, 'location', 'va', 'startTime', GInt(2014), 'endTime', GInt(2016)).property(cardinality.list, 'location', 'ny', 'startTime', GInt(2016)),
+    (GraphTraversalSource g) => g.addV().property('name', 'bob').property(Cardinality.list, 'location', 'ny', 'startTime', GInt(2014), 'endTime', GInt(2016)).property(Cardinality.list, 'location', 'va', 'startTime', GInt(2016)).addV().property('name', 'alice').property(Cardinality.list, 'location', 'va', 'startTime', GInt(2014), 'endTime', GInt(2016)).property(Cardinality.list, 'location', 'ny', 'startTime', GInt(2016)),
     (GraphTraversalSource g) => g.V().properties().properties('startTime').drop(),
     (GraphTraversalSource g) => g.V().properties().properties(),
     (GraphTraversalSource g) => g.V().properties().properties('startTime'),
@@ -1471,10 +1471,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).outE().has('weight', P.inside(GDouble(0.0), GDouble(0.6))).inV(),
   ],
   'filter/Has.feature::g_EX11X_outV_outE_hasXid_10X': <Function>[
-    (GraphTraversalSource g, {dynamic eid11, dynamic eid10}) => g.E(eid11).outV().outE().has(t.id, eid10),
+    (GraphTraversalSource g, {dynamic eid11, dynamic eid10}) => g.E(eid11).outV().outE().has(T.id, eid10),
   ],
   'filter/Has.feature::g_EX11X_outV_outE_hasXid_10AsStringX': <Function>[
-    (GraphTraversalSource g, {dynamic eid11, dynamic eid10}) => g.E(eid11).outV().outE().has(t.id, eid10),
+    (GraphTraversalSource g, {dynamic eid11, dynamic eid10}) => g.E(eid11).outV().outE().has(T.id, eid10),
   ],
   'filter/Has.feature::g_V_hasXlocationX': <Function>[
     (GraphTraversalSource g) => g.V().has('location'),
@@ -1561,10 +1561,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.E().has(null),
   ],
   'filter/Has.feature::g_V_hasXlabel_personX': <Function>[
-    (GraphTraversalSource g) => g.V().has(t.label, 'person'),
+    (GraphTraversalSource g) => g.V().has(T.label, 'person'),
   ],
   'filter/Has.feature::g_V_hasXlabel_eqXpersonXX': <Function>[
-    (GraphTraversalSource g) => g.V().has(t.label, P.eq('person')),
+    (GraphTraversalSource g) => g.V().has(T.label, P.eq('person')),
   ],
   'filter/Has.feature::g_V_hasXname_nullX': <Function>[
     (GraphTraversalSource g) => g.V().has('name', null),
@@ -1603,7 +1603,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().has('age', P.eq(Anon.values('nonexistent'))),
   ],
   'filter/Has.feature::g_V_hasXlabel_constantXpersonXX': <Function>[
-    (GraphTraversalSource g) => g.V().has(t.label, Anon.constant('person')),
+    (GraphTraversalSource g) => g.V().has(T.label, Anon.constant('person')),
   ],
   'filter/Has.feature::g_V_hasXperson_name_constantXmarkoXX_age': <Function>[
     (GraphTraversalSource g) => g.V().has('person', 'name', Anon.constant('marko')).values('age'),
@@ -1663,13 +1663,13 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().has('name', 'marko').outE('knows').has('weight', P.gte(Anon.constant(GDouble(0.5)))),
   ],
   'filter/Has.feature::g_V_hasXlabel_aquaticX_name_multilabel': <Function>[
-    (GraphTraversalSource g) => g.V().has(t.label, 'aquatic').values('name'),
+    (GraphTraversalSource g) => g.V().has(T.label, 'aquatic').values('name'),
   ],
   'filter/Has.feature::g_V_hasXlabel_withinXreptile_birdXX_name_multilabel': <Function>[
-    (GraphTraversalSource g) => g.V().has(t.label, P.within('reptile', 'bird')).values('name'),
+    (GraphTraversalSource g) => g.V().has(T.label, P.within('reptile', 'bird')).values('name'),
   ],
   'filter/Has.feature::g_V_hasXlabel_withoutXanimalXX_name_multilabel': <Function>[
-    (GraphTraversalSource g) => g.V().has(t.label, P.without('animal')).values('name'),
+    (GraphTraversalSource g) => g.V().has(T.label, P.without('animal')).values('name'),
   ],
   'filter/HasId.feature::g_V_hasIdXemptyX_count': <Function>[
     (GraphTraversalSource g, {dynamic xx1}) => g.V().hasId(xx1).count(),
@@ -1801,7 +1801,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().hasLabel(null),
   ],
   'filter/HasLabel.feature::g_V_hasXlabel_nullX': <Function>[
-    (GraphTraversalSource g) => g.V().has(t.label, null),
+    (GraphTraversalSource g) => g.V().has(T.label, null),
   ],
   'filter/HasLabel.feature::g_V_hasLabelXnull_nullX': <Function>[
     (GraphTraversalSource g) => g.V().hasLabel(null, null),
@@ -1813,7 +1813,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.E().hasLabel(null),
   ],
   'filter/HasLabel.feature::g_E_hasXlabel_nullX': <Function>[
-    (GraphTraversalSource g) => g.E().has(t.label, null),
+    (GraphTraversalSource g) => g.E().has(T.label, null),
   ],
   'filter/HasLabel.feature::g_V_properties_hasLabelXnullX': <Function>[
     (GraphTraversalSource g) => g.V().properties().hasLabel(null),
@@ -1957,10 +1957,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().values('age').where(Anon.is_(P.gt(GInt(33)))).fold().none(P.lte(GInt(33))),
   ],
   'filter/None.feature::g_V_valuesXageX_order_byXdescX_fold_noneXltX10XX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').order().by(order.desc).fold().none(P.lt(GInt(10))),
+    (GraphTraversalSource g) => g.V().values('age').order().by(Order.desc).fold().none(P.lt(GInt(10))),
   ],
   'filter/None.feature::g_V_valuesXageX_order_byXdescX_fold_noneXgtX30XX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').order().by(order.desc).fold().none(P.gt(GInt(30))),
+    (GraphTraversalSource g) => g.V().values('age').order().by(Order.desc).fold().none(P.gt(GInt(30))),
   ],
   'filter/None.feature::g_injectXabc_bcdX_noneXeqXbcdXX': <Function>[
     (GraphTraversalSource g) => g.inject(['abc', 'bcd']).none(P.eq('bcd')),
@@ -2008,7 +2008,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().or_(Anon.has('age', P.gt(GInt(27))), Anon.outE().count().is_(P.gte(GInt(2)))).values('name'),
   ],
   'filter/Or.feature::g_V_orXoutEXknowsX__hasXlabel_softwareX_or_hasXage_gte_35XX_name': <Function>[
-    (GraphTraversalSource g) => g.V().or_(Anon.outE('knows'), Anon.has(t.label, 'software').or_().has('age', P.gte(GInt(35)))).values('name'),
+    (GraphTraversalSource g) => g.V().or_(Anon.outE('knows'), Anon.has(T.label, 'software').or_().has('age', P.gte(GInt(35)))).values('name'),
   ],
   'filter/Or.feature::g_V_asXaX_orXselectXaX_selectXaXX': <Function>[
     (GraphTraversalSource g) => g.V().as_('a').or_(Anon.select('a'), Anon.select('a')),
@@ -2047,22 +2047,22 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().repeat(Anon.both()).times(3).range(GInt(5), GInt(11)),
   ],
   'filter/Range.feature::g_V_asXaX_in_asXbX_in_asXcX_selectXa_b_cX_byXnameX_limitXlocal_2X': <Function>[
-    (GraphTraversalSource g) => g.V().as_('a').in_().as_('b').in_().as_('c').select('a', 'b', 'c').by('name').limit(scope.local, GInt(2)),
+    (GraphTraversalSource g) => g.V().as_('a').in_().as_('b').in_().as_('c').select('a', 'b', 'c').by('name').limit(Scope.local, GInt(2)),
   ],
   'filter/Range.feature::g_V_asXaX_in_asXbX_in_asXcX_selectXa_b_cX_byXnameX_limitXlocal_2varX': <Function>[
-    (GraphTraversalSource g, {dynamic xx1}) => g.V().as_('a').in_().as_('b').in_().as_('c').select('a', 'b', 'c').by('name').limit(scope.local, xx1),
+    (GraphTraversalSource g, {dynamic xx1}) => g.V().as_('a').in_().as_('b').in_().as_('c').select('a', 'b', 'c').by('name').limit(Scope.local, xx1),
   ],
   'filter/Range.feature::g_V_asXaX_in_asXbX_in_asXcX_selectXa_b_cX_byXnameX_limitXlocal_1X': <Function>[
-    (GraphTraversalSource g) => g.V().as_('a').in_().as_('b').in_().as_('c').select('a', 'b', 'c').by('name').limit(scope.local, GInt(1)),
+    (GraphTraversalSource g) => g.V().as_('a').in_().as_('b').in_().as_('c').select('a', 'b', 'c').by('name').limit(Scope.local, GInt(1)),
   ],
   'filter/Range.feature::g_V_asXaX_out_asXbX_out_asXcX_selectXa_b_cX_byXnameX_rangeXlocal_1_3X': <Function>[
-    (GraphTraversalSource g) => g.V().as_('a').out().as_('b').out().as_('c').select('a', 'b', 'c').by('name').range(scope.local, GInt(1), GInt(3)),
+    (GraphTraversalSource g) => g.V().as_('a').out().as_('b').out().as_('c').select('a', 'b', 'c').by('name').range(Scope.local, GInt(1), GInt(3)),
   ],
   'filter/Range.feature::g_V_asXaX_out_asXbX_out_asXcX_selectXa_b_cX_byXnameX_rangeXlocal_1var_3varX': <Function>[
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V().as_('a').out().as_('b').out().as_('c').select('a', 'b', 'c').by('name').range(scope.local, xx1, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V().as_('a').out().as_('b').out().as_('c').select('a', 'b', 'c').by('name').range(Scope.local, xx1, xx2),
   ],
   'filter/Range.feature::g_V_asXaX_out_asXbX_out_asXcX_selectXa_b_cX_byXnameX_rangeXlocal_1_2X': <Function>[
-    (GraphTraversalSource g) => g.V().as_('a').out().as_('b').out().as_('c').select('a', 'b', 'c').by('name').range(scope.local, GInt(1), GInt(2)),
+    (GraphTraversalSource g) => g.V().as_('a').out().as_('b').out().as_('c').select('a', 'b', 'c').by('name').range(Scope.local, GInt(1), GInt(2)),
   ],
   'filter/Range.feature::g_V_hasLabelXpersonX_order_byXageX_skipX1X_valuesXnameX': <Function>[
     (GraphTraversalSource g) => g.V().hasLabel('person').order().by('age').skip(GInt(1)).values('name'),
@@ -2071,19 +2071,19 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g, {dynamic xx1}) => g.V().hasLabel('person').order().by('age').skip(xx1).values('name'),
   ],
   'filter/Range.feature::g_V_foldX_rangeXlocal_6_7X': <Function>[
-    (GraphTraversalSource g) => g.V().fold().range(scope.local, GInt(6), GInt(7)),
+    (GraphTraversalSource g) => g.V().fold().range(Scope.local, GInt(6), GInt(7)),
   ],
   'filter/Range.feature::g_V_outE_valuesXweightX_fold_orderXlocalX_skipXlocal_2X': <Function>[
-    (GraphTraversalSource g) => g.V().outE().values('weight').fold().order(scope.local).skip(scope.local, GInt(2)),
+    (GraphTraversalSource g) => g.V().outE().values('weight').fold().order(Scope.local).skip(Scope.local, GInt(2)),
   ],
   'filter/Range.feature::g_V_outE_valuesXweightX_fold_orderXlocalX_skipXlocal_2varX': <Function>[
-    (GraphTraversalSource g, {dynamic xx1}) => g.V().outE().values('weight').fold().order(scope.local).skip(scope.local, xx1),
+    (GraphTraversalSource g, {dynamic xx1}) => g.V().outE().values('weight').fold().order(Scope.local).skip(Scope.local, xx1),
   ],
   'filter/Range.feature::g_V_hasLabelXpersonX_order_byXageX_valuesXnameX_skipX1X': <Function>[
     (GraphTraversalSource g) => g.V().hasLabel('person').order().by('age').values('name').skip(GInt(1)),
   ],
   'filter/Range.feature::g_VX1X_valuesXageX_rangeXlocal_20_30X': <Function>[
-    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).values('age').range(scope.local, GInt(20), GInt(30)),
+    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).values('age').range(Scope.local, GInt(20), GInt(30)),
   ],
   'filter/Range.feature::g_V_mapXin_hasIdX1XX_limitX2X_valuesXnameX': <Function>[
     (GraphTraversalSource g, {dynamic vid1}) => g.V().map_(Anon.in_().hasId(vid1)).limit(GInt(2)).values('name'),
@@ -2095,19 +2095,19 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().range(GInt(3), GInt(2)),
   ],
   'filter/Range.feature::g_injectXlistX1_2_3XX_rangeXlocal_1_2X': <Function>[
-    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2), GInt(3)]).range(scope.local, GInt(1), GInt(2)),
+    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2), GInt(3)]).range(Scope.local, GInt(1), GInt(2)),
   ],
   'filter/Range.feature::g_injectXlistX1_2_3XX_limitXlocal_1X': <Function>[
-    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2), GInt(3)]).limit(scope.local, GInt(1)),
+    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2), GInt(3)]).limit(Scope.local, GInt(1)),
   ],
   'filter/Range.feature::g_injectXlistX1_2_3X_limitXlocal_1X_unfold': <Function>[
-    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2), GInt(3)]).limit(scope.local, GInt(1)).unfold(),
+    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2), GInt(3)]).limit(Scope.local, GInt(1)).unfold(),
   ],
   'filter/Range.feature::g_injectX1_2_3_4_5X_limitXlocal_1X': <Function>[
-    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2)], [GInt(3), GInt(4), GInt(5)]).limit(scope.local, GInt(1)),
+    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2)], [GInt(3), GInt(4), GInt(5)]).limit(Scope.local, GInt(1)),
   ],
   'filter/Range.feature::g_injectX1_2_3_4_5_6X_rangeXlocal_1_2X': <Function>[
-    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2), GInt(3)], [GInt(4), GInt(5), GInt(6)]).range(scope.local, GInt(1), GInt(2)),
+    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2), GInt(3)], [GInt(4), GInt(5), GInt(6)]).range(Scope.local, GInt(1), GInt(2)),
   ],
   'filter/Range.feature::g_VX5X_repeatXlimitX1X_inX_timesX2X_valuesXnameX': <Function>[
     (GraphTraversalSource g, {dynamic vid5}) => g.V(vid5).repeat(Anon.limit(GInt(1)).in_()).times(2).values('name'),
@@ -2173,7 +2173,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().has('name', 'HEY BO DIDDLEY').repeat(Anon.union(Anon.out('followedBy').order().by('name').limit(GInt(2)), Anon.out('sungBy').order().by('name').limit(GInt(1)))).times(2),
   ],
   'filter/Sample.feature::g_V_sampleX1X_byXageX_byXT_idX': <Function>[
-    (GraphTraversalSource g) => g.V().sample(GInt(1)).by('age').by(t.id),
+    (GraphTraversalSource g) => g.V().sample(GInt(1)).by('age').by(T.id),
   ],
   'filter/Sample.feature::g_E_sampleX1X': <Function>[
     (GraphTraversalSource g) => g.E().sample(GInt(1)),
@@ -2185,16 +2185,16 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().local(Anon.outE().sample(GInt(1)).by('weight')),
   ],
   'filter/Sample.feature::g_withStrategiesXSeedStrategyX_V_group_byXlabelX_byXbothE_weight_order_sampleX2X_foldXunfold': <Function>[
-    (GraphTraversalSource g) => g.withStrategies(SeedStrategy(seed: GInt(999999))).V().group().by(t.label).by(Anon.bothE().values('weight').order().sample(GInt(2)).fold()).unfold(),
+    (GraphTraversalSource g) => g.withStrategies(SeedStrategy(seed: GInt(999999))).V().group().by(T.label).by(Anon.bothE().values('weight').order().sample(GInt(2)).fold()).unfold(),
   ],
   'filter/Sample.feature::g_withStrategiesXSeedStrategyX_V_group_byXlabelX_byXbothE_weight_order_fold_sampleXlocal_5XXunfold': <Function>[
-    (GraphTraversalSource g) => g.withStrategies(SeedStrategy(seed: GInt(999999))).V().group().by(t.label).by(Anon.bothE().values('weight').order().fold().sample(scope.local, GInt(5))).unfold(),
+    (GraphTraversalSource g) => g.withStrategies(SeedStrategy(seed: GInt(999999))).V().group().by(T.label).by(Anon.bothE().values('weight').order().fold().sample(Scope.local, GInt(5))).unfold(),
   ],
   'filter/Sample.feature::g_withStrategiesXSeedStrategyX_V_order_byXlabel_descX_sampleX1X_byXageX': <Function>[
-    (GraphTraversalSource g) => g.withStrategies(SeedStrategy(seed: GInt(999999))).V().order().by(t.label, order.desc).sample(GInt(1)).by('age'),
+    (GraphTraversalSource g) => g.withStrategies(SeedStrategy(seed: GInt(999999))).V().order().by(T.label, Order.desc).sample(GInt(1)).by('age'),
   ],
   'filter/Sample.feature::g_VX1X_valuesXageX_sampleXlocal_5X': <Function>[
-    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).values('age').sample(scope.local, GInt(5)),
+    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).values('age').sample(Scope.local, GInt(5)),
   ],
   'filter/Sample.feature::g_V_repeatXsampleX2XX_timesX2X': <Function>[
     (GraphTraversalSource g) => g.V().repeat(Anon.sample(GInt(2))).times(2),
@@ -2215,7 +2215,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().repeat(Anon.both().simplePath()).times(3).path(),
   ],
   'filter/SimplePath.feature::g_V_asXaX_out_asXbX_out_asXcX_simplePath_byXlabelX_fromXbX_toXcX_path_byXnameX': <Function>[
-    (GraphTraversalSource g) => g.V().as_('a').out().as_('b').out().as_('c').simplePath().by(t.label).from_('b').to('c').path().by('name'),
+    (GraphTraversalSource g) => g.V().as_('a').out().as_('b').out().as_('c').simplePath().by(T.label).from_('b').to('c').path().by('name'),
   ],
   'filter/SimplePath.feature::g_injectX0X_V_both_coalesceXhasXname_markoX_both_constantX0XX_simplePath_path': <Function>[
     (GraphTraversalSource g) => g.inject(GInt(0)).V().both().coalesce(Anon.has('name', 'marko').both(), Anon.constant(GInt(0))).simplePath().path(),
@@ -2224,7 +2224,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().both().as_('a').both().as_('b').simplePath().path().by('age').from_('a').to('b'),
   ],
   'filter/Tail.feature::g_V_valuesXnameX_order_tailXglobal_2X': <Function>[
-    (GraphTraversalSource g) => g.V().values('name').order().tail(scope.global, GInt(2)),
+    (GraphTraversalSource g) => g.V().values('name').order().tail(Scope.global, GInt(2)),
   ],
   'filter/Tail.feature::g_V_valuesXnameX_order_tailX2X': <Function>[
     (GraphTraversalSource g) => g.V().values('name').order().tail(GInt(2)),
@@ -2245,116 +2245,116 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().repeat(Anon.in_().out()).times(3).tail(GInt(7)).count(),
   ],
   'filter/Tail.feature::g_V_asXaX_out_asXaX_out_asXaX_selectXaX_byXunfold_valuesXnameX_foldX_tailXlocal_1X_unfold': <Function>[
-    (GraphTraversalSource g) => g.V().as_('a').out().as_('a').out().as_('a').select('a').by(Anon.unfold().values('name').fold()).tail(scope.local, GInt(1)).unfold(),
+    (GraphTraversalSource g) => g.V().as_('a').out().as_('a').out().as_('a').select('a').by(Anon.unfold().values('name').fold()).tail(Scope.local, GInt(1)).unfold(),
   ],
   'filter/Tail.feature::g_V_asXaX_out_asXaX_out_asXaX_selectXaX_byXunfold_valuesXnameX_foldX_tailXlocalX_unfold': <Function>[
-    (GraphTraversalSource g) => g.V().as_('a').out().as_('a').out().as_('a').select('a').by(Anon.unfold().values('name').fold()).tail(scope.local).unfold(),
+    (GraphTraversalSource g) => g.V().as_('a').out().as_('a').out().as_('a').select('a').by(Anon.unfold().values('name').fold()).tail(Scope.local).unfold(),
   ],
   'filter/Tail.feature::g_V_asXaX_out_asXbX_out_asXcX_selectXa_b_cX_byXnameX_tailXlocal_2X': <Function>[
-    (GraphTraversalSource g) => g.V().as_('a').out().as_('b').out().as_('c').select('a', 'b', 'c').by('name').tail(scope.local, GInt(2)),
+    (GraphTraversalSource g) => g.V().as_('a').out().as_('b').out().as_('c').select('a', 'b', 'c').by('name').tail(Scope.local, GInt(2)),
   ],
   'filter/Tail.feature::g_V_asXaX_out_asXbX_out_asXcX_selectXa_b_cX_byXnameX_tailXlocal_2varX': <Function>[
-    (GraphTraversalSource g, {dynamic xx1}) => g.V().as_('a').out().as_('b').out().as_('c').select('a', 'b', 'c').by('name').tail(scope.local, xx1),
+    (GraphTraversalSource g, {dynamic xx1}) => g.V().as_('a').out().as_('b').out().as_('c').select('a', 'b', 'c').by('name').tail(Scope.local, xx1),
   ],
   'filter/Tail.feature::g_V_asXaX_out_asXbX_out_asXcX_selectXa_b_cX_byXnameX_tailXlocal_1X': <Function>[
-    (GraphTraversalSource g) => g.V().as_('a').out().as_('b').out().as_('c').select('a', 'b', 'c').by('name').tail(scope.local, GInt(1)),
+    (GraphTraversalSource g) => g.V().as_('a').out().as_('b').out().as_('c').select('a', 'b', 'c').by('name').tail(Scope.local, GInt(1)),
   ],
   'filter/Tail.feature::g_V_asXaX_out_asXaX_out_asXaX_selectXmixed_aX_byXunfold_valuesXnameX_foldX_tailXlocal_1X_unfold': <Function>[
-    (GraphTraversalSource g) => g.V().as_('a').out().as_('a').out().as_('a').select(pop.mixed, 'a').by(Anon.unfold().values('name').fold()).tail(scope.local, GInt(1)).unfold(),
+    (GraphTraversalSource g) => g.V().as_('a').out().as_('a').out().as_('a').select(Pop.mixed, 'a').by(Anon.unfold().values('name').fold()).tail(Scope.local, GInt(1)).unfold(),
   ],
   'filter/Tail.feature::g_V_asXaX_out_asXaX_out_asXaX_selectXmixed_aX_byXunfold_valuesXnameX_foldX_tailXlocalX_unfold': <Function>[
-    (GraphTraversalSource g) => g.V().as_('a').out().as_('a').out().as_('a').select(pop.mixed, 'a').by(Anon.unfold().values('name').fold()).tail(scope.local).unfold(),
+    (GraphTraversalSource g) => g.V().as_('a').out().as_('a').out().as_('a').select(Pop.mixed, 'a').by(Anon.unfold().values('name').fold()).tail(Scope.local).unfold(),
   ],
   'filter/Tail.feature::g_V_asXaX_out_asXaX_out_asXaX_selectXmixed_aX_byXlimitXlocal_0XX_tailXlocal_1X': <Function>[
-    (GraphTraversalSource g) => g.V().as_('a').out().as_('a').out().as_('a').select(pop.mixed, 'a').by(Anon.limit(scope.local, GInt(0))).tail(scope.local, GInt(1)),
+    (GraphTraversalSource g) => g.V().as_('a').out().as_('a').out().as_('a').select(Pop.mixed, 'a').by(Anon.limit(Scope.local, GInt(0))).tail(Scope.local, GInt(1)),
   ],
   'filter/Tail.feature::g_V_asXaX_out_asXaX_out_asXaX_selectXmixed_aX_byXunfold_valuesXnameX_foldX_tailXlocal_2X': <Function>[
-    (GraphTraversalSource g) => g.V().as_('a').out().as_('a').out().as_('a').select(pop.mixed, 'a').by(Anon.unfold().values('name').fold()).tail(scope.local, GInt(2)),
+    (GraphTraversalSource g) => g.V().as_('a').out().as_('a').out().as_('a').select(Pop.mixed, 'a').by(Anon.unfold().values('name').fold()).tail(Scope.local, GInt(2)),
   ],
   'filter/Tail.feature::g_VX1X_valuesXageX_tailXlocal_5X': <Function>[
-    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).values('age').tail(scope.local, GInt(50)),
+    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).values('age').tail(Scope.local, GInt(50)),
   ],
   'filter/Tail.feature::g_injectXlistX1_2_3XX_tailXlocal_1X': <Function>[
-    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2), GInt(3)]).tail(scope.local, GInt(1)),
+    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2), GInt(3)]).tail(Scope.local, GInt(1)),
   ],
   'filter/Tail.feature::g_VX1X_valueMapXnameX_tailXlocal_1X': <Function>[
-    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).valueMap('name').tail(scope.local, GInt(1)),
+    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).valueMap('name').tail(Scope.local, GInt(1)),
   ],
   'filter/Tail.feature::g_injectX1_2_3X_tailXlocal_1X_unfold': <Function>[
-    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2), GInt(3)]).tail(scope.local, GInt(1)).unfold(),
+    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2), GInt(3)]).tail(Scope.local, GInt(1)).unfold(),
   ],
   'filter/Tail.feature::g_injectX1_2_3_4_5_6X_tailXlocal_1X': <Function>[
-    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2), GInt(3)], [GInt(4), GInt(5), GInt(6)]).tail(scope.local, GInt(1)),
+    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2), GInt(3)], [GInt(4), GInt(5), GInt(6)]).tail(Scope.local, GInt(1)),
   ],
   'filter/Tail.feature::g_injectX1_2_3_4_5X_tailXlocal_2X': <Function>[
-    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2), GInt(3), GInt(4), GInt(5)]).tail(scope.local, GInt(2)),
+    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2), GInt(3), GInt(4), GInt(5)]).tail(Scope.local, GInt(2)),
   ],
   'filter/TypeOf.feature::g_V_valuesXnameX_isXtypeOfXGType_STRINGXX': <Function>[
-    (GraphTraversalSource g) => g.V().values('name').is_(P.typeOf(gtype.STRING)),
+    (GraphTraversalSource g) => g.V().values('name').is_(P.typeOf(GType.string)),
   ],
   'filter/TypeOf.feature::g_V_valuesXnameX_isXtypeOfXjava_lang_StringXX': <Function>[
     (GraphTraversalSource g) => g.V().values('name').is_(P.typeOf('String')),
   ],
   'filter/TypeOf.feature::g_V_hasXname_typeOfXGType_STRINGXX_valuesXnameX': <Function>[
-    (GraphTraversalSource g) => g.V().has('name', P.typeOf(gtype.STRING)).values('name'),
+    (GraphTraversalSource g) => g.V().has('name', P.typeOf(GType.string)).values('name'),
   ],
   'filter/TypeOf.feature::g_V_orXhasXname_typeOfXGType_STRINGXX__hasXage_typeOfXGType_INTXXX_valuesXnameX': <Function>[
-    (GraphTraversalSource g) => g.V().or_(Anon.has('name', P.typeOf(gtype.STRING)), Anon.has('age', P.typeOf(gtype.INT))).values('name'),
+    (GraphTraversalSource g) => g.V().or_(Anon.has('name', P.typeOf(GType.string)), Anon.has('age', P.typeOf(GType.int))).values('name'),
   ],
   'filter/TypeOf.feature::g_V_andXhasXname_typeOfXGType_STRINGXX__hasXage_typeOfXGType_INTXXX_valuesXnameX': <Function>[
-    (GraphTraversalSource g) => g.V().and_(Anon.has('name', P.typeOf(gtype.STRING)), Anon.has('age', P.typeOf(gtype.INT))).values('name'),
+    (GraphTraversalSource g) => g.V().and_(Anon.has('name', P.typeOf(GType.string)), Anon.has('age', P.typeOf(GType.int))).values('name'),
   ],
   'filter/TypeOf.feature::g_V_notXhasXage_typeOfXGType_STRINGXXX_valuesXnameX': <Function>[
-    (GraphTraversalSource g) => g.V().not_(Anon.has('age', P.typeOf(gtype.STRING))).values('name'),
+    (GraphTraversalSource g) => g.V().not_(Anon.has('age', P.typeOf(GType.string))).values('name'),
   ],
   'filter/TypeOf.feature::g_V_valuesXageX_isXnotXtypeOfXGType_STRINGXXX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.not_(P.typeOf(gtype.STRING))),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.not_(P.typeOf(GType.string))),
   ],
   'filter/TypeOf.feature::g_V_valuesXnameX_isXtypeOfXstringStringXX': <Function>[
     (GraphTraversalSource g) => g.V().values('name').is_(P.typeOf('String')),
   ],
   'filter/TypeOf.feature::g_V_orXvaluesXageX_isXtypeOfXGType_INTXX__valuesXnameX_isXtypeOfXGType_STRINGXXX_count': <Function>[
-    (GraphTraversalSource g) => g.V().or_(Anon.values('age').is_(P.typeOf(gtype.INT)), Anon.values('name').is_(P.typeOf(gtype.STRING))).count(),
+    (GraphTraversalSource g) => g.V().or_(Anon.values('age').is_(P.typeOf(GType.int)), Anon.values('name').is_(P.typeOf(GType.string))).count(),
   ],
   'filter/TypeOf.feature::g_V_whereXvaluesXnameX_isXtypeOfXGType_STRINGXXX_valuesXnameX': <Function>[
-    (GraphTraversalSource g) => g.V().where(Anon.values('name').is_(P.typeOf(gtype.STRING))).values('name'),
+    (GraphTraversalSource g) => g.V().where(Anon.values('name').is_(P.typeOf(GType.string))).values('name'),
   ],
   'filter/TypeOf.feature::g_V_whereXvaluesXageX_isXtypeOfXGType_STRINGXXX_count': <Function>[
-    (GraphTraversalSource g) => g.V().where(Anon.values('age').is_(P.typeOf(gtype.STRING))).count(),
+    (GraphTraversalSource g) => g.V().where(Anon.values('age').is_(P.typeOf(GType.string))).count(),
   ],
   'filter/TypeOf.feature::g_V_whereXnotXvaluesXageX_isXtypeOfXGType_STRINGXXXX_valuesXnameX': <Function>[
-    (GraphTraversalSource g) => g.V().where(Anon.not_(Anon.values('age').is_(P.typeOf(gtype.STRING)))).values('name'),
+    (GraphTraversalSource g) => g.V().where(Anon.not_(Anon.values('age').is_(P.typeOf(GType.string)))).values('name'),
   ],
   'filter/TypeOf.feature::g_V_valuesXageX_isXtypeOfXGType_NULLXX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.NULL)),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.null_)),
   ],
   'filter/TypeOf.feature::g_V_valuesXageX_isXtypeOfXGType_BOOLEANXX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.BOOLEAN)),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.boolean)),
   ],
   'filter/TypeOf.feature::g_V_valuesXageX_isXtypeOfXGType_CHARXX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.CHAR)),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.char)),
   ],
   'filter/TypeOf.feature::g_V_valuesXageX_isXtypeOfXGType_BINARYXX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.BINARY)),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.binary)),
   ],
   'filter/TypeOf.feature::g_V_valuesXageX_isXtypeOfXGType_UUIDXX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.UUID)),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.uuid)),
   ],
   'filter/TypeOf.feature::g_V_valuesXageX_isXtypeOfXGType_DATETIMEXX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.DATETIME)),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.datetime)),
   ],
   'filter/TypeOf.feature::g_V_valuesXageX_isXtypeOfXGType_DURATIONXX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.DURATION)),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.duration)),
   ],
   'filter/TypeOf.feature::g_V_valuesXageX_isXtypeOfXnon_registered_NameXX': <Function>[
     (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf('non-registered-Name')),
   ],
   'filter/TypeOf.feature::g_injectXtrueX_isXtypeOfXGType_BOOLEANX': <Function>[
-    (GraphTraversalSource g) => g.inject(true).is_(P.typeOf(gtype.BOOLEAN)),
+    (GraphTraversalSource g) => g.inject(true).is_(P.typeOf(GType.boolean)),
   ],
   'filter/TypeOf.feature::g_V_hasLabelXpersonX_hasXage_typeOfXGType_STRINGXX_name': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'alice').property('age', GInt(31)).addV('person').property('name', 'bob').property('age', '40').addV('person').property('name', 'carol').property('age', GInt(25)).addV('person').property('name', 'dave').property('age', 'unknown'),
-    (GraphTraversalSource g) => g.V().hasLabel('person').has('age', P.typeOf(gtype.STRING)).values('name'),
+    (GraphTraversalSource g) => g.V().hasLabel('person').has('age', P.typeOf(GType.string)).values('name'),
   ],
   'filter/TypeOf.feature::g_V_hasLabelXcustomerX_values_isXtypeOfXGType_GEOMETRYXX': <Function>[
     (GraphTraversalSource g) => throw UnsupportedError('filter/TypeOf.feature::g_V_hasLabelXcustomerX_values_isXtypeOfXGType_GEOMETRYXX: not translatable to Dart: geometry GType values have no Dart type; the DataGeometry tag skips these scenarios'),
@@ -2387,37 +2387,37 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => throw UnsupportedError('filter/TypeOf.feature::g_V_hasXloc_typeOfXGType_POLYGONXX_valuesXnameX: not translatable to Dart: geometry GType values have no Dart type; the DataGeometry tag skips these scenarios'),
   ],
   'filter/TypeOfGraph.feature::g_V_path_isXtypeOfXGType_PATHXX': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('person').values('name').path().is_(P.typeOf(gtype.PATH)),
+    (GraphTraversalSource g) => g.V().hasLabel('person').values('name').path().is_(P.typeOf(GType.path)),
   ],
   'filter/TypeOfGraph.feature::g_V_out_path_isXtypeOfXGType_PATHXX_count': <Function>[
-    (GraphTraversalSource g) => g.V().out().path().is_(P.typeOf(gtype.PATH)).count(),
+    (GraphTraversalSource g) => g.V().out().path().is_(P.typeOf(GType.path)).count(),
   ],
   'filter/TypeOfGraph.feature::g_V_hasXname_markoX_out_out_path_isXtypeOfXGType_PATHXX': <Function>[
-    (GraphTraversalSource g) => g.V().has('name', 'marko').out().out().path().is_(P.typeOf(gtype.PATH)),
+    (GraphTraversalSource g) => g.V().has('name', 'marko').out().out().path().is_(P.typeOf(GType.path)),
   ],
   'filter/TypeOfGraph.feature::g_V_out_tree_isXtypeOfXGType_TREEXX_count': <Function>[
-    (GraphTraversalSource g) => g.V().has('name', 'marko').out().tree().is_(P.typeOf(gtype.TREE)).count(),
+    (GraphTraversalSource g) => g.V().has('name', 'marko').out().tree().is_(P.typeOf(GType.tree)).count(),
   ],
   'filter/TypeOfGraph.feature::g_V_whereXtree_isXtypeOfXGType_TREEXXX_values_name': <Function>[
-    (GraphTraversalSource g) => g.V().where(Anon.tree().is_(P.typeOf(gtype.TREE))).values('name'),
+    (GraphTraversalSource g) => g.V().where(Anon.tree().is_(P.typeOf(GType.tree))).values('name'),
   ],
   'filter/TypeOfGraph.feature::g_VX1X_outEXknowsX_subgraphXsgX_name_capXsgX_isXtypeOfXGType_GRAPHXX_count': <Function>[
-    (GraphTraversalSource g) => g.V().outE('knows').subgraph('sg').cap('sg').is_(P.typeOf(gtype.GRAPH)).count(),
+    (GraphTraversalSource g) => g.V().outE('knows').subgraph('sg').cap('sg').is_(P.typeOf(GType.graph)).count(),
   ],
   'filter/TypeOfGraph.feature::g_VX1X_outEXknowsX_subgraphXsgX_name_capXsgX_isX_notXtypeOfXGType_GRAPHXXX_count': <Function>[
-    (GraphTraversalSource g) => g.V().outE('knows').subgraph('sg').cap('sg').is_(P.not_(P.typeOf(gtype.GRAPH))).count(),
+    (GraphTraversalSource g) => g.V().outE('knows').subgraph('sg').cap('sg').is_(P.not_(P.typeOf(GType.graph))).count(),
   ],
   'filter/TypeOfGraph.feature::g_V_valuesXageX_isXtypeOfXGType_PATHXX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.PATH)),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.path)),
   ],
   'filter/TypeOfGraph.feature::g_V_valuesXageX_isXtypeOfXGType_TREEXX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.TREE)),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.tree)),
   ],
   'filter/TypeOfGraph.feature::g_V_valuesXageX_isXtypeOfXGType_GRAPHXX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.GRAPH)),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.graph)),
   ],
   'filter/TypeOfGraph.feature::g_V_valuesXageX_isXtypeOfXGType_VPROPERTYXX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(gtype.VPROPERTY)),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.vproperty)),
   ],
   'filter/Where.feature::g_V_hasXageX_asXaX_out_in_hasXageX_asXbX_selectXa_bX_whereXa_eqXbXX': <Function>[
     (GraphTraversalSource g) => g.V().has('age').as_('a').out().in_().has('age').as_('b').select('a', 'b').where('a', P.eq('b')),
@@ -2474,7 +2474,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().as_('a').out('created').as_('b').in_('created').as_('c').both('knows').both('knows').as_('d').where('c', P.not_(P.eq('a').or_(P.eq('d')))).select('a', 'b', 'c', 'd'),
   ],
   'filter/Where.feature::g_V_asXaX_out_asXbX_whereXin_count_isXeqX3XX_or_whereXoutXcreatedX_and_hasXlabel_personXXX_selectXa_bX': <Function>[
-    (GraphTraversalSource g) => g.V().as_('a').out().as_('b').where(Anon.as_('b').in_().count().is_(P.eq(GInt(3))).or_().where(Anon.as_('b').out('created').and_().as_('b').has(t.label, 'person'))).select('a', 'b'),
+    (GraphTraversalSource g) => g.V().as_('a').out().as_('b').where(Anon.as_('b').in_().count().is_(P.eq(GInt(3))).or_().where(Anon.as_('b').out('created').and_().as_('b').has(T.label, 'person'))).select('a', 'b'),
   ],
   'filter/Where.feature::g_V_asXaX_outXcreatedX_inXcreatedX_asXbX_whereXa_gtXbXX_byXageX_selectXa_bX_byXnameX': <Function>[
     (GraphTraversalSource g) => g.V().as_('a').out('created').in_('created').as_('b').where('a', P.gt('b')).by('age').select('a', 'b').by('name'),
@@ -2675,7 +2675,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/AddEdge.feature::g_addEXV_outE_label_groupCount_orderXlocalX_byXvalues_descX_selectXkeysX_unfold_limitX1XX_fromXV_hasXname_vadasXX_toXV_hasXname_lopXX': <Function>[
     (GraphTraversalSource g, {dynamic vid2}) => g.addV('person').property('name', 'marko').property('age', GInt(29)).as_('marko').addV('person').property('name', 'vadas').property('age', GInt(27)).as_('vadas').addV('software').property('name', 'lop').property('lang', 'java').as_('lop').addV('person').property('name', 'josh').property('age', GInt(32)).as_('josh').addV('software').property('name', 'ripple').property('lang', 'java').as_('ripple').addV('person').property('name', 'peter').property('age', GInt(35)).as_('peter').addE('knows').from_('marko').to('vadas').property('weight', GDouble(0.5)).addE('knows').from_('marko').to('josh').property('weight', GDouble(1.0)).addE('created').from_('marko').to('lop').property('weight', GDouble(0.4)).addE('created').from_('josh').to('ripple').property('weight', GDouble(1.0)).addE('created').from_('josh').to('lop').property('weight', GDouble(0.4)).addE('created').from_('peter').to('lop').property('weight', GDouble(0.2)),
-    (GraphTraversalSource g, {dynamic vid2}) => g.addE(Anon.V().outE().label().groupCount().order(scope.local).by(column.values, order.desc).select(column.keys).unfold().limit(GInt(1))).from_(Anon.V().has('name', 'vadas')).to(Anon.V().has('name', 'lop')),
+    (GraphTraversalSource g, {dynamic vid2}) => g.addE(Anon.V().outE().label().groupCount().order(Scope.local).by(Column.values_, Order.desc).select(Column.keys).unfold().limit(GInt(1))).from_(Anon.V().has('name', 'vadas')).to(Anon.V().has('name', 'lop')),
     (GraphTraversalSource g, {dynamic vid2}) => g.E(),
     (GraphTraversalSource g, {dynamic vid2}) => g.V(vid2).bothE(),
     (GraphTraversalSource g, {dynamic vid2}) => g.V(vid2).inE('knows'),
@@ -2730,7 +2730,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.addV('account').property('holder', 'Ana Ruiz').addV('merchant').property('name', 'FreshMart').property('category', 'grocery'),
     (GraphTraversalSource g) => g.V().has('account', 'holder', 'Ana Ruiz').addE('payment').to(Anon.V().has('merchant', 'name', 'FreshMart')).property('amount', GDecimal.parse('23.45')).property('at', DateTime.parse('2024-04-02T09:15Z')),
     (GraphTraversalSource g) => g.E(),
-    (GraphTraversalSource g) => g.V().has('account', 'holder', 'Ana Ruiz').outE('payment').has('amount', P.typeOf(gtype.BIGDECIMAL)).has('amount', GDecimal.parse('23.45')).has('at', DateTime.parse('2024-04-02T09:15Z')).inV().has('merchant', 'name', 'FreshMart'),
+    (GraphTraversalSource g) => g.V().has('account', 'holder', 'Ana Ruiz').outE('payment').has('amount', P.typeOf(GType.bigDecimal)).has('amount', GDecimal.parse('23.45')).has('at', DateTime.parse('2024-04-02T09:15Z')).inV().has('merchant', 'name', 'FreshMart'),
   ],
   'map/AddEdge.feature::g_injectX1_1X_addEXknowsX_fromXV_hasXname_markoXX_toXV_hasXname_vadasXX': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').addV('person').property('name', 'vadas'),
@@ -2769,18 +2769,18 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/AddVertex.feature::g_V_hasLabelXpersonX_propertyXname_nullX': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property('age', GInt(29)).as_('marko').addV('person').property('name', 'vadas').property('age', GInt(27)).as_('vadas').addV('software').property('name', 'lop').property('lang', 'java').as_('lop').addV('person').property('name', 'josh').property('age', GInt(32)).as_('josh').addV('software').property('name', 'ripple').property('lang', 'java').as_('ripple').addV('person').property('name', 'peter').property('age', GInt(35)).as_('peter').addE('knows').from_('marko').to('vadas').property('weight', GDouble(0.5)).addE('knows').from_('marko').to('josh').property('weight', GDouble(1.0)).addE('created').from_('marko').to('lop').property('weight', GDouble(0.4)).addE('created').from_('josh').to('ripple').property('weight', GDouble(1.0)).addE('created').from_('josh').to('lop').property('weight', GDouble(0.4)).addE('created').from_('peter').to('lop').property('weight', GDouble(0.2)),
-    (GraphTraversalSource g) => g.V().hasLabel('person').property(cardinality.single, 'name', null),
+    (GraphTraversalSource g) => g.V().hasLabel('person').property(Cardinality.single, 'name', null),
     (GraphTraversalSource g) => g.V().properties('name'),
   ],
   'map/AddVertex.feature::g_addVXpersonX_propertyXsingle_name_stephenX_propertyXsingle_name_stephenmX': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property('age', GInt(29)).as_('marko').addV('person').property('name', 'vadas').property('age', GInt(27)).as_('vadas').addV('software').property('name', 'lop').property('lang', 'java').as_('lop').addV('person').property('name', 'josh').property('age', GInt(32)).as_('josh').addV('software').property('name', 'ripple').property('lang', 'java').as_('ripple').addV('person').property('name', 'peter').property('age', GInt(35)).as_('peter').addE('knows').from_('marko').to('vadas').property('weight', GDouble(0.5)).addE('knows').from_('marko').to('josh').property('weight', GDouble(1.0)).addE('created').from_('marko').to('lop').property('weight', GDouble(0.4)).addE('created').from_('josh').to('ripple').property('weight', GDouble(1.0)).addE('created').from_('josh').to('lop').property('weight', GDouble(0.4)).addE('created').from_('peter').to('lop').property('weight', GDouble(0.2)),
-    (GraphTraversalSource g) => g.addV('person').property(cardinality.single, 'name', 'stephen').property(cardinality.single, 'name', 'stephenm'),
+    (GraphTraversalSource g) => g.addV('person').property(Cardinality.single, 'name', 'stephen').property(Cardinality.single, 'name', 'stephenm'),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'stephen'),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'stephenm'),
   ],
   'map/AddVertex.feature::get_g_addVXpersonX_propertyXsingle_name_stephenX_propertyXsingle_name_stephenm_since_2010X': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property('age', GInt(29)).as_('marko').addV('person').property('name', 'vadas').property('age', GInt(27)).as_('vadas').addV('software').property('name', 'lop').property('lang', 'java').as_('lop').addV('person').property('name', 'josh').property('age', GInt(32)).as_('josh').addV('software').property('name', 'ripple').property('lang', 'java').as_('ripple').addV('person').property('name', 'peter').property('age', GInt(35)).as_('peter').addE('knows').from_('marko').to('vadas').property('weight', GDouble(0.5)).addE('knows').from_('marko').to('josh').property('weight', GDouble(1.0)).addE('created').from_('marko').to('lop').property('weight', GDouble(0.4)).addE('created').from_('josh').to('ripple').property('weight', GDouble(1.0)).addE('created').from_('josh').to('lop').property('weight', GDouble(0.4)).addE('created').from_('peter').to('lop').property('weight', GDouble(0.2)),
-    (GraphTraversalSource g) => g.addV('person').property(cardinality.single, 'name', 'stephen').property(cardinality.single, 'name', 'stephenm', 'since', GInt(2010)),
+    (GraphTraversalSource g) => g.addV('person').property(Cardinality.single, 'name', 'stephen').property(Cardinality.single, 'name', 'stephenm', 'since', GInt(2010)),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'stephen'),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'stephenm'),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'stephenm').properties('name').has('since', GInt(2010)),
@@ -2804,7 +2804,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/AddVertex.feature::g_addVXpersonX_propertyXsingle_name_stephenX_propertyXsingle_name_stephenm_since_2010X': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property('age', GInt(29)).as_('marko').addV('person').property('name', 'vadas').property('age', GInt(27)).as_('vadas').addV('software').property('name', 'lop').property('lang', 'java').as_('lop').addV('person').property('name', 'josh').property('age', GInt(32)).as_('josh').addV('software').property('name', 'ripple').property('lang', 'java').as_('ripple').addV('person').property('name', 'peter').property('age', GInt(35)).as_('peter').addE('knows').from_('marko').to('vadas').property('weight', GDouble(0.5)).addE('knows').from_('marko').to('josh').property('weight', GDouble(1.0)).addE('created').from_('marko').to('lop').property('weight', GDouble(0.4)).addE('created').from_('josh').to('ripple').property('weight', GDouble(1.0)).addE('created').from_('josh').to('lop').property('weight', GDouble(0.4)).addE('created').from_('peter').to('lop').property('weight', GDouble(0.2)),
-    (GraphTraversalSource g) => g.addV('person').property(cardinality.single, 'name', 'stephen').property(cardinality.single, 'name', 'stephenm', 'since', GInt(2010)),
+    (GraphTraversalSource g) => g.addV('person').property(Cardinality.single, 'name', 'stephen').property(Cardinality.single, 'name', 'stephenm', 'since', GInt(2010)),
     (GraphTraversalSource g) => g.V().has('name', 'stephen'),
     (GraphTraversalSource g) => g.V().has('name', 'stephenm'),
     (GraphTraversalSource g) => g.V().has('name', 'stephenm').properties('name').has('since', GInt(2010)),
@@ -2838,19 +2838,19 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.addV(Anon.V().has('name', 'marko').properties('name').key_()).label(),
   ],
   'map/AddVertex.feature::g_addV_propertyXlabel_personX': <Function>[
-    (GraphTraversalSource g) => g.addV().property(t.label, 'person'),
+    (GraphTraversalSource g) => g.addV().property(T.label, 'person'),
     (GraphTraversalSource g) => g.V().hasLabel('person'),
   ],
   'map/AddVertex.feature::g_addV_propertyXlabel_personvarX': <Function>[
-    (GraphTraversalSource g, {dynamic xx1}) => g.addV().property(t.label, xx1),
+    (GraphTraversalSource g, {dynamic xx1}) => g.addV().property(T.label, xx1),
     (GraphTraversalSource g, {dynamic xx1}) => g.V().hasLabel('person'),
   ],
   'map/AddVertex.feature::g_addV_propertyXid_1X': <Function>[
-    (GraphTraversalSource g) => g.addV().property(t.id, GInt(1)),
+    (GraphTraversalSource g) => g.addV().property(T.id, GInt(1)),
     (GraphTraversalSource g) => g.V().hasId('1'),
   ],
   'map/AddVertex.feature::g_addV_propertyXidvar_1varX': <Function>[
-    (GraphTraversalSource g, {dynamic xx1}) => g.addV().property(t.id, xx1),
+    (GraphTraversalSource g, {dynamic xx1}) => g.addV().property(T.id, xx1),
     (GraphTraversalSource g, {dynamic xx1}) => g.V().hasId('1'),
   ],
   'map/AddVertex.feature::g_addV_propertyXmapX': <Function>[
@@ -2858,20 +2858,20 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().has('name', 'foo'),
   ],
   'map/AddVertex.feature::g_addV_propertyXsingle_mapX': <Function>[
-    (GraphTraversalSource g) => g.addV().property(cardinality.single, {'name': 'foo', 'age': GInt(42)}),
+    (GraphTraversalSource g) => g.addV().property(Cardinality.single, {'name': 'foo', 'age': GInt(42)}),
     (GraphTraversalSource g) => g.V().has('name', 'foo'),
   ],
   'map/AddVertex.feature::g_V_hasXname_fooX_propertyXname_setXbarX_age_43X': <Function>[
-    (GraphTraversalSource g) => g.addV().property(cardinality.single, 'name', 'foo').property('age', GInt(42)),
-    (GraphTraversalSource g) => g.V().has('name', 'foo').property({'name': cardinality.set_('bar'), 'age': GInt(43)}),
+    (GraphTraversalSource g) => g.addV().property(Cardinality.single, 'name', 'foo').property('age', GInt(42)),
+    (GraphTraversalSource g) => g.V().has('name', 'foo').property({'name': Cardinality.set('bar'), 'age': GInt(43)}),
     (GraphTraversalSource g) => g.V().has('name', 'foo'),
     (GraphTraversalSource g) => g.V().has('name', 'bar'),
     (GraphTraversalSource g) => g.V().has('age', GInt(43)),
     (GraphTraversalSource g) => g.V().has('age', GInt(42)),
   ],
   'map/AddVertex.feature::g_V_hasXname_fooX_propertyXset_name_bar_age_singleX43XX': <Function>[
-    (GraphTraversalSource g) => g.addV().property(cardinality.single, 'name', 'foo').property('age', GInt(42)),
-    (GraphTraversalSource g) => g.V().has('name', 'foo').property(cardinality.set_, {'name': 'bar', 'age': cardinality.single(GInt(43))}),
+    (GraphTraversalSource g) => g.addV().property(Cardinality.single, 'name', 'foo').property('age', GInt(42)),
+    (GraphTraversalSource g) => g.V().has('name', 'foo').property(Cardinality.set, {'name': 'bar', 'age': Cardinality.single(GInt(43))}),
     (GraphTraversalSource g) => g.V().has('name', 'foo'),
     (GraphTraversalSource g) => g.V().has('name', 'bar'),
     (GraphTraversalSource g) => g.V().has('age', GInt(43)),
@@ -2886,11 +2886,11 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().hasLabel('person').values(),
   ],
   'map/AddVertex.feature::g_addV_propertyXset_nullX': <Function>[
-    (GraphTraversalSource g) => g.addV('foo').property(cardinality.set_, null),
+    (GraphTraversalSource g) => g.addV('foo').property(Cardinality.set, null),
     (GraphTraversalSource g) => g.V().hasLabel('foo').values(),
   ],
   'map/AddVertex.feature::g_addV_propertyXset_emptyX': <Function>[
-    (GraphTraversalSource g) => g.addV('foo').property(cardinality.set_, {}),
+    (GraphTraversalSource g) => g.addV('foo').property(Cardinality.set, {}),
     (GraphTraversalSource g) => g.V().hasLabel('person').values(),
   ],
   'map/AddVertex.feature::g_addVXpersonX_propertyXname_joshX_propertyXage_nullX': <Function>[
@@ -2904,14 +2904,14 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').properties('friendWeight').count(),
   ],
   'map/AddVertex.feature::g_V_hasXperson_name_aliceX_propertyXsingle_age_unionXage_constantX1XX_sumX': <Function>[
-    (GraphTraversalSource g) => g.addV('person').property('name', 'alice').property(cardinality.single, 'age', GInt(50)),
+    (GraphTraversalSource g) => g.addV('person').property('name', 'alice').property(Cardinality.single, 'age', GInt(50)),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'alice').property('age', Anon.union(Anon.values('age'), Anon.constant(GInt(1))).sum()),
     (GraphTraversalSource g) => g.V().has('person', 'age', GInt(50)),
     (GraphTraversalSource g) => g.V().has('person', 'age', GInt(51)),
   ],
   'map/AddVertex.feature::g_V_limitX3X_addVXsoftwareX_aggregateXa1X_byXlabelX_aggregateXa2X_byXlabelX_capXa1_a2X_selectXa_bX_byXunfoldX_foldX': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property('age', GInt(29)).as_('marko').addV('person').property('name', 'vadas').property('age', GInt(27)).as_('vadas').addV('software').property('name', 'lop').property('lang', 'java').as_('lop').addV('person').property('name', 'josh').property('age', GInt(32)).as_('josh').addV('software').property('name', 'ripple').property('lang', 'java').as_('ripple').addV('person').property('name', 'peter').property('age', GInt(35)).as_('peter').addE('knows').from_('marko').to('vadas').property('weight', GDouble(0.5)).addE('knows').from_('marko').to('josh').property('weight', GDouble(1.0)).addE('created').from_('marko').to('lop').property('weight', GDouble(0.4)).addE('created').from_('josh').to('ripple').property('weight', GDouble(1.0)).addE('created').from_('josh').to('lop').property('weight', GDouble(0.4)).addE('created').from_('peter').to('lop').property('weight', GDouble(0.2)),
-    (GraphTraversalSource g) => g.V().limit(GInt(3)).addV('software').aggregate('a1').by(t.label).aggregate('a2').by(t.label).cap('a1', 'a2').select('a1', 'a2').by(Anon.unfold().fold()),
+    (GraphTraversalSource g) => g.V().limit(GInt(3)).addV('software').aggregate('a1').by(T.label).aggregate('a2').by(T.label).cap('a1', 'a2').select('a1', 'a2').by(Anon.unfold().fold()),
   ],
   'map/AddVertex.feature::g_addV_propertyXname_markoX_withXkey_valueX_valuesXname_keyX': <Function>[
     (GraphTraversalSource g) => g.addV().property('name', 'marko').with_('key', 'value').values('name', 'key'),
@@ -2955,11 +2955,11 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().hasLabel('animal'),
   ],
   'map/AddVertex.feature::g_injectX1_1X_addVXanimalX_propertyXT_id_1X': <Function>[
-    (GraphTraversalSource g) => g.inject(GInt(1), GInt(1)).addV('animal').property(t.id, '1'),
+    (GraphTraversalSource g) => g.inject(GInt(1), GInt(1)).addV('animal').property(T.id, '1'),
   ],
   'map/AddVertex.feature::g_V_hasXperson_name_aliceX_unionXidentity_identityX_barrier_propertyXlist_nickname_alX': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'alice'),
-    (GraphTraversalSource g) => g.V().has('person', 'name', 'alice').union(Anon.identity(), Anon.identity()).barrier().property(cardinality.list, 'nickname', 'al'),
+    (GraphTraversalSource g) => g.V().has('person', 'name', 'alice').union(Anon.identity(), Anon.identity()).barrier().property(Cardinality.list, 'nickname', 'al'),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'alice').properties('nickname'),
   ],
   'map/AddVertex.feature::g_injectXperson_person_person_person_softwareX_localXaddVXanimalX_propertyXsource_identityX_limitX1XX': <Function>[
@@ -3009,7 +3009,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().local(Anon.outE().count()).asBool(),
   ],
   'map/AsBool.feature::g_V_sackXassignX_byX_hasLabelXpersonX_count_asBoolX_sackXandX_byX_outE_count_asBoolX_sack_path': <Function>[
-    (GraphTraversalSource g) => g.V().sack(operator_.assign).by(Anon.hasLabel('person').count().asBool()).sack(operator_.and_).by(Anon.outE().count().asBool()).sack().path(),
+    (GraphTraversalSource g) => g.V().sack(Operator.assign).by(Anon.hasLabel('person').count().asBool()).sack(Operator.and).by(Anon.outE().count().asBool()).sack().path(),
   ],
   'map/AsBool.feature::g_V_hasLabelXproductX_whereXvaluesXinStockX_asBool_isXtrueXX_name': <Function>[
     (GraphTraversalSource g) => g.addV('product').property('name', 'lamp').property('price', '1999').property('inStock', 'true').addV('product').property('name', 'desk').property('price', '12000').property('inStock', 'false').addV('product').property('name', 'chair').property('price', '4550').property('inStock', 'true').addV('order').property('number', 'A1').property('placed', '2024-03-05T10:00:00Z').property('shipped', '2024-03-07T16:00:00Z').addV('order').property('number', 'A2').property('placed', '2024-04-12T09:30:00Z').property('shipped', '2024-04-13T09:30:00Z').addV('order').property('number', 'A3').property('placed', '2024-03-28T18:15:00Z').property('shipped', '2024-04-02T08:00:00Z'),
@@ -3084,46 +3084,46 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.inject('1', GInt(2), '3', GInt(4)).asNumber().fold(),
   ],
   'map/AsNumber.feature::g_injectX5_43X_asNumberXGType_INTX': <Function>[
-    (GraphTraversalSource g) => g.inject(GDouble(5.43)).asNumber(gtype.INT),
+    (GraphTraversalSource g) => g.inject(GDouble(5.43)).asNumber(GType.int),
   ],
   'map/AsNumber.feature::g_injectX5_67X_asNumberXGType_INTX': <Function>[
-    (GraphTraversalSource g) => g.inject(GDouble(5.67)).asNumber(gtype.INT),
+    (GraphTraversalSource g) => g.inject(GDouble(5.67)).asNumber(GType.int),
   ],
   'map/AsNumber.feature::g_injectX5X_asNumberXGType_LONGX': <Function>[
-    (GraphTraversalSource g) => g.inject(GInt(5)).asNumber(gtype.LONG),
+    (GraphTraversalSource g) => g.inject(GInt(5)).asNumber(GType.long),
   ],
   'map/AsNumber.feature::g_injectX12X_asNumberXGType_BYTEX': <Function>[
-    (GraphTraversalSource g) => g.inject(GInt(12)).asNumber(gtype.BYTE),
+    (GraphTraversalSource g) => g.inject(GInt(12)).asNumber(GType.byte),
   ],
   'map/AsNumber.feature::g_injectX32768X_asNumberXGType_SHORTX': <Function>[
-    (GraphTraversalSource g) => g.inject(GInt(32768)).asNumber(gtype.SHORT),
+    (GraphTraversalSource g) => g.inject(GInt(32768)).asNumber(GType.short),
   ],
   'map/AsNumber.feature::g_injectX300X_asNumberXGType_BYTEX': <Function>[
-    (GraphTraversalSource g) => g.inject(GInt(300)).asNumber(gtype.BYTE),
+    (GraphTraversalSource g) => g.inject(GInt(300)).asNumber(GType.byte),
   ],
   'map/AsNumber.feature::g_injectX32768X_asNumberXGType_VertexX': <Function>[
-    (GraphTraversalSource g) => g.inject(GInt(32768)).asNumber(gtype.VERTEX),
+    (GraphTraversalSource g) => g.inject(GInt(32768)).asNumber(GType.vertex),
   ],
   'map/AsNumber.feature::g_injectX5X_asNumberXGType_BYTEX': <Function>[
-    (GraphTraversalSource g) => g.inject('5').asNumber(gtype.BYTE),
+    (GraphTraversalSource g) => g.inject('5').asNumber(GType.byte),
   ],
   'map/AsNumber.feature::g_injectX1_000X_asNumberXGType_BIGINTX': <Function>[
-    (GraphTraversalSource g) => g.inject('1,000').asNumber(gtype.BIGINT),
+    (GraphTraversalSource g) => g.inject('1,000').asNumber(GType.bigInt),
   ],
   'map/AsNumber.feature::g_injectX1_2_3_4_0x5X_asNumber_sum_asNumberXGType_BYTEX': <Function>[
-    (GraphTraversalSource g) => g.inject(GDouble(1.0), GInt(2), GInt(3), '4', '0x5').asNumber().sum().asNumber(gtype.BYTE),
+    (GraphTraversalSource g) => g.inject(GDouble(1.0), GInt(2), GInt(3), '4', '0x5').asNumber().sum().asNumber(GType.byte),
   ],
   'map/AsNumber.feature::g_injectXnullX_asNumberXGType_INTX': <Function>[
-    (GraphTraversalSource g) => g.inject(null).asNumber(gtype.INT),
+    (GraphTraversalSource g) => g.inject(null).asNumber(GType.int),
   ],
   'map/AsNumber.feature::g_V_asXaX_outXknowsX_asXbX_mathXa_plus_bX_byXageX_asNumberXGType_INTX': <Function>[
-    (GraphTraversalSource g) => g.V().as_('a').out('knows').as_('b').math_('a + b').by('age').asNumber(gtype.INT),
+    (GraphTraversalSource g) => g.V().as_('a').out('knows').as_('b').math_('a + b').by('age').asNumber(GType.int),
   ],
   'map/AsNumber.feature::g_withSideEffectXx_100X_V_age_mathX__plus_xX_asNumberXGType_LONGX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('x', GInt(100)).V().values('age').math_('_ + x').asNumber(gtype.LONG),
+    (GraphTraversalSource g) => g.withSideEffect('x', GInt(100)).V().values('age').math_('_ + x').asNumber(GType.long),
   ],
   'map/AsNumber.feature::g_V_valuesXageX_asString_asNumberXGType_DOUBLEX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').asString().asNumber(gtype.DOUBLE),
+    (GraphTraversalSource g) => g.V().values('age').asString().asNumber(GType.double),
   ],
   'map/AsNumber.feature::g_V_valuesXbirthdayX_asNumber_asDate_asNumber': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'alice').property('birthday', GInt(1596326400000)).addV('person').property('name', 'john').property('birthday', GInt(597715200000)).addV('person').property('name', 'charlie').property('birthday', GInt(1012521600000)).addV('person').property('name', 'suzy').property('birthday', GInt(-131587200000)),
@@ -3137,28 +3137,28 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.inject(GInt(1), GInt(2)).asString(),
   ],
   'map/AsString.feature::g_injectX1_2X_asStringXlocalX': <Function>[
-    (GraphTraversalSource g) => g.inject(GInt(1), GInt(2)).asString(scope.local),
+    (GraphTraversalSource g) => g.inject(GInt(1), GInt(2)).asString(Scope.local),
   ],
   'map/AsString.feature::g_injectXlist_1_2X_asStringXlocalX': <Function>[
-    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2)]).asString(scope.local),
+    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2)]).asString(Scope.local),
   ],
   'map/AsString.feature::g_injectX1_nullX_asString': <Function>[
     (GraphTraversalSource g) => g.inject(null, GInt(1)).asString(),
   ],
   'map/AsString.feature::g_injectX1_nullX_asStringXlocalX': <Function>[
-    (GraphTraversalSource g) => g.inject([GInt(1), null]).asString(scope.local),
+    (GraphTraversalSource g) => g.inject([GInt(1), null]).asString(Scope.local),
   ],
   'map/AsString.feature::g_V_valueMapXnameX_asString': <Function>[
     (GraphTraversalSource g) => g.V().valueMap('name').asString(),
   ],
   'map/AsString.feature::g_V_valueMapXnameX_order_fold_asStringXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().valueMap('name').order().fold().asString(scope.local),
+    (GraphTraversalSource g) => g.V().valueMap('name').order().fold().asString(Scope.local),
   ],
   'map/AsString.feature::g_V_asString': <Function>[
     (GraphTraversalSource g) => g.V().asString(),
   ],
   'map/AsString.feature::g_V_fold_asStringXlocalX_orderXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().fold().asString(scope.local).order(scope.local),
+    (GraphTraversalSource g) => g.V().fold().asString(Scope.local).order(Scope.local),
   ],
   'map/AsString.feature::g_E_asString': <Function>[
     (GraphTraversalSource g) => g.E().asString(),
@@ -3170,7 +3170,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().hasLabel('person').values('age').asString(),
   ],
   'map/AsString.feature::g_V_hasLabelXpersonX_valuesXageX_order_fold_asStringXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('person').values('age').order().fold().asString(scope.local),
+    (GraphTraversalSource g) => g.V().hasLabel('person').values('age').order().fold().asString(Scope.local),
   ],
   'map/AsString.feature::g_V_hasLabelXpersonX_valuesXageX_asString_concatX_years_oldX': <Function>[
     (GraphTraversalSource g) => g.V().hasLabel('person').values('age').asString().concat(' years old'),
@@ -3227,16 +3227,16 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().where(Anon.call('tinker.degree.centrality').is_(GInt(3))),
   ],
   'map/Call.feature::g_V_callXdcX_withXdirection_OUTX': <Function>[
-    (GraphTraversalSource g) => g.V().as_('v').call('tinker.degree.centrality').with_('direction', direction.OUT).project('vertex', 'degree').by(Anon.select('v')).by(),
+    (GraphTraversalSource g) => g.V().as_('v').call('tinker.degree.centrality').with_('direction', Direction.out).project('vertex', 'degree').by(Anon.select('v')).by(),
   ],
   'map/Call.feature::g_V_callXdc_mapX_withXdirection_OUTX': <Function>[
-    (GraphTraversalSource g, {dynamic xx1}) => g.V().as_('v').call('tinker.degree.centrality', xx1).with_('direction', direction.OUT).project('vertex', 'degree').by(Anon.select('v')).by(),
+    (GraphTraversalSource g, {dynamic xx1}) => g.V().as_('v').call('tinker.degree.centrality', xx1).with_('direction', Direction.out).project('vertex', 'degree').by(Anon.select('v')).by(),
   ],
   'map/Call.feature::g_V_callXdc_traversalX': <Function>[
-    (GraphTraversalSource g) => g.V().as_('v').call('tinker.degree.centrality', Anon.project('direction').by(Anon.constant(direction.OUT))).project('vertex', 'degree').by(Anon.select('v')).by(),
+    (GraphTraversalSource g) => g.V().as_('v').call('tinker.degree.centrality', Anon.project('direction').by(Anon.constant(Direction.out))).project('vertex', 'degree').by(Anon.select('v')).by(),
   ],
   'map/Call.feature::g_V_callXdc_map_traversalX': <Function>[
-    (GraphTraversalSource g, {dynamic xx1}) => g.V().as_('v').call('tinker.degree.centrality', xx1, Anon.project('direction').by(Anon.constant(direction.OUT))).project('vertex', 'degree').by(Anon.select('v')).by(),
+    (GraphTraversalSource g, {dynamic xx1}) => g.V().as_('v').call('tinker.degree.centrality', xx1, Anon.project('direction').by(Anon.constant(Direction.out))).project('vertex', 'degree').by(Anon.select('v')).by(),
   ],
   'map/Coalesce.feature::g_V_coalesceXoutXfooX_outXbarXX': <Function>[
     (GraphTraversalSource g) => g.V().coalesce(Anon.out('foo'), Anon.out('bar')),
@@ -3251,7 +3251,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().coalesce(Anon.out('likes'), Anon.out('knows'), Anon.out('created')).groupCount().by('name'),
   ],
   'map/Coalesce.feature::g_V_coalesceXoutEXknowsX_outEXcreatedXX_otherV_path_byXnameX_byXlabelX': <Function>[
-    (GraphTraversalSource g) => g.V().coalesce(Anon.outE('knows'), Anon.outE('created')).otherV().path().by('name').by(t.label),
+    (GraphTraversalSource g) => g.V().coalesce(Anon.outE('knows'), Anon.outE('created')).otherV().path().by('name').by(T.label),
   ],
   'map/Coalesce.feature::g_V_outXcreatedX_order_byXnameX_coalesceXname_constantXxXX': <Function>[
     (GraphTraversalSource g) => g.V().out('created').order().by('name').coalesce(Anon.values('name'), Anon.constant('x')),
@@ -3284,7 +3284,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().values('name').fold().combine(Anon.V().values('nonexistant').fold()).unfold(),
   ],
   'map/Combine.feature::g_V_valuesXageX_order_byXdescX_fold_combineXV_valuesXageX_order_byXdescX_foldX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').order().by(order.desc).fold().combine(Anon.V().values('age').order().by(order.desc).fold()),
+    (GraphTraversalSource g) => g.V().values('age').order().by(Order.desc).fold().combine(Anon.V().values('age').order().by(Order.desc).fold()),
   ],
   'map/Combine.feature::g_V_out_path_byXvaluesXnameX_toUpperX_combineXMARKOX': <Function>[
     (GraphTraversalSource g) => g.V().out().path().by(Anon.values('name').toUpper()).combine(['MARKO']),
@@ -3293,7 +3293,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.inject(['marko']).combine(Anon.V().values('name').fold()).unfold(),
   ],
   'map/Combine.feature::g_V_valueMapXlocationX_selectXvaluesX_unfold_combineXseattle_vancouverX_orderXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().valueMap('location').select(column.values).unfold().combine(['seattle', 'vancouver']).order(scope.local),
+    (GraphTraversalSource g) => g.V().valueMap('location').select(Column.values_).unfold().combine(['seattle', 'vancouver']).order(Scope.local),
   ],
   'map/Combine.feature::g_V_out_out_path_byXnameX_combineXempty_listX': <Function>[
     (GraphTraversalSource g) => g.V().out().out().path().by('name').combine([]),
@@ -3384,7 +3384,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.inject(['marko']).conjoin('-'),
   ],
   'map/Conjoin.feature::g_V_valueMapXlocationX_selectXvaluesX_unfold_orderXlocalX_conjoinX1X': <Function>[
-    (GraphTraversalSource g) => g.V().valueMap('location').select(column.values).unfold().order(scope.local).conjoin('1'),
+    (GraphTraversalSource g) => g.V().valueMap('location').select(Column.values_).unfold().order(Scope.local).conjoin('1'),
   ],
   'map/Conjoin.feature::g_V_out_out_path_byXnameX_conjoinXX': <Function>[
     (GraphTraversalSource g) => g.V().out().out().path().by('name').conjoin(''),
@@ -3432,7 +3432,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().both().both().count(),
   ],
   'map/Count.feature::g_V_fold_countXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().fold().count(scope.local),
+    (GraphTraversalSource g) => g.V().fold().count(Scope.local),
   ],
   'map/Count.feature::g_V_hasXnoX_count': <Function>[
     (GraphTraversalSource g) => g.V().has('no').count(),
@@ -3462,32 +3462,32 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().order().by('no').count(),
   ],
   'map/Count.feature::g_V_group_byXlabelX_count': <Function>[
-    (GraphTraversalSource g) => g.V().group().by(t.label).count(),
+    (GraphTraversalSource g) => g.V().group().by(T.label).count(),
   ],
   'map/Count.feature::g_V_group_byXlabelX_countXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().group().by(t.label).count(scope.local),
+    (GraphTraversalSource g) => g.V().group().by(T.label).count(Scope.local),
   ],
   'map/DateAdd.feature::g_injectXdatetimeXstrXX_dateAddXDT_hour_2X': <Function>[
-    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-02T00:00Z'), DateTime.parse('2023-08-02T00:00Z')).dateAdd(dt.hour, 2),
+    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-02T00:00Z'), DateTime.parse('2023-08-02T00:00Z')).dateAdd(DT.hour, 2),
   ],
   'map/DateAdd.feature::g_injectXdatetimeXstrXX_dateAddXhour_2X': <Function>[
-    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-02T00:00Z'), DateTime.parse('2023-08-02T00:00Z')).dateAdd(dt.hour, 2),
+    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-02T00:00Z'), DateTime.parse('2023-08-02T00:00Z')).dateAdd(DT.hour, 2),
   ],
   'map/DateAdd.feature::g_injectXdatetimeXstrXX_dateAddXhour_1X': <Function>[
-    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-02T00:00Z'), DateTime.parse('2023-08-02T00:00Z')).dateAdd(dt.hour, -1),
+    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-02T00:00Z'), DateTime.parse('2023-08-02T00:00Z')).dateAdd(DT.hour, -1),
   ],
   'map/DateAdd.feature::g_injectXdatetimeXstrXX_dateAddXminute_10X': <Function>[
-    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-02T00:00Z'), DateTime.parse('2023-08-02T00:00Z')).dateAdd(dt.minute, 10),
+    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-02T00:00Z'), DateTime.parse('2023-08-02T00:00Z')).dateAdd(DT.minute, 10),
   ],
   'map/DateAdd.feature::g_injectXdatetimeXstrXX_dateAddXsecond_20X': <Function>[
-    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-02T00:00Z'), DateTime.parse('2023-08-02T00:00Z')).dateAdd(dt.second, 20),
+    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-02T00:00Z'), DateTime.parse('2023-08-02T00:00Z')).dateAdd(DT.second, 20),
   ],
   'map/DateAdd.feature::g_injectXdatetimeXstrXX_dateAddXday_11X': <Function>[
-    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-09-06T00:00Z'), DateTime.parse('2023-09-06T00:00Z')).dateAdd(dt.day, 11),
+    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-09-06T00:00Z'), DateTime.parse('2023-09-06T00:00Z')).dateAdd(DT.day, 11),
   ],
   'map/DateAdd.feature::g_V_hasLabelXorderX_projectXnumber_dueX_byXnumberX_byXvaluesXplacedX_asDate_dateAddXday_30XX': <Function>[
     (GraphTraversalSource g) => g.addV('product').property('name', 'lamp').property('price', '1999').property('inStock', 'true').addV('product').property('name', 'desk').property('price', '12000').property('inStock', 'false').addV('product').property('name', 'chair').property('price', '4550').property('inStock', 'true').addV('order').property('number', 'A1').property('placed', '2024-03-05T10:00:00Z').property('shipped', '2024-03-07T16:00:00Z').addV('order').property('number', 'A2').property('placed', '2024-04-12T09:30:00Z').property('shipped', '2024-04-13T09:30:00Z').addV('order').property('number', 'A3').property('placed', '2024-03-28T18:15:00Z').property('shipped', '2024-04-02T08:00:00Z'),
-    (GraphTraversalSource g) => g.V().hasLabel('order').project('number', 'due').by('number').by(Anon.values('placed').asDate().dateAdd(dt.day, 30)),
+    (GraphTraversalSource g) => g.V().hasLabel('order').project('number', 'due').by('number').by(Anon.values('placed').asDate().dateAdd(DT.day, 30)),
   ],
   'map/DateDiff.feature::g_injectXdatetimeXstr1XX_dateDiffXdatetimeXstr2XX': <Function>[
     (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-02T00:00Z'), DateTime.parse('2023-08-02T00:00Z')).dateDiff(DateTime.parse('2023-08-09T00:00Z')),
@@ -3544,7 +3544,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.inject(['marko']).difference(Anon.V().values('name').fold()),
   ],
   'map/Difference.feature::g_V_valueMapXlocationX_selectXvaluesX_unfold_differenceXseattle_vancouverX': <Function>[
-    (GraphTraversalSource g) => g.V().valueMap('location').select(column.values).unfold().difference(['seattle', 'vancouver']),
+    (GraphTraversalSource g) => g.V().valueMap('location').select(Column.values_).unfold().difference(['seattle', 'vancouver']),
   ],
   'map/Difference.feature::g_V_out_out_path_byXnameX_differenceXrippleX': <Function>[
     (GraphTraversalSource g) => g.V().out().out().path().by('name').difference(['ripple']),
@@ -3601,7 +3601,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().out().path().by(Anon.values('name').toUpper()).disjunct(['MARKO']),
   ],
   'map/Disjunct.feature::g_V_valueMapXlocationX_selectXvaluesX_unfold_disjunctXseattle_vancouverX': <Function>[
-    (GraphTraversalSource g) => g.V().valueMap('location').select(column.values).unfold().disjunct(['seattle', 'vancouver']),
+    (GraphTraversalSource g) => g.V().valueMap('location').select(Column.values_).unfold().disjunct(['seattle', 'vancouver']),
   ],
   'map/Disjunct.feature::g_V_out_out_path_byXnameX_disjunctXmarkoX': <Function>[
     (GraphTraversalSource g) => g.V().out().out().path().by('name').disjunct(['marko']),
@@ -3702,7 +3702,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).outE('knows').bothV().values('name'),
   ],
   'map/Edge.feature::g_V_toEXout_knowsvarX_valuesXweightX': <Function>[
-    (GraphTraversalSource g, {dynamic xx1}) => g.V().toE(direction.OUT, xx1).values('weight'),
+    (GraphTraversalSource g, {dynamic xx1}) => g.V().toE(Direction.out, xx1).values('weight'),
   ],
   'map/Edge.feature::g_VXvid1X_EXoutE_idX': <Function>[
     (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).E(Anon.outE().id()),
@@ -3717,7 +3717,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g, {dynamic vid1}) => g.E(Anon.V(vid1).outE().id()),
   ],
   'map/Edge.feature::g_E_hasLabelXcreatedX_toVXINX_name': <Function>[
-    (GraphTraversalSource g) => g.E().hasLabel('created').toV(direction.in_).values('name'),
+    (GraphTraversalSource g) => g.E().hasLabel('created').toV(Direction.in_).values('name'),
   ],
   'map/Element.feature::g_VX1X_properties_element': <Function>[
     (GraphTraversalSource g, {dynamic vid2}) => g.V(vid2).properties().element().limit(GInt(1)),
@@ -3823,7 +3823,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().flatMap(Anon.out().out()).path(),
   ],
   'map/FlatMap.feature::g_V_hasLabelXpersonX_flatMapXoutEXcreatedX_order_byXweight_descX_limitX1X_inVX_name': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('person').flatMap(Anon.outE('created').order().by('weight', order.desc).limit(GInt(1)).inV()).values('name'),
+    (GraphTraversalSource g) => g.V().hasLabel('person').flatMap(Anon.outE('created').order().by('weight', Order.desc).limit(GInt(1)).inV()).values('name'),
   ],
   'map/Fold.feature::g_V_fold': <Function>[
     (GraphTraversalSource g) => g.V().fold(),
@@ -3832,13 +3832,13 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().fold().unfold(),
   ],
   'map/Fold.feature::g_V_age_foldX0_plusX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').fold(GInt(0), operator_.sum),
+    (GraphTraversalSource g) => g.V().values('age').fold(GInt(0), Operator.sum),
   ],
   'map/Fold.feature::g_injectXa1_b2X_foldXm_addAllX': <Function>[
-    (GraphTraversalSource g) => g.inject({'a': GInt(1)}, {'b': GInt(2)}).fold({}, operator_.addAll),
+    (GraphTraversalSource g) => g.inject({'a': GInt(1)}, {'b': GInt(2)}).fold({}, Operator.addAll),
   ],
   'map/Fold.feature::g_injectXa1_b2_b4X_foldXm_addAllX': <Function>[
-    (GraphTraversalSource g) => g.inject({'a': GInt(1)}, {'b': GInt(2)}, {'b': GInt(4)}).fold({}, operator_.addAll),
+    (GraphTraversalSource g) => g.inject({'a': GInt(1)}, {'b': GInt(2)}, {'b': GInt(4)}).fold({}, Operator.addAll),
   ],
   'map/Fold.feature::g_injectXlist1_list2X_fold': <Function>[
     (GraphTraversalSource g) => g.inject([GInt(1), GInt(2)], [GInt(3), GInt(4)]).fold(),
@@ -3883,13 +3883,13 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().hasLabel('software').index().unfold(),
   ],
   'map/Index.feature::g_V_hasLabelXsoftwareX_order_byXnameX_index_withXmapX': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('software').order().by('name').index().with_(WithOptions.indexer, WithOptions.map_),
+    (GraphTraversalSource g) => g.V().hasLabel('software').order().by('name').index().with_(WithOptions.indexer, WithOptions.map),
   ],
   'map/Index.feature::g_V_hasLabelXsoftwareX_name_fold_orderXlocalX_index_unfold_order_byXtailXlocal_1XX': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('software').values('name').fold().order(scope.local).index().unfold().order().by(Anon.tail(scope.local, GInt(1))),
+    (GraphTraversalSource g) => g.V().hasLabel('software').values('name').fold().order(Scope.local).index().unfold().order().by(Anon.tail(Scope.local, GInt(1))),
   ],
   'map/Index.feature::g_V_hasLabelXpersonX_name_fold_orderXlocalX_index_withXmapX': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('person').values('name').fold().order(scope.local).index().with_(WithOptions.indexer, WithOptions.map_),
+    (GraphTraversalSource g) => g.V().hasLabel('person').values('name').fold().order(Scope.local).index().with_(WithOptions.indexer, WithOptions.map),
   ],
   'map/Index.feature::g_VX1X_valuesXageX_index_unfold_unfold': <Function>[
     (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).values('age').index().unfold().unfold(),
@@ -3919,7 +3919,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().values('name').fold().intersect(Anon.V().values('nonexistant').fold()),
   ],
   'map/Intersect.feature::g_V_valuesXageX_fold_intersectXV_valuesXageX_foldX_order_local': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').fold().intersect(Anon.V().values('age').fold()).order(scope.local),
+    (GraphTraversalSource g) => g.V().values('age').fold().intersect(Anon.V().values('age').fold()).order(Scope.local),
   ],
   'map/Intersect.feature::g_V_out_path_byXvaluesXnameX_toUpperX_intersectXMARKOX': <Function>[
     (GraphTraversalSource g) => g.V().out().path().by(Anon.values('name').toUpper()).intersect(['MARKO']),
@@ -3928,7 +3928,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.inject(['marko']).intersect(Anon.V().values('name').fold()),
   ],
   'map/Intersect.feature::g_V_valueMapXlocationX_selectXvaluesX_unfold_intersectXseattle_vancouverX': <Function>[
-    (GraphTraversalSource g) => g.V().valueMap('location').select(column.values).unfold().intersect(['seattle', 'vancouver']),
+    (GraphTraversalSource g) => g.V().valueMap('location').select(Column.values_).unfold().intersect(['seattle', 'vancouver']),
   ],
   'map/Intersect.feature::g_V_valuesXageX_fold_intersectX___constantX27X_foldX': <Function>[
     (GraphTraversalSource g) => g.V().values('age').fold().intersect(Anon.constant(GInt(27)).fold()),
@@ -3949,7 +3949,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.inject('  feature', ' one test', null, '', ' ', '　abc', 'abc　', '　abc　', '　　').lTrim(),
   ],
   'map/LTrim.feature::g_injectX__feature___test__nullX_lTrimXlocalX': <Function>[
-    (GraphTraversalSource g) => g.inject(['  feature  ', ' one test ', null, '', ' ', '　abc', 'abc　', '　abc　', '　　']).lTrim(scope.local),
+    (GraphTraversalSource g) => g.inject(['  feature  ', ' one test ', null, '', ' ', '　abc', 'abc　', '　abc　', '　　']).lTrim(Scope.local),
   ],
   'map/LTrim.feature::g_injectX__feature__X_lTrim': <Function>[
     (GraphTraversalSource g) => g.inject('  feature  ').lTrim(),
@@ -3958,7 +3958,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.inject(['a', 'b']).lTrim(),
   ],
   'map/LTrim.feature::g_injectXListX1_2XX_lTrimXlocalX': <Function>[
-    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2)]).lTrim(scope.local),
+    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2)]).lTrim(Scope.local),
   ],
   'map/LTrim.feature::g_V_valuesXnameX_lTrim': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', ' marko ').property('age', GInt(29)).as_('marko').addV('person').property('name', '  vadas  ').property('age', GInt(27)).as_('vadas').addV('software').property('name', '  lop').property('lang', 'java').as_('lop').addV('person').property('name', 'josh  ').property('age', GInt(32)).as_('josh').addV('software').property('name', '   ripple   ').property('lang', 'java').as_('ripple').addV('person').property('name', 'peter').property('age', GInt(35)).as_('peter').addE('knows').from_('marko').to('vadas').property('weight', GDouble(0.5)).addE('knows').from_('marko').to('josh').property('weight', GDouble(1.0)).addE('created').from_('marko').to('lop').property('weight', GDouble(0.4)).addE('created').from_('josh').to('ripple').property('weight', GDouble(1.0)).addE('created').from_('josh').to('lop').property('weight', GDouble(0.4)).addE('created').from_('peter').to('lop').property('weight', GDouble(0.2)),
@@ -3966,7 +3966,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/LTrim.feature::g_V_valuesXnameX_order_fold_lTrimXlocalX': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', ' marko ').property('age', GInt(29)).as_('marko').addV('person').property('name', '  vadas  ').property('age', GInt(27)).as_('vadas').addV('software').property('name', '  lop').property('lang', 'java').as_('lop').addV('person').property('name', 'josh  ').property('age', GInt(32)).as_('josh').addV('software').property('name', '   ripple   ').property('lang', 'java').as_('ripple').addV('person').property('name', 'peter').property('age', GInt(35)).as_('peter').addE('knows').from_('marko').to('vadas').property('weight', GDouble(0.5)).addE('knows').from_('marko').to('josh').property('weight', GDouble(1.0)).addE('created').from_('marko').to('lop').property('weight', GDouble(0.4)).addE('created').from_('josh').to('ripple').property('weight', GDouble(1.0)).addE('created').from_('josh').to('lop').property('weight', GDouble(0.4)).addE('created').from_('peter').to('lop').property('weight', GDouble(0.2)),
-    (GraphTraversalSource g) => g.V().values('name').order().fold().lTrim(scope.local),
+    (GraphTraversalSource g) => g.V().values('name').order().fold().lTrim(Scope.local),
   ],
   'map/Label.feature::g_V_label_single_label_graph': <Function>[
     (GraphTraversalSource g) => g.V().hasLabel('person').label(),
@@ -4014,7 +4014,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.inject('feature', 'test', null).length(),
   ],
   'map/Length.feature::g_injectXfeature_test_nullX_lengthXlocalX': <Function>[
-    (GraphTraversalSource g) => g.inject('feature', 'test', null).length(scope.local),
+    (GraphTraversalSource g) => g.inject('feature', 'test', null).length(Scope.local),
   ],
   'map/Length.feature::g_injectXListXa_bXX_length': <Function>[
     (GraphTraversalSource g) => g.inject(['a', 'b']).length(),
@@ -4023,7 +4023,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().values('name').length(),
   ],
   'map/Length.feature::g_V_valuesXnameX_order_fold_lengthXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().values('name').order().fold().length(scope.local),
+    (GraphTraversalSource g) => g.V().values('name').order().fold().length(Scope.local),
   ],
   'map/Loops.feature::g_VX1X_repeatXboth_simplePathX_untilXhasXname_peterX_or_loops_isX3XX_hasXname_peterX_path_byXnameX': <Function>[
     (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).repeat(Anon.both().simplePath()).until(Anon.has('name', 'peter').or_().loops().is_(GInt(3))).has('name', 'peter').path().by('name'),
@@ -4065,7 +4065,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().match_(Anon.as_('a').out().as_('b')),
   ],
   'map/Match.feature::g_V_matchXa_out_bX_selectXb_idX': <Function>[
-    (GraphTraversalSource g) => g.V().match_(Anon.as_('a').out().as_('b')).select('b').by(t.id),
+    (GraphTraversalSource g) => g.V().match_(Anon.as_('a').out().as_('b')).select('b').by(T.id),
   ],
   'map/Match.feature::g_V_matchXa_knows_b__b_created_cX': <Function>[
     (GraphTraversalSource g) => g.V().match_(Anon.as_('a').out('knows').as_('b'), Anon.as_('b').out('created').as_('c')),
@@ -4107,7 +4107,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().match_(Anon.as_('a').out('knows').as_('b'), Anon.and_(Anon.as_('a').out('created').as_('c'), Anon.as_('b').out('created').as_('c'), Anon.and_(Anon.as_('b').out('created').count().as_('d'), Anon.as_('a').out('knows').count().as_('d')))),
   ],
   'map/Match.feature::g_V_matchXa_whereXa_neqXcXX__a_created_b__orXa_knows_vadas__a_0knows_and_a_hasXlabel_personXX__b_0created_c__b_0created_count_isXgtX1XXX_selectXa_b_cX_byXidX': <Function>[
-    (GraphTraversalSource g) => g.V().match_(Anon.where('a', P.neq('c')), Anon.as_('a').out('created').as_('b'), Anon.or_(Anon.as_('a').out('knows').has('name', 'vadas'), Anon.as_('a').in_('knows').and_().as_('a').has(t.label, 'person')), Anon.as_('b').in_('created').as_('c'), Anon.as_('b').in_('created').count().is_(P.gt(GInt(1)))).select('a', 'b', 'c').by(t.id),
+    (GraphTraversalSource g) => g.V().match_(Anon.where('a', P.neq('c')), Anon.as_('a').out('created').as_('b'), Anon.or_(Anon.as_('a').out('knows').has('name', 'vadas'), Anon.as_('a').in_('knows').and_().as_('a').has(T.label, 'person')), Anon.as_('b').in_('created').as_('c'), Anon.as_('b').in_('created').count().is_(P.gt(GInt(1)))).select('a', 'b', 'c').by(T.id),
   ],
   'map/Match.feature::g_V_matchXa__a_both_b__b_both_cX_dedupXa_bX': <Function>[
     (GraphTraversalSource g) => g.V().match_(Anon.as_('a').both().as_('b'), Anon.as_('b').both().as_('c')).dedup('a', 'b'),
@@ -4122,10 +4122,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().match_(Anon.where(Anon.and_(Anon.as_('a').out('created').as_('b'), Anon.as_('b').in_('created').count().is_(P.eq(GInt(3))))), Anon.as_('a').both().as_('b'), Anon.where(Anon.as_('b').in_())),
   ],
   'map/Match.feature::g_V_matchXa_outEXcreatedX_order_byXweight_descX_limitX1X_inV_b__b_hasXlang_javaXX_selectXa_bX_byXnameX': <Function>[
-    (GraphTraversalSource g) => g.V().match_(Anon.as_('a').outE('created').order().by('weight', order.desc).limit(GInt(1)).inV().as_('b'), Anon.as_('b').has('lang', 'java')).select('a', 'b').by('name'),
+    (GraphTraversalSource g) => g.V().match_(Anon.as_('a').outE('created').order().by('weight', Order.desc).limit(GInt(1)).inV().as_('b'), Anon.as_('b').has('lang', 'java')).select('a', 'b').by('name'),
   ],
   'map/Match.feature::g_V_matchXa_both_b__b_both_cX_dedupXa_bX_byXlabelX': <Function>[
-    (GraphTraversalSource g) => g.V().match_(Anon.as_('a').both().as_('b'), Anon.as_('b').both().as_('c')).dedup('a', 'b').by(t.label),
+    (GraphTraversalSource g) => g.V().match_(Anon.as_('a').both().as_('b'), Anon.as_('b').both().as_('c')).dedup('a', 'b').by(T.label),
   ],
   'map/Match.feature::g_V_matchXa_created_b__b_0created_aX': <Function>[
     (GraphTraversalSource g) => g.V().match_(Anon.as_('a').out('created').as_('b'), Anon.as_('b').in_('created').as_('a')),
@@ -4337,10 +4337,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().as_('a').out('created').as_('b').math_('b + a').by(Anon.in_('created').count()).by('age'),
   ],
   'map/Math.feature::g_withSackX1X_injectX1X_repeatXsackXsumX_byXconstantX1XXX_timesX5X_emit_mathXsin__X_byXsackX': <Function>[
-    (GraphTraversalSource g) => g.withSack(GInt(1)).inject(GInt(1)).repeat(Anon.sack(operator_.sum).by(Anon.constant(GInt(1)))).times(5).emit().math_('sin _').by(Anon.sack()),
+    (GraphTraversalSource g) => g.withSack(GInt(1)).inject(GInt(1)).repeat(Anon.sack(Operator.sum).by(Anon.constant(GInt(1)))).times(5).emit().math_('sin _').by(Anon.sack()),
   ],
   'map/Math.feature::g_V_projectXa_b_cX_byXbothE_weight_sumX_byXbothE_countX_byXnameX_order_byXmathXa_div_bX_descX_selectXcX': <Function>[
-    (GraphTraversalSource g) => g.V().project('a', 'b', 'c').by(Anon.bothE().values('weight').sum()).by(Anon.bothE().count()).by('name').order().by(Anon.math_('a / b'), order.desc).select('c'),
+    (GraphTraversalSource g) => g.V().project('a', 'b', 'c').by(Anon.bothE().values('weight').sum()).by(Anon.bothE().count()).by('name').order().by(Anon.math_('a / b'), Order.desc).select('c'),
   ],
   'map/Math.feature::g_V_mathXit_plus_itXbyXageX': <Function>[
     (GraphTraversalSource g) => g.V().math_('_+_').by('age'),
@@ -4361,13 +4361,13 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().values('name').max(),
   ],
   'map/Max.feature::g_V_age_fold_maxXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').fold().max(scope.local),
+    (GraphTraversalSource g) => g.V().values('age').fold().max(Scope.local),
   ],
   'map/Max.feature::g_V_aggregateXaX_byXageX_capXaX_maxXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().aggregate('a').by('age').cap('a').max(scope.local),
+    (GraphTraversalSource g) => g.V().aggregate('a').by('age').cap('a').max(Scope.local),
   ],
   'map/Max.feature::g_withStrategiesXProductiveByStrategyX_V_aggregateXaX_byXageX_capXaX_maxXlocalX': <Function>[
-    (GraphTraversalSource g) => g.withStrategies(ProductiveByStrategy()).V().aggregate('a').by('age').cap('a').max(scope.local),
+    (GraphTraversalSource g) => g.withStrategies(ProductiveByStrategy()).V().aggregate('a').by('age').cap('a').max(Scope.local),
   ],
   'map/Max.feature::g_V_aggregateXaX_byXageX_capXaX_unfold_max': <Function>[
     (GraphTraversalSource g) => g.V().aggregate('a').by('age').cap('a').unfold().max(),
@@ -4376,10 +4376,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.withStrategies(ProductiveByStrategy()).V().aggregate('a').by('age').cap('a').unfold().max(),
   ],
   'map/Max.feature::g_V_aggregateXaX_byXfooX_capXaX_maxXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().aggregate('a').by('foo').cap('a').max(scope.local),
+    (GraphTraversalSource g) => g.V().aggregate('a').by('foo').cap('a').max(Scope.local),
   ],
   'map/Max.feature::g_withStrategiesXProductiveByStrategyX_V_aggregateXaX_byXfooX_capXaX_maxXlocalX': <Function>[
-    (GraphTraversalSource g) => g.withStrategies(ProductiveByStrategy()).V().aggregate('a').by('foo').cap('a').max(scope.local),
+    (GraphTraversalSource g) => g.withStrategies(ProductiveByStrategy()).V().aggregate('a').by('foo').cap('a').max(Scope.local),
   ],
   'map/Max.feature::g_V_aggregateXaX_byXfooX_capXaX_unfold_max': <Function>[
     (GraphTraversalSource g) => g.V().aggregate('a').by('foo').cap('a').unfold().max(),
@@ -4388,10 +4388,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.withStrategies(ProductiveByStrategy()).V().aggregate('a').by('foo').cap('a').unfold().max(),
   ],
   'map/Max.feature::g_V_foo_fold_maxXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().values('foo').fold().max(scope.local),
+    (GraphTraversalSource g) => g.V().values('foo').fold().max(Scope.local),
   ],
   'map/Max.feature::g_V_name_fold_maxXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().values('name').fold().max(scope.local),
+    (GraphTraversalSource g) => g.V().values('name').fold().max(Scope.local),
   ],
   'map/Max.feature::g_V_repeatXbothX_timesX5X_age_max': <Function>[
     (GraphTraversalSource g) => g.V().repeat(Anon.both()).times(5).values('age').max(),
@@ -4400,10 +4400,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().hasLabel('software').group().by('name').by(Anon.bothE().values('weight').max()),
   ],
   'map/Max.feature::g_VX1X_valuesXageX_maxXlocalX': <Function>[
-    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).values('age').max(scope.local),
+    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).values('age').max(Scope.local),
   ],
   'map/Max.feature::g_V_localXunionXvaluesXageX_outE_valuesXweightXX_foldX_maxXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().local(Anon.union(Anon.values('age'), Anon.outE().values('weight')).fold()).max(scope.local),
+    (GraphTraversalSource g) => g.V().local(Anon.union(Anon.values('age'), Anon.outE().values('weight')).fold()).max(Scope.local),
   ],
   'map/Mean.feature::g_V_age_mean': <Function>[
     (GraphTraversalSource g) => g.V().values('age').mean(),
@@ -4412,19 +4412,19 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().values('foo').mean(),
   ],
   'map/Mean.feature::g_V_age_fold_meanXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').fold().mean(scope.local),
+    (GraphTraversalSource g) => g.V().values('age').fold().mean(Scope.local),
   ],
   'map/Mean.feature::g_V_foo_fold_meanXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().values('foo').fold().mean(scope.local),
+    (GraphTraversalSource g) => g.V().values('foo').fold().mean(Scope.local),
   ],
   'map/Mean.feature::g_V_hasLabelXsoftwareX_group_byXnameX_byXbothE_weight_meanX': <Function>[
     (GraphTraversalSource g) => g.V().hasLabel('software').group().by('name').by(Anon.bothE().values('weight').mean()),
   ],
   'map/Mean.feature::g_V_aggregateXaX_byXageX_meanXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().aggregate('a').by('age').cap('a').mean(scope.local),
+    (GraphTraversalSource g) => g.V().aggregate('a').by('age').cap('a').mean(Scope.local),
   ],
   'map/Mean.feature::g_withStrategiesXProductiveByStrategyX_V_aggregateXaX_byXageX_meanXlocalX': <Function>[
-    (GraphTraversalSource g) => g.withStrategies(ProductiveByStrategy()).V().aggregate('a').by('age').cap('a').mean(scope.local),
+    (GraphTraversalSource g) => g.withStrategies(ProductiveByStrategy()).V().aggregate('a').by('age').cap('a').mean(Scope.local),
   ],
   'map/Mean.feature::g_V_aggregateXaX_byXageX_capXaX_unfold_mean': <Function>[
     (GraphTraversalSource g) => g.V().aggregate('a').by('age').cap('a').unfold().mean(),
@@ -4433,10 +4433,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.withStrategies(ProductiveByStrategy()).V().aggregate('a').by('age').cap('a').unfold().mean(),
   ],
   'map/Mean.feature::g_V_aggregateXaX_byXfooX_meanXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().aggregate('a').by('foo').cap('a').mean(scope.local),
+    (GraphTraversalSource g) => g.V().aggregate('a').by('foo').cap('a').mean(Scope.local),
   ],
   'map/Mean.feature::g_withStrategiesXProductiveByStrategyX_V_aggregateXaX_byXfooX_meanXlocalX': <Function>[
-    (GraphTraversalSource g) => g.withStrategies(ProductiveByStrategy()).V().aggregate('a').by('foo').cap('a').mean(scope.local),
+    (GraphTraversalSource g) => g.withStrategies(ProductiveByStrategy()).V().aggregate('a').by('foo').cap('a').mean(Scope.local),
   ],
   'map/Mean.feature::g_V_aggregateXaX_byXfooX_capXaX_unfold_mean': <Function>[
     (GraphTraversalSource g) => g.V().aggregate('a').by('foo').cap('a').unfold().mean(),
@@ -4448,13 +4448,13 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.inject(null, GInt(10), GInt(20), null).mean(),
   ],
   'map/Mean.feature::g_injectXlistXnull_10_20_nullXX_meanXlocalX': <Function>[
-    (GraphTraversalSource g) => g.inject([null, GInt(10), GInt(20), null]).mean(scope.local),
+    (GraphTraversalSource g) => g.inject([null, GInt(10), GInt(20), null]).mean(Scope.local),
   ],
   'map/Mean.feature::g_VX1X_valuesXageX_meanXlocalX': <Function>[
-    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).values('age').mean(scope.local),
+    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).values('age').mean(Scope.local),
   ],
   'map/Mean.feature::g_V_localXunionXvaluesXageX_outE_valuesXweightXX_foldX_meanXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().local(Anon.union(Anon.values('age'), Anon.outE().values('weight')).fold()).mean(scope.local),
+    (GraphTraversalSource g) => g.V().local(Anon.union(Anon.values('age'), Anon.outE().values('weight')).fold()).mean(Scope.local),
   ],
   'map/Merge.feature::g_injectXnullX_mergeXinjectX1XX': <Function>[
     (GraphTraversalSource g) => g.inject(null).merge_(Anon.inject(GInt(1))),
@@ -4499,7 +4499,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.inject(['marko']).merge_(Anon.V().values('name').fold()),
   ],
   'map/Merge.feature::g_V_valueMapXlocationX_selectXvaluesX_unfold_mergeXseattle_vancouverX': <Function>[
-    (GraphTraversalSource g) => g.V().valueMap('location').select(column.values).unfold().merge_(['seattle', 'vancouver']),
+    (GraphTraversalSource g) => g.V().valueMap('location').select(Column.values_).unfold().merge_(['seattle', 'vancouver']),
   ],
   'map/Merge.feature::g_V_out_out_path_byXnameX_mergeXempty_listX': <Function>[
     (GraphTraversalSource g) => g.V().out().out().path().by('name').merge_([]),
@@ -4530,27 +4530,27 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/MergeEdge.feature::g_V_mergeEXlabel_selfX_optionXonMatch_emptyX': <Function>[
     (GraphTraversalSource g, {dynamic xx1}) => g.addV('person').property('name', 'marko').property('age', GInt(29)).addE('self'),
-    (GraphTraversalSource g, {dynamic xx1}) => g.V().mergeE(xx1).option(merge.onMatch, {}),
+    (GraphTraversalSource g, {dynamic xx1}) => g.V().mergeE(xx1).option(Merge.onMatch, {}),
     (GraphTraversalSource g, {dynamic xx1}) => g.E(),
     (GraphTraversalSource g, {dynamic xx1}) => g.E().properties(),
     (GraphTraversalSource g, {dynamic xx1}) => g.V(),
   ],
   'map/MergeEdge.feature::g_V_mergeEXlabel_selfX_optionXonMatch_nullX': <Function>[
     (GraphTraversalSource g, {dynamic xx1}) => g.addV('person').property('name', 'marko').property('age', GInt(29)).addE('self'),
-    (GraphTraversalSource g, {dynamic xx1}) => g.V().mergeE(xx1).option(merge.onMatch, null),
+    (GraphTraversalSource g, {dynamic xx1}) => g.V().mergeE(xx1).option(Merge.onMatch, null),
     (GraphTraversalSource g, {dynamic xx1}) => g.E(),
     (GraphTraversalSource g, {dynamic xx1}) => g.E().properties(),
     (GraphTraversalSource g, {dynamic xx1}) => g.V(),
   ],
   'map/MergeEdge.feature::g_V_mergeEXemptyX_optionXonCreate_nullX': <Function>[
     (GraphTraversalSource g, {dynamic xx1}) => g.addV('person').property('name', 'marko').property('age', GInt(29)),
-    (GraphTraversalSource g, {dynamic xx1}) => g.V().as_('v').mergeE(xx1).option(merge.onCreate, null).option(merge.outV, Anon.select('v')).option(merge.inV, Anon.select('v')),
+    (GraphTraversalSource g, {dynamic xx1}) => g.V().as_('v').mergeE(xx1).option(Merge.onCreate, null).option(Merge.outV, Anon.select('v')).option(Merge.inV, Anon.select('v')),
     (GraphTraversalSource g, {dynamic xx1}) => g.E(),
     (GraphTraversalSource g, {dynamic xx1}) => g.V(),
   ],
   'map/MergeEdge.feature::g_V_mergeE_inlineXemptyX_optionXonCreate_nullX': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property('age', GInt(29)),
-    (GraphTraversalSource g) => g.V().as_('v').mergeE({t.label: 'self', (direction.OUT): merge.outV, (direction.in_): merge.inV}).option(merge.onCreate, null).option(merge.outV, Anon.select('v')).option(merge.inV, Anon.select('v')),
+    (GraphTraversalSource g) => g.V().as_('v').mergeE({T.label: 'self', (Direction.out): Merge.outV, (Direction.in_): Merge.inV}).option(Merge.onCreate, null).option(Merge.outV, Anon.select('v')).option(Merge.inV, Anon.select('v')),
     (GraphTraversalSource g) => g.E(),
     (GraphTraversalSource g) => g.V(),
   ],
@@ -4566,13 +4566,13 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/MergeEdge.feature::g_V_mergeEXemptyX_two_exist': <Function>[
     (GraphTraversalSource g, {dynamic xx1}) => g.addV('person').property('name', 'marko').property('age', GInt(29)).addV('person').property('name', 'vadas').property('age', GInt(27)),
-    (GraphTraversalSource g, {dynamic xx1}) => g.V().as_('v').mergeE(xx1).option(merge.outV, Anon.select('v')).option(merge.inV, Anon.select('v')),
+    (GraphTraversalSource g, {dynamic xx1}) => g.V().as_('v').mergeE(xx1).option(Merge.outV, Anon.select('v')).option(Merge.inV, Anon.select('v')),
     (GraphTraversalSource g, {dynamic xx1}) => g.E(),
     (GraphTraversalSource g, {dynamic xx1}) => g.V(),
   ],
   'map/MergeEdge.feature::g_V_mergeE_inlineXemptyX_two_exist': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property('age', GInt(29)).addV('person').property('name', 'vadas').property('age', GInt(27)),
-    (GraphTraversalSource g) => g.V().as_('v').mergeE({t.label: 'self', (direction.OUT): merge.outV, (direction.in_): merge.inV}).option(merge.outV, Anon.select('v')).option(merge.inV, Anon.select('v')),
+    (GraphTraversalSource g) => g.V().as_('v').mergeE({T.label: 'self', (Direction.out): Merge.outV, (Direction.in_): Merge.inV}).option(Merge.outV, Anon.select('v')).option(Merge.inV, Anon.select('v')),
     (GraphTraversalSource g) => g.E(),
     (GraphTraversalSource g) => g.V(),
   ],
@@ -4617,25 +4617,25 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g, {dynamic xx1}) => g.mergeE(xx1),
   ],
   'map/MergeEdge.feature::g_mergeEXlabel_knows_out_marko_in_vadasX_optionXonCreate_created_YX_optionXonMatch_created_NX': <Function>[
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.mergeE(xx1).option(merge.onCreate, xx2).option(merge.onMatch, xx3),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.mergeE(xx1).option(Merge.onCreate, xx2).option(Merge.onMatch, xx3),
   ],
   'map/MergeEdge.feature::g_mergeEXlabel_knows_out_marko_in_vadasX_optionXonCreate_created_YX_optionXonMatch_created_NX_exists': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.addV('person').property('name', 'marko').as_('a').addV('person').property('name', 'vadas').as_('b').addE('knows').from_('a').to('b'),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.mergeE(xx1).option(merge.onCreate, xx2).option(merge.onMatch, xx3),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.mergeE(xx1).option(Merge.onCreate, xx2).option(Merge.onMatch, xx3),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.E().hasLabel('knows').has('created', 'Y'),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.E().hasLabel('knows').has('created', 'N'),
   ],
   'map/MergeEdge.feature::g_mergeEXlabel_knows_out_marko_in_vadasX_optionXonCreate_created_YX_optionXonMatch_created_NX_exists_updated': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.addV('person').property('name', 'marko').as_('a').addV('person').property('name', 'vadas').as_('b').addE('knows').from_('a').to('b').property('created', 'Y'),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.mergeE(xx1).option(merge.onCreate, xx2).option(merge.onMatch, xx3),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.mergeE(xx1).option(Merge.onCreate, xx2).option(Merge.onMatch, xx3),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.E().hasLabel('knows').has('created', 'Y'),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.E().hasLabel('knows').has('created', 'N'),
   ],
   'map/MergeEdge.feature::g_V_hasXperson_name_marko_X_mergeEXlabel_knowsX_optionXonCreate_created_YX_optionXonMatch_created_NX_exists_updated': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.addV('person').property('name', 'marko').as_('a').addV('person').property('name', 'vadas').as_('b').addE('knows').from_('a').to('b').property('created', 'Y').addE('knows').from_('a').to('b'),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.V().has('person', 'name', 'marko').mergeE(xx1).option(merge.onCreate, xx2).option(merge.onMatch, xx3),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.V().has('person', 'name', 'marko').mergeE(xx1).option(Merge.onCreate, xx2).option(Merge.onMatch, xx3),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.E(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.E().hasLabel('knows').has('created', 'Y'),
@@ -4648,7 +4648,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/MergeEdge.feature::g_mergeEXlabel_knows_in_vadasX_optionXonCreate_created_YX_optionXonMatch_created_NX_exists_updated': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.addV('person').property('name', 'marko').as_('a').addV('person').property('name', 'vadas').as_('b').addE('knows').from_('a').to('b').property('created', 'Y').addE('knows').from_('b').to('a').property('created', 'Y'),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.mergeE(xx1).option(merge.onCreate, xx2).option(merge.onMatch, xx3),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.mergeE(xx1).option(Merge.onCreate, xx2).option(Merge.onMatch, xx3),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.E(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.E().hasLabel('knows').has('created', 'Y'),
@@ -4656,7 +4656,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/MergeEdge.feature::g_mergeEXlabel_knows_out_vadasX_optionXonCreate_created_YX_optionXonMatch_created_NX_exists_updated': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.addV('person').property('name', 'marko').as_('a').addV('person').property('name', 'vadas').as_('b').addE('knows').from_('a').to('b').property('created', 'Y').addE('knows').from_('b').to('a').property('created', 'Y'),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.mergeE(xx1).option(merge.onCreate, xx2).option(merge.onMatch, xx3),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.mergeE(xx1).option(Merge.onCreate, xx2).option(Merge.onMatch, xx3),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.E(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.E().hasLabel('knows').has('created', 'Y'),
@@ -4664,11 +4664,11 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/MergeEdge.feature::g_mergeEXlabel_knows_out_vadasX_optionXonCreate_created_YX_optionXonMatch_created_NX_exists_updated_override_prohibited': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.addV('person').property('name', 'marko').as_('a').addV('person').property('name', 'vadas').as_('b').addE('knows').from_('a').to('b').property('created', 'Y').addE('knows').from_('b').to('a').property('created', 'Y'),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.mergeE(xx1).option(merge.onCreate, xx2).option(merge.onMatch, xx3),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.mergeE(xx1).option(Merge.onCreate, xx2).option(Merge.onMatch, xx3),
   ],
   'map/MergeEdge.feature::g_mergeEXout_vadasX_optionXonCreate_created_YX_optionXonMatch_created_NX_exists_updated_error': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.addV('person').property('name', 'marko').as_('a').addV('person').property('name', 'vadas').as_('b').addE('knows').from_('a').to('b').property('created', 'Y').addE('knows').from_('b').to('a').property('created', 'Y'),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.mergeE(xx1).option(merge.onCreate, xx2).option(merge.onMatch, xx3),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.mergeE(xx1).option(Merge.onCreate, xx2).option(Merge.onMatch, xx3),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.E(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.E().hasLabel('knows').has('created', 'Y'),
@@ -4676,11 +4676,11 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/MergeEdge.feature::g_mergeEXout_vadasX_optionXonCreate_created_YX_optionXonMatch_created_NX_exists_updated_override_prohibited': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.addV('person').property('name', 'marko').as_('a').addV('person').property('name', 'vadas').as_('b').addE('knows').from_('a').to('b').property('created', 'Y').addE('knows').from_('b').to('a').property('created', 'Y'),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.mergeE(xx1).option(merge.onCreate, xx2).option(merge.onMatch, xx3),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.mergeE(xx1).option(Merge.onCreate, xx2).option(Merge.onMatch, xx3),
   ],
   'map/MergeEdge.feature::g_withSideEffect_mergeEXout_vadasX_optionXonCreate_created_YX_optionXonMatch_created_NX_exists_updated_dynamic_override_sketchily_allowed': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3}) => g.addV('person').property('name', 'marko').as_('a').addV('person').property('name', 'vadas').as_('b').addE('knows').from_('a').to('b').property('created', 'Y').addE('knows').from_('b').to('a').property('created', 'Y'),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx3}) => g.mergeE(xx1).option(merge.onCreate, Anon.select('sideEffect1')).option(merge.onMatch, xx3),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx3}) => g.mergeE(xx1).option(Merge.onCreate, Anon.select('sideEffect1')).option(Merge.onMatch, xx3),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3}) => g.E(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3}) => g.E().hasLabel('knows').has('created', 'Y'),
@@ -4695,14 +4695,14 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/MergeEdge.feature::g_withSideEffectXc_created_YX_withSideEffectXm_matchedX_mergeEXlabel_knows_out_marko_in_vadasX_optionXonCreate_selectXcXX_optionXonMatch_selectXmXX_exists': <Function>[
     (GraphTraversalSource g, {dynamic xx1}) => g.addV('person').property('name', 'marko').as_('a').addV('person').property('name', 'vadas').as_('b').addE('knows').from_('a').to('b'),
-    (GraphTraversalSource g, {dynamic xx1}) => g.mergeE(xx1).option(merge.onCreate, Anon.select('c')).option(merge.onMatch, Anon.select('m')),
+    (GraphTraversalSource g, {dynamic xx1}) => g.mergeE(xx1).option(Merge.onCreate, Anon.select('c')).option(Merge.onMatch, Anon.select('m')),
     (GraphTraversalSource g, {dynamic xx1}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1}) => g.E().hasLabel('knows').has('created', 'Y'),
     (GraphTraversalSource g, {dynamic xx1}) => g.E().hasLabel('knows').has('created', 'N'),
   ],
   'map/MergeEdge.feature::g_withSideEffectXc_created_YX_withSideEffectXm_matchedX_mergeEXlabel_knows_out_marko_in_vadasX_optionXonCreate_selectXcXX_optionXonMatch_selectXmXX': <Function>[
     (GraphTraversalSource g, {dynamic xx1}) => g.addV('person').property('name', 'marko').as_('a').addV('person').property('name', 'vadas').as_('b'),
-    (GraphTraversalSource g, {dynamic xx1}) => g.mergeE(xx1).option(merge.onCreate, Anon.select('c')).option(merge.onMatch, Anon.select('m')),
+    (GraphTraversalSource g, {dynamic xx1}) => g.mergeE(xx1).option(Merge.onCreate, Anon.select('c')).option(Merge.onMatch, Anon.select('m')),
     (GraphTraversalSource g, {dynamic xx1}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1}) => g.E(),
     (GraphTraversalSource g, {dynamic xx1}) => g.E().hasLabel('knows').has('created', 'Y'),
@@ -4710,7 +4710,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/MergeEdge.feature::g_withSideEffectXc_created_YX_withSideEffectXm_matchedX_mergeEXlabel_knows_out_marko1_in_vadas1X_optionXonCreate_selectXcXX_optionXonMatch_selectXmXX': <Function>[
     (GraphTraversalSource g, {dynamic xx1}) => g.addV('person').property('name', 'marko').as_('a').addV('person').property('name', 'vadas').as_('b'),
-    (GraphTraversalSource g, {dynamic xx1}) => g.mergeE(xx1).option(merge.onCreate, Anon.select('c')).option(merge.onMatch, Anon.select('m')),
+    (GraphTraversalSource g, {dynamic xx1}) => g.mergeE(xx1).option(Merge.onCreate, Anon.select('c')).option(Merge.onMatch, Anon.select('m')),
     (GraphTraversalSource g, {dynamic xx1}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1}) => g.E(),
     (GraphTraversalSource g, {dynamic xx1}) => g.E().hasLabel('knows').has('created', 'Y'),
@@ -4731,7 +4731,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/MergeEdge.feature::g_withSideEffectXc_created_YX_withSideEffectXm_matchedX_mergeEXlabel_knows_out_marko_in_vadasX_optionXonCreate_selectXcXX_optionXonMatch_sideEffectXpropertiesXweightX_dropX_selectXmXX_exists': <Function>[
     (GraphTraversalSource g, {dynamic xx1}) => g.addV('person').property('name', 'marko').as_('a').addV('person').property('name', 'vadas').as_('b').addE('knows').property('weight', GDouble(1.0)).from_('a').to('b'),
-    (GraphTraversalSource g, {dynamic xx1}) => g.mergeE(xx1).option(merge.onCreate, Anon.select('c')).option(merge.onMatch, Anon.sideEffect(Anon.properties('weight').drop()).select('m')),
+    (GraphTraversalSource g, {dynamic xx1}) => g.mergeE(xx1).option(Merge.onCreate, Anon.select('c')).option(Merge.onMatch, Anon.sideEffect(Anon.properties('weight').drop()).select('m')),
     (GraphTraversalSource g, {dynamic xx1}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1}) => g.E().hasLabel('knows').has('created', 'Y'),
     (GraphTraversalSource g, {dynamic xx1}) => g.E().hasLabel('knows').has('created', 'N'),
@@ -4739,31 +4739,31 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/MergeEdge.feature::g_mergeE_with_outVinV_options_map': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.addV('person').property('name', 'marko').addV('person').property('name', 'vadas'),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.mergeE(xx1).option(merge.outV, xx2).option(merge.inV, xx3),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.mergeE(xx1).option(Merge.outV, xx2).option(Merge.inV, xx3),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.V().has('name', 'marko').out('knows').has('name', 'vadas'),
   ],
   'map/MergeEdge.feature::g_mergeE_inline_with_outVinV_options_map': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.addV('person').property('name', 'marko').addV('person').property('name', 'vadas'),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeE({(direction.OUT): merge.outV, (direction.in_): merge.inV, t.label: 'knows'}).option(merge.outV, xx1).option(merge.inV, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeE({(Direction.out): Merge.outV, (Direction.in_): Merge.inV, T.label: 'knows'}).option(Merge.outV, xx1).option(Merge.inV, xx2),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V().has('name', 'marko').out('knows').has('name', 'vadas'),
   ],
   'map/MergeEdge.feature::g_mergeE_with_outVinV_options_select': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic vid2, dynamic vid1}) => g.addV('person').property('name', 'marko').addV('person').property('name', 'vadas'),
-    (GraphTraversalSource g, {dynamic xx1, dynamic vid2, dynamic vid1}) => g.V(vid1).as_('x').V(vid2).as_('y').mergeE(xx1).option(merge.outV, Anon.select('x')).option(merge.inV, Anon.select('y')),
+    (GraphTraversalSource g, {dynamic xx1, dynamic vid2, dynamic vid1}) => g.V(vid1).as_('x').V(vid2).as_('y').mergeE(xx1).option(Merge.outV, Anon.select('x')).option(Merge.inV, Anon.select('y')),
     (GraphTraversalSource g, {dynamic xx1, dynamic vid2, dynamic vid1}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1, dynamic vid2, dynamic vid1}) => g.V().has('name', 'marko').out('knows').has('name', 'vadas'),
   ],
   'map/MergeEdge.feature::g_mergeE_inline_with_outVinV_options_select': <Function>[
     (GraphTraversalSource g, {dynamic vid2, dynamic vid1}) => g.addV('person').property('name', 'marko').addV('person').property('name', 'vadas'),
-    (GraphTraversalSource g, {dynamic vid2, dynamic vid1}) => g.V(vid1).as_('x').V(vid2).as_('y').mergeE({(direction.OUT): merge.outV, (direction.in_): merge.inV, t.label: 'knows'}).option(merge.outV, Anon.select('x')).option(merge.inV, Anon.select('y')),
+    (GraphTraversalSource g, {dynamic vid2, dynamic vid1}) => g.V(vid1).as_('x').V(vid2).as_('y').mergeE({(Direction.out): Merge.outV, (Direction.in_): Merge.inV, T.label: 'knows'}).option(Merge.outV, Anon.select('x')).option(Merge.inV, Anon.select('y')),
     (GraphTraversalSource g, {dynamic vid2, dynamic vid1}) => g.V(),
     (GraphTraversalSource g, {dynamic vid2, dynamic vid1}) => g.V().has('name', 'marko').out('knows').has('name', 'vadas'),
   ],
   'map/MergeEdge.feature::g_mergeE_with_eid_specified_and_inheritance_1': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.addV('person').property('name', 'marko').addV('person').property('name', 'vadas'),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeE(xx1).option(merge.onCreate, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeE(xx1).option(Merge.onCreate, xx2),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.E(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.E('201'),
@@ -4771,7 +4771,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/MergeEdge.feature::g_mergeE_with_eid_specified_and_inheritance_2': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.addV('person').property('name', 'marko').addV('person').property('name', 'vadas'),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeE(xx1).option(merge.onCreate, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeE(xx1).option(Merge.onCreate, xx2),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.E(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.E('201'),
@@ -4779,63 +4779,63 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/MergeEdge.feature::g_mergeE_outV_override_prohibited': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.addV('person').property('name', 'marko').addV('person').property('name', 'vadas'),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeE(xx1).option(merge.onCreate, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeE(xx1).option(Merge.onCreate, xx2),
   ],
   'map/MergeEdge.feature::g_withSideEffect_withSideEffect_mergeE_outV_dynamic_override_prohibited': <Function>[
     (GraphTraversalSource g, {dynamic xx1}) => g.addV('person').property('name', 'marko').addV('person').property('name', 'vadas'),
-    (GraphTraversalSource g, {dynamic xx1}) => g.mergeE(xx1).option(merge.onCreate, Anon.select('sideEffect1')),
+    (GraphTraversalSource g, {dynamic xx1}) => g.mergeE(xx1).option(Merge.onCreate, Anon.select('sideEffect1')),
   ],
   'map/MergeEdge.feature::g_mergeE_inV_override_prohibited': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.addV('person').property('name', 'marko').addV('person').property('name', 'vadas'),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeE(xx1).option(merge.onCreate, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeE(xx1).option(Merge.onCreate, xx2),
   ],
   'map/MergeEdge.feature::g_withSideEffect_mergeE_inV_dynamic_override_prohibited': <Function>[
     (GraphTraversalSource g, {dynamic xx1}) => g.addV('person').property('name', 'marko').addV('person').property('name', 'vadas'),
-    (GraphTraversalSource g, {dynamic xx1}) => g.mergeE(xx1).option(merge.onCreate, Anon.select('sideEffect1')),
+    (GraphTraversalSource g, {dynamic xx1}) => g.mergeE(xx1).option(Merge.onCreate, Anon.select('sideEffect1')),
   ],
   'map/MergeEdge.feature::g_mergeE_label_override_prohibited': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.addV('person').property('name', 'marko').addV('person').property('name', 'vadas'),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeE(xx1).option(merge.onCreate, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeE(xx1).option(Merge.onCreate, xx2),
   ],
   'map/MergeEdge.feature::g_mergeE_label_dynamic_override_prohibited': <Function>[
     (GraphTraversalSource g, {dynamic xx1}) => g.addV('person').property('name', 'marko').addV('person').property('name', 'vadas'),
-    (GraphTraversalSource g, {dynamic xx1}) => g.mergeE(xx1).option(merge.onCreate, Anon.select('sideEffect1')),
+    (GraphTraversalSource g, {dynamic xx1}) => g.mergeE(xx1).option(Merge.onCreate, Anon.select('sideEffect1')),
   ],
   'map/MergeEdge.feature::g_mergeE_id_override_prohibited': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.addV('person').property('name', 'marko').addV('person').property('name', 'vadas'),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeE(xx1).option(merge.onCreate, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeE(xx1).option(Merge.onCreate, xx2),
   ],
   'map/MergeEdge.feature::g_withSideEffect_mergeE_id_dynamic_override_prohibited': <Function>[
     (GraphTraversalSource g, {dynamic xx1}) => g.addV('person').property('name', 'marko').addV('person').property('name', 'vadas'),
-    (GraphTraversalSource g, {dynamic xx1}) => g.mergeE(xx1).option(merge.onCreate, Anon.select('sideEffect1')),
+    (GraphTraversalSource g, {dynamic xx1}) => g.mergeE(xx1).option(Merge.onCreate, Anon.select('sideEffect1')),
   ],
   'map/MergeEdge.feature::g_mergeV_mergeE_combination_new_vertices': <Function>[
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.mergeV(xx1).as_('outV').mergeV(xx2).as_('inV').mergeE(xx3).option(merge.outV, Anon.select('outV')).option(merge.inV, Anon.select('inV')),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.mergeV(xx1).as_('outV').mergeV(xx2).as_('inV').mergeE(xx3).option(Merge.outV, Anon.select('outV')).option(Merge.inV, Anon.select('inV')),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.E(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.V().has('name', 'marko').out('knows').has('name', 'vadas'),
   ],
   'map/MergeEdge.feature::g_mergeV_mergeE_combination_existing_vertices': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.addV('person').property('name', 'marko').addV('person').property('name', 'vadas'),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.mergeV(xx1).as_('outV').mergeV(xx2).as_('inV').mergeE(xx3).option(merge.outV, Anon.select('outV')).option(merge.inV, Anon.select('inV')),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.mergeV(xx1).as_('outV').mergeV(xx2).as_('inV').mergeE(xx3).option(Merge.outV, Anon.select('outV')).option(Merge.inV, Anon.select('inV')),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.E(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx3, dynamic xx2}) => g.V().has('name', 'marko').out('knows').has('name', 'vadas'),
   ],
   'map/MergeEdge.feature::g_V_asXvX_mergeEXxx1X_optionXMerge_onMatch_xx2X_optionXMerge_outV_selectXvXX_optionXMerge_inV_selectXvXX': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.addV('person').property('name', 'marko').property('age', GInt(29)),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V().as_('v').mergeE(xx1).option(merge.onMatch, xx2).option(merge.outV, Anon.select('v')).option(merge.inV, Anon.select('v')),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V().as_('v').mergeE(xx1).option(Merge.onMatch, xx2).option(Merge.outV, Anon.select('v')).option(Merge.inV, Anon.select('v')),
   ],
   'map/MergeEdge.feature::g_V_mergeEXlabel_knows_out_marko_in_vadasX_optionXonMatch_sideEffectXpropertyXweight_0XX_constantXemptyXX': <Function>[
     (GraphTraversalSource g, {dynamic xx1}) => g.addV('person').property('name', 'marko').as_('a').addV('person').property('name', 'vadas').as_('b').addE('knows').property('weight', GInt(1)).from_('a').to('b'),
-    (GraphTraversalSource g, {dynamic xx1}) => g.V().mergeE(xx1).option(merge.onMatch, Anon.sideEffect(Anon.property('weight', GInt(0))).constant({})),
+    (GraphTraversalSource g, {dynamic xx1}) => g.V().mergeE(xx1).option(Merge.onMatch, Anon.sideEffect(Anon.property('weight', GInt(0))).constant({})),
     (GraphTraversalSource g, {dynamic xx1}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1}) => g.E(),
     (GraphTraversalSource g, {dynamic xx1}) => g.E().hasLabel('knows').has('weight', GInt(0)),
   ],
   'map/MergeEdge.feature::g_mergeEXlabel_knows_out_marko_in_vadasX_optionXonMatch_sideEffectXpropertyXweight_0XX_constantXemptyXX': <Function>[
     (GraphTraversalSource g, {dynamic xx1}) => g.addV('person').property('name', 'marko').as_('a').addV('person').property('name', 'vadas').as_('b').addE('knows').property('weight', GInt(1)).from_('a').to('b'),
-    (GraphTraversalSource g, {dynamic xx1}) => g.mergeE(xx1).option(merge.onMatch, Anon.sideEffect(Anon.property('weight', GInt(0))).constant({})),
+    (GraphTraversalSource g, {dynamic xx1}) => g.mergeE(xx1).option(Merge.onMatch, Anon.sideEffect(Anon.property('weight', GInt(0))).constant({})),
     (GraphTraversalSource g, {dynamic xx1}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1}) => g.E().hasLabel('knows').has('weight', GInt(1)),
     (GraphTraversalSource g, {dynamic xx1}) => g.E().hasLabel('knows').has('weight', GInt(0)),
@@ -4843,7 +4843,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/MergeEdge.feature::g_unionXselectXmapX_selectXmapX_constantXcreated_NXX_fold_asXmX_mergeEXselectXmX_limitXlocal_1X_unfoldX_optionXonCreate_selectXmX_rangeXlocal_1_2X_unfoldX_optionXonMatch_selectXmX_tailXlocalX_unfoldX_to_match': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property('age', GInt(29)).as_('marko').addV('person').property('name', 'vadas').property('age', GInt(27)).as_('vadas').addV('software').property('name', 'lop').property('lang', 'java').as_('lop').addV('person').property('name', 'josh').property('age', GInt(32)).as_('josh').addV('software').property('name', 'ripple').property('lang', 'java').as_('ripple').addV('person').property('name', 'peter').property('age', GInt(35)).as_('peter').addE('knows').from_('marko').to('vadas').property('weight', GDouble(0.5)).addE('knows').from_('marko').to('josh').property('weight', GDouble(1.0)).addE('created').from_('marko').to('lop').property('weight', GDouble(0.4)).addE('created').from_('josh').to('ripple').property('weight', GDouble(1.0)).addE('created').from_('josh').to('lop').property('weight', GDouble(0.4)).addE('created').from_('peter').to('lop').property('weight', GDouble(0.2)),
-    (GraphTraversalSource g) => g.union(Anon.select('map'), Anon.select('map'), Anon.constant({'created': 'N'})).fold().as_('m').mergeE(Anon.select('m').limit(scope.local, GInt(1)).unfold()).option(merge.onCreate, Anon.select('m').range(scope.local, GInt(1), GInt(2)).unfold()).option(merge.onMatch, Anon.select('m').tail(scope.local).unfold()),
+    (GraphTraversalSource g) => g.union(Anon.select('map'), Anon.select('map'), Anon.constant({'created': 'N'})).fold().as_('m').mergeE(Anon.select('m').limit(Scope.local, GInt(1)).unfold()).option(Merge.onCreate, Anon.select('m').range(Scope.local, GInt(1), GInt(2)).unfold()).option(Merge.onMatch, Anon.select('m').tail(Scope.local).unfold()),
     (GraphTraversalSource g) => g.V(),
     (GraphTraversalSource g) => g.E(),
     (GraphTraversalSource g) => g.E().has('created', 'N'),
@@ -4851,7 +4851,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/MergeEdge.feature::g_unionXselectXmapX_selectXmapX_constantXcreated_NXX_fold_asXmX_mergeEXselectXmX_limitXlocal_1X_unfoldX_optionXonCreate_selectXmX_rangeXlocal_1_2X_unfoldX_optionXonMatch_selectXmX_tailXlocalX_unfoldX_to_create': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property('age', GInt(29)).as_('marko').addV('person').property('name', 'vadas').property('age', GInt(27)).as_('vadas').addV('software').property('name', 'lop').property('lang', 'java').as_('lop').addV('person').property('name', 'josh').property('age', GInt(32)).as_('josh').addV('software').property('name', 'ripple').property('lang', 'java').as_('ripple').addV('person').property('name', 'peter').property('age', GInt(35)).as_('peter').addE('knows').from_('marko').to('vadas').property('weight', GDouble(0.5)).addE('knows').from_('marko').to('josh').property('weight', GDouble(1.0)).addE('created').from_('marko').to('lop').property('weight', GDouble(0.4)).addE('created').from_('josh').to('ripple').property('weight', GDouble(1.0)).addE('created').from_('josh').to('lop').property('weight', GDouble(0.4)).addE('created').from_('peter').to('lop').property('weight', GDouble(0.2)),
-    (GraphTraversalSource g) => g.union(Anon.select('map'), Anon.select('map'), Anon.constant({'created': 'N'})).fold().as_('m').mergeE(Anon.select('m').limit(scope.local, GInt(1)).unfold()).option(merge.onCreate, Anon.select('m').range(scope.local, GInt(1), GInt(2)).unfold()).option(merge.onMatch, Anon.select('m').tail(scope.local).unfold()),
+    (GraphTraversalSource g) => g.union(Anon.select('map'), Anon.select('map'), Anon.constant({'created': 'N'})).fold().as_('m').mergeE(Anon.select('m').limit(Scope.local, GInt(1)).unfold()).option(Merge.onCreate, Anon.select('m').range(Scope.local, GInt(1), GInt(2)).unfold()).option(Merge.onMatch, Anon.select('m').tail(Scope.local).unfold()),
     (GraphTraversalSource g) => g.V(),
     (GraphTraversalSource g) => g.E(),
     (GraphTraversalSource g) => g.E().hasNot('created'),
@@ -4860,62 +4860,62 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/MergeEdge.feature::g_mergeEXlabel_knows_out_marko_in_vadasX_optionXonMatch_weight_nullX_allowed': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.addV('person').property('name', 'marko').as_('a').addV('person').property('name', 'vadas').as_('b').addE('knows').from_('a').to('b').property('weight', GDouble(1.0)),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeE(xx1).option(merge.onMatch, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeE(xx1).option(Merge.onMatch, xx2),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.E().hasLabel('knows'),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.E().hasLabel('knows').has('weight', null),
   ],
   'map/MergeEdge.feature::g_mergeEXlabel_knows_out_marko_in_vadasX_optionXonMatch_weight_nullX': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.addV('person').property('name', 'marko').as_('a').addV('person').property('name', 'vadas').as_('b').addE('knows').from_('a').to('b').property('weight', GDouble(1.0)),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeE(xx1).option(merge.onMatch, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeE(xx1).option(Merge.onMatch, xx2),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.E().hasLabel('knows'),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.E().hasLabel('knows').has('weight'),
   ],
   'map/MergeEdge.feature::g_mergeEXxx1X_optionXonCreate_xx2X_optionXonCreate_xx2X_repeated': <Function>[
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeE(xx1).option(merge.onCreate, xx2).option(merge.onCreate, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeE(xx1).option(Merge.onCreate, xx2).option(Merge.onCreate, xx2),
   ],
   'map/MergeEdge.feature::g_mergeEXxx1X_optionXonMatch_xx2X_optionXonMatch_xx2X_repeated': <Function>[
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeE(xx1).option(merge.onMatch, xx2).option(merge.onMatch, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeE(xx1).option(Merge.onMatch, xx2).option(Merge.onMatch, xx2),
   ],
   'map/MergeEdge.feature::g_mergeEXxx1X_optionXoutV_selectXvXX_optionXoutV_selectXvXX_repeated': <Function>[
-    (GraphTraversalSource g, {dynamic xx1}) => g.mergeE(xx1).option(merge.outV, Anon.select('v')).option(merge.outV, Anon.select('v')),
+    (GraphTraversalSource g, {dynamic xx1}) => g.mergeE(xx1).option(Merge.outV, Anon.select('v')).option(Merge.outV, Anon.select('v')),
   ],
   'map/MergeEdge.feature::g_mergeEXxx1X_optionXinV_selectXvXX_optionXinV_selectXvXX_repeated': <Function>[
-    (GraphTraversalSource g, {dynamic xx1}) => g.mergeE(xx1).option(merge.inV, Anon.select('v')).option(merge.inV, Anon.select('v')),
+    (GraphTraversalSource g, {dynamic xx1}) => g.mergeE(xx1).option(Merge.inV, Anon.select('v')).option(Merge.inV, Anon.select('v')),
   ],
   'map/MergeEdge.feature::g_V_hasXperson_name_markoX_asXmX_V_hasXperson_name_peterX_asXpX_mergeEXlabel_knows_out_inX_optionXoutV_selectXmXX_optionXinV_selectXpXX': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property('age', GInt(29)).as_('marko').addV('person').property('name', 'vadas').property('age', GInt(27)).as_('vadas').addV('software').property('name', 'lop').property('lang', 'java').as_('lop').addV('person').property('name', 'josh').property('age', GInt(32)).as_('josh').addV('software').property('name', 'ripple').property('lang', 'java').as_('ripple').addV('person').property('name', 'peter').property('age', GInt(35)).as_('peter').addE('knows').from_('marko').to('vadas').property('weight', GDouble(0.5)).addE('knows').from_('marko').to('josh').property('weight', GDouble(1.0)).addE('created').from_('marko').to('lop').property('weight', GDouble(0.4)).addE('created').from_('josh').to('ripple').property('weight', GDouble(1.0)).addE('created').from_('josh').to('lop').property('weight', GDouble(0.4)).addE('created').from_('peter').to('lop').property('weight', GDouble(0.2)),
-    (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').as_('m').V().has('person', 'name', 'peter').as_('p').mergeE({t.label: 'knows', (direction.OUT): merge.outV, (direction.in_): merge.inV}).option(merge.outV, Anon.select('m')).option(merge.inV, Anon.select('p')),
+    (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').as_('m').V().has('person', 'name', 'peter').as_('p').mergeE({T.label: 'knows', (Direction.out): Merge.outV, (Direction.in_): Merge.inV}).option(Merge.outV, Anon.select('m')).option(Merge.inV, Anon.select('p')),
     (GraphTraversalSource g) => g.E(),
     (GraphTraversalSource g) => g.V().has('name', 'marko').out('knows').has('name', 'peter'),
   ],
   'map/MergeEdge.feature::g_injectX1_1X_mergeEXlabel_knows_out_marko_in_vadasX_optionXonMatch_matched_YX': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.addV('person').property('name', 'marko').addV('person').property('name', 'vadas'),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.inject(GInt(1), GInt(1)).mergeE(xx1).option(merge.onMatch, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.inject(GInt(1), GInt(1)).mergeE(xx1).option(Merge.onMatch, xx2),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.E(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.E().hasLabel('knows').has('matched', 'Y'),
   ],
   'map/MergeEdge.feature::g_injectXlabel_knows_out_marko_in_vadas_label_knows_out_marko_in_vadasX_mergeE_optionXonMatch_matched_YX': <Function>[
     (GraphTraversalSource g, {dynamic xx2}) => g.addV('person').property('name', 'marko').addV('person').property('name', 'vadas'),
-    (GraphTraversalSource g, {dynamic xx2}) => g.inject({t.label: 'knows', (direction.OUT): merge.outV, (direction.in_): merge.inV}, {t.label: 'knows', (direction.OUT): merge.outV, (direction.in_): merge.inV}).mergeE().option(merge.outV, Anon.V().has('name', 'marko')).option(merge.inV, Anon.V().has('name', 'vadas')).option(merge.onMatch, xx2),
+    (GraphTraversalSource g, {dynamic xx2}) => g.inject({T.label: 'knows', (Direction.out): Merge.outV, (Direction.in_): Merge.inV}, {T.label: 'knows', (Direction.out): Merge.outV, (Direction.in_): Merge.inV}).mergeE().option(Merge.outV, Anon.V().has('name', 'marko')).option(Merge.inV, Anon.V().has('name', 'vadas')).option(Merge.onMatch, xx2),
     (GraphTraversalSource g, {dynamic xx2}) => g.E(),
     (GraphTraversalSource g, {dynamic xx2}) => g.E().hasLabel('knows').has('matched', 'Y'),
   ],
   'map/MergeEdge.feature::g_injectXlabel_knows_out_marko_in_vadas_x4X_mergeE_optionXonMatch_projectXmatchCountX_byXE_hasLabelXknowsX_coalesceXvaluesXmatchCountX_mathX_plus_1X_constantX1XXXX': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').addV('person').property('name', 'vadas'),
-    (GraphTraversalSource g) => g.inject({t.label: 'knows', (direction.OUT): merge.outV, (direction.in_): merge.inV}, {t.label: 'knows', (direction.OUT): merge.outV, (direction.in_): merge.inV}, {t.label: 'knows', (direction.OUT): merge.outV, (direction.in_): merge.inV}, {t.label: 'knows', (direction.OUT): merge.outV, (direction.in_): merge.inV}).mergeE().option(merge.outV, Anon.V().has('name', 'marko')).option(merge.inV, Anon.V().has('name', 'vadas')).option(merge.onMatch, Anon.project('matchCount').by(Anon.E().hasLabel('knows').coalesce(Anon.values('matchCount').math_('_ + 1'), Anon.constant(GInt(1))))),
+    (GraphTraversalSource g) => g.inject({T.label: 'knows', (Direction.out): Merge.outV, (Direction.in_): Merge.inV}, {T.label: 'knows', (Direction.out): Merge.outV, (Direction.in_): Merge.inV}, {T.label: 'knows', (Direction.out): Merge.outV, (Direction.in_): Merge.inV}, {T.label: 'knows', (Direction.out): Merge.outV, (Direction.in_): Merge.inV}).mergeE().option(Merge.outV, Anon.V().has('name', 'marko')).option(Merge.inV, Anon.V().has('name', 'vadas')).option(Merge.onMatch, Anon.project('matchCount').by(Anon.E().hasLabel('knows').coalesce(Anon.values('matchCount').math_('_ + 1'), Anon.constant(GInt(1))))),
     (GraphTraversalSource g) => g.E(),
     (GraphTraversalSource g) => g.E().hasLabel('knows').has('matchCount', GDouble(3.0)),
   ],
   'map/MergeVertex.feature::g_mergeVXemptyX_optionXonMatch_nullX': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property('age', GInt(29)),
-    (GraphTraversalSource g) => g.mergeV({}).option(merge.onMatch, null),
+    (GraphTraversalSource g) => g.mergeV({}).option(Merge.onMatch, null),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').has('age', GInt(29)),
   ],
   'map/MergeVertex.feature::g_V_mergeVXemptyX_optionXonMatch_nullX': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property('age', GInt(29)),
-    (GraphTraversalSource g) => g.V().mergeV({}).option(merge.onMatch, null),
+    (GraphTraversalSource g) => g.V().mergeV({}).option(Merge.onMatch, null),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').has('age', GInt(29)),
   ],
   'map/MergeVertex.feature::g_mergeVXnullX_optionXonCreate_label_null_name_markoX': <Function>[
@@ -4928,26 +4928,26 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/MergeVertex.feature::g_mergeVXlabel_person_name_stephenX_optionXonCreate_nullX': <Function>[
     (GraphTraversalSource g, {dynamic xx1}) => g.addV('person').property('name', 'marko').property('age', GInt(29)),
-    (GraphTraversalSource g, {dynamic xx1}) => g.mergeV(xx1).option(merge.onCreate, null),
+    (GraphTraversalSource g, {dynamic xx1}) => g.mergeV(xx1).option(Merge.onCreate, null),
     (GraphTraversalSource g, {dynamic xx1}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1}) => g.V().has('person', 'name', 'marko'),
     (GraphTraversalSource g, {dynamic xx1}) => g.V().has('person', 'name', 'stephen'),
   ],
   'map/MergeVertex.feature::g_V_mergeVXlabel_person_name_stephenX_optionXonCreate_nullX': <Function>[
     (GraphTraversalSource g, {dynamic xx1}) => g.addV('person').property('name', 'marko').property('age', GInt(29)),
-    (GraphTraversalSource g, {dynamic xx1}) => g.V().mergeV(xx1).option(merge.onCreate, null),
+    (GraphTraversalSource g, {dynamic xx1}) => g.V().mergeV(xx1).option(Merge.onCreate, null),
     (GraphTraversalSource g, {dynamic xx1}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1}) => g.V().has('person', 'name', 'marko'),
     (GraphTraversalSource g, {dynamic xx1}) => g.V().has('person', 'name', 'stephen'),
   ],
   'map/MergeVertex.feature::g_mergeVXnullX_optionXonCreate_emptyX': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property('age', GInt(29)),
-    (GraphTraversalSource g) => g.mergeV(null).option(merge.onCreate, {}),
+    (GraphTraversalSource g) => g.mergeV(null).option(Merge.onCreate, {}),
     (GraphTraversalSource g) => g.V(),
   ],
   'map/MergeVertex.feature::g_V_mergeVXnullX_optionXonCreate_emptyX': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property('age', GInt(29)),
-    (GraphTraversalSource g) => g.V().mergeV(null).option(merge.onCreate, {}),
+    (GraphTraversalSource g) => g.V().mergeV(null).option(Merge.onCreate, {}),
     (GraphTraversalSource g) => g.V(),
   ],
   'map/MergeVertex.feature::g_mergeVXemptyX_no_existing': <Function>[
@@ -4997,22 +4997,22 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/MergeVertex.feature::g_mergeVXlabel_person_name_stephenX_optionXonCreate_label_person_name_stephen_age_19X_option': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.addV('person').property('name', 'marko').property('age', GInt(29)),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeV(xx1).option(merge.onCreate, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeV(xx1).option(Merge.onCreate, xx2),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V().has('person', 'name', 'stephen').has('age', GInt(19)),
   ],
   'map/MergeVertex.feature::g_mergeVXlabel_person_name_markoX_optionXonMatch_age_19X_option': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.addV('person').property('name', 'marko').property('age', GInt(29)),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeV(xx1).option(merge.onMatch, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeV(xx1).option(Merge.onMatch, xx2),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V().has('person', 'name', 'marko').has('age', GInt(19)),
   ],
   'map/MergeVertex.feature::g_withSideEffectXc_label_person_name_stephenX_withSideEffectXm_label_person_name_stephen_age_19X_mergeVXselectXcXX_optionXonCreate_selectXmXX_option': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property('age', GInt(29)),
-    (GraphTraversalSource g) => g.mergeV(Anon.select('c')).option(merge.onCreate, Anon.select('m')),
+    (GraphTraversalSource g) => g.mergeV(Anon.select('c')).option(Merge.onCreate, Anon.select('m')),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'stephen').has('age', GInt(19)),
   ],
   'map/MergeVertex.feature::g_withSideEffectXc_label_person_name_markoX_withSideEffectXm_age_19X_mergeVXselectXcXX_optionXonMatch_selectXmXX_option': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property('age', GInt(29)),
-    (GraphTraversalSource g) => g.mergeV(Anon.select('c')).option(merge.onMatch, Anon.select('m')),
+    (GraphTraversalSource g) => g.mergeV(Anon.select('c')).option(Merge.onMatch, Anon.select('m')),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').has('age', GInt(19)),
   ],
   'map/MergeVertex.feature::g_mergeVXlabel_person_name_markoX_propertyXname_vadas_acl_publicX': <Function>[
@@ -5032,22 +5032,22 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/MergeVertex.feature::g_injectX0X_mergeVXlabel_person_name_stephenX_optionXonCreate_label_person_name_stephen_age_19X_option': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.addV('person').property('name', 'marko').property('age', GInt(29)),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.inject(GInt(0)).mergeV(xx1).option(merge.onCreate, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.inject(GInt(0)).mergeV(xx1).option(Merge.onCreate, xx2),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V().has('person', 'name', 'stephen').has('age', GInt(19)),
   ],
   'map/MergeVertex.feature::g_injectX0X_mergeVXlabel_person_name_markoX_optionXonMatch_age_19X_option': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.addV('person').property('name', 'marko').property('age', GInt(29)),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.inject(GInt(0)).mergeV(xx1).option(merge.onMatch, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.inject(GInt(0)).mergeV(xx1).option(Merge.onMatch, xx2),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V().has('person', 'name', 'marko').has('age', GInt(19)),
   ],
   'map/MergeVertex.feature::g_withSideEffectXc_label_person_name_stephenX_withSideEffectXm_label_person_name_stephen_age_19X_injectX0X_mergeVXselectXcXX_optionXonCreate_selectXmXX_option': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property('age', GInt(29)),
-    (GraphTraversalSource g) => g.inject(GInt(0)).mergeV(Anon.select('c')).option(merge.onCreate, Anon.select('m')),
+    (GraphTraversalSource g) => g.inject(GInt(0)).mergeV(Anon.select('c')).option(Merge.onCreate, Anon.select('m')),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'stephen').has('age', GInt(19)),
   ],
   'map/MergeVertex.feature::g_withSideEffectXc_label_person_name_markoX_withSideEffectXm_age_19X_injectX0X_mergeVXselectXcXX_optionXonMatch_selectXmXX_option': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property('age', GInt(29)),
-    (GraphTraversalSource g) => g.inject(GInt(0)).mergeV(Anon.select('c')).option(merge.onMatch, Anon.select('m')),
+    (GraphTraversalSource g) => g.inject(GInt(0)).mergeV(Anon.select('c')).option(Merge.onMatch, Anon.select('m')),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').has('age', GInt(19)),
   ],
   'map/MergeVertex.feature::g_injectX0X_mergeVXlabel_person_name_markoX_propertyXname_vadas_acl_publicX': <Function>[
@@ -5057,21 +5057,21 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/MergeVertex.feature::g_injectXlabel_person_name_marko_label_person_name_stephenX_mergeVXidentityX': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property('age', GInt(29)),
-    (GraphTraversalSource g) => g.inject({t.label: 'person', 'name': 'marko'}, {t.label: 'person', 'name': 'stephen'}).mergeV(Anon.identity()),
+    (GraphTraversalSource g) => g.inject({T.label: 'person', 'name': 'marko'}, {T.label: 'person', 'name': 'stephen'}).mergeV(Anon.identity()),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'stephen'),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko'),
     (GraphTraversalSource g) => g.V(),
   ],
   'map/MergeVertex.feature::g_injectXlabel_person_name_marko_label_person_name_stephenX_mergeV': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property('age', GInt(29)),
-    (GraphTraversalSource g) => g.inject({t.label: 'person', 'name': 'marko'}, {t.label: 'person', 'name': 'stephen'}).mergeV(),
+    (GraphTraversalSource g) => g.inject({T.label: 'person', 'name': 'marko'}, {T.label: 'person', 'name': 'stephen'}).mergeV(),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'stephen'),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko'),
     (GraphTraversalSource g) => g.V(),
   ],
   'map/MergeVertex.feature::g_mergeVXlabel_person_name_stephenX_propertyXlist_name_steveX': <Function>[
-    (GraphTraversalSource g, {dynamic xx1}) => g.addV('person').property(cardinality.list, 'name', 'stephen'),
-    (GraphTraversalSource g, {dynamic xx1}) => g.mergeV(xx1).property(cardinality.list, 'name', 'steve'),
+    (GraphTraversalSource g, {dynamic xx1}) => g.addV('person').property(Cardinality.list, 'name', 'stephen'),
+    (GraphTraversalSource g, {dynamic xx1}) => g.mergeV(xx1).property(Cardinality.list, 'name', 'steve'),
     (GraphTraversalSource g, {dynamic xx1}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1}) => g.V().properties('name').hasValue('steve'),
     (GraphTraversalSource g, {dynamic xx1}) => g.V().properties('name').hasValue('stephen'),
@@ -5079,7 +5079,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/MergeVertex.feature::g_mergeXlabel_person_name_vadasX_optionXonMatch_age_35X': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.addV('person').property('name', 'vadas').property('age', GInt(29)).addV('person').property('name', 'vadas').property('age', GInt(27)),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeV(xx1).option(merge.onMatch, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeV(xx1).option(Merge.onMatch, xx2),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V().has('age', GInt(35)),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V(),
   ],
@@ -5090,41 +5090,41 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g, {dynamic xx1}) => g.V(),
   ],
   'map/MergeVertex.feature::g_withSideEffectXc_label_person_name_markoX_withSideEffectXm_age_19X_mergeVXselectXcXX_optionXonMatch_sideEffectXpropertiesXageX_dropX_selectXmXX_option': <Function>[
-    (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property(cardinality.list, 'age', GInt(29)).property(cardinality.list, 'age', GInt(31)).property(cardinality.list, 'age', GInt(32)),
-    (GraphTraversalSource g) => g.mergeV(Anon.select('c')).option(merge.onMatch, Anon.sideEffect(Anon.properties('age').drop()).select('m')),
+    (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property(Cardinality.list, 'age', GInt(29)).property(Cardinality.list, 'age', GInt(31)).property(Cardinality.list, 'age', GInt(32)),
+    (GraphTraversalSource g) => g.mergeV(Anon.select('c')).option(Merge.onMatch, Anon.sideEffect(Anon.properties('age').drop()).select('m')),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').has('age', GInt(19)),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').has('age'),
   ],
   'map/MergeVertex.feature::g_withSideEffectXm_age_19X_V_hasXperson_name_markoX_mergeVXselectXcXX_optionXonMatch_sideEffectXpropertiesXageX_dropX_selectXmXX_option': <Function>[
-    (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property(cardinality.list, 'age', GInt(29)).property(cardinality.list, 'age', GInt(31)).property(cardinality.list, 'age', GInt(32)),
-    (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').mergeV({}).option(merge.onMatch, Anon.sideEffect(Anon.properties('age').drop()).select('m')),
+    (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property(Cardinality.list, 'age', GInt(29)).property(Cardinality.list, 'age', GInt(31)).property(Cardinality.list, 'age', GInt(32)),
+    (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').mergeV({}).option(Merge.onMatch, Anon.sideEffect(Anon.properties('age').drop()).select('m')),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').has('age', GInt(19)),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').properties('age'),
   ],
   'map/MergeVertex.feature::g_mergeV_onCreate_inheritance_existing': <Function>[
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.addV('person').property('name', 'mike').property(t.id, '1'),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeV(xx1).option(merge.onCreate, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.addV('person').property('name', 'mike').property(T.id, '1'),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeV(xx1).option(Merge.onCreate, xx2),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V('1').has('person', 'name', 'mike'),
   ],
   'map/MergeVertex.feature::g_mergeV_onCreate_inheritance_new_1': <Function>[
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeV(xx1).option(merge.onCreate, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeV(xx1).option(Merge.onCreate, xx2),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V('1').has('person', 'name', 'mike'),
   ],
   'map/MergeVertex.feature::g_mergeV_onCreate_inheritance_new_2': <Function>[
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeV(xx1).option(merge.onCreate, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeV(xx1).option(Merge.onCreate, xx2),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V('1').has('person', 'name', 'mike'),
   ],
   'map/MergeVertex.feature::g_mergeV_label_override_prohibited': <Function>[
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeV(xx1).option(merge.onCreate, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeV(xx1).option(Merge.onCreate, xx2),
   ],
   'map/MergeVertex.feature::g_withSideEffect_mergeV_label_dynamic_override_prohibited': <Function>[
-    (GraphTraversalSource g, {dynamic xx1}) => g.mergeV(xx1).option(merge.onCreate, Anon.select('sideEffect1')),
+    (GraphTraversalSource g, {dynamic xx1}) => g.mergeV(xx1).option(Merge.onCreate, Anon.select('sideEffect1')),
   ],
   'map/MergeVertex.feature::g_mergeV_id_override_prohibited': <Function>[
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeV(xx1).option(merge.onCreate, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeV(xx1).option(Merge.onCreate, xx2),
   ],
   'map/MergeVertex.feature::g_mergeV_hidden_id_key_prohibited': <Function>[
     (GraphTraversalSource g, {dynamic xx1}) => g.mergeV(xx1),
@@ -5136,68 +5136,68 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g, {dynamic xx1}) => g.mergeV(xx1),
   ],
   'map/MergeVertex.feature::g_mergeV_hidden_id_key_onCreate_prohibited': <Function>[
-    (GraphTraversalSource g, {dynamic xx1}) => g.mergeV({}).option(merge.onCreate, xx1),
+    (GraphTraversalSource g, {dynamic xx1}) => g.mergeV({}).option(Merge.onCreate, xx1),
   ],
   'map/MergeVertex.feature::g_mergeV_hidden_label_key_onCreate_prohibited': <Function>[
-    (GraphTraversalSource g, {dynamic xx1}) => g.mergeV({}).option(merge.onCreate, xx1),
+    (GraphTraversalSource g, {dynamic xx1}) => g.mergeV({}).option(Merge.onCreate, xx1),
   ],
   'map/MergeVertex.feature::g_mergeV_hidden_label_value_onCreate_prohibited': <Function>[
-    (GraphTraversalSource g, {dynamic xx1}) => g.mergeV({}).option(merge.onCreate, xx1),
+    (GraphTraversalSource g, {dynamic xx1}) => g.mergeV({}).option(Merge.onCreate, xx1),
   ],
   'map/MergeVertex.feature::g_mergeV_hidden_id_key_onMatch_matched_prohibited': <Function>[
     (GraphTraversalSource g, {dynamic xx1}) => g.addV('vertex'),
-    (GraphTraversalSource g, {dynamic xx1}) => g.mergeV({}).option(merge.onMatch, xx1),
+    (GraphTraversalSource g, {dynamic xx1}) => g.mergeV({}).option(Merge.onMatch, xx1),
   ],
   'map/MergeVertex.feature::g_mergeV_hidden_label_key_matched_onMatch_matched_prohibited': <Function>[
     (GraphTraversalSource g, {dynamic xx1}) => g.addV('vertex'),
-    (GraphTraversalSource g, {dynamic xx1}) => g.mergeV({}).option(merge.onMatch, xx1),
+    (GraphTraversalSource g, {dynamic xx1}) => g.mergeV({}).option(Merge.onMatch, xx1),
   ],
   'map/MergeVertex.feature::g_mergeVXname_markoX_optionXonMatch_age_listX33XX': <Function>[
-    (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property(cardinality.list, 'age', GInt(29)).property(cardinality.list, 'age', GInt(31)).property(cardinality.list, 'age', GInt(32)),
-    (GraphTraversalSource g) => g.mergeV({'name': 'marko'}).option(merge.onMatch, {'age': cardinality.list(GInt(33))}),
+    (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property(Cardinality.list, 'age', GInt(29)).property(Cardinality.list, 'age', GInt(31)).property(Cardinality.list, 'age', GInt(32)),
+    (GraphTraversalSource g) => g.mergeV({'name': 'marko'}).option(Merge.onMatch, {'age': Cardinality.list(GInt(33))}),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').has('age', GInt(33)),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').has('age'),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').properties('age'),
   ],
   'map/MergeVertex.feature::g_mergeVXname_markoX_optionXonMatch_age_setX33XX': <Function>[
-    (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property(cardinality.list, 'age', GInt(29)).property(cardinality.list, 'age', GInt(31)).property(cardinality.list, 'age', GInt(32)),
-    (GraphTraversalSource g) => g.mergeV({'name': 'marko'}).option(merge.onMatch, {'age': cardinality.set_(GInt(33))}),
+    (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property(Cardinality.list, 'age', GInt(29)).property(Cardinality.list, 'age', GInt(31)).property(Cardinality.list, 'age', GInt(32)),
+    (GraphTraversalSource g) => g.mergeV({'name': 'marko'}).option(Merge.onMatch, {'age': Cardinality.set(GInt(33))}),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').has('age', GInt(33)),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').has('age'),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').properties('age'),
   ],
   'map/MergeVertex.feature::g_mergeVXname_markoX_optionXonMatch_age_setX31XX': <Function>[
-    (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property(cardinality.list, 'age', GInt(29)).property(cardinality.list, 'age', GInt(31)).property(cardinality.list, 'age', GInt(32)),
-    (GraphTraversalSource g) => g.mergeV({'name': 'marko'}).option(merge.onMatch, {'age': cardinality.set_(GInt(31))}),
+    (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property(Cardinality.list, 'age', GInt(29)).property(Cardinality.list, 'age', GInt(31)).property(Cardinality.list, 'age', GInt(32)),
+    (GraphTraversalSource g) => g.mergeV({'name': 'marko'}).option(Merge.onMatch, {'age': Cardinality.set(GInt(31))}),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').has('age', GInt(31)),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').has('age'),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').properties('age'),
   ],
   'map/MergeVertex.feature::g_mergeVXname_markoX_optionXonMatch_age_singleX33XX': <Function>[
-    (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property(cardinality.list, 'age', GInt(29)).property(cardinality.list, 'age', GInt(31)).property(cardinality.list, 'age', GInt(32)),
-    (GraphTraversalSource g) => g.mergeV({'name': 'marko'}).option(merge.onMatch, {'age': cardinality.single(GInt(33))}),
+    (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property(Cardinality.list, 'age', GInt(29)).property(Cardinality.list, 'age', GInt(31)).property(Cardinality.list, 'age', GInt(32)),
+    (GraphTraversalSource g) => g.mergeV({'name': 'marko'}).option(Merge.onMatch, {'age': Cardinality.single(GInt(33))}),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').has('age', GInt(33)),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').has('age'),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').properties('age'),
   ],
   'map/MergeVertex.feature::g_mergeVXname_markoX_optionXonMatch_age_33_singleX': <Function>[
-    (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property(cardinality.list, 'age', GInt(29)).property(cardinality.list, 'age', GInt(31)).property(cardinality.list, 'age', GInt(32)),
-    (GraphTraversalSource g) => g.mergeV({'name': 'marko'}).option(merge.onMatch, {'age': GInt(33)}, cardinality.single),
+    (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property(Cardinality.list, 'age', GInt(29)).property(Cardinality.list, 'age', GInt(31)).property(Cardinality.list, 'age', GInt(32)),
+    (GraphTraversalSource g) => g.mergeV({'name': 'marko'}).option(Merge.onMatch, {'age': GInt(33)}, Cardinality.single),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').has('age', GInt(33)),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').has('age'),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').properties('age'),
   ],
   'map/MergeVertex.feature::g_mergeVXname_markoX_optionXonMatch_name_allen_age_setX31X_singleX': <Function>[
-    (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property(cardinality.list, 'age', GInt(29)).property(cardinality.list, 'age', GInt(31)).property(cardinality.list, 'age', GInt(32)),
-    (GraphTraversalSource g) => g.mergeV({'name': 'marko'}).option(merge.onMatch, {'name': 'allen', 'age': cardinality.set_(GInt(31))}, cardinality.single),
+    (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property(Cardinality.list, 'age', GInt(29)).property(Cardinality.list, 'age', GInt(31)).property(Cardinality.list, 'age', GInt(32)),
+    (GraphTraversalSource g) => g.mergeV({'name': 'marko'}).option(Merge.onMatch, {'name': 'allen', 'age': Cardinality.set(GInt(31))}, Cardinality.single),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko'),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'allen').has('age', GInt(31)),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'allen').has('age'),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'allen').properties('age'),
   ],
   'map/MergeVertex.feature::g_mergeVXname_markoX_optionXonMatch_name_allen_age_singleX31X_singleX': <Function>[
-    (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property(cardinality.list, 'age', GInt(29)).property(cardinality.list, 'age', GInt(31)).property(cardinality.list, 'age', GInt(32)),
-    (GraphTraversalSource g) => g.mergeV({'name': 'marko'}).option(merge.onMatch, {'name': 'allen', 'age': cardinality.single(GInt(31))}, cardinality.single),
+    (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property(Cardinality.list, 'age', GInt(29)).property(Cardinality.list, 'age', GInt(31)).property(Cardinality.list, 'age', GInt(32)),
+    (GraphTraversalSource g) => g.mergeV({'name': 'marko'}).option(Merge.onMatch, {'name': 'allen', 'age': Cardinality.single(GInt(31))}, Cardinality.single),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko'),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'allen').has('age', GInt(33)),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'allen').has('age', GInt(31)),
@@ -5205,52 +5205,52 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().has('person', 'name', 'allen').properties('age'),
   ],
   'map/MergeVertex.feature::g_mergeVXname_aliceX_optionXonCreate_age_singleX81XX': <Function>[
-    (GraphTraversalSource g) => g.mergeV({'name': 'alice', (t.label): 'person'}).option(merge.onCreate, {'age': cardinality.single(GInt(81))}),
+    (GraphTraversalSource g) => g.mergeV({'name': 'alice', (T.label): 'person'}).option(Merge.onCreate, {'age': Cardinality.single(GInt(81))}),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'alice').has('age', GInt(81)),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'alice').has('age'),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'alice').properties('age'),
   ],
   'map/MergeVertex.feature::g_mergeVXname_aliceX_optionXonCreate_age_setX81XX': <Function>[
-    (GraphTraversalSource g) => g.mergeV({'name': 'alice', (t.label): 'person'}).option(merge.onCreate, {'age': cardinality.set_(GInt(81))}),
+    (GraphTraversalSource g) => g.mergeV({'name': 'alice', (T.label): 'person'}).option(Merge.onCreate, {'age': Cardinality.set(GInt(81))}),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'alice').has('age', GInt(81)),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'alice').has('age'),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'alice').properties('age'),
   ],
   'map/MergeVertex.feature::g_mergeVXname_aliceX_optionXonCreate_age_81_setX': <Function>[
-    (GraphTraversalSource g) => g.mergeV({'name': 'alice', (t.label): 'person'}).option(merge.onCreate, {'age': GInt(81)}, cardinality.set_),
+    (GraphTraversalSource g) => g.mergeV({'name': 'alice', (T.label): 'person'}).option(Merge.onCreate, {'age': GInt(81)}, Cardinality.set),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'alice').has('age', GInt(81)),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'alice').has('age'),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'alice').properties('age'),
   ],
   'map/MergeVertex.feature::g_mergeVXname_aliceX_optionXonCreate_age_81_label_person_setX': <Function>[
-    (GraphTraversalSource g) => g.mergeV({'name': 'alice'}).option(merge.onCreate, {'age': GInt(81), (t.label): 'person'}, cardinality.set_),
+    (GraphTraversalSource g) => g.mergeV({'name': 'alice'}).option(Merge.onCreate, {'age': GInt(81), (T.label): 'person'}, Cardinality.set),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'alice').has('age', GInt(81)),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'alice').has('age'),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'alice').properties('age'),
   ],
   'map/MergeVertex.feature::g_mergeV_hidden_label_key_onMatch_matched_prohibited': <Function>[
-    (GraphTraversalSource g, {dynamic xx1}) => g.mergeV({}).option(merge.onMatch, xx1),
+    (GraphTraversalSource g, {dynamic xx1}) => g.mergeV({}).option(Merge.onMatch, xx1),
   ],
   'map/MergeVertex.feature::g_injectXlist1_list2_list3X_fold_asXmX_mergeVXselectXmX_limitXlocal_1X_unfoldX_optionXonCreate_selectXmX_rangeXlocal_1_2X_unfoldX_optionXonMatch_selectXmX_tailXlocalX_unfoldX_to_match': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property('age', GInt(29)),
-    (GraphTraversalSource g) => g.inject({t.label: 'person', 'name': 'marko'}, {t.label: 'person', 'name': 'marko'}, {'created': 'N'}).fold().as_('m').mergeV(Anon.select('m').limit(scope.local, GInt(1)).unfold()).option(merge.onCreate, Anon.select('m').range(scope.local, GInt(1), GInt(2)).unfold()).option(merge.onMatch, Anon.select('m').tail(scope.local).unfold()),
+    (GraphTraversalSource g) => g.inject({T.label: 'person', 'name': 'marko'}, {T.label: 'person', 'name': 'marko'}, {'created': 'N'}).fold().as_('m').mergeV(Anon.select('m').limit(Scope.local, GInt(1)).unfold()).option(Merge.onCreate, Anon.select('m').range(Scope.local, GInt(1), GInt(2)).unfold()).option(Merge.onMatch, Anon.select('m').tail(Scope.local).unfold()),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').has('created', 'N'),
     (GraphTraversalSource g) => g.V(),
   ],
   'map/MergeVertex.feature::g_injectXlist1_list2_list3X_fold_asXmX_mergeVXselectXmX_limitXlocal_1X_unfoldX_optionXonCreate_selectXmX_rangeXlocal_1_2X_unfoldX_optionXonMatch_selectXmX_tailXlocalX_unfoldX_to_create': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property('age', GInt(29)),
-    (GraphTraversalSource g) => g.inject({t.label: 'person', 'name': 'stephen'}, {t.label: 'person', 'name': 'stephen'}, {'created': 'N'}).fold().as_('m').mergeV(Anon.select('m').limit(scope.local, GInt(1)).unfold()).option(merge.onCreate, Anon.select('m').range(scope.local, GInt(1), GInt(2)).unfold()).option(merge.onMatch, Anon.select('m').tail(scope.local).unfold()),
+    (GraphTraversalSource g) => g.inject({T.label: 'person', 'name': 'stephen'}, {T.label: 'person', 'name': 'stephen'}, {'created': 'N'}).fold().as_('m').mergeV(Anon.select('m').limit(Scope.local, GInt(1)).unfold()).option(Merge.onCreate, Anon.select('m').range(Scope.local, GInt(1), GInt(2)).unfold()).option(Merge.onMatch, Anon.select('m').tail(Scope.local).unfold()),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'stephen').hasNot('created'),
     (GraphTraversalSource g) => g.V(),
   ],
   'map/MergeVertex.feature::g_mergeVXlabel_ab_name_markoX_multilabel_create': <Function>[
-    (GraphTraversalSource g) => g.mergeV({(t.label): ['person', 'employee'], 'name': 'marko'}),
+    (GraphTraversalSource g) => g.mergeV({(T.label): ['person', 'employee'], 'name': 'marko'}),
     (GraphTraversalSource g) => g.V(),
     (GraphTraversalSource g) => g.V().hasLabel('person').hasLabel('employee'),
     (GraphTraversalSource g) => g.V().has('name', 'marko'),
   ],
   'map/MergeVertex.feature::g_mergeVXlabel_abc_name_testX_multilabel_create': <Function>[
-    (GraphTraversalSource g) => g.mergeV({(t.label): ['a', 'b', 'c'], 'name': 'test'}),
+    (GraphTraversalSource g) => g.mergeV({(T.label): ['a', 'b', 'c'], 'name': 'test'}),
     (GraphTraversalSource g) => g.V(),
     (GraphTraversalSource g) => g.V().hasLabel('a').hasLabel('b').hasLabel('c'),
   ],
@@ -5262,7 +5262,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/MergeVertex.feature::g_mergeVXlabel_ab_name_markoX_multilabel_nomatch': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko'),
-    (GraphTraversalSource g) => g.mergeV({(t.label): ['person', 'employee'], 'name': 'marko'}),
+    (GraphTraversalSource g) => g.mergeV({(T.label): ['person', 'employee'], 'name': 'marko'}),
     (GraphTraversalSource g) => g.V(),
   ],
   'map/MergeVertex.feature::g_mergeVXlabel_person_name_markoX_optionXonMatch_label_managerX': <Function>[
@@ -5275,19 +5275,19 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/MergeVertex.feature::g_mergeVXlabel_person_name_markoX_optionXonMatch_label_manager_directorX': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko'),
-    (GraphTraversalSource g) => g.mergeV({(t.label): 'person', 'name': 'marko'}).option(merge.onMatch, {(t.label): ['manager', 'director']}),
+    (GraphTraversalSource g) => g.mergeV({(T.label): 'person', 'name': 'marko'}).option(Merge.onMatch, {(T.label): ['manager', 'director']}),
     (GraphTraversalSource g) => g.V(),
     (GraphTraversalSource g) => g.V().hasLabel('manager').hasLabel('director'),
     (GraphTraversalSource g) => g.V().hasLabel('person'),
   ],
   'map/MergeVertex.feature::g_mergeVXlabel_person_name_markoX_optionXonMatch_label_emptyX': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko'),
-    (GraphTraversalSource g) => g.mergeV({(t.label): 'person', 'name': 'marko'}).option(merge.onMatch, {(t.label): []}),
+    (GraphTraversalSource g) => g.mergeV({(T.label): 'person', 'name': 'marko'}).option(Merge.onMatch, {(T.label): []}),
     (GraphTraversalSource g) => g.V(),
     (GraphTraversalSource g) => g.V().hasLabel('person'),
   ],
   'map/MergeVertex.feature::g_mergeVXname_markoX_optionXonCreate_label_ab_name_markoX': <Function>[
-    (GraphTraversalSource g) => g.mergeV({'name': 'marko'}).option(merge.onCreate, {(t.label): ['person', 'employee'], 'name': 'marko'}),
+    (GraphTraversalSource g) => g.mergeV({'name': 'marko'}).option(Merge.onCreate, {(T.label): ['person', 'employee'], 'name': 'marko'}),
     (GraphTraversalSource g) => g.V(),
     (GraphTraversalSource g) => g.V().hasLabel('person').hasLabel('employee'),
     (GraphTraversalSource g) => g.V().has('name', 'marko'),
@@ -5299,57 +5299,57 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => throw UnsupportedError('map/MergeVertex.feature::g_mergeVXlabel_person_name_markoX_optionXonMatch_label_existingX: not translatable to Dart: labels(), addLabel(), dropLabel() and dropLabels() are not in the Dart API yet'),
   ],
   'map/MergeVertex.feature::g_mergeVXlabel_ab_name_markoX_single_label_graph': <Function>[
-    (GraphTraversalSource g) => g.mergeV({(t.label): ['person', 'employee'], 'name': 'marko'}),
+    (GraphTraversalSource g) => g.mergeV({(T.label): ['person', 'employee'], 'name': 'marko'}),
   ],
   'map/MergeVertex.feature::g_mergeVXlabel_person_name_markoX_optionXonCreate_label_abX_single_label_graph': <Function>[
-    (GraphTraversalSource g) => g.mergeV({'name': 'newperson'}).option(merge.onCreate, {(t.label): ['person', 'employee'], 'name': 'newperson'}),
+    (GraphTraversalSource g) => g.mergeV({'name': 'newperson'}).option(Merge.onCreate, {(T.label): ['person', 'employee'], 'name': 'newperson'}),
   ],
   'map/MergeVertex.feature::g_mergeVXlabel_person_name_markoX_optionXonMatch_label_managerX_single_label_graph': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko'),
-    (GraphTraversalSource g) => g.mergeV({(t.label): 'person', 'name': 'marko'}).option(merge.onMatch, {(t.label): 'manager'}),
+    (GraphTraversalSource g) => g.mergeV({(T.label): 'person', 'name': 'marko'}).option(Merge.onMatch, {(T.label): 'manager'}),
   ],
   'map/MergeVertex.feature::g_mergeVXlabel_person_name_marko_age_29X_optionXonMatch_age_nullX_allowed': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.addV('person').property('name', 'marko').property('age', GInt(29)),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeV(xx1).option(merge.onMatch, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeV(xx1).option(Merge.onMatch, xx2),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V().has('person', 'name', 'marko').has('age', null),
   ],
   'map/MergeVertex.feature::g_mergeVXlabel_person_name_marko_age_29X_optionXonMatch_age_nullX': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.addV('person').property('name', 'marko').property('age', GInt(29)),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeV(xx1).option(merge.onMatch, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeV(xx1).option(Merge.onMatch, xx2),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V().has('person', 'name', 'marko').has('age'),
   ],
   'map/MergeVertex.feature::g_mergeVXxx1X_optionXonCreate_xx2X_optionXonCreate_xx2X_repeated': <Function>[
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeV(xx1).option(merge.onCreate, xx2).option(merge.onCreate, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeV(xx1).option(Merge.onCreate, xx2).option(Merge.onCreate, xx2),
   ],
   'map/MergeVertex.feature::g_mergeVXxx1X_optionXonMatch_xx2X_optionXonMatch_xx2X_repeated': <Function>[
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeV(xx1).option(merge.onMatch, xx2).option(merge.onMatch, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.mergeV(xx1).option(Merge.onMatch, xx2).option(Merge.onMatch, xx2),
   ],
   'map/MergeVertex.feature::g_mergeVXlabel_person_name_vadasX_optionXonCreate_age_0X_optionXonMatch_age_28X': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'marko').property('age', GInt(29)).as_('marko').addV('person').property('name', 'vadas').property('age', GInt(27)).as_('vadas').addV('software').property('name', 'lop').property('lang', 'java').as_('lop').addV('person').property('name', 'josh').property('age', GInt(32)).as_('josh').addV('software').property('name', 'ripple').property('lang', 'java').as_('ripple').addV('person').property('name', 'peter').property('age', GInt(35)).as_('peter').addE('knows').from_('marko').to('vadas').property('weight', GDouble(0.5)).addE('knows').from_('marko').to('josh').property('weight', GDouble(1.0)).addE('created').from_('marko').to('lop').property('weight', GDouble(0.4)).addE('created').from_('josh').to('ripple').property('weight', GDouble(1.0)).addE('created').from_('josh').to('lop').property('weight', GDouble(0.4)).addE('created').from_('peter').to('lop').property('weight', GDouble(0.2)),
-    (GraphTraversalSource g) => g.mergeV({t.label: 'person', 'name': 'vadas'}).option(merge.onCreate, {'age': GInt(0)}).option(merge.onMatch, {'age': GInt(28)}),
+    (GraphTraversalSource g) => g.mergeV({T.label: 'person', 'name': 'vadas'}).option(Merge.onCreate, {'age': GInt(0)}).option(Merge.onMatch, {'age': GInt(28)}),
     (GraphTraversalSource g) => g.V().hasLabel('person'),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'vadas').has('age', GInt(28)),
   ],
   'map/MergeVertex.feature::g_registerDeviceBySerial': <Function>[
     (GraphTraversalSource g) => g.addV('device').property('serial', UuidValue.fromString('3f2b8cae-7d4a-4eab-9c55-1a2b3c4d5eaf')).property('model', 'TH-200').property('online', true),
-    (GraphTraversalSource g) => g.mergeV({'serial': UuidValue.fromString('c47d2ea0-5b18-4a6f-b2eb-0f9eed7c6b5a'), (t.label): 'device'}).option(merge.onCreate, {'model': 'TH-300', 'online': false}),
+    (GraphTraversalSource g) => g.mergeV({'serial': UuidValue.fromString('c47d2ea0-5b18-4a6f-b2eb-0f9eed7c6b5a'), (T.label): 'device'}).option(Merge.onCreate, {'model': 'TH-300', 'online': false}),
     (GraphTraversalSource g) => g.V(),
     (GraphTraversalSource g) => g.V().has('device', 'serial', UuidValue.fromString('c47d2ea0-5b18-4a6f-b2eb-0f9eed7c6b5a')).has('model', 'TH-300').has('online', false),
   ],
   'map/MergeVertex.feature::g_injectX1_1X_mergeVXlabel_person_name_aliceX_optionXonMatch_matched_YX': <Function>[
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.inject(GInt(1), GInt(1)).mergeV(xx1).option(merge.onMatch, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.inject(GInt(1), GInt(1)).mergeV(xx1).option(Merge.onMatch, xx2),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V(),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V().has('person', 'name', 'alice').has('matched', 'Y'),
   ],
   'map/MergeVertex.feature::g_injectXlabel_person_name_alice_label_person_name_aliceX_mergeV_optionXonMatch_matched_YX': <Function>[
-    (GraphTraversalSource g, {dynamic xx2}) => g.inject({t.label: 'person', 'name': 'alice'}, {t.label: 'person', 'name': 'alice'}).mergeV().option(merge.onMatch, xx2),
+    (GraphTraversalSource g, {dynamic xx2}) => g.inject({T.label: 'person', 'name': 'alice'}, {T.label: 'person', 'name': 'alice'}).mergeV().option(Merge.onMatch, xx2),
     (GraphTraversalSource g, {dynamic xx2}) => g.V(),
     (GraphTraversalSource g, {dynamic xx2}) => g.V().has('person', 'name', 'alice').has('matched', 'Y'),
   ],
   'map/MergeVertex.feature::g_injectXlabel_person_name_alice_x4X_mergeV_optionXonMatch_projectXmatchCountX_byXV_hasXname_aliceX_coalesceXvaluesXmatchCountX_mathX_plus_1X_constantX1XXXX': <Function>[
-    (GraphTraversalSource g) => g.inject({t.label: 'person', 'name': 'alice'}, {t.label: 'person', 'name': 'alice'}, {t.label: 'person', 'name': 'alice'}, {t.label: 'person', 'name': 'alice'}).mergeV().option(merge.onMatch, Anon.project('matchCount').by(Anon.V().has('person', 'name', 'alice').coalesce(Anon.values('matchCount').math_('_ + 1'), Anon.constant(GInt(1))))),
+    (GraphTraversalSource g) => g.inject({T.label: 'person', 'name': 'alice'}, {T.label: 'person', 'name': 'alice'}, {T.label: 'person', 'name': 'alice'}, {T.label: 'person', 'name': 'alice'}).mergeV().option(Merge.onMatch, Anon.project('matchCount').by(Anon.V().has('person', 'name', 'alice').coalesce(Anon.values('matchCount').math_('_ + 1'), Anon.constant(GInt(1))))),
     (GraphTraversalSource g) => g.V(),
     (GraphTraversalSource g) => g.V().has('person', 'name', 'alice').has('matchCount', GDouble(3.0)),
   ],
@@ -5363,13 +5363,13 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().values('name').min(),
   ],
   'map/Min.feature::g_V_age_fold_minXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').fold().min(scope.local),
+    (GraphTraversalSource g) => g.V().values('age').fold().min(Scope.local),
   ],
   'map/Min.feature::g_V_aggregateXaX_byXageX_capXaX_minXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().aggregate('a').by('age').cap('a').min(scope.local),
+    (GraphTraversalSource g) => g.V().aggregate('a').by('age').cap('a').min(Scope.local),
   ],
   'map/Min.feature::g_withStrategiesXProductiveByStrategyX_V_aggregateXaX_byXageX_capXaX_minXlocalX': <Function>[
-    (GraphTraversalSource g) => g.withStrategies(ProductiveByStrategy()).V().aggregate('a').by('age').cap('a').min(scope.local),
+    (GraphTraversalSource g) => g.withStrategies(ProductiveByStrategy()).V().aggregate('a').by('age').cap('a').min(Scope.local),
   ],
   'map/Min.feature::g_V_aggregateXaX_byXageX_capXaX_unfold_min': <Function>[
     (GraphTraversalSource g) => g.V().aggregate('a').by('age').cap('a').unfold().min(),
@@ -5378,10 +5378,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.withStrategies(ProductiveByStrategy()).V().aggregate('a').by('age').cap('a').unfold().min(),
   ],
   'map/Min.feature::g_V_aggregateXaX_byXfooX_capXaX_minXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().aggregate('a').by('foo').cap('a').min(scope.local),
+    (GraphTraversalSource g) => g.V().aggregate('a').by('foo').cap('a').min(Scope.local),
   ],
   'map/Min.feature::g_withStrategiesXProductiveByStrategyX_V_aggregateXaX_byXfooX_capXaX_minXlocalX': <Function>[
-    (GraphTraversalSource g) => g.withStrategies(ProductiveByStrategy()).V().aggregate('a').by('foo').cap('a').min(scope.local),
+    (GraphTraversalSource g) => g.withStrategies(ProductiveByStrategy()).V().aggregate('a').by('foo').cap('a').min(Scope.local),
   ],
   'map/Min.feature::g_V_aggregateXaX_byXfooX_capXaX_unfold_min': <Function>[
     (GraphTraversalSource g) => g.V().aggregate('a').by('foo').cap('a').unfold().min(),
@@ -5390,10 +5390,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.withStrategies(ProductiveByStrategy()).V().aggregate('a').by('foo').cap('a').unfold().min(),
   ],
   'map/Min.feature::g_V_foo_fold_minXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().values('foo').fold().min(scope.local),
+    (GraphTraversalSource g) => g.V().values('foo').fold().min(Scope.local),
   ],
   'map/Min.feature::g_V_name_fold_minXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().values('name').fold().min(scope.local),
+    (GraphTraversalSource g) => g.V().values('name').fold().min(Scope.local),
   ],
   'map/Min.feature::g_V_repeatXbothX_timesX5X_age_min': <Function>[
     (GraphTraversalSource g) => g.V().repeat(Anon.both()).times(5).values('age').min(),
@@ -5405,58 +5405,58 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().values('foo').inject(GLong(9999999999)).min(),
   ],
   'map/Min.feature::g_VX1X_valuesXageX_minXlocalX': <Function>[
-    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).values('age').min(scope.local),
+    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).values('age').min(Scope.local),
   ],
   'map/Min.feature::g_V_localXunionXvaluesXageX_outE_valuesXweightXX_foldX_minXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().local(Anon.union(Anon.values('age'), Anon.outE().values('weight')).fold()).min(scope.local),
+    (GraphTraversalSource g) => g.V().local(Anon.union(Anon.values('age'), Anon.outE().values('weight')).fold()).min(Scope.local),
   ],
   'map/Min.feature::g_V_groupCount_byXlabelX_selectXvaluesX_minXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().groupCount().by(t.label).select(column.values).min(scope.local),
+    (GraphTraversalSource g) => g.V().groupCount().by(T.label).select(Column.values_).min(Scope.local),
   ],
   'map/Order.feature::g_V_name_order': <Function>[
     (GraphTraversalSource g) => g.V().values('name').order(),
   ],
   'map/Order.feature::g_V_order_byXname_ascX_name': <Function>[
-    (GraphTraversalSource g) => g.V().order().by('name', order.asc).values('name'),
+    (GraphTraversalSource g) => g.V().order().by('name', Order.asc).values('name'),
   ],
   'map/Order.feature::g_V_order_byXnameX_name': <Function>[
     (GraphTraversalSource g) => g.V().order().by('name').values('name'),
   ],
   'map/Order.feature::g_V_outE_order_byXweight_descX_weight': <Function>[
-    (GraphTraversalSource g) => g.V().outE().order().by('weight', order.desc).values('weight'),
+    (GraphTraversalSource g) => g.V().outE().order().by('weight', Order.desc).values('weight'),
   ],
   'map/Order.feature::g_V_asXaX_outXcreatedX_asXbX_order_byXshuffleX_selectXa_bX': <Function>[
-    (GraphTraversalSource g) => g.V().as_('a').out('created').as_('b').order().by(order.shuffle).select('a', 'b'),
+    (GraphTraversalSource g) => g.V().as_('a').out('created').as_('b').order().by(Order.shuffle).select('a', 'b'),
   ],
   'map/Order.feature::g_V_both_hasLabelXpersonX_order_byXage_descX_limitX5X_name': <Function>[
-    (GraphTraversalSource g) => g.V().both().hasLabel('person').order().by('age', order.desc).limit(GInt(5)).values('name'),
+    (GraphTraversalSource g) => g.V().both().hasLabel('person').order().by('age', Order.desc).limit(GInt(5)).values('name'),
   ],
   'map/Order.feature::g_V_properties_order_byXkey_descX_key': <Function>[
-    (GraphTraversalSource g) => g.V().properties().order().by(t.key_, order.desc).key_(),
+    (GraphTraversalSource g) => g.V().properties().order().by(T.key, Order.desc).key_(),
   ],
   'map/Order.feature::g_V_hasLabelXpersonX_group_byXnameX_byXoutE_weight_sumX_orderXlocalX_byXvaluesX': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('person').group().by('name').by(Anon.outE().values('weight').sum()).order(scope.local).by(column.values),
+    (GraphTraversalSource g) => g.V().hasLabel('person').group().by('name').by(Anon.outE().values('weight').sum()).order(Scope.local).by(Column.values_),
   ],
   'map/Order.feature::g_V_mapXbothE_weight_foldX_order_byXsumXlocalX_descX_byXcountXlocalX_descX': <Function>[
-    (GraphTraversalSource g) => g.V().map_(Anon.bothE().values('weight').order().by(order.asc).fold()).order().by(Anon.sum(scope.local), order.desc).by(Anon.count(scope.local), order.desc),
+    (GraphTraversalSource g) => g.V().map_(Anon.bothE().values('weight').order().by(Order.asc).fold()).order().by(Anon.sum(Scope.local), Order.desc).by(Anon.count(Scope.local), Order.desc),
   ],
   'map/Order.feature::g_V_group_byXlabelX_byXname_order_byXdescX_foldX': <Function>[
-    (GraphTraversalSource g) => g.V().group().by(t.label).by(Anon.values('name').order().by(order.desc).fold()),
+    (GraphTraversalSource g) => g.V().group().by(T.label).by(Anon.values('name').order().by(Order.desc).fold()),
   ],
   'map/Order.feature::g_V_hasLabelXpersonX_group_byXnameX_byXoutE_weight_sumX_unfold_order_byXvalues_descX': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('person').group().by('name').by(Anon.outE().values('weight').sum()).unfold().order().by(column.values, order.desc),
+    (GraphTraversalSource g) => g.V().hasLabel('person').group().by('name').by(Anon.outE().values('weight').sum()).unfold().order().by(Column.values_, Order.desc),
   ],
   'map/Order.feature::g_V_asXvX_mapXbothE_weight_foldX_sumXlocalX_asXsX_selectXv_sX_order_byXselectXsX_descX_byXselectXvX_nameX': <Function>[
-    (GraphTraversalSource g) => g.V().as_('v').map_(Anon.bothE().values('weight').fold()).sum(scope.local).as_('s').select('v', 's').order().by(Anon.select('s'), order.desc).by(Anon.select('v').values('name')),
+    (GraphTraversalSource g) => g.V().as_('v').map_(Anon.bothE().values('weight').fold()).sum(Scope.local).as_('s').select('v', 's').order().by(Anon.select('s'), Order.desc).by(Anon.select('v').values('name')),
   ],
   'map/Order.feature::g_V_hasLabelXpersonX_fold_orderXlocalX_byXageX': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('person').fold().order(scope.local).by('age'),
+    (GraphTraversalSource g) => g.V().hasLabel('person').fold().order(Scope.local).by('age'),
   ],
   'map/Order.feature::g_V_both_hasLabelXpersonX_order_byXage_descX_name': <Function>[
-    (GraphTraversalSource g) => g.V().both().hasLabel('person').order().by('age', order.desc).values('name'),
+    (GraphTraversalSource g) => g.V().both().hasLabel('person').order().by('age', Order.desc).values('name'),
   ],
   'map/Order.feature::g_V_order_byXoutE_count_descX_byXnameX': <Function>[
-    (GraphTraversalSource g) => g.V().order().by(Anon.outE().count(), order.desc).by('name'),
+    (GraphTraversalSource g) => g.V().order().by(Anon.outE().count(), Order.desc).by('name'),
   ],
   'map/Order.feature::g_V_hasLabelXpersonX_order_byXageX': <Function>[
     (GraphTraversalSource g) => g.V().hasLabel('person').order().by('age'),
@@ -5465,10 +5465,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().order().by('age'),
   ],
   'map/Order.feature::g_V_fold_orderXlocalX_byXageX': <Function>[
-    (GraphTraversalSource g) => g.V().fold().order(scope.local).by('age'),
+    (GraphTraversalSource g) => g.V().fold().order(Scope.local).by('age'),
   ],
   'map/Order.feature::g_V_fold_orderXlocalX_byXage_descX': <Function>[
-    (GraphTraversalSource g) => g.V().fold().order(scope.local).by('age', order.desc),
+    (GraphTraversalSource g) => g.V().fold().order(Scope.local).by('age', Order.desc),
   ],
   'map/Order.feature::g_V_orXhasLabelXpersonX_hasXsoftware_name_lopXX_order_byXageX': <Function>[
     (GraphTraversalSource g) => g.V().or_(Anon.hasLabel('person'), Anon.has('software', 'name', 'lop')).order().by('age'),
@@ -5477,19 +5477,19 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.withStrategies(ProductiveByStrategy()).V().or_(Anon.hasLabel('person'), Anon.has('software', 'name', 'lop')).order().by('age'),
   ],
   'map/Order.feature::g_V_hasXsong_name_OHBOYX_outXfollowedByX_outXfollowedByX_order_byXperformancesX_byXsongType_descX': <Function>[
-    (GraphTraversalSource g) => g.V().has('song', 'name', 'OH BOY').out('followedBy').out('followedBy').order().by('performances').by('songType', order.desc).by('name'),
+    (GraphTraversalSource g) => g.V().has('song', 'name', 'OH BOY').out('followedBy').out('followedBy').order().by('performances').by('songType', Order.desc).by('name'),
   ],
   'map/Order.feature::g_V_hasLabelXsongX_order_byXperformances_descX_byXnameX_rangeX110_120X_name': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('song').order().by('performances', order.desc).by('name').range(GInt(110), GInt(120)).values('name'),
+    (GraphTraversalSource g) => g.V().hasLabel('song').order().by('performances', Order.desc).by('name').range(GInt(110), GInt(120)).values('name'),
   ],
   'map/Order.feature::g_VX1X_elementMap_orderXlocalX_byXkeys_descXunfold': <Function>[
-    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).elementMap().order(scope.local).by(column.keys, order.desc).unfold(),
+    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).elementMap().order(Scope.local).by(Column.keys, Order.desc).unfold(),
   ],
   'map/Order.feature::g_VX1X_elementMap_orderXlocalX_byXkeys_ascXunfold': <Function>[
-    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).elementMap().order(scope.local).by(column.keys, order.asc).unfold(),
+    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).elementMap().order(Scope.local).by(Column.keys, Order.asc).unfold(),
   ],
   'map/Order.feature::g_VX1X_valuesXageX_orderXlocalX': <Function>[
-    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).values('age').order(scope.local),
+    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).values('age').order(Scope.local),
   ],
   'map/Order.feature::g_V_hasLabelXhabitatX_order_byXlabels_order_foldX_name_multilabel': <Function>[
     (GraphTraversalSource g) => throw UnsupportedError('map/Order.feature::g_V_hasLabelXhabitatX_order_byXlabels_order_foldX_name_multilabel: not translatable to Dart: labels(), addLabel(), dropLabel() and dropLabels() are not in the Dart API yet'),
@@ -5501,10 +5501,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().out('created').pageRank().with_('~tinkerpop.pageRank.edges', Anon.bothE()).with_('~tinkerpop.pageRank.propertyName', 'projectRank').with_('~tinkerpop.pageRank.times', GInt(0)).valueMap('name', 'projectRank'),
   ],
   'map/PageRank.feature::g_V_pageRank_order_byXpageRank_descX_byXnameX_name': <Function>[
-    (GraphTraversalSource g) => g.V().pageRank().order().by('gremlin.pageRankVertexProgram.pageRank', order.desc).by('name').values('name'),
+    (GraphTraversalSource g) => g.V().pageRank().order().by('gremlin.pageRankVertexProgram.pageRank', Order.desc).by('name').values('name'),
   ],
   'map/PageRank.feature::g_V_pageRank_order_byXpageRank_descX_name_limitX2X': <Function>[
-    (GraphTraversalSource g) => g.V().pageRank().order().by('gremlin.pageRankVertexProgram.pageRank', order.desc).values('name').limit(GInt(2)),
+    (GraphTraversalSource g) => g.V().pageRank().order().by('gremlin.pageRankVertexProgram.pageRank', Order.desc).values('name').limit(GInt(2)),
   ],
   'map/PageRank.feature::g_V_pageRank_withXedges_outEXknowsXX_withXpropertyName_friendRankX_project_byXnameX_byXvaluesXfriendRankX_mathX': <Function>[
     (GraphTraversalSource g) => g.V().pageRank().with_('~tinkerpop.pageRank.edges', Anon.outE('knows')).with_('~tinkerpop.pageRank.propertyName', 'friendRank').project('name', 'friendRank').by('name').by(Anon.values('friendRank').math_('ceil(_ * 100)')),
@@ -5519,7 +5519,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().hasLabel('software').has('name', 'ripple').pageRank(GDouble(1.0)).with_('~tinkerpop.pageRank.edges', Anon.inE('created')).with_('~tinkerpop.pageRank.times', GInt(1)).with_('~tinkerpop.pageRank.propertyName', 'priors').in_('created').union(Anon.both(), Anon.identity()).valueMap('name', 'priors'),
   ],
   'map/PageRank.feature::g_V_outXcreatedX_groupXmX_byXlabelX_pageRankX1X_withXpropertyName_pageRankX_withXedges_inEX_withXtimes_1X_inXcreatedX_groupXmX_byXpageRankX_capXmX': <Function>[
-    (GraphTraversalSource g) => g.V().out('created').group('m').by(t.label).pageRank(GDouble(1.0)).with_('~tinkerpop.pageRank.propertyName', 'pageRank').with_('~tinkerpop.pageRank.edges', Anon.inE()).with_('~tinkerpop.pageRank.times', GInt(1)).in_('created').group('m').by('pageRank').cap('m'),
+    (GraphTraversalSource g) => g.V().out('created').group('m').by(T.label).pageRank(GDouble(1.0)).with_('~tinkerpop.pageRank.propertyName', 'pageRank').with_('~tinkerpop.pageRank.edges', Anon.inE()).with_('~tinkerpop.pageRank.times', GInt(1)).in_('created').group('m').by('pageRank').cap('m'),
   ],
   'map/Path.feature::g_VX1X_name_path': <Function>[
     (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).values('name').path(),
@@ -5588,7 +5588,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().values('name').fold().product(Anon.V().values('nonexistant').fold()),
   ],
   'map/Product.feature::g_V_valuesXageX_order_byXdescX_limitX3X_fold_productXV_valuesXageX_order_byXascX_limitX2X_foldX_unfold': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').order().by(order.desc).limit(GInt(3)).fold().product(Anon.V().values('age').order().by(order.asc).limit(GInt(2)).fold()).unfold(),
+    (GraphTraversalSource g) => g.V().values('age').order().by(Order.desc).limit(GInt(3)).fold().product(Anon.V().values('age').order().by(Order.asc).limit(GInt(2)).fold()).unfold(),
   ],
   'map/Product.feature::g_V_out_path_byXvaluesXnameX_toUpperX_productXMARKOX_unfold': <Function>[
     (GraphTraversalSource g) => g.V().out().path().by(Anon.values('name').toUpper()).product(['MARKO']).unfold(),
@@ -5597,10 +5597,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.inject(['marko']).product(Anon.V().values('name').order().fold()).unfold(),
   ],
   'map/Product.feature::g_V_valueMapXlocationX_selectXvaluesX_unfold_productXdulles_seattle_vancouverX_unfold': <Function>[
-    (GraphTraversalSource g) => g.V().valueMap('location').select(column.values).unfold().product(['dulles', 'seattle', 'vancouver']).unfold(),
+    (GraphTraversalSource g) => g.V().valueMap('location').select(Column.values_).unfold().product(['dulles', 'seattle', 'vancouver']).unfold(),
   ],
   'map/Product.feature::g_V_valuesXageX_order_byXascX_fold_productXconstantX27X_foldX_unfold': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').order().by(order.asc).fold().product(Anon.constant(GInt(27)).fold()).unfold(),
+    (GraphTraversalSource g) => g.V().values('age').order().by(Order.asc).fold().product(Anon.constant(GInt(27)).fold()).unfold(),
   ],
   'map/Product.feature::g_V_out_out_path_byXnameX_productXdave_kelvinX_unfold': <Function>[
     (GraphTraversalSource g) => g.V().out().out().path().by('name').product(['dave', 'kelvin']).unfold(),
@@ -5621,7 +5621,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().hasLabel('person').project('a', 'b').by(Anon.outE().count()).by('age'),
   ],
   'map/Project.feature::g_V_outXcreatedX_projectXa_bX_byXnameX_byXinXcreatedX_countX_order_byXselectXbX__descX_selectXaX': <Function>[
-    (GraphTraversalSource g) => g.V().out('created').project('a', 'b').by('name').by(Anon.in_('created').count()).order().by(Anon.select('b'), order.desc).select('a'),
+    (GraphTraversalSource g) => g.V().out('created').project('a', 'b').by('name').by(Anon.in_('created').count()).order().by(Anon.select('b'), Order.desc).select('a'),
   ],
   'map/Project.feature::g_V_valueMap_projectXxX_byXselectXnameXX': <Function>[
     (GraphTraversalSource g) => g.V().valueMap().project('x').by(Anon.select('name')),
@@ -5666,7 +5666,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.inject('feature  ', 'one test ', null, '', ' ', '　abc', 'abc　', '　abc　', '　　').rTrim(),
   ],
   'map/RTrim.feature::g_injectX__feature___test__nullX_rTrimXlocalX': <Function>[
-    (GraphTraversalSource g) => g.inject(['  feature  ', ' one test ', null, '', ' ', '　abc', 'abc　', '　abc　', '　　']).rTrim(scope.local),
+    (GraphTraversalSource g) => g.inject(['  feature  ', ' one test ', null, '', ' ', '　abc', 'abc　', '　abc　', '　　']).rTrim(Scope.local),
   ],
   'map/RTrim.feature::g_injectX__feature__X_rTrim': <Function>[
     (GraphTraversalSource g) => g.inject('  feature  ').rTrim(),
@@ -5675,7 +5675,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.inject(['a', 'b']).rTrim(),
   ],
   'map/RTrim.feature::g_injectXListX1_2XX_rTrimXlocalX': <Function>[
-    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2)]).rTrim(scope.local),
+    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2)]).rTrim(Scope.local),
   ],
   'map/RTrim.feature::g_V_valuesXnameX_rTrim': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', ' marko ').property('age', GInt(29)).as_('marko').addV('person').property('name', '  vadas  ').property('age', GInt(27)).as_('vadas').addV('software').property('name', '  lop').property('lang', 'java').as_('lop').addV('person').property('name', 'josh  ').property('age', GInt(32)).as_('josh').addV('software').property('name', '   ripple   ').property('lang', 'java').as_('ripple').addV('person').property('name', 'peter').property('age', GInt(35)).as_('peter').addE('knows').from_('marko').to('vadas').property('weight', GDouble(0.5)).addE('knows').from_('marko').to('josh').property('weight', GDouble(1.0)).addE('created').from_('marko').to('lop').property('weight', GDouble(0.4)).addE('created').from_('josh').to('ripple').property('weight', GDouble(1.0)).addE('created').from_('josh').to('lop').property('weight', GDouble(0.4)).addE('created').from_('peter').to('lop').property('weight', GDouble(0.2)),
@@ -5683,13 +5683,13 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/RTrim.feature::g_V_valuesXnameX_order_fold_rTrimXlocalX': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', ' marko ').property('age', GInt(29)).as_('marko').addV('person').property('name', '  vadas  ').property('age', GInt(27)).as_('vadas').addV('software').property('name', '  lop').property('lang', 'java').as_('lop').addV('person').property('name', 'josh  ').property('age', GInt(32)).as_('josh').addV('software').property('name', '   ripple   ').property('lang', 'java').as_('ripple').addV('person').property('name', 'peter').property('age', GInt(35)).as_('peter').addE('knows').from_('marko').to('vadas').property('weight', GDouble(0.5)).addE('knows').from_('marko').to('josh').property('weight', GDouble(1.0)).addE('created').from_('marko').to('lop').property('weight', GDouble(0.4)).addE('created').from_('josh').to('ripple').property('weight', GDouble(1.0)).addE('created').from_('josh').to('lop').property('weight', GDouble(0.4)).addE('created').from_('peter').to('lop').property('weight', GDouble(0.2)),
-    (GraphTraversalSource g) => g.V().values('name').order().fold().rTrim(scope.local),
+    (GraphTraversalSource g) => g.V().values('name').order().fold().rTrim(Scope.local),
   ],
   'map/Replace.feature::g_injectXthat_this_test_nullX_replaceXh_jX': <Function>[
     (GraphTraversalSource g) => g.inject('that', 'this', 'test', null).replace('h', 'j'),
   ],
   'map/Replace.feature::g_injectXthat_this_test_nullX_fold_replaceXlocal_h_jX': <Function>[
-    (GraphTraversalSource g) => g.inject('that', 'this', 'test', null).fold().replace(scope.local, 'h', 'j'),
+    (GraphTraversalSource g) => g.inject('that', 'this', 'test', null).fold().replace(Scope.local, 'h', 'j'),
   ],
   'map/Replace.feature::g_injectXListXa_bXcX_replaceXa_bX': <Function>[
     (GraphTraversalSource g) => g.inject(['a', 'b']).replace('a', 'b'),
@@ -5701,7 +5701,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().hasLabel('software').values('name').replace('p', 'g'),
   ],
   'map/Replace.feature::g_V_hasLabelXsoftwareX_valueXnameX_order_fold_replaceXloacl_a_iX': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('software').values('name').order().fold().replace(scope.local, 'p', 'g'),
+    (GraphTraversalSource g) => g.V().hasLabel('software').values('name').order().fold().replace(Scope.local, 'p', 'g'),
   ],
   'map/Replace.feature::g_V_hasLabelXairportX_hasXcity_startingWithXSaint_XX_valuesXcityX_replaceXSaint__St_X_dedup': <Function>[
     (GraphTraversalSource g) => g.V().hasLabel('airport').has('city', TextP.startingWith('Saint ')).values('city').replace('Saint ', 'St. ').dedup(),
@@ -5722,10 +5722,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().out().out().path().by('name').reverse(),
   ],
   'map/Reverse.feature::g_V_valuesXageX_fold_orderXlocalX_byXdescX_reverse': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').fold().order(scope.local).by(order.desc).reverse(),
+    (GraphTraversalSource g) => g.V().values('age').fold().order(Scope.local).by(Order.desc).reverse(),
   ],
   'map/Reverse.feature::g_V_valuesXnameX_fold_orderXlocalX_by_reverse': <Function>[
-    (GraphTraversalSource g) => g.V().values('name').fold().order(scope.local).by().reverse(),
+    (GraphTraversalSource g) => g.V().values('name').fold().order(Scope.local).by().reverse(),
   ],
   'map/Reverse.feature::g_injectXnullX_reverse': <Function>[
     (GraphTraversalSource g) => g.inject(null).reverse(),
@@ -5761,7 +5761,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().as_('a').values('name').order().as_('b').select('a', 'b').by('name').by(),
   ],
   'map/Select.feature::g_V_hasXname_gremlinX_inEXusesX_order_byXskill_ascX_asXaX_outV_asXbX_selectXa_bX_byXskillX_byXnameX': <Function>[
-    (GraphTraversalSource g) => g.V().has('name', 'gremlin').inE('uses').order().by('skill', order.asc).as_('a').outV().as_('b').select('a', 'b').by('skill').by('name'),
+    (GraphTraversalSource g) => g.V().has('name', 'gremlin').inE('uses').order().by('skill', Order.asc).as_('a').outV().as_('b').select('a', 'b').by('skill').by('name'),
   ],
   'map/Select.feature::g_V_whereX_valueXnameX_isXmarkoXX_asXaX_selectXaX': <Function>[
     (GraphTraversalSource g) => g.V().where(Anon.values('name').is_('marko')).as_('a').select('a'),
@@ -5803,37 +5803,37 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().out('created').union(Anon.as_('project').in_('created').has('name', 'marko').select('project'), Anon.as_('project').in_('created').in_('knows').has('name', 'marko').select('project')).groupCount().by('name'),
   ],
   'map/Select.feature::g_V_untilXout_outX_repeatXin_asXaXX_selectXaX_byXtailXlocalX_nameX': <Function>[
-    (GraphTraversalSource g) => g.V().until(Anon.out().out()).repeat(Anon.in_().as_('a')).select('a').by(Anon.tail(scope.local).values('name')),
+    (GraphTraversalSource g) => g.V().until(Anon.out().out()).repeat(Anon.in_().as_('a')).select('a').by(Anon.tail(Scope.local).values('name')),
   ],
   'map/Select.feature::g_V_outE_weight_groupCount_selectXkeysX_unfold': <Function>[
-    (GraphTraversalSource g) => g.V().outE().values('weight').groupCount().select(column.keys).unfold(),
+    (GraphTraversalSource g) => g.V().outE().values('weight').groupCount().select(Column.keys).unfold(),
   ],
   'map/Select.feature::g_V_hasLabelXsoftwareX_asXnameX_asXlanguageX_asXcreatorsX_selectXname_language_creatorsX_byXnameX_byXlangX_byXinXcreatedX_name_fold_orderXlocalXX': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('software').as_('name').as_('language').as_('creators').select('name', 'language', 'creators').by('name').by('lang').by(Anon.in_('created').values('name').fold().order(scope.local)),
+    (GraphTraversalSource g) => g.V().hasLabel('software').as_('name').as_('language').as_('creators').select('name', 'language', 'creators').by('name').by('lang').by(Anon.in_('created').values('name').fold().order(Scope.local)),
   ],
   'map/Select.feature::g_V_outE_weight_groupCount_unfold_selectXkeysX_unfold': <Function>[
-    (GraphTraversalSource g) => g.V().outE().values('weight').groupCount().unfold().select(column.keys).unfold(),
+    (GraphTraversalSource g) => g.V().outE().values('weight').groupCount().unfold().select(Column.keys).unfold(),
   ],
   'map/Select.feature::g_V_outE_weight_groupCount_unfold_selectXvaluesX_unfold': <Function>[
-    (GraphTraversalSource g) => g.V().outE().values('weight').groupCount().unfold().select(column.values).unfold(),
+    (GraphTraversalSource g) => g.V().outE().values('weight').groupCount().unfold().select(Column.values_).unfold(),
   ],
   'map/Select.feature::g_V_untilXout_outX_repeatXin_asXaX_in_asXbXX_selectXa_bX_byXnameX': <Function>[
     (GraphTraversalSource g) => g.V().until(Anon.out().out()).repeat(Anon.in_().as_('a').in_().as_('b')).select('a', 'b').by('name'),
   ],
   'map/Select.feature::g_V_outE_weight_groupCount_selectXvaluesX_unfold': <Function>[
-    (GraphTraversalSource g) => g.V().outE().values('weight').groupCount().select(column.values).unfold(),
+    (GraphTraversalSource g) => g.V().outE().values('weight').groupCount().select(Column.values_).unfold(),
   ],
   'map/Select.feature::g_V_asXaX_whereXoutXknowsXX_selectXaX': <Function>[
     (GraphTraversalSource g) => g.V().as_('a').where(Anon.out('knows')).select('a'),
   ],
   'map/Select.feature::g_VX1X_asXaX_repeatXout_asXaXX_timesX2X_selectXfirst_aX': <Function>[
-    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).as_('a').repeat(Anon.out().as_('a')).times(2).select(pop.first, 'a'),
+    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).as_('a').repeat(Anon.out().as_('a')).times(2).select(Pop.first, 'a'),
   ],
   'map/Select.feature::g_V_asXaX_outXknowsX_asXbX_localXselectXa_bX_byXnameXX': <Function>[
     (GraphTraversalSource g) => g.V().as_('a').out('knows').as_('b').local(Anon.select('a', 'b').by('name')),
   ],
   'map/Select.feature::g_VX1X_asXaX_repeatXout_asXaXX_timesX2X_selectXlast_aX': <Function>[
-    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).as_('a').repeat(Anon.out().as_('a')).times(2).select(pop.last, 'a'),
+    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).as_('a').repeat(Anon.out().as_('a')).times(2).select(Pop.last, 'a'),
   ],
   'map/Select.feature::g_VX1X_outEXknowsX_asXhereX_hasXweight_1X_inV_hasXname_joshX_selectXhereX': <Function>[
     (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).outE('knows').as_('here').has('weight', GDouble(1.0)).inV().has('name', 'josh').select('here'),
@@ -5842,7 +5842,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().as_('a').has('name', 'marko').as_('b').as_('c').select('a', 'b', 'c').by().by('name').by('age'),
   ],
   'map/Select.feature::g_V_outE_weight_groupCount_selectXvaluesX_unfold_groupCount_selectXvaluesX_unfold': <Function>[
-    (GraphTraversalSource g) => g.V().outE().values('weight').groupCount().select(column.values).unfold().groupCount().select(column.values).unfold(),
+    (GraphTraversalSource g) => g.V().outE().values('weight').groupCount().select(Column.values_).unfold().groupCount().select(Column.values_).unfold(),
   ],
   'map/Select.feature::g_V_asXaX_groupXmX_by_byXbothE_countX_barrier_selectXmX_selectXselectXaXX': <Function>[
     (GraphTraversalSource g) => g.V().as_('a').group('m').by().by(Anon.bothE().count()).barrier().select('m').select(Anon.select('a')),
@@ -5851,7 +5851,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().as_('a').group('m').by().by(Anon.bothE().count()).barrier().select('m').select(Anon.select('a')).by(Anon.math_('_+_')),
   ],
   'map/Select.feature::g_V_asXaX_outXknowsX_asXaX_selectXall_constantXaXX': <Function>[
-    (GraphTraversalSource g) => g.V().as_('a').out('knows').as_('a').select(pop.all, Anon.constant('a')),
+    (GraphTraversalSource g) => g.V().as_('a').out('knows').as_('a').select(Pop.all, Anon.constant('a')),
   ],
   'map/Select.feature::g_V_selectXaX': <Function>[
     (GraphTraversalSource g) => g.V().select('a'),
@@ -5869,44 +5869,44 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().valueMap().select('a', 'b'),
   ],
   'map/Select.feature::g_V_selectXfirst_aX': <Function>[
-    (GraphTraversalSource g) => g.V().select(pop.first, 'a'),
+    (GraphTraversalSource g) => g.V().select(Pop.first, 'a'),
   ],
   'map/Select.feature::g_V_selectXfirst_a_bX': <Function>[
-    (GraphTraversalSource g) => g.V().select(pop.first, 'a', 'b'),
+    (GraphTraversalSource g) => g.V().select(Pop.first, 'a', 'b'),
   ],
   'map/Select.feature::g_V_valueMap_selectXfirst_aX': <Function>[
-    (GraphTraversalSource g) => g.V().valueMap().select(pop.first, 'a'),
+    (GraphTraversalSource g) => g.V().valueMap().select(Pop.first, 'a'),
   ],
   'map/Select.feature::g_V_valueMap_selectXfirst_a_bX': <Function>[
-    (GraphTraversalSource g) => g.V().valueMap().select(pop.first, 'a', 'b'),
+    (GraphTraversalSource g) => g.V().valueMap().select(Pop.first, 'a', 'b'),
   ],
   'map/Select.feature::g_V_selectXlast_aX': <Function>[
-    (GraphTraversalSource g) => g.V().select(pop.last, 'a'),
+    (GraphTraversalSource g) => g.V().select(Pop.last, 'a'),
   ],
   'map/Select.feature::g_V_selectXlast_a_bX': <Function>[
-    (GraphTraversalSource g) => g.V().select(pop.last, 'a', 'b'),
+    (GraphTraversalSource g) => g.V().select(Pop.last, 'a', 'b'),
   ],
   'map/Select.feature::g_V_valueMap_selectXlast_aX': <Function>[
-    (GraphTraversalSource g) => g.V().valueMap().select(pop.last, 'a'),
+    (GraphTraversalSource g) => g.V().valueMap().select(Pop.last, 'a'),
   ],
   'map/Select.feature::g_V_valueMap_selectXlast_a_bX': <Function>[
-    (GraphTraversalSource g) => g.V().valueMap().select(pop.last, 'a', 'b'),
+    (GraphTraversalSource g) => g.V().valueMap().select(Pop.last, 'a', 'b'),
   ],
   'map/Select.feature::g_V_selectXall_aX': <Function>[
-    (GraphTraversalSource g) => g.V().select(pop.all, 'a'),
+    (GraphTraversalSource g) => g.V().select(Pop.all, 'a'),
   ],
   'map/Select.feature::g_V_selectXall_a_bX': <Function>[
-    (GraphTraversalSource g) => g.V().select(pop.all, 'a', 'b'),
+    (GraphTraversalSource g) => g.V().select(Pop.all, 'a', 'b'),
   ],
   'map/Select.feature::g_V_valueMap_selectXall_aX': <Function>[
-    (GraphTraversalSource g) => g.V().valueMap().select(pop.all, 'a'),
+    (GraphTraversalSource g) => g.V().valueMap().select(Pop.all, 'a'),
   ],
   'map/Select.feature::g_V_valueMap_selectXall_a_bX': <Function>[
-    (GraphTraversalSource g) => g.V().valueMap().select(pop.all, 'a', 'b'),
+    (GraphTraversalSource g) => g.V().valueMap().select(Pop.all, 'a', 'b'),
   ],
   'map/Select.feature::g_V_asXa_bX_out_asXcX_path_selectXkeysX': <Function>[
-    (GraphTraversalSource g) => g.V().as_('a', 'b').out().as_('c').path().select(column.keys),
-    (GraphTraversalSource g) => g.V().as_('a', 'b').out().as_('c').path().select(column.keys),
+    (GraphTraversalSource g) => g.V().as_('a', 'b').out().as_('c').path().select(Column.keys),
+    (GraphTraversalSource g) => g.V().as_('a', 'b').out().as_('c').path().select(Column.keys),
   ],
   'map/Select.feature::g_V_hasXperson_name_markoX_barrier_asXaX_outXknows_selectXaX': <Function>[
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').barrier().as_('a').out('knows').select('a'),
@@ -5921,10 +5921,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').path().as_('a').union(Anon.identity(), Anon.identity()).select('a').unfold(),
   ],
   'map/Select.feature::g_EX11X_propertiesXweightX_asXaX_selectXaX_byXkeyX': <Function>[
-    (GraphTraversalSource g, {dynamic eid11}) => g.E(eid11).properties('weight').as_('a').select('a').by(t.key_),
+    (GraphTraversalSource g, {dynamic eid11}) => g.E(eid11).properties('weight').as_('a').select('a').by(T.key),
   ],
   'map/Select.feature::g_EX11X_propertiesXweightX_asXaX_selectXaX_byXvalueX': <Function>[
-    (GraphTraversalSource g, {dynamic eid11}) => g.E(eid11).properties('weight').as_('a').select('a').by(t.value_),
+    (GraphTraversalSource g, {dynamic eid11}) => g.E(eid11).properties('weight').as_('a').select('a').by(T.value),
   ],
   'map/Select.feature::g_V_asXaX_selectXaX_byXageX': <Function>[
     (GraphTraversalSource g) => g.V().as_('a').select('a').by('age'),
@@ -5940,43 +5940,43 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/Select.feature::g_V_out_in_selectXall_a_a_aX_byXunfold_name_foldX': <Function>[
     (GraphTraversalSource g) => g.addV('A').property('name', 'a1').as_('a1').addV('B').property('name', 'b1').as_('b1').addE('ab').from_('a1').to('b1'),
-    (GraphTraversalSource g) => g.V().as_('a').out().as_('a').in_().as_('a').select(pop.all, 'a', 'a', 'a').by(Anon.unfold().values('name').fold()),
+    (GraphTraversalSource g) => g.V().as_('a').out().as_('a').in_().as_('a').select(Pop.all, 'a', 'a', 'a').by(Anon.unfold().values('name').fold()),
   ],
   'map/Select.feature::g_withoutStrategiesXLazyBarrierStrategyX_V_asXlabelX_localXaggregate_xX_selectXxX_selectXlabelX': <Function>[
     (GraphTraversalSource g) => g.withoutStrategies(LazyBarrierStrategy).V().as_('label').local(Anon.aggregate('x')).select('x').select('label'),
   ],
   'map/Select.feature::g_V_name_asXaX_selectXfirst_aX': <Function>[
-    (GraphTraversalSource g) => g.V().values('name').as_('a').select(pop.first, 'a'),
+    (GraphTraversalSource g) => g.V().values('name').as_('a').select(Pop.first, 'a'),
   ],
   'map/Select.feature::g_V_name_asXaX_selectXlast_aX': <Function>[
-    (GraphTraversalSource g) => g.V().values('name').as_('a').select(pop.last, 'a'),
+    (GraphTraversalSource g) => g.V().values('name').as_('a').select(Pop.last, 'a'),
   ],
   'map/Select.feature::g_V_name_asXaX_selectXmixed_aX': <Function>[
-    (GraphTraversalSource g) => g.V().values('name').as_('a').select(pop.mixed, 'a'),
+    (GraphTraversalSource g) => g.V().values('name').as_('a').select(Pop.mixed, 'a'),
   ],
   'map/Select.feature::g_V_name_asXaX_selectXall_aX': <Function>[
-    (GraphTraversalSource g) => g.V().values('name').as_('a').select(pop.all, 'a'),
+    (GraphTraversalSource g) => g.V().values('name').as_('a').select(Pop.all, 'a'),
   ],
   'map/Select.feature::g_V_hasLabelXpersonX_name_asXaX_concatXXX_asXaX_length_asXaX_selectXaX': <Function>[
     (GraphTraversalSource g) => g.V().hasLabel('person').values('name').as_('a').concat('X').as_('a').length().as_('a').select('a'),
   ],
   'map/Select.feature::g_V_hasLabelXpersonX_name_asXaX_concatXXX_asXaX_length_asXaX_selectXfirst_aX': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('person').values('name').as_('a').concat('X').as_('a').length().as_('a').select(pop.first, 'a'),
+    (GraphTraversalSource g) => g.V().hasLabel('person').values('name').as_('a').concat('X').as_('a').length().as_('a').select(Pop.first, 'a'),
   ],
   'map/Select.feature::g_V_hasLabelXpersonX_name_asXaX_concatXXX_asXaX_length_asXaX_selectXlast_aX': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('person').values('name').as_('a').concat('X').as_('a').length().as_('a').select(pop.last, 'a'),
+    (GraphTraversalSource g) => g.V().hasLabel('person').values('name').as_('a').concat('X').as_('a').length().as_('a').select(Pop.last, 'a'),
   ],
   'map/Select.feature::g_V_hasLabelXpersonX_name_asXaX_concatXXX_asXaX_concatXYZX_asXaX_selectXmixed_aX': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('person').values('name').as_('a').concat('X').as_('a').concat('YZ').as_('a').select(pop.mixed, 'a'),
+    (GraphTraversalSource g) => g.V().hasLabel('person').values('name').as_('a').concat('X').as_('a').concat('YZ').as_('a').select(Pop.mixed, 'a'),
   ],
   'map/Select.feature::g_V_hasLabelXpersonX_name_asXaX_concatXXX_asXaX_concatXYZX_asXaX_selectXall_aX': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('person').values('name').as_('a').concat('X').as_('a').concat('YZ').as_('a').select(pop.all, 'a'),
+    (GraphTraversalSource g) => g.V().hasLabel('person').values('name').as_('a').concat('X').as_('a').concat('YZ').as_('a').select(Pop.all, 'a'),
   ],
   'map/Select.feature::g_V_asXaX_out_asXaX_out_asXaX_selectXmixed_aX_byXunfold_valuesXnameX_foldX': <Function>[
-    (GraphTraversalSource g) => g.V().as_('a').out().as_('a').out().as_('a').select(pop.mixed, 'a').by(Anon.unfold().values('name').fold()),
+    (GraphTraversalSource g) => g.V().as_('a').out().as_('a').out().as_('a').select(Pop.mixed, 'a').by(Anon.unfold().values('name').fold()),
   ],
   'map/Select.feature::g_V_asXaX_out_asXaX_out_asXaX_selectXall_aX_byXunfold_valuesXnameX_foldX': <Function>[
-    (GraphTraversalSource g) => g.V().as_('a').out().as_('a').out().as_('a').select(pop.all, 'a').by(Anon.unfold().values('name').fold()),
+    (GraphTraversalSource g) => g.V().as_('a').out().as_('a').out().as_('a').select(Pop.all, 'a').by(Anon.unfold().values('name').fold()),
   ],
   'map/ShortestPath.feature::g_V_shortestPath': <Function>[
     (GraphTraversalSource g) => g.V().shortestPath(),
@@ -5988,7 +5988,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().shortestPath().with_('~tinkerpop.shortestPath.includeEdges'),
   ],
   'map/ShortestPath.feature::g_V_shortestPath_directionXINX': <Function>[
-    (GraphTraversalSource g) => g.V().shortestPath().with_('~tinkerpop.shortestPath.edges', direction.in_),
+    (GraphTraversalSource g) => g.V().shortestPath().with_('~tinkerpop.shortestPath.edges', Direction.in_),
   ],
   'map/ShortestPath.feature::g_V_shortestPath_edgesXoutEX': <Function>[
     (GraphTraversalSource g) => g.V().shortestPath().with_('~tinkerpop.shortestPath.edges', Anon.outE()),
@@ -6039,10 +6039,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().hasLabel('person').values('name').split(null),
   ],
   'map/Split.feature::g_V_hasLabelXpersonX_valueXnameX_order_fold_splitXlocal_aX_unfold': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('person').values('name').order().fold().split(scope.local, 'a').unfold(),
+    (GraphTraversalSource g) => g.V().hasLabel('person').values('name').order().fold().split(Scope.local, 'a').unfold(),
   ],
   'map/Split.feature::g_V_hasLabelXpersonX_valueXnameX_order_fold_splitXlocal_emptyX_unfold': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('person').values('name').order().fold().split(scope.local, '').unfold(),
+    (GraphTraversalSource g) => g.V().hasLabel('person').values('name').order().fold().split(Scope.local, '').unfold(),
   ],
   'map/Split.feature::g_V_hasXcode_AUSX_valuesXdescX_splitXspaceX': <Function>[
     (GraphTraversalSource g) => g.V().has('code', 'AUS').values('desc').split(' '),
@@ -6060,10 +6060,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().hasLabel('software').values('name').substring(GInt(1), GInt(4)),
   ],
   'map/Substring.feature::g_V_hasLabelXpersonX_valueXnameX_order_fold_substringXlocal_2X': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('software').values('name').order().fold().substring(scope.local, GInt(2)),
+    (GraphTraversalSource g) => g.V().hasLabel('software').values('name').order().fold().substring(Scope.local, GInt(2)),
   ],
   'map/Substring.feature::g_V_hasLabelXsoftwareX_valueXnameX_order_fold_substringXlocal_1_4X': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('software').values('name').order().fold().substring(scope.local, GInt(1), GInt(4)),
+    (GraphTraversalSource g) => g.V().hasLabel('software').values('name').order().fold().substring(Scope.local, GInt(1), GInt(4)),
   ],
   'map/Substring.feature::g_V_hasLabelXsoftwareX_valueXnameX_substringX1_0X': <Function>[
     (GraphTraversalSource g) => g.V().hasLabel('software').values('name').substring(GInt(1), GInt(0)),
@@ -6105,19 +6105,19 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().values('foo').sum(),
   ],
   'map/Sum.feature::g_V_age_fold_sumXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').fold().sum(scope.local),
+    (GraphTraversalSource g) => g.V().values('age').fold().sum(Scope.local),
   ],
   'map/Sum.feature::g_V_foo_fold_sumXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().values('foo').fold().sum(scope.local),
+    (GraphTraversalSource g) => g.V().values('foo').fold().sum(Scope.local),
   ],
   'map/Sum.feature::g_V_hasLabelXsoftwareX_group_byXnameX_byXbothE_weight_sumX': <Function>[
     (GraphTraversalSource g) => g.V().hasLabel('software').group().by('name').by(Anon.bothE().values('weight').sum()),
   ],
   'map/Sum.feature::g_V_aggregateXaX_byXageX_sumXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().aggregate('a').by('age').cap('a').sum(scope.local),
+    (GraphTraversalSource g) => g.V().aggregate('a').by('age').cap('a').sum(Scope.local),
   ],
   'map/Sum.feature::g_withStrategiesXProductiveByStrategyX_V_aggregateXaX_byXageX_sumXlocalX': <Function>[
-    (GraphTraversalSource g) => g.withStrategies(ProductiveByStrategy()).V().aggregate('a').by('age').cap('a').sum(scope.local),
+    (GraphTraversalSource g) => g.withStrategies(ProductiveByStrategy()).V().aggregate('a').by('age').cap('a').sum(Scope.local),
   ],
   'map/Sum.feature::g_V_aggregateXaX_byXageX_capXaX_unfold_sum': <Function>[
     (GraphTraversalSource g) => g.V().aggregate('a').by('age').cap('a').unfold().sum(),
@@ -6126,10 +6126,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.withStrategies(ProductiveByStrategy()).V().aggregate('a').by('age').cap('a').unfold().sum(),
   ],
   'map/Sum.feature::g_V_aggregateXaX_byXfooX_sumXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().aggregate('a').by('foo').cap('a').sum(scope.local),
+    (GraphTraversalSource g) => g.V().aggregate('a').by('foo').cap('a').sum(Scope.local),
   ],
   'map/Sum.feature::g_withStrategiesXProductiveByStrategyX_V_aggregateXaX_byXfooX_sumXlocalX': <Function>[
-    (GraphTraversalSource g) => g.withStrategies(ProductiveByStrategy()).V().aggregate('a').by('foo').cap('a').sum(scope.local),
+    (GraphTraversalSource g) => g.withStrategies(ProductiveByStrategy()).V().aggregate('a').by('foo').cap('a').sum(Scope.local),
   ],
   'map/Sum.feature::g_V_aggregateXaX_byXfooX_capXaX_unfold_sum': <Function>[
     (GraphTraversalSource g) => g.V().aggregate('a').by('foo').cap('a').unfold().sum(),
@@ -6141,13 +6141,13 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.inject(null, GInt(10), GInt(5), null).sum(),
   ],
   'map/Sum.feature::g_injectXlistXnull_10_5_nullXX_sumXlocalX': <Function>[
-    (GraphTraversalSource g) => g.inject([null, GInt(10), GInt(5), null]).sum(scope.local),
+    (GraphTraversalSource g) => g.inject([null, GInt(10), GInt(5), null]).sum(Scope.local),
   ],
   'map/Sum.feature::g_VX1X_valuesXageX_sumXlocalX': <Function>[
-    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).values('age').sum(scope.local),
+    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).values('age').sum(Scope.local),
   ],
   'map/Sum.feature::g_V_localXunionXvaluesXageX_outE_valuesXweightXX_foldX_sumXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().local(Anon.union(Anon.values('age'), Anon.outE().values('weight')).fold()).sum(scope.local),
+    (GraphTraversalSource g) => g.V().local(Anon.union(Anon.values('age'), Anon.outE().values('weight')).fold()).sum(Scope.local),
   ],
   'map/Sum.feature::g_V_age_injectX1000nX_sum': <Function>[
     (GraphTraversalSource g) => g.V().values('age').inject(BigInt.parse('1000')).sum(),
@@ -6165,25 +6165,25 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.inject(GFloat(1), GFloat(2), GFloat(3)).sum(),
   ],
   'map/Sum.feature::g_V_age_injectX1000nX_fold_sumXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').inject(BigInt.parse('1000')).fold().sum(scope.local),
+    (GraphTraversalSource g) => g.V().values('age').inject(BigInt.parse('1000')).fold().sum(Scope.local),
   ],
   'map/Sum.feature::g_injectX1b_2b_3bX_fold_sumXlocalX': <Function>[
-    (GraphTraversalSource g) => g.inject(GByte(1), GByte(2), GByte(3)).fold().sum(scope.local),
+    (GraphTraversalSource g) => g.inject(GByte(1), GByte(2), GByte(3)).fold().sum(Scope.local),
   ],
   'map/Sum.feature::g_injectX1b_2b_3sX_fold_sumXlocalX': <Function>[
-    (GraphTraversalSource g) => g.inject(GByte(1), GByte(2), GShort(3)).fold().sum(scope.local),
+    (GraphTraversalSource g) => g.inject(GByte(1), GByte(2), GShort(3)).fold().sum(Scope.local),
   ],
   'map/Sum.feature::g_injectX1b_26b_3iX_fold_sumXlocalX': <Function>[
-    (GraphTraversalSource g) => g.inject(GByte(1), GByte(2), GInt(3)).fold().sum(scope.local),
+    (GraphTraversalSource g) => g.inject(GByte(1), GByte(2), GInt(3)).fold().sum(Scope.local),
   ],
   'map/Sum.feature::g_injectX1f_26f_3fX_fold_sumXlocalX': <Function>[
-    (GraphTraversalSource g) => g.inject(GFloat(1), GFloat(2), GFloat(3)).fold().sum(scope.local),
+    (GraphTraversalSource g) => g.inject(GFloat(1), GFloat(2), GFloat(3)).fold().sum(Scope.local),
   ],
   'map/ToLower.feature::g_injectXfeature_test_nullX_toLower': <Function>[
     (GraphTraversalSource g) => g.inject('FEATURE', 'tESt', null).toLower(),
   ],
   'map/ToLower.feature::g_injectXfeature_test_nullX_toLowerXlocalX': <Function>[
-    (GraphTraversalSource g) => g.inject(['FEATURE', 'tESt', null]).toLower(scope.local),
+    (GraphTraversalSource g) => g.inject(['FEATURE', 'tESt', null]).toLower(Scope.local),
   ],
   'map/ToLower.feature::g_injectXListXa_bXX_toLower': <Function>[
     (GraphTraversalSource g) => g.inject(['a', 'b']).toLower(),
@@ -6194,17 +6194,17 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/ToLower.feature::g_V_valuesXnameX_toLowerXlocalX': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'MARKO').property('age', GInt(29)).as_('marko').addV('person').property('name', 'VADAS').property('age', GInt(27)).as_('vadas').addV('software').property('name', 'LOP').property('lang', 'java').as_('lop').addV('person').property('name', 'JOSH').property('age', GInt(32)).as_('josh').addV('software').property('name', 'RIPPLE').property('lang', 'java').as_('ripple').addV('person').property('name', 'PETER').property('age', GInt(35)).as_('peter').addE('knows').from_('marko').to('vadas').property('weight', GDouble(0.5)).addE('knows').from_('marko').to('josh').property('weight', GDouble(1.0)).addE('created').from_('marko').to('lop').property('weight', GDouble(0.4)).addE('created').from_('josh').to('ripple').property('weight', GDouble(1.0)).addE('created').from_('josh').to('lop').property('weight', GDouble(0.4)).addE('created').from_('peter').to('lop').property('weight', GDouble(0.2)),
-    (GraphTraversalSource g) => g.V().values('name').toLower(scope.local),
+    (GraphTraversalSource g) => g.V().values('name').toLower(Scope.local),
   ],
   'map/ToLower.feature::g_V_valuesXnameX_order_fold_toLowerXlocalX': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'MARKO').property('age', GInt(29)).as_('marko').addV('person').property('name', 'VADAS').property('age', GInt(27)).as_('vadas').addV('software').property('name', 'LOP').property('lang', 'java').as_('lop').addV('person').property('name', 'JOSH').property('age', GInt(32)).as_('josh').addV('software').property('name', 'RIPPLE').property('lang', 'java').as_('ripple').addV('person').property('name', 'PETER').property('age', GInt(35)).as_('peter').addE('knows').from_('marko').to('vadas').property('weight', GDouble(0.5)).addE('knows').from_('marko').to('josh').property('weight', GDouble(1.0)).addE('created').from_('marko').to('lop').property('weight', GDouble(0.4)).addE('created').from_('josh').to('ripple').property('weight', GDouble(1.0)).addE('created').from_('josh').to('lop').property('weight', GDouble(0.4)).addE('created').from_('peter').to('lop').property('weight', GDouble(0.2)),
-    (GraphTraversalSource g) => g.V().values('name').order().fold().toLower(scope.local),
+    (GraphTraversalSource g) => g.V().values('name').order().fold().toLower(Scope.local),
   ],
   'map/ToUpper.feature::g_injectXfeature_test_nullX_toUpper': <Function>[
     (GraphTraversalSource g) => g.inject('feature', 'tESt', null).toUpper(),
   ],
   'map/ToUpper.feature::g_injectXfeature_test_nullX_toUpperXlocalX': <Function>[
-    (GraphTraversalSource g) => g.inject(['feature', 'tESt', null]).toUpper(scope.local),
+    (GraphTraversalSource g) => g.inject(['feature', 'tESt', null]).toUpper(Scope.local),
   ],
   'map/ToUpper.feature::g_injectXListXa_bXX_toUpper': <Function>[
     (GraphTraversalSource g) => g.inject(['a', 'b']).toUpper(),
@@ -6213,22 +6213,22 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().values('name').toUpper(),
   ],
   'map/ToUpper.feature::g_V_valuesXnameX_toUpperXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().values('name').toUpper(scope.local),
+    (GraphTraversalSource g) => g.V().values('name').toUpper(Scope.local),
   ],
   'map/ToUpper.feature::g_V_valuesXnameX_order_fold_toUpperXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().values('name').order().fold().toUpper(scope.local),
+    (GraphTraversalSource g) => g.V().values('name').order().fold().toUpper(Scope.local),
   ],
   'map/Trim.feature::g_injectX__feature___test__nullX_trim': <Function>[
     (GraphTraversalSource g) => g.inject('  feature  ', ' one test ', null, '', ' ', '　abc', 'abc　', '　abc　', '　　').trim(),
   ],
   'map/Trim.feature::g_injectX__feature___test__nullX_trimXlocalX': <Function>[
-    (GraphTraversalSource g) => g.inject(['  feature  ', ' one test ', null, '', ' ', '　abc', 'abc　', '　abc　', '　　']).trim(scope.local),
+    (GraphTraversalSource g) => g.inject(['  feature  ', ' one test ', null, '', ' ', '　abc', 'abc　', '　abc　', '　　']).trim(Scope.local),
   ],
   'map/Trim.feature::g_injectXListXa_bXX_trim': <Function>[
     (GraphTraversalSource g) => g.inject(['a', 'b']).trim(),
   ],
   'map/Trim.feature::g_injectXListX1_2XX_trimXlocalX': <Function>[
-    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2)]).trim(scope.local),
+    (GraphTraversalSource g) => g.inject([GInt(1), GInt(2)]).trim(Scope.local),
   ],
   'map/Trim.feature::g_V_valuesXnameX_trim': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', ' marko ').property('age', GInt(29)).as_('marko').addV('person').property('name', '  vadas  ').property('age', GInt(27)).as_('vadas').addV('software').property('name', '  lop').property('lang', 'java').as_('lop').addV('person').property('name', 'josh  ').property('age', GInt(32)).as_('josh').addV('software').property('name', '   ripple   ').property('lang', 'java').as_('ripple').addV('person').property('name', 'peter').property('age', GInt(35)).as_('peter').addE('knows').from_('marko').to('vadas').property('weight', GDouble(0.5)).addE('knows').from_('marko').to('josh').property('weight', GDouble(1.0)).addE('created').from_('marko').to('lop').property('weight', GDouble(0.4)).addE('created').from_('josh').to('ripple').property('weight', GDouble(1.0)).addE('created').from_('josh').to('lop').property('weight', GDouble(0.4)).addE('created').from_('peter').to('lop').property('weight', GDouble(0.2)),
@@ -6236,13 +6236,13 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'map/Trim.feature::g_V_valuesXnameX_order_fold_trimXlocalX': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', ' marko ').property('age', GInt(29)).as_('marko').addV('person').property('name', '  vadas  ').property('age', GInt(27)).as_('vadas').addV('software').property('name', '  lop').property('lang', 'java').as_('lop').addV('person').property('name', 'josh  ').property('age', GInt(32)).as_('josh').addV('software').property('name', '   ripple   ').property('lang', 'java').as_('ripple').addV('person').property('name', 'peter').property('age', GInt(35)).as_('peter').addE('knows').from_('marko').to('vadas').property('weight', GDouble(0.5)).addE('knows').from_('marko').to('josh').property('weight', GDouble(1.0)).addE('created').from_('marko').to('lop').property('weight', GDouble(0.4)).addE('created').from_('josh').to('ripple').property('weight', GDouble(1.0)).addE('created').from_('josh').to('lop').property('weight', GDouble(0.4)).addE('created').from_('peter').to('lop').property('weight', GDouble(0.2)),
-    (GraphTraversalSource g) => g.V().values('name').order().fold().trim(scope.local),
+    (GraphTraversalSource g) => g.V().values('name').order().fold().trim(Scope.local),
   ],
   'map/Unfold.feature::g_V_localXoutE_foldX_unfold': <Function>[
     (GraphTraversalSource g) => g.V().local(Anon.outE().fold()).unfold(),
   ],
   'map/Unfold.feature::g_V_valueMap_unfold_mapXselectXkeysXX': <Function>[
-    (GraphTraversalSource g) => g.V().valueMap().unfold().map_(Anon.select(column.keys)),
+    (GraphTraversalSource g) => g.V().valueMap().unfold().map_(Anon.select(Column.keys)),
   ],
   'map/Unfold.feature::g_VX1X_repeatXboth_simplePathX_untilXhasIdX6XX_path_byXnameX_unfold': <Function>[
     (GraphTraversalSource g, {dynamic vid6, dynamic vid1}) => g.V(vid1).repeat(Anon.both().simplePath()).until(Anon.hasId(vid6)).path().by('name').unfold(),
@@ -6404,7 +6404,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).out().values('name'),
   ],
   'map/Vertex.feature::g_VX1X_to_XOUT_knowsX': <Function>[
-    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).to(direction.OUT, 'knows'),
+    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).to(Direction.out, 'knows'),
   ],
   'map/Vertex.feature::g_VX1_2_3_4X_name': <Function>[
     (GraphTraversalSource g, {dynamic vid4, dynamic vid3, dynamic vid2, dynamic vid1}) => g.addV('person').property('name', 'marko').property('age', GInt(29)).as_('marko').addV('person').property('name', 'vadas').property('age', GInt(27)).as_('vadas').addV('software').property('name', 'lop').property('lang', 'java').as_('lop').addV('person').property('name', 'josh').property('age', GInt(32)).as_('josh').addV('software').property('name', 'ripple').property('lang', 'java').as_('ripple').addV('person').property('name', 'peter').property('age', GInt(35)).as_('peter').addE('knows').from_('marko').to('vadas').property('weight', GDouble(0.5)).addE('knows').from_('marko').to('josh').property('weight', GDouble(1.0)).addE('created').from_('marko').to('lop').property('weight', GDouble(0.4)).addE('created').from_('josh').to('ripple').property('weight', GDouble(1.0)).addE('created').from_('josh').to('lop').property('weight', GDouble(0.4)).addE('created').from_('peter').to('lop').property('weight', GDouble(0.2)),
@@ -6468,7 +6468,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => throw UnsupportedError('patterns/Aggregation.feature::g_totalLongestRunwayLengthAndRunwayCount: not translatable to Dart: Anon has no value() yet'),
   ],
   'patterns/Aggregation.feature::g_runwayRatioNewMexicoToArizona': <Function>[
-    (GraphTraversalSource g) => g.V().has('region', 'US-NM').group().by('code').by(Anon.values('runways')).select(column.values).unfold().sum().aggregate('a').V().has('region', 'US-AZ').group().by('code').by(Anon.values('runways')).select(column.values).unfold().sum().aggregate('b').project('first', 'second').by(Anon.select('a').unfold()).by(Anon.select('b').unfold()).math_('first / second'),
+    (GraphTraversalSource g) => g.V().has('region', 'US-NM').group().by('code').by(Anon.values('runways')).select(Column.values_).unfold().sum().aggregate('a').V().has('region', 'US-AZ').group().by('code').by(Anon.values('runways')).select(Column.values_).unfold().sum().aggregate('b').project('first', 'second').by(Anon.select('a').unfold()).by(Anon.select('b').unfold()).math_('first / second'),
   ],
   'patterns/Aggregation.feature::g_routeCountFromDFW': <Function>[
     (GraphTraversalSource g) => g.V().has('code', 'DFW').project('dfw', 'route_count').by().by(Anon.outE().count()).select('route_count'),
@@ -6492,7 +6492,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().has('continent', 'code', 'EU').out().as_('a').out().has('country', 'US').select('a').groupCount().by('code'),
   ],
   'patterns/Aggregation.feature::g_totalRunwaysOneFlightFromAUS': <Function>[
-    (GraphTraversalSource g) => g.V().has('code', 'AUS').sack(operator_.assign).by(Anon.constant(GInt(0))).out().sack(operator_.sum).by('runways').sack().sum(),
+    (GraphTraversalSource g) => g.V().has('code', 'AUS').sack(Operator.assign).by(Anon.constant(GInt(0))).out().sack(Operator.sum).by('runways').sack().sum(),
   ],
   'patterns/Aggregation.feature::g_totalLengthOfCityNamesAUSFliesTo': <Function>[
     (GraphTraversalSource g) => g.V().has('code', 'AUS').out('route').values('city').length().sum(),
@@ -6501,19 +6501,19 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().hasLabel('airport').where(Anon.out().count().is_(P.between(GInt(95), GInt(101)))).group().by('code').by(Anon.out().count()),
   ],
   'patterns/Aggregation.feature::g_airportCountsByElevationCategory': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('airport').groupCount().by(Anon.choose(Anon.values('elev')).option(P.gt(GInt(5000)), Anon.constant('high')).option(P.gt(GInt(3000)), Anon.constant('medium')).option(pick.none, Anon.constant('low'))),
+    (GraphTraversalSource g) => g.V().hasLabel('airport').groupCount().by(Anon.choose(Anon.values('elev')).option(P.gt(GInt(5000)), Anon.constant('high')).option(P.gt(GInt(3000)), Anon.constant('medium')).option(Pick.none, Anon.constant('low'))),
   ],
   'patterns/Aggregation.feature::g_totalRoutesInAndOutOfAUS': <Function>[
     (GraphTraversalSource g) => g.V().has('code', 'AUS').project('in', 'out').by(Anon.in_('route').count()).by(Anon.out('route').count()).math_('in + out'),
   ],
   'patterns/Aggregation.feature::g_citiesWithMoreThanThreeAirports': <Function>[
-    (GraphTraversalSource g) => g.V().groupCount().by('city').unfold().filter_(Anon.select(column.values).is_(P.gt(GInt(3)))).select(column.keys),
+    (GraphTraversalSource g) => g.V().groupCount().by('city').unfold().filter_(Anon.select(Column.values_).is_(P.gt(GInt(3)))).select(Column.keys),
   ],
   'patterns/Aggregation.feature::g_averageRoutesPerAirport': <Function>[
     (GraphTraversalSource g) => g.V().hasLabel('airport').local(Anon.both('route').count()).mean(),
   ],
   'patterns/Aggregation.feature::g_standardDeviationOfRunwayCounts': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('airport').values('runways').fold().as_('runways').mean(scope.local).as_('mean').select('runways').unfold().math_('(_-mean)^2').mean().math_('floor(sqrt(_) * 1000 + 0.5) / 1000'),
+    (GraphTraversalSource g) => g.V().hasLabel('airport').values('runways').fold().as_('runways').mean(Scope.local).as_('mean').select('runways').unfold().math_('(_-mean)^2').mean().math_('floor(sqrt(_) * 1000 + 0.5) / 1000'),
   ],
   'patterns/Aggregation.feature::g_airportsWithThreeRunways': <Function>[
     (GraphTraversalSource g) => g.V().has('runways', P.eq(GInt(3))).count(),
@@ -6524,7 +6524,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'patterns/Aggregation.feature::g_netTransferFlowPerAccount': <Function>[
     (GraphTraversalSource g) => g.addV('account').property('holder', 'Ana Ruiz').as_('a').addV('account').property('holder', 'Ben Okafor').as_('b').addV('account').property('holder', 'Chen Wei').as_('c').addE('transfer').from_('a').to('b').property('amount', GDecimal.parse('100.1')).addE('transfer').from_('b').to('c').property('amount', GDecimal.parse('30.2')).addE('transfer').from_('c').to('a').property('amount', GDecimal.parse('0.3')).addE('transfer').from_('b').to('a').property('amount', GDecimal.parse('0.1')),
-    (GraphTraversalSource g) => g.withSack(GDecimal.parse('0')).V().hasLabel('account').sack(operator_.assign).by(Anon.inE('transfer').values('amount').sum()).sack(operator_.minus).by(Anon.outE('transfer').values('amount').sum()).project('holder', 'net').by('holder').by(Anon.sack()),
+    (GraphTraversalSource g) => g.withSack(GDecimal.parse('0')).V().hasLabel('account').sack(Operator.assign).by(Anon.inE('transfer').values('amount').sum()).sack(Operator.minus).by(Anon.outE('transfer').values('amount').sum()).project('holder', 'net').by('holder').by(Anon.sack()),
   ],
   'patterns/Aggregation.feature::g_averageTemperaturePerSite': <Function>[
     (GraphTraversalSource g) => g.addV('site').property('name', 'North Plant').as_('n').addV('site').property('name', 'South Plant').as_('s').addV('device').property('model', 'TH-200').as_('d1').addV('device').property('model', 'TH-201').as_('d2').addV('device').property('model', 'TH-300').as_('d3').addV('sensor').property('kind', 'temperature').property('unit', 'C').as_('t1').addV('sensor').property('kind', 'humidity').property('unit', '%').as_('h1').addV('sensor').property('kind', 'temperature').property('unit', 'C').as_('t2').addV('sensor').property('kind', 'temperature').property('unit', 'C').as_('t3').addV('reading').property('value', GFloat(20.5)).as_('r1').addV('reading').property('value', GFloat(21.75)).as_('r2').addV('reading').property('value', GFloat(55.0)).as_('r3').addV('reading').property('value', GFloat(19.25)).as_('r4').addV('reading').property('value', GFloat(24.0)).as_('r5').addV('reading').property('value', GFloat(23.5)).as_('r6').addE('hosts').from_('n').to('d1').addE('hosts').from_('n').to('d2').addE('hosts').from_('s').to('d3').addE('has').from_('d1').to('t1').addE('has').from_('d1').to('h1').addE('has').from_('d2').to('t2').addE('has').from_('d3').to('t3').addE('recorded').from_('t1').to('r1').addE('recorded').from_('t1').to('r2').addE('recorded').from_('h1').to('r3').addE('recorded').from_('t2').to('r4').addE('recorded').from_('t3').to('r5').addE('recorded').from_('t3').to('r6'),
@@ -6548,7 +6548,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'patterns/Aggregation.feature::g_totalScoreOfAllContacts': <Function>[
     (GraphTraversalSource g) => g.addV('contact').property('name', 'Alba Reyes').property('score', '12.50').addV('contact').property('name', 'Bram de Vries').property('score', '7.25').addV('contact').property('name', 'Chiara Russo').property('score', '0.10').addV('contact').property('name', 'Esi Owusu').property('score', '0.20'),
-    (GraphTraversalSource g) => g.V().hasLabel('contact').values('score').asNumber(gtype.BIGDECIMAL).sum(),
+    (GraphTraversalSource g) => g.V().hasLabel('contact').values('score').asNumber(GType.bigDecimal).sum(),
   ],
   'patterns/Comparison.feature::g_oneWayRoutesFromJFK': <Function>[
     (GraphTraversalSource g) => g.V().has('code', 'JFK').as_('s').out().as_('d').where(Anon.not_(Anon.out().as_('s'))).select('s', 'd').by('code'),
@@ -6585,7 +6585,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().hasLabel('device').has('online', false).has('installed', P.lt(DateTime.parse('2023-01-01T00:00Z'))).values('model'),
   ],
   'patterns/Comparison.feature::g_managersAtAnyTimeIn2022': <Function>[
-    (GraphTraversalSource g) => g.addV('employee').property('name', 'Grace Hopkins').property(cardinality.list, 'title', 'manager', 'since', DateTime.parse('2016-02-01T00:00Z'), 'until', DateTime.parse('2021-12-31T00:00Z')).property(cardinality.list, 'title', 'director', 'since', DateTime.parse('2022-01-01T00:00Z')).addV('employee').property('name', 'Lena Vogel').property(cardinality.list, 'title', 'analyst', 'since', DateTime.parse('2019-01-07T00:00Z'), 'until', DateTime.parse('2020-12-31T00:00Z')).property(cardinality.list, 'title', 'manager', 'since', DateTime.parse('2021-01-01T00:00Z'), 'until', DateTime.parse('2023-06-30T00:00Z')).addV('employee').property('name', 'Raj Patel').property(cardinality.list, 'title', 'engineer', 'since', DateTime.parse('2020-05-04T00:00Z'), 'until', DateTime.parse('2023-01-01T00:00Z')).property(cardinality.list, 'title', 'manager', 'since', DateTime.parse('2023-01-01T00:00Z')).addV('employee').property('name', 'Omar Said').property(cardinality.list, 'title', 'manager', 'since', DateTime.parse('2022-11-15T00:00Z')).addV('employee').property('name', 'Kofi Mensah').property(cardinality.list, 'title', 'engineer', 'since', DateTime.parse('2022-09-12T00:00Z')),
+    (GraphTraversalSource g) => g.addV('employee').property('name', 'Grace Hopkins').property(Cardinality.list, 'title', 'manager', 'since', DateTime.parse('2016-02-01T00:00Z'), 'until', DateTime.parse('2021-12-31T00:00Z')).property(Cardinality.list, 'title', 'director', 'since', DateTime.parse('2022-01-01T00:00Z')).addV('employee').property('name', 'Lena Vogel').property(Cardinality.list, 'title', 'analyst', 'since', DateTime.parse('2019-01-07T00:00Z'), 'until', DateTime.parse('2020-12-31T00:00Z')).property(Cardinality.list, 'title', 'manager', 'since', DateTime.parse('2021-01-01T00:00Z'), 'until', DateTime.parse('2023-06-30T00:00Z')).addV('employee').property('name', 'Raj Patel').property(Cardinality.list, 'title', 'engineer', 'since', DateTime.parse('2020-05-04T00:00Z'), 'until', DateTime.parse('2023-01-01T00:00Z')).property(Cardinality.list, 'title', 'manager', 'since', DateTime.parse('2023-01-01T00:00Z')).addV('employee').property('name', 'Omar Said').property(Cardinality.list, 'title', 'manager', 'since', DateTime.parse('2022-11-15T00:00Z')).addV('employee').property('name', 'Kofi Mensah').property(Cardinality.list, 'title', 'engineer', 'since', DateTime.parse('2022-09-12T00:00Z')),
     (GraphTraversalSource g) => g.V().hasLabel('employee').where(Anon.properties('title').hasValue('manager').has('since', P.lt(DateTime.parse('2023-01-01T00:00Z'))).or_(Anon.hasNot('until'), Anon.has('until', P.gte(DateTime.parse('2022-01-01T00:00Z'))))).values('name'),
   ],
   'patterns/Comparison.feature::g_contactsWhoJoinedBefore2024': <Function>[
@@ -6596,13 +6596,13 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().has('code', 'DFW').outE().properties().key_().dedup(),
   ],
   'patterns/Exploration.feature::g_edgeLabelPathCounts': <Function>[
-    (GraphTraversalSource g) => g.V().outE().otherV().groupCount().by(Anon.path().by(t.label).unfold().fold().conjoin('-')),
+    (GraphTraversalSource g) => g.V().outE().otherV().groupCount().by(Anon.path().by(T.label).unfold().fold().conjoin('-')),
   ],
   'patterns/Exploration.feature::g_edgeCountsByLabel': <Function>[
-    (GraphTraversalSource g) => g.E().groupCount().by(t.label),
+    (GraphTraversalSource g) => g.E().groupCount().by(T.label),
   ],
   'patterns/Exploration.feature::g_codesLinkedToAUSByLabel': <Function>[
-    (GraphTraversalSource g) => g.V().has('code', 'AUS').both().group().by(t.label).by(Anon.values('code').fold().dedup(scope.local).order(scope.local)),
+    (GraphTraversalSource g) => g.V().has('code', 'AUS').both().group().by(T.label).by(Anon.values('code').fold().dedup(Scope.local).order(Scope.local)),
   ],
   'patterns/Exploration.feature::g_propertyCountOfDFW': <Function>[
     (GraphTraversalSource g) => g.V().has('code', 'DFW').properties().count(),
@@ -6676,11 +6676,11 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().hasLabel('sensor').has('status', P.neq(GInt(0))).project('model', 'kind', 'status').by(Anon.in_('has').values('model')).by('kind').by('status'),
   ],
   'patterns/Lookup.feature::g_employeesWhoKnowKafka': <Function>[
-    (GraphTraversalSource g) => g.addV('employee').property('name', 'Ines Duarte').property(cardinality.set_, 'skills', 'java').property(cardinality.set_, 'skills', 'kafka').addV('employee').property('name', 'Kofi Mensah').property(cardinality.set_, 'skills', 'python').property(cardinality.set_, 'skills', 'sql').addV('employee').property('name', 'Raj Patel').property(cardinality.set_, 'skills', 'kafka').property(cardinality.set_, 'skills', 'kubernetes').property(cardinality.set_, 'skills', 'go').addV('employee').property('name', 'Mei Tanaka').property(cardinality.set_, 'skills', 'kafka-streams'),
+    (GraphTraversalSource g) => g.addV('employee').property('name', 'Ines Duarte').property(Cardinality.set, 'skills', 'java').property(Cardinality.set, 'skills', 'kafka').addV('employee').property('name', 'Kofi Mensah').property(Cardinality.set, 'skills', 'python').property(Cardinality.set, 'skills', 'sql').addV('employee').property('name', 'Raj Patel').property(Cardinality.set, 'skills', 'kafka').property(Cardinality.set, 'skills', 'kubernetes').property(Cardinality.set, 'skills', 'go').addV('employee').property('name', 'Mei Tanaka').property(Cardinality.set, 'skills', 'kafka-streams'),
     (GraphTraversalSource g) => g.V().hasLabel('employee').has('skills', 'kafka').values('name'),
   ],
   'patterns/Lookup.feature::g_currentTitleOfEachEmployee': <Function>[
-    (GraphTraversalSource g) => g.addV('employee').property('name', 'Omar Said').property(cardinality.list, 'title', 'engineer', 'since', DateTime.parse('2018-04-01T00:00Z'), 'until', DateTime.parse('2021-07-01T00:00Z')).property(cardinality.list, 'title', 'senior engineer', 'since', DateTime.parse('2021-07-01T00:00Z')).addV('employee').property('name', 'Lena Vogel').property(cardinality.list, 'title', 'analyst', 'since', DateTime.parse('2019-01-07T00:00Z'), 'until', DateTime.parse('2020-12-31T00:00Z')).property(cardinality.list, 'title', 'manager', 'since', DateTime.parse('2021-01-01T00:00Z'), 'until', DateTime.parse('2023-06-30T00:00Z')).property(cardinality.list, 'title', 'director', 'since', DateTime.parse('2023-07-01T00:00Z')).addV('employee').property('name', 'Kofi Mensah').property(cardinality.list, 'title', 'engineer', 'since', DateTime.parse('2022-09-12T00:00Z')),
+    (GraphTraversalSource g) => g.addV('employee').property('name', 'Omar Said').property(Cardinality.list, 'title', 'engineer', 'since', DateTime.parse('2018-04-01T00:00Z'), 'until', DateTime.parse('2021-07-01T00:00Z')).property(Cardinality.list, 'title', 'senior engineer', 'since', DateTime.parse('2021-07-01T00:00Z')).addV('employee').property('name', 'Lena Vogel').property(Cardinality.list, 'title', 'analyst', 'since', DateTime.parse('2019-01-07T00:00Z'), 'until', DateTime.parse('2020-12-31T00:00Z')).property(Cardinality.list, 'title', 'manager', 'since', DateTime.parse('2021-01-01T00:00Z'), 'until', DateTime.parse('2023-06-30T00:00Z')).property(Cardinality.list, 'title', 'director', 'since', DateTime.parse('2023-07-01T00:00Z')).addV('employee').property('name', 'Kofi Mensah').property(Cardinality.list, 'title', 'engineer', 'since', DateTime.parse('2022-09-12T00:00Z')),
     (GraphTraversalSource g) => g.V().hasLabel('employee').project('name', 'title').by('name').by(Anon.properties('title').hasNot('until').value_()),
   ],
   'patterns/Lookup.feature::g_employeesWithGradeA': <Function>[
@@ -6688,8 +6688,8 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().hasLabel('employee').has('grade', GChar('A'.runes.single)).values('name'),
   ],
   'patterns/Lookup.feature::g_contactsWithAgeNotStoredAsNumber': <Function>[
-    (GraphTraversalSource g) => throw UnsupportedError('patterns/Lookup.feature::g_contactsWithAgeNotStoredAsNumber: not translatable to Dart: GType.NUMBER is not in the Dart gtype yet'),
-    (GraphTraversalSource g) => throw UnsupportedError('patterns/Lookup.feature::g_contactsWithAgeNotStoredAsNumber: not translatable to Dart: GType.NUMBER is not in the Dart gtype yet'),
+    (GraphTraversalSource g) => g.addV('contact').property('name', 'Alba Reyes').property('age', GInt(34)).addV('contact').property('name', 'Bram de Vries').property('age', '41').addV('contact').property('name', 'Chiara Russo').property('age', GInt(28)).addV('contact').property('name', 'Dmitri Volkov').property('age', 'unknown').addV('contact').property('name', 'Esi Owusu').property('age', GInt(52)),
+    (GraphTraversalSource g) => g.V().hasLabel('contact').not_(Anon.has('age', P.typeOf(GType.number))).values('name'),
   ],
   'patterns/Lookup.feature::g_ageOfEachContactAsNumber': <Function>[
     (GraphTraversalSource g) => g.addV('contact').property('name', 'Alba Reyes').property('age', GInt(34)).addV('contact').property('name', 'Bram de Vries').property('age', '41').addV('contact').property('name', 'Chiara Russo').property('age', GInt(28)).addV('contact').property('name', 'Esi Owusu').property('age', '52'),
@@ -6704,31 +6704,31 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().hasLabel('contact').project('name', 'phone', 'email').by('name').by(Anon.values('phone').asString()).by(Anon.coalesce(Anon.values('email'), Anon.constant(null))),
   ],
   'patterns/Miscellaneous.feature::g_V_coworker': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('person').filter_(Anon.outE('created')).aggregate('p').as_('p1').values('name').as_('p1n').select('p').unfold().where(P.neq('p1')).as_('p2').values('name').as_('p2n').select('p2').out('created').choose(Anon.in_('created').where(P.eq('p1')), Anon.values('name'), Anon.constant([])).group().by(Anon.select('p1n')).by(Anon.group().by(Anon.select('p2n')).by(Anon.unfold().fold().project('numCoCreated', 'coCreated').by(Anon.count(scope.local)).by())).unfold(),
+    (GraphTraversalSource g) => g.V().hasLabel('person').filter_(Anon.outE('created')).aggregate('p').as_('p1').values('name').as_('p1n').select('p').unfold().where(P.neq('p1')).as_('p2').values('name').as_('p2n').select('p2').out('created').choose(Anon.in_('created').where(P.eq('p1')), Anon.values('name'), Anon.constant([])).group().by(Anon.select('p1n')).by(Anon.group().by(Anon.select('p2n')).by(Anon.unfold().fold().project('numCoCreated', 'coCreated').by(Anon.count(Scope.local)).by())).unfold(),
   ],
   'patterns/Miscellaneous.feature::g_V_coworker_with_midV': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('person').filter_(Anon.outE('created')).as_('p1').V().hasLabel('person').where(P.neq('p1')).filter_(Anon.outE('created')).as_('p2').map_(Anon.out('created').where(Anon.in_('created').as_('p1')).values('name').fold()).group().by(Anon.select('p1').by('name')).by(Anon.group().by(Anon.select('p2').by('name')).by(Anon.project('numCoCreated', 'coCreated').by(Anon.count(scope.local)).by())).unfold(),
+    (GraphTraversalSource g) => g.V().hasLabel('person').filter_(Anon.outE('created')).as_('p1').V().hasLabel('person').where(P.neq('p1')).filter_(Anon.outE('created')).as_('p2').map_(Anon.out('created').where(Anon.in_('created').as_('p1')).values('name').fold()).group().by(Anon.select('p1').by('name')).by(Anon.group().by(Anon.select('p2').by('name')).by(Anon.project('numCoCreated', 'coCreated').by(Anon.count(Scope.local)).by())).unfold(),
   ],
   'patterns/Miscellaneous.feature::g_V_openTriads': <Function>[
     (GraphTraversalSource g) => g.V().as_('a').both().as_('b').both().where(P.neq('a')).as_('c').not_(Anon.both().where(P.eq('a'))).project('middle', 'ends').by(Anon.select('b').values('name')).by(Anon.union(Anon.select('a'), Anon.select('c')).values('name').order().fold()).dedup(),
   ],
   'patterns/Paths.feature::g_V_shortestpath': <Function>[
-    (GraphTraversalSource g) => g.V().as_('v').both().as_('v').project('src', 'tgt', 'p').by(Anon.select(pop.first, 'v')).by(Anon.select(pop.last, 'v')).by(Anon.select(pop.all, 'v')).as_('triple').group('x').by(Anon.select('src', 'tgt')).by(Anon.select('p').fold()).select('tgt').barrier().repeat(Anon.both().as_('v').project('src', 'tgt', 'p').by(Anon.select(pop.first, 'v')).by(Anon.select(pop.last, 'v')).by(Anon.select(pop.all, 'v')).as_('t').filter_(Anon.select(pop.all, 'p').count(scope.local).as_('l').select(pop.last, 't').select(pop.all, 'p').dedup(scope.local).count(scope.local).where(P.eq('l'))).where('src', P.neq('tgt')).select(pop.last, 't').not_(Anon.select(pop.all, 'p').as_('p').count(scope.local).as_('l').select(pop.all, 'x').unfold().filter_(Anon.select(column.keys).where(P.eq('t')).by(Anon.select('src', 'tgt'))).filter_(Anon.select(column.values).unfold().or_(Anon.count(scope.local).where(P.lt('l')), Anon.where(P.eq('p'))))).barrier().group('x').by(Anon.select('src', 'tgt')).by(Anon.select(pop.all, 'p').fold()).select('tgt').barrier()).cap('x').select(column.values).unfold().unfold().map_(Anon.unfold().values('name').fold()),
+    (GraphTraversalSource g) => g.V().as_('v').both().as_('v').project('src', 'tgt', 'p').by(Anon.select(Pop.first, 'v')).by(Anon.select(Pop.last, 'v')).by(Anon.select(Pop.all, 'v')).as_('triple').group('x').by(Anon.select('src', 'tgt')).by(Anon.select('p').fold()).select('tgt').barrier().repeat(Anon.both().as_('v').project('src', 'tgt', 'p').by(Anon.select(Pop.first, 'v')).by(Anon.select(Pop.last, 'v')).by(Anon.select(Pop.all, 'v')).as_('t').filter_(Anon.select(Pop.all, 'p').count(Scope.local).as_('l').select(Pop.last, 't').select(Pop.all, 'p').dedup(Scope.local).count(Scope.local).where(P.eq('l'))).where('src', P.neq('tgt')).select(Pop.last, 't').not_(Anon.select(Pop.all, 'p').as_('p').count(Scope.local).as_('l').select(Pop.all, 'x').unfold().filter_(Anon.select(Column.keys).where(P.eq('t')).by(Anon.select('src', 'tgt'))).filter_(Anon.select(Column.values_).unfold().or_(Anon.count(Scope.local).where(P.lt('l')), Anon.where(P.eq('p'))))).barrier().group('x').by(Anon.select('src', 'tgt')).by(Anon.select(Pop.all, 'p').fold()).select('tgt').barrier()).cap('x').select(Column.values_).unfold().unfold().map_(Anon.unfold().values('name').fold()),
   ],
   'patterns/Paths.feature::g_V_playlist_paths': <Function>[
-    (GraphTraversalSource g) => g.withStrategies(SeedStrategy(seed: GInt(99999))).V().has('name', 'Bob_Dylan').in_('sungBy').as_('a').repeat(Anon.out().order().by(order.shuffle).simplePath().from_('a')).until(Anon.out('writtenBy').has('name', 'Johnny_Cash')).limit(GInt(1)).as_('b').repeat(Anon.out().order().by(order.shuffle).as_('c').simplePath().from_('b').to('c')).until(Anon.out('sungBy').has('name', 'Grateful_Dead')).limit(GInt(1)).path().from_('a').unfold().project('song', 'artists').by('name').by(Anon.coalesce(Anon.out('sungBy', 'writtenBy').dedup().values('name'), Anon.constant('Unknown')).fold()),
+    (GraphTraversalSource g) => g.withStrategies(SeedStrategy(seed: GInt(99999))).V().has('name', 'Bob_Dylan').in_('sungBy').as_('a').repeat(Anon.out().order().by(Order.shuffle).simplePath().from_('a')).until(Anon.out('writtenBy').has('name', 'Johnny_Cash')).limit(GInt(1)).as_('b').repeat(Anon.out().order().by(Order.shuffle).as_('c').simplePath().from_('b').to('c')).until(Anon.out('sungBy').has('name', 'Grateful_Dead')).limit(GInt(1)).path().from_('a').unfold().project('song', 'artists').by('name').by(Anon.coalesce(Anon.out('sungBy', 'writtenBy').dedup().values('name'), Anon.constant('Unknown')).fold()),
   ],
   'patterns/Paths.feature::g_weightedShortestPathsBetweenAllPairs': <Function>[
-    (GraphTraversalSource g) => g.withSack(GDouble(0.0)).V().as_('from').repeat(Anon.bothE().sack(operator_.sum).by('weight').otherV().where(P.neq('from')).as_('to').group('m').by(Anon.select('from', 'to')).by(Anon.sack().min()).filter_(Anon.project('s', 'x').by(Anon.sack()).by(Anon.select('m').select(Anon.select('from', 'to'))).where('s', P.eq('x'))).group('p').by(Anon.select('from', 'to')).by(Anon.map_(Anon.union(Anon.path().by('name').by('weight'), Anon.sack()).fold())).barrier()).cap('p').unfold().order().by(Anon.select(column.keys).select('from').id()).by(Anon.select(column.keys).select('to').id()).barrier().dedup().by(Anon.select(column.keys).select(column.values).order(scope.local).by(t.id)).project('from', 'to', 'path', 'weight').by(Anon.select(column.keys).select('from').values('name')).by(Anon.select(column.keys).select('to').values('name')).by(Anon.select(column.values).unfold().limit(GInt(1)).unfold().fold()).by(Anon.select(column.values).unfold().tail(GInt(1))),
+    (GraphTraversalSource g) => g.withSack(GDouble(0.0)).V().as_('from').repeat(Anon.bothE().sack(Operator.sum).by('weight').otherV().where(P.neq('from')).as_('to').group('m').by(Anon.select('from', 'to')).by(Anon.sack().min()).filter_(Anon.project('s', 'x').by(Anon.sack()).by(Anon.select('m').select(Anon.select('from', 'to'))).where('s', P.eq('x'))).group('p').by(Anon.select('from', 'to')).by(Anon.map_(Anon.union(Anon.path().by('name').by('weight'), Anon.sack()).fold())).barrier()).cap('p').unfold().order().by(Anon.select(Column.keys).select('from').id()).by(Anon.select(Column.keys).select('to').id()).barrier().dedup().by(Anon.select(Column.keys).select(Column.values_).order(Scope.local).by(T.id)).project('from', 'to', 'path', 'weight').by(Anon.select(Column.keys).select('from').values('name')).by(Anon.select(Column.keys).select('to').values('name')).by(Anon.select(Column.values_).unfold().limit(GInt(1)).unfold().fold()).by(Anon.select(Column.values_).unfold().tail(GInt(1))),
   ],
   'patterns/Paths.feature::g_cyclesInEitherDirection': <Function>[
-    (GraphTraversalSource g) => g.V().as_('a').repeat(Anon.both().simplePath()).emit(Anon.loops().is_(P.gt(GInt(1)))).both().where(P.eq('a')).path().dedup().by(Anon.unfold().order().by(t.id).dedup().fold()).map_(Anon.unfold().dedup().values('name').order().fold()),
+    (GraphTraversalSource g) => g.V().as_('a').repeat(Anon.both().simplePath()).emit(Anon.loops().is_(P.gt(GInt(1)))).both().where(P.eq('a')).path().dedup().by(Anon.unfold().order().by(T.id).dedup().fold()).map_(Anon.unfold().dedup().values('name').order().fold()),
   ],
   'patterns/Paths.feature::g_V_pathsFromMarkoToJavaWithMeanWeight': <Function>[
-    (GraphTraversalSource g) => g.V().has('name', 'marko').as_('v').repeat(Anon.outE().as_('e').inV().as_('v')).until(Anon.has('lang', 'java')).project('names', 'meanWeight').by(Anon.select(pop.all, 'v').unfold().values('name').fold()).by(Anon.select(pop.all, 'e').unfold().values('weight').mean()),
+    (GraphTraversalSource g) => g.V().has('name', 'marko').as_('v').repeat(Anon.outE().as_('e').inV().as_('v')).until(Anon.has('lang', 'java')).project('names', 'meanWeight').by(Anon.select(Pop.all, 'v').unfold().values('name').fold()).by(Anon.select(Pop.all, 'e').unfold().values('weight').mean()),
   ],
   'patterns/Paths.feature::g_fewestFlightsFromAUSToYPOAvoidingYYZ': <Function>[
-    (GraphTraversalSource g) => g.V().has('code', 'AUS').repeat(Anon.out().has('code', P.without('YYZ')).dedup()).until(Anon.has('code', 'YPO')).path().count(scope.local).math_('_ - 1'),
+    (GraphTraversalSource g) => g.V().has('code', 'AUS').repeat(Anon.out().has('code', P.without('YYZ')).dedup()).until(Anon.has('code', 'YPO')).path().count(Scope.local).math_('_ - 1'),
   ],
   'patterns/Paths.feature::g_routesAmongLondonMunichParisAirports': <Function>[
     (GraphTraversalSource g) => g.V().has('city', P.within('London', 'Munich', 'Paris')).aggregate('a').out().where(P.within('a')).path().by('code'),
@@ -6757,41 +6757,41 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'patterns/Paths.feature::g_uplinkLatencyToGatewayFromTH200': <Function>[
     (GraphTraversalSource g) => g.addV('device').property('model', 'TH-200').as_('d1').addV('device').property('model', 'RP-1').as_('d2').addV('device').property('model', 'GW-10').as_('g1').addV('device').property('model', 'TH-300').as_('d3').addE('uplinksTo').from_('d1').to('d2').property('latency', GDouble(1.5)).addE('uplinksTo').from_('d2').to('g1').property('latency', GDouble(2.25)).addE('uplinksTo').from_('d3').to('g1').property('latency', GDouble(4.0)),
-    (GraphTraversalSource g) => g.withSack(GDouble(0.0)).V().has('device', 'model', 'TH-200').repeat(Anon.outE('uplinksTo').sack(operator_.sum).by('latency').inV()).until(Anon.not_(Anon.out('uplinksTo'))).sack(),
+    (GraphTraversalSource g) => g.withSack(GDouble(0.0)).V().has('device', 'model', 'TH-200').repeat(Anon.outE('uplinksTo').sack(Operator.sum).by('latency').inV()).until(Anon.not_(Anon.out('uplinksTo'))).sack(),
   ],
   'patterns/Paths.feature::g_chainOfCommandFromMei': <Function>[
     (GraphTraversalSource g) => g.addV('employee').property('name', 'Grace Hopkins').as_('grace').addV('employee').property('name', 'Omar Said').as_('omar').addV('employee').property('name', 'Ines Duarte').as_('ines').addV('employee').property('name', 'Kofi Mensah').as_('kofi').addV('employee').property('name', 'Lena Vogel').as_('lena').addV('employee').property('name', 'Raj Patel').as_('raj').addV('employee').property('name', 'Mei Tanaka').as_('mei').addE('reportsTo').from_('omar').to('grace').addE('reportsTo').from_('lena').to('grace').addE('reportsTo').from_('ines').to('omar').addE('reportsTo').from_('kofi').to('omar').addE('reportsTo').from_('raj').to('lena').addE('reportsTo').from_('mei').to('raj'),
     (GraphTraversalSource g) => g.V().has('employee', 'name', 'Mei Tanaka').repeat(Anon.out('reportsTo')).until(Anon.not_(Anon.out('reportsTo'))).path().by('name'),
   ],
   'patterns/Ranking.feature::g_tenAirportsWithMostIncomingRoutes': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('airport').order().by(Anon.inE('route').count(), order.desc).limit(GInt(10)).project('a', 'b').by('code').by(Anon.inE('route').count()),
+    (GraphTraversalSource g) => g.V().hasLabel('airport').order().by(Anon.inE('route').count(), Order.desc).limit(GInt(10)).project('a', 'b').by('code').by(Anon.inE('route').count()),
   ],
   'patterns/Ranking.feature::g_longestRoutesIncludingTies': <Function>[
-    (GraphTraversalSource g) => g.E().hasLabel('route').group().by('dist').unfold().order().by(column.keys, order.desc).limit(GInt(1)).select(column.values).unfold().project('from', 'to', 'dist').by(Anon.outV().values('code')).by(Anon.inV().values('code')).by('dist'),
+    (GraphTraversalSource g) => g.E().hasLabel('route').group().by('dist').unfold().order().by(Column.keys, Order.desc).limit(GInt(1)).select(Column.values_).unfold().project('from', 'to', 'dist').by(Anon.outV().values('code')).by(Anon.inV().values('code')).by('dist'),
   ],
   'patterns/Ranking.feature::g_busiestSingleRunwayAirportsAndLGW': <Function>[
-    (GraphTraversalSource g) => g.V().or_(Anon.has('airport', 'runways', GInt(1)), Anon.has('code', 'LGW')).order().by(Anon.out().count(), order.desc).limit(GInt(9)).project('apt', 'city', 'routes').by('code').by('city').by(Anon.out().count()),
+    (GraphTraversalSource g) => g.V().or_(Anon.has('airport', 'runways', GInt(1)), Anon.has('code', 'LGW')).order().by(Anon.out().count(), Order.desc).limit(GInt(9)).project('apt', 'city', 'routes').by('code').by('city').by(Anon.out().count()),
   ],
   'patterns/Ranking.feature::g_mostOutgoingRoutesFromAnyAirport': <Function>[
     (GraphTraversalSource g) => g.V().hasLabel('airport').local(Anon.out('route').count()).max(),
   ],
   'patterns/Ranking.feature::g_AUSDestinationsWithMostRunways': <Function>[
-    (GraphTraversalSource g) => g.V().has('code', 'AUS').out().project('ap', 'rw').by('code').by('runways').order().by(Anon.select('rw'), order.desc).limit(GInt(6)),
+    (GraphTraversalSource g) => g.V().has('code', 'AUS').out().project('ap', 'rw').by('code').by('runways').order().by(Anon.select('rw'), Order.desc).limit(GInt(6)),
   ],
   'patterns/Ranking.feature::g_largestTransfer': <Function>[
     (GraphTraversalSource g) => g.addV('account').property('holder', 'Ana Ruiz').as_('a').addV('account').property('holder', 'Ben Okafor').as_('b').addV('account').property('holder', 'Chen Wei').as_('c').addE('transfer').from_('a').to('b').property('amount', GDecimal.parse('250')).addE('transfer').from_('b').to('c').property('amount', GDecimal.parse('1250.5')).addE('transfer').from_('c').to('a').property('amount', GDecimal.parse('980')).addE('transfer').from_('a').to('c').property('amount', GDecimal.parse('1250.49')),
-    (GraphTraversalSource g) => g.E().hasLabel('transfer').order().by('amount', order.desc).limit(GInt(1)).project('holder', 'amount').by(Anon.outV().values('holder')).by('amount'),
+    (GraphTraversalSource g) => g.E().hasLabel('transfer').order().by('amount', Order.desc).limit(GInt(1)).project('holder', 'amount').by(Anon.outV().values('holder')).by('amount'),
   ],
   'patterns/Ranking.feature::g_latestReadingOfEachTemperatureSensor': <Function>[
     (GraphTraversalSource g) => g.addV('device').property('model', 'TH-200').as_('d1').addV('device').property('model', 'TH-300').as_('d2').addV('sensor').property('kind', 'temperature').as_('t1').addV('sensor').property('kind', 'temperature').as_('t2').addV('sensor').property('kind', 'humidity').as_('h1').addV('reading').property('value', GFloat(20.5)).property('at', DateTime.parse('2024-05-01T08:00Z')).as_('r1').addV('reading').property('value', GFloat(22.0)).property('at', DateTime.parse('2024-05-01T12:00Z')).as_('r2').addV('reading').property('value', GFloat(21.25)).property('at', DateTime.parse('2024-05-01T10:00Z')).as_('r3').addV('reading').property('value', GFloat(18.5)).property('at', DateTime.parse('2024-05-02T07:30Z')).as_('r4').addV('reading').property('value', GFloat(17.75)).property('at', DateTime.parse('2024-04-30T23:00Z')).as_('r5').addV('reading').property('value', GFloat(61.0)).property('at', DateTime.parse('2024-05-03T00:00Z')).as_('r6').addE('has').from_('d1').to('t1').addE('has').from_('d2').to('t2').addE('has').from_('d2').to('h1').addE('recorded').from_('t1').to('r1').addE('recorded').from_('t1').to('r2').addE('recorded').from_('t1').to('r3').addE('recorded').from_('t2').to('r4').addE('recorded').from_('t2').to('r5').addE('recorded').from_('h1').to('r6'),
-    (GraphTraversalSource g) => g.V().hasLabel('sensor').has('kind', 'temperature').project('model', 'value').by(Anon.in_('has').values('model')).by(Anon.out('recorded').order().by('at', order.desc).limit(GInt(1)).values('value')),
+    (GraphTraversalSource g) => g.V().hasLabel('sensor').has('kind', 'temperature').project('model', 'value').by(Anon.in_('has').values('model')).by(Anon.out('recorded').order().by('at', Order.desc).limit(GInt(1)).values('value')),
   ],
   'patterns/Ranking.feature::g_mostSensorErrorsPerSite': <Function>[
     (GraphTraversalSource g) => g.addV('site').property('name', 'North Plant').as_('n').addV('site').property('name', 'South Plant').as_('s').addV('device').property('model', 'TH-200').as_('d1').addV('device').property('model', 'PR-5').as_('d2').addV('device').property('model', 'TH-300').as_('d3').addV('sensor').property('kind', 'temperature').property('errors', GShort(12)).as_('s1').addV('sensor').property('kind', 'pressure').property('errors', GShort(340)).as_('s2').addV('sensor').property('kind', 'humidity').property('errors', GShort(0)).as_('s3').addV('sensor').property('kind', 'temperature').property('errors', GShort(57)).as_('s4').addE('hosts').from_('n').to('d1').addE('hosts').from_('n').to('d2').addE('hosts').from_('s').to('d3').addE('has').from_('d1').to('s1').addE('has').from_('d2').to('s2').addE('has').from_('d3').to('s3').addE('has').from_('d3').to('s4'),
     (GraphTraversalSource g) => g.V().hasLabel('site').group().by('name').by(Anon.out('hosts').out('has').values('errors').max()),
   ],
   'patterns/Reachability.feature::g_countriesReachableFromIrelandExcludingDomestic': <Function>[
-    (GraphTraversalSource g) => g.V().has('airport', 'country', 'IE').aggregate('ireland').out().where(P.without('ireland')).values('country').dedup().fold().order(scope.local),
+    (GraphTraversalSource g) => g.V().has('airport', 'country', 'IE').aggregate('ireland').out().where(P.without('ireland')).values('country').dedup().fold().order(Scope.local),
   ],
   'patterns/Reachability.feature::g_airportsTwoFlightsFromLondonEngland': <Function>[
     (GraphTraversalSource g) => g.V().has('region', 'GB-ENG').has('city', 'London').aggregate('lon').out().out().dedup().where(P.without('lon')).count(),
@@ -6830,16 +6830,16 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().has('employee', 'name', 'Lena Vogel').repeat(Anon.in_('reportsTo')).emit().values('name'),
   ],
   'patterns/Recommendation.feature::g_V_classic_recommendation': <Function>[
-    (GraphTraversalSource g) => g.V().has('name', 'DARK STAR').as_('a').out('followedBy').aggregate('stash').in_('followedBy').where(P.neq('a').and_(P.not_(P.within('stash')))).groupCount().unfold().project('x', 'y', 'z').by(Anon.select(column.keys).values('name')).by(Anon.select(column.keys).values('performances')).by(Anon.select(column.values)).order().by(Anon.select('z'), order.desc).by(Anon.select('y'), order.asc).limit(GInt(5)).local(Anon.aggregate('m')).select('x'),
+    (GraphTraversalSource g) => g.V().has('name', 'DARK STAR').as_('a').out('followedBy').aggregate('stash').in_('followedBy').where(P.neq('a').and_(P.not_(P.within('stash')))).groupCount().unfold().project('x', 'y', 'z').by(Anon.select(Column.keys).values('name')).by(Anon.select(Column.keys).values('performances')).by(Anon.select(Column.values_)).order().by(Anon.select('z'), Order.desc).by(Anon.select('y'), Order.asc).limit(GInt(5)).local(Anon.aggregate('m')).select('x'),
   ],
   'patterns/Recommendation.feature::g_V_classic_recommendation_ranked': <Function>[
-    (GraphTraversalSource g) => g.V().has('name', 'DARK STAR').as_('a').out('followedBy').aggregate('stash').in_('followedBy').where(P.neq('a').and_(P.not_(P.within('stash')))).groupCount().unfold().project('x', 'y', 'z').by(Anon.select(column.keys).values('name')).by(Anon.select(column.keys).values('performances')).by(Anon.select(column.values)).order().by(Anon.select('z'), order.desc).by(Anon.select('y'), order.asc).limit(GInt(5)).local(Anon.aggregate('m')),
+    (GraphTraversalSource g) => g.V().has('name', 'DARK STAR').as_('a').out('followedBy').aggregate('stash').in_('followedBy').where(P.neq('a').and_(P.not_(P.within('stash')))).groupCount().unfold().project('x', 'y', 'z').by(Anon.select(Column.keys).values('name')).by(Anon.select(Column.keys).values('performances')).by(Anon.select(Column.values_)).order().by(Anon.select('z'), Order.desc).by(Anon.select('y'), Order.asc).limit(GInt(5)).local(Anon.aggregate('m')),
   ],
   'patterns/Recommendation.feature::g_V_songsTwoStepsAfterDarkStar': <Function>[
-    (GraphTraversalSource g) => g.V().has('song', 'name', 'DARK STAR').out('followedBy').aggregate('direct').out('followedBy').where(P.without('direct')).groupCount().by('name').order(scope.local).by(column.values, order.desc).limit(scope.local, GInt(5)),
+    (GraphTraversalSource g) => g.V().has('song', 'name', 'DARK STAR').out('followedBy').aggregate('direct').out('followedBy').where(P.without('direct')).groupCount().by('name').order(Scope.local).by(Column.values_, Order.desc).limit(Scope.local, GInt(5)),
   ],
   'patterns/Recommendation.feature::g_kubernetesHelpForPlatformProjects': <Function>[
-    (GraphTraversalSource g) => g.addV('team').property('name', 'Platform').as_('platform').addV('team').property('name', 'Data').as_('data').addV('project').property('name', 'Atlas').property('priority', GInt(1)).as_('atlas').addV('project').property('name', 'Beacon').property('priority', GInt(2)).as_('beacon').addV('project').property('name', 'Comet').property('priority', GInt(3)).as_('comet').addV('employee').property('name', 'Ines Duarte').property(cardinality.set_, 'skills', 'java').as_('ines').addV('employee').property('name', 'Raj Patel').property(cardinality.set_, 'skills', 'kubernetes').property(cardinality.set_, 'skills', 'go').as_('raj').addV('employee').property('name', 'Mei Tanaka').property(cardinality.set_, 'skills', 'kubernetes').as_('mei').addV('employee').property('name', 'Kofi Mensah').property(cardinality.set_, 'skills', 'kubernetes').as_('kofi').addE('owns').from_('platform').to('atlas').addE('owns').from_('platform').to('beacon').addE('owns').from_('data').to('comet').addE('memberOf').from_('ines').to('platform').addE('memberOf').from_('raj').to('data').addE('memberOf').from_('mei').to('data').addE('memberOf').from_('kofi').to('data').addE('worksOn').from_('ines').to('atlas').property('allocation', GDouble(1.0)).addE('worksOn').from_('raj').to('atlas').property('allocation', GDouble(0.5)).addE('worksOn').from_('raj').to('beacon').property('allocation', GDouble(0.25)).addE('worksOn').from_('mei').to('comet').property('allocation', GDouble(1.0)).addE('worksOn').from_('kofi').to('beacon').property('allocation', GDouble(0.5)),
+    (GraphTraversalSource g) => g.addV('team').property('name', 'Platform').as_('platform').addV('team').property('name', 'Data').as_('data').addV('project').property('name', 'Atlas').property('priority', GInt(1)).as_('atlas').addV('project').property('name', 'Beacon').property('priority', GInt(2)).as_('beacon').addV('project').property('name', 'Comet').property('priority', GInt(3)).as_('comet').addV('employee').property('name', 'Ines Duarte').property(Cardinality.set, 'skills', 'java').as_('ines').addV('employee').property('name', 'Raj Patel').property(Cardinality.set, 'skills', 'kubernetes').property(Cardinality.set, 'skills', 'go').as_('raj').addV('employee').property('name', 'Mei Tanaka').property(Cardinality.set, 'skills', 'kubernetes').as_('mei').addV('employee').property('name', 'Kofi Mensah').property(Cardinality.set, 'skills', 'kubernetes').as_('kofi').addE('owns').from_('platform').to('atlas').addE('owns').from_('platform').to('beacon').addE('owns').from_('data').to('comet').addE('memberOf').from_('ines').to('platform').addE('memberOf').from_('raj').to('data').addE('memberOf').from_('mei').to('data').addE('memberOf').from_('kofi').to('data').addE('worksOn').from_('ines').to('atlas').property('allocation', GDouble(1.0)).addE('worksOn').from_('raj').to('atlas').property('allocation', GDouble(0.5)).addE('worksOn').from_('raj').to('beacon').property('allocation', GDouble(0.25)).addE('worksOn').from_('mei').to('comet').property('allocation', GDouble(1.0)).addE('worksOn').from_('kofi').to('beacon').property('allocation', GDouble(0.5)),
     (GraphTraversalSource g) => g.V().has('team', 'name', 'Platform').as_('t').out('owns').in_('worksOn').not_(Anon.out('memberOf').where(P.eq('t'))).has('skills', 'kubernetes').dedup().values('name'),
   ],
   'semantics/Comparability.feature::InjectXnullX_eqXnullX': <Function>[
@@ -7274,7 +7274,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'semantics/Orderability.feature::g_E_properties_order_byXdescX_value': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'alice').as_('a').addE('self').from_('a').to('a').property('weight', GDouble(0.5)).property('a', GInt(10)).addE('self').from_('a').to('a').property('weight', GDouble(1.0)).property('a', GInt(11)).addE('self').from_('a').to('a').property('weight', GDouble(0.4)).property('a', GInt(12)).addE('self').from_('a').to('a').property('weight', GDouble(1.0)).property('a', GInt(13)).addE('self').from_('a').to('a').property('weight', GDouble(0.4)).property('a', GInt(14)).addE('self').from_('a').to('a').property('weight', GDouble(0.2)).property('a', GInt(15)),
-    (GraphTraversalSource g) => g.E().properties().order().by(order.desc).value_(),
+    (GraphTraversalSource g) => g.E().properties().order().by(Order.desc).value_(),
   ],
   'semantics/Orderability.feature::g_E_properties_order': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'alice').as_('a').addE('self').from_('a').to('a').property('weight', GDouble(0.5)).property('a', GInt(10)).addE('self').from_('a').to('a').property('weight', GDouble(1.0)).property('a', GInt(11)).addE('self').from_('a').to('a').property('weight', GDouble(0.4)).property('a', GInt(12)).addE('self').from_('a').to('a').property('weight', GDouble(1.0)).property('a', GInt(13)).addE('self').from_('a').to('a').property('weight', GDouble(0.4)).property('a', GInt(14)).addE('self').from_('a').to('a').property('weight', GDouble(0.2)).property('a', GInt(15)),
@@ -7282,49 +7282,49 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'semantics/Orderability.feature::g_E_properties_order_byXdescX': <Function>[
     (GraphTraversalSource g) => g.addV('person').property('name', 'alice').as_('a').addE('self').from_('a').to('a').property('weight', GDouble(0.5)).property('a', GInt(10)).addE('self').from_('a').to('a').property('weight', GDouble(1.0)).property('a', GInt(11)).addE('self').from_('a').to('a').property('weight', GDouble(0.4)).property('a', GInt(12)).addE('self').from_('a').to('a').property('weight', GDouble(1.0)).property('a', GInt(13)).addE('self').from_('a').to('a').property('weight', GDouble(0.4)).property('a', GInt(14)).addE('self').from_('a').to('a').property('weight', GDouble(0.2)).property('a', GInt(15)),
-    (GraphTraversalSource g) => g.E().properties().order().by(order.desc),
+    (GraphTraversalSource g) => g.E().properties().order().by(Order.desc),
   ],
   'semantics/Orderability.feature::g_inject_order': <Function>[
     (GraphTraversalSource g) => g.inject('zzz', 'foo', UuidValue.fromString('6100808b-62f9-42b7-957e-ed66c30f40d1'), ['a', 'b', 'c', 'd'], GInt(1), DateTime.parse('2023-08-01T00:00Z'), ['a', 'b', 'c'], {'a': 'a', 'b': 'b'}, null, GDouble(2.0), DateTime.parse('2023-01-01T00:00Z'), <dynamic>{'x', 'y', 'z'}, {'a': 'a', 'b': false, 'c': 'c'}, 'bar', UuidValue.fromString('5100808b-62f9-42b7-957e-ed66c30f40d1'), true, false, double.infinity, double.nan, double.negativeInfinity).order(),
   ],
   'semantics/Orderability.feature::g_inject_order_byXdescX': <Function>[
-    (GraphTraversalSource g) => g.inject('zzz', 'foo', UuidValue.fromString('6100808b-62f9-42b7-957e-ed66c30f40d1'), ['a', 'b', 'c', 'd'], GInt(1), DateTime.parse('2023-08-01T00:00Z'), ['a', 'b', 'c'], {'a': 'a', 'b': 'b'}, null, GDouble(2.0), DateTime.parse('2023-01-01T00:00Z'), <dynamic>{'x', 'y', 'z'}, {'a': 'a', 'b': false, 'c': 'c'}, 'bar', UuidValue.fromString('5100808b-62f9-42b7-957e-ed66c30f40d1'), true, false, double.infinity, double.nan, double.negativeInfinity).order().by(order.desc),
+    (GraphTraversalSource g) => g.inject('zzz', 'foo', UuidValue.fromString('6100808b-62f9-42b7-957e-ed66c30f40d1'), ['a', 'b', 'c', 'd'], GInt(1), DateTime.parse('2023-08-01T00:00Z'), ['a', 'b', 'c'], {'a': 'a', 'b': 'b'}, null, GDouble(2.0), DateTime.parse('2023-01-01T00:00Z'), <dynamic>{'x', 'y', 'z'}, {'a': 'a', 'b': false, 'c': 'c'}, 'bar', UuidValue.fromString('5100808b-62f9-42b7-957e-ed66c30f40d1'), true, false, double.infinity, double.nan, double.negativeInfinity).order().by(Order.desc),
   ],
   'semantics/Orderability.feature::g_V_out_out_order_byXascX': <Function>[
-    (GraphTraversalSource g) => g.V().out().out().order().by(order.asc),
+    (GraphTraversalSource g) => g.V().out().out().order().by(Order.asc),
   ],
   'semantics/Orderability.feature::g_V_out_out_order_byXdescX': <Function>[
-    (GraphTraversalSource g) => g.V().out().out().order().by(order.desc),
+    (GraphTraversalSource g) => g.V().out().out().order().by(Order.desc),
   ],
   'semantics/Orderability.feature::g_V_out_out_asXheadX_path_order_byXascX_selectXheadX': <Function>[
-    (GraphTraversalSource g) => g.V().out().out().as_('head').path().order().by(order.asc).select('head'),
+    (GraphTraversalSource g) => g.V().out().out().as_('head').path().order().by(Order.asc).select('head'),
   ],
   'semantics/Orderability.feature::g_V_out_out_asXheadX_path_order_byXdescX_selectXheadX': <Function>[
-    (GraphTraversalSource g) => g.V().out().out().as_('head').path().order().by(order.desc).select('head'),
+    (GraphTraversalSource g) => g.V().out().out().as_('head').path().order().by(Order.desc).select('head'),
   ],
   'semantics/Orderability.feature::g_V_out_outE_order_byXascX': <Function>[
-    (GraphTraversalSource g) => g.V().out().outE().order().by(order.asc),
+    (GraphTraversalSource g) => g.V().out().outE().order().by(Order.asc),
   ],
   'semantics/Orderability.feature::g_V_out_outE_order_byXdescX': <Function>[
-    (GraphTraversalSource g) => g.V().out().outE().order().by(order.desc),
+    (GraphTraversalSource g) => g.V().out().outE().order().by(Order.desc),
   ],
   'semantics/Orderability.feature::g_V_out_outE_asXheadX_path_order_byXascX_selectXheadX': <Function>[
-    (GraphTraversalSource g) => g.V().out().outE().as_('head').path().order().by(order.asc).select('head'),
+    (GraphTraversalSource g) => g.V().out().outE().as_('head').path().order().by(Order.asc).select('head'),
   ],
   'semantics/Orderability.feature::g_V_out_outE_asXheadX_path_order_byXdescX_selectXheadX': <Function>[
-    (GraphTraversalSource g) => g.V().out().outE().as_('head').path().order().by(order.desc).select('head'),
+    (GraphTraversalSource g) => g.V().out().outE().as_('head').path().order().by(Order.desc).select('head'),
   ],
   'semantics/Orderability.feature::g_V_out_out_properties_asXheadX_path_order_byXascX_selectXheadX_value': <Function>[
-    (GraphTraversalSource g) => g.V().out().out().properties().as_('head').path().order().by(order.asc).select('head').value_(),
+    (GraphTraversalSource g) => g.V().out().out().properties().as_('head').path().order().by(Order.asc).select('head').value_(),
   ],
   'semantics/Orderability.feature::g_V_out_out_properties_asXheadX_path_order_byXdescX_selectXheadX_value': <Function>[
-    (GraphTraversalSource g) => g.V().out().out().properties().as_('head').path().order().by(order.desc).select('head').value_(),
+    (GraphTraversalSource g) => g.V().out().out().properties().as_('head').path().order().by(Order.desc).select('head').value_(),
   ],
   'semantics/Orderability.feature::g_V_out_out_values_asXheadX_path_order_byXascX_selectXheadX': <Function>[
-    (GraphTraversalSource g) => g.V().out().out().values().as_('head').path().order().by(order.asc).select('head'),
+    (GraphTraversalSource g) => g.V().out().out().values().as_('head').path().order().by(Order.asc).select('head'),
   ],
   'semantics/Orderability.feature::g_V_out_out_values_asXheadX_path_order_byXdescX_selectXheadX': <Function>[
-    (GraphTraversalSource g) => g.V().out().out().values().as_('head').path().order().by(order.desc).select('head'),
+    (GraphTraversalSource g) => g.V().out().out().values().as_('head').path().order().by(Order.desc).select('head'),
   ],
   'semantics/Orderability.feature::g_injectXgeometriesX_order': <Function>[
     (GraphTraversalSource g) => throw UnsupportedError('semantics/Orderability.feature::g_injectXgeometriesX_order: not translatable to Dart: geometry literals have no Dart type; the DataGeometry tag skips these scenarios'),
@@ -7428,76 +7428,76 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().aggregate('a').has('person', 'age', P.gte(GInt(30))).cap('a').unfold().values('name'),
   ],
   'sideEffect/Aggregate.feature::g_withSideEffectXa_1_sumX_V_aggregateXaX_byXageX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('a', GInt(1), operator_.sum).V().aggregate('a').by('age').cap('a'),
+    (GraphTraversalSource g) => g.withSideEffect('a', GInt(1), Operator.sum).V().aggregate('a').by('age').cap('a'),
   ],
   'sideEffect/Aggregate.feature::g_withSideEffectXa_1_sumX_V_localXaggregateX_aX_byXageXX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('a', GInt(1), operator_.sum).V().local(Anon.aggregate('a').by('age')).cap('a'),
+    (GraphTraversalSource g) => g.withSideEffect('a', GInt(1), Operator.sum).V().local(Anon.aggregate('a').by('age')).cap('a'),
   ],
   'sideEffect/Aggregate.feature::g_withSideEffectXa_123_minusX_V_aggregateXaX_byXageX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('a', GInt(123), operator_.minus).V().aggregate('a').by('age').cap('a'),
+    (GraphTraversalSource g) => g.withSideEffect('a', GInt(123), Operator.minus).V().aggregate('a').by('age').cap('a'),
   ],
   'sideEffect/Aggregate.feature::g_withSideEffectXa_123_minusX_V_localXaggregateX_aX_byXageXX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('a', GInt(123), operator_.minus).V().local(Anon.aggregate('a').by('age')).cap('a'),
+    (GraphTraversalSource g) => g.withSideEffect('a', GInt(123), Operator.minus).V().local(Anon.aggregate('a').by('age')).cap('a'),
   ],
   'sideEffect/Aggregate.feature::g_withSideEffectXa_2_multX_V_aggregateXaX_byXageX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('a', GInt(2), operator_.mult).V().aggregate('a').by('age').cap('a'),
+    (GraphTraversalSource g) => g.withSideEffect('a', GInt(2), Operator.mult).V().aggregate('a').by('age').cap('a'),
   ],
   'sideEffect/Aggregate.feature::g_withSideEffectXa_2_multX_V_localXaggregateX_aX_byXageXX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('a', GInt(2), operator_.mult).V().local(Anon.aggregate('a').by('age')).cap('a'),
+    (GraphTraversalSource g) => g.withSideEffect('a', GInt(2), Operator.mult).V().local(Anon.aggregate('a').by('age')).cap('a'),
   ],
   'sideEffect/Aggregate.feature::g_withSideEffectXa_876960_divX_V_aggregateXaX_byXageX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('a', GInt(876960), operator_.div).V().aggregate('a').by('age').cap('a'),
+    (GraphTraversalSource g) => g.withSideEffect('a', GInt(876960), Operator.div).V().aggregate('a').by('age').cap('a'),
   ],
   'sideEffect/Aggregate.feature::g_withSideEffectXa_876960_divX_V_localXaggregateX_aX_byXageXX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('a', GInt(876960), operator_.div).V().local(Anon.aggregate('a').by('age')).cap('a'),
+    (GraphTraversalSource g) => g.withSideEffect('a', GInt(876960), Operator.div).V().local(Anon.aggregate('a').by('age')).cap('a'),
   ],
   'sideEffect/Aggregate.feature::g_withSideEffectXa_1_minX_V_aggregateXaX_byXageX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('a', GInt(1), operator_.min).V().aggregate('a').by('age').cap('a'),
+    (GraphTraversalSource g) => g.withSideEffect('a', GInt(1), Operator.min).V().aggregate('a').by('age').cap('a'),
   ],
   'sideEffect/Aggregate.feature::g_withSideEffectXa_1_minX_V_localXaggregateX_aX_byXageXX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('a', GInt(1), operator_.min).V().local(Anon.aggregate('a').by('age')).cap('a'),
+    (GraphTraversalSource g) => g.withSideEffect('a', GInt(1), Operator.min).V().local(Anon.aggregate('a').by('age')).cap('a'),
   ],
   'sideEffect/Aggregate.feature::g_withSideEffectXa_100_minX_V_aggregateXaX_byXageX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('a', GInt(100), operator_.min).V().aggregate('a').by('age').cap('a'),
+    (GraphTraversalSource g) => g.withSideEffect('a', GInt(100), Operator.min).V().aggregate('a').by('age').cap('a'),
   ],
   'sideEffect/Aggregate.feature::g_withSideEffectXa_100_minX_V_localXaggregateX_aX_byXageXX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('a', GInt(100), operator_.min).V().local(Anon.aggregate('a').by('age')).cap('a'),
+    (GraphTraversalSource g) => g.withSideEffect('a', GInt(100), Operator.min).V().local(Anon.aggregate('a').by('age')).cap('a'),
   ],
   'sideEffect/Aggregate.feature::g_withSideEffectXa_1_maxX_V_aggregateXaX_byXageX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('a', GInt(1), operator_.max).V().aggregate('a').by('age').cap('a'),
+    (GraphTraversalSource g) => g.withSideEffect('a', GInt(1), Operator.max).V().aggregate('a').by('age').cap('a'),
   ],
   'sideEffect/Aggregate.feature::g_withSideEffectXa_1_maxX_V_localXaggregateX_aX_byXageXX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('a', GInt(1), operator_.max).V().local(Anon.aggregate('a').by('age')).cap('a'),
+    (GraphTraversalSource g) => g.withSideEffect('a', GInt(1), Operator.max).V().local(Anon.aggregate('a').by('age')).cap('a'),
   ],
   'sideEffect/Aggregate.feature::g_withSideEffectXa_100_maxX_V_aggregateXaX_byXageX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('a', GInt(100), operator_.max).V().aggregate('a').by('age').cap('a'),
+    (GraphTraversalSource g) => g.withSideEffect('a', GInt(100), Operator.max).V().aggregate('a').by('age').cap('a'),
   ],
   'sideEffect/Aggregate.feature::g_withSideEffectXa_100_maxX_V_localXaggregateX_aX_byXageX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('a', GInt(100), operator_.max).V().local(Anon.aggregate('a').by('age')).cap('a'),
+    (GraphTraversalSource g) => g.withSideEffect('a', GInt(100), Operator.max).V().local(Anon.aggregate('a').by('age')).cap('a'),
   ],
   'sideEffect/Aggregate.feature::g_withSideEffectXa_true_andX_V_constantXfalseX_aggregateXaX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('a', true, operator_.and_).V().constant(false).aggregate('a').cap('a'),
+    (GraphTraversalSource g) => g.withSideEffect('a', true, Operator.and).V().constant(false).aggregate('a').cap('a'),
   ],
   'sideEffect/Aggregate.feature::g_withSideEffectXa_true_andX_V_constantXfalseX_localXaggregateX_aXX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('a', true, operator_.and_).V().constant(false).local(Anon.aggregate('a')).cap('a'),
+    (GraphTraversalSource g) => g.withSideEffect('a', true, Operator.and).V().constant(false).local(Anon.aggregate('a')).cap('a'),
   ],
   'sideEffect/Aggregate.feature::g_withSideEffectXa_true_orX_V_constantXfalseX_aggregateXaX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('a', true, operator_.or_).V().constant(false).aggregate('a').cap('a'),
+    (GraphTraversalSource g) => g.withSideEffect('a', true, Operator.or).V().constant(false).aggregate('a').cap('a'),
   ],
   'sideEffect/Aggregate.feature::g_withSideEffectXa_true_orX_V_constantXfalseX_localXaggregateX_aXX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('a', true, operator_.or_).V().constant(false).local(Anon.aggregate('a')).cap('a'),
+    (GraphTraversalSource g) => g.withSideEffect('a', true, Operator.or).V().constant(false).local(Anon.aggregate('a')).cap('a'),
   ],
   'sideEffect/Aggregate.feature::g_withSideEffectXa_1_2_3_addAllX_V_aggregateXaX_byXageX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('a', [GInt(1), GInt(2), GInt(3)], operator_.addAll).V().aggregate('a').by('age').cap('a'),
+    (GraphTraversalSource g) => g.withSideEffect('a', [GInt(1), GInt(2), GInt(3)], Operator.addAll).V().aggregate('a').by('age').cap('a'),
   ],
   'sideEffect/Aggregate.feature::g_withSideEffectXa_1_2_3_addAllX_V_localXaggregateX_aX_byXageXX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('a', [GInt(1), GInt(2), GInt(3)], operator_.addAll).V().local(Anon.aggregate('a').by('age')).cap('a'),
+    (GraphTraversalSource g) => g.withSideEffect('a', [GInt(1), GInt(2), GInt(3)], Operator.addAll).V().local(Anon.aggregate('a').by('age')).cap('a'),
   ],
   'sideEffect/Aggregate.feature::g_withSideEffectXa_1_2_3_assignX_V_aggregateXaX_byXageX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('a', [GInt(1), GInt(2), GInt(3)], operator_.assign).V().aggregate('a').by('age').cap('a'),
+    (GraphTraversalSource g) => g.withSideEffect('a', [GInt(1), GInt(2), GInt(3)], Operator.assign).V().aggregate('a').by('age').cap('a'),
   ],
   'sideEffect/Aggregate.feature::g_withSideEffectXa_1_2_3_assignX_V_order_byXageX_localXaggregateX_aX_byXageXX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('a', [GInt(1), GInt(2), GInt(3)], operator_.assign).V().order().by('age').local(Anon.aggregate('a').by('age')).cap('a'),
+    (GraphTraversalSource g) => g.withSideEffect('a', [GInt(1), GInt(2), GInt(3)], Operator.assign).V().order().by('age').local(Anon.aggregate('a').by('age')).cap('a'),
   ],
   'sideEffect/Aggregate.feature::g_V_localXaggregateXa_nameXX_out_capXaX': <Function>[
     (GraphTraversalSource g) => g.V().local(Anon.aggregate('a').by('name')).out().cap('a'),
@@ -7524,7 +7524,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().local(Anon.aggregate('a')).outE().has('weight', P.gt(GDouble(0.5))).inV().local(Anon.aggregate('a')).cap('a').unfold().path(),
   ],
   'sideEffect/Aggregate.feature::g_V_localXaggregateXaXX_bothE_sampleX1X_otherV_localXaggregateXaXX_capXaX_unfold_groupCount_byXlabelX': <Function>[
-    (GraphTraversalSource g) => g.V().local(Anon.aggregate('a')).bothE().sample(GInt(1)).otherV().local(Anon.aggregate('a')).cap('a').unfold().groupCount().by(t.label),
+    (GraphTraversalSource g) => g.V().local(Anon.aggregate('a')).bothE().sample(GInt(1)).otherV().local(Anon.aggregate('a')).cap('a').unfold().groupCount().by(T.label),
   ],
   'sideEffect/Aggregate.feature::g_V_hasLabelXpersonX_localXaggregateXaXX_outE_inV_simplePath_localXaggregateXaXX_capXaX_unfold_hasLabelXsoftwareX_count': <Function>[
     (GraphTraversalSource g) => g.V().hasLabel('person').local(Anon.aggregate('a')).outE().inV().simplePath().local(Anon.aggregate('a')).cap('a').unfold().hasLabel('software').count(),
@@ -7640,19 +7640,19 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().group().by(Anon.values('name').substring(GInt(0), GInt(1))).by(Anon.constant(GInt(1))),
   ],
   'sideEffect/Group.feature::g_V_out_group_byXlabelX_selectXpersonX_unfold_outXcreatedX_name_limitX2X': <Function>[
-    (GraphTraversalSource g) => g.V().out().group().by(t.label).select('person').unfold().out('created').values('name').limit(GInt(2)),
+    (GraphTraversalSource g) => g.V().out().group().by(T.label).select('person').unfold().out('created').values('name').limit(GInt(2)),
   ],
   'sideEffect/Group.feature::g_V_hasLabelXsongX_group_byXnameX_byXproperties_groupCount_byXlabelXX': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('song').group().by('name').by(Anon.properties().groupCount().by(t.label)),
+    (GraphTraversalSource g) => g.V().hasLabel('song').group().by('name').by(Anon.properties().groupCount().by(T.label)),
   ],
   'sideEffect/Group.feature::g_V_outXfollowedByX_group_byXsongTypeX_byXbothE_group_byXlabelX_byXweight_sumXX': <Function>[
-    (GraphTraversalSource g) => g.V().out('followedBy').group().by('songType').by(Anon.bothE().group().by(t.label).by(Anon.values('weight').sum())),
+    (GraphTraversalSource g) => g.V().out('followedBy').group().by('songType').by(Anon.bothE().group().by(T.label).by(Anon.values('weight').sum())),
   ],
   'sideEffect/Group.feature::g_V_group_byXlabelX_byXbothE_groupXaX_byXlabelX_byXweight_sumX_weight_sumX': <Function>[
-    (GraphTraversalSource g) => g.V().group().by(t.label).by(Anon.bothE().group('a').by(t.label).by(Anon.values('weight').sum()).values('weight').sum()),
+    (GraphTraversalSource g) => g.V().group().by(T.label).by(Anon.bothE().group('a').by(T.label).by(Anon.values('weight').sum()).values('weight').sum()),
   ],
   'sideEffect/Group.feature::g_withSideEffectXa__marko_666_noone_blahX_V_groupXaX_byXnameX_byXoutE_label_foldX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.withSideEffect('a', {'marko': ['666'], 'noone': ['blah']}).V().group('a').by('name').by(Anon.outE().label().fold()).cap('a').unfold().group().by(column.keys).by(Anon.select(column.values).order(scope.local).by(order.asc)),
+    (GraphTraversalSource g) => g.withSideEffect('a', {'marko': ['666'], 'noone': ['blah']}).V().group('a').by('name').by(Anon.outE().label().fold()).cap('a').unfold().group().by(Column.keys).by(Anon.select(Column.values_).order(Scope.local).by(Order.asc)),
   ],
   'sideEffect/Group.feature::g_V_hasLabelXpersonX_asXpX_outXcreatedX_group_byXnameX_byXselectXpX_valuesXageX_sumX': <Function>[
     (GraphTraversalSource g) => g.V().hasLabel('person').as_('p').out('created').group().by('name').by(Anon.select('p').values('age').sum()),
@@ -7673,40 +7673,40 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().group().by(Anon.values('name')).by(Anon.values('age').fold().unfold()),
   ],
   'sideEffect/Group.feature::g_V_group_byXvaluesXnameXX_byXout_fold_countXlocalX_isXgtX0XXX': <Function>[
-    (GraphTraversalSource g) => g.V().group().by(Anon.values('name')).by(Anon.out().fold().count(scope.local).is_(P.gt(GInt(0)))),
+    (GraphTraversalSource g) => g.V().group().by(Anon.values('name')).by(Anon.out().fold().count(Scope.local).is_(P.gt(GInt(0)))),
   ],
   'sideEffect/Group.feature::g_V_hasXperson_name_withinXvadas_peterXX_group_by_byXout_order_countX': <Function>[
     (GraphTraversalSource g) => g.V().has('person', 'name', P.within('vadas', 'peter')).group().by().by(Anon.out().order().count()),
   ],
   'sideEffect/Group.feature::g_V_hasXperson_name_withinXvadas_peterXX_group_by_byXout_order_fold_countXlocalXX': <Function>[
-    (GraphTraversalSource g) => g.V().has('person', 'name', P.within('vadas', 'peter')).group().by().by(Anon.out().order().fold().count(scope.local)),
+    (GraphTraversalSource g) => g.V().has('person', 'name', P.within('vadas', 'peter')).group().by().by(Anon.out().order().fold().count(Scope.local)),
   ],
   'sideEffect/Group.feature::g_V_group_by_byXout_label_foldX_selectXvaluesX_unfold_orderXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().group().by().by(Anon.out().label().fold()).select(column.values).unfold().order(scope.local),
+    (GraphTraversalSource g) => g.V().group().by().by(Anon.out().label().fold()).select(Column.values_).unfold().order(Scope.local),
   ],
   'sideEffect/Group.feature::g_V_group_by_byXout_label_dedup_foldX_selectXvaluesX_unfold_orderXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().group().by().by(Anon.out().label().dedup().fold()).select(column.values).unfold().order(scope.local),
+    (GraphTraversalSource g) => g.V().group().by().by(Anon.out().label().dedup().fold()).select(Column.values_).unfold().order(Scope.local),
   ],
   'sideEffect/Group.feature::g_V_group_by_byXout_label_limitX0X_foldX_selectXvaluesX_unfold': <Function>[
-    (GraphTraversalSource g) => g.V().group().by().by(Anon.out().label().limit(GInt(0)).fold()).select(column.values).unfold(),
+    (GraphTraversalSource g) => g.V().group().by().by(Anon.out().label().limit(GInt(0)).fold()).select(Column.values_).unfold(),
   ],
   'sideEffect/Group.feature::g_V_group_by_byXout_label_limitX10X_foldX_selectXvaluesX_unfold_orderXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().group().by().by(Anon.out().label().limit(GInt(10)).fold()).select(column.values).unfold().order(scope.local),
+    (GraphTraversalSource g) => g.V().group().by().by(Anon.out().label().limit(GInt(10)).fold()).select(Column.values_).unfold().order(Scope.local),
   ],
   'sideEffect/Group.feature::g_V_group_by_byXout_label_tailX10X_foldX_selectXvaluesX_unfold_orderXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().group().by().by(Anon.out().label().tail(GInt(10)).fold()).select(column.values).unfold().order(scope.local),
+    (GraphTraversalSource g) => g.V().group().by().by(Anon.out().label().tail(GInt(10)).fold()).select(Column.values_).unfold().order(Scope.local),
   ],
   'sideEffect/Group.feature::g_V_groupXaX_byXnameX_by_selectXaX_countXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().group('a').by('name').by().select('a').count(scope.local),
+    (GraphTraversalSource g) => g.V().group('a').by('name').by().select('a').count(Scope.local),
   ],
   'sideEffect/Group.feature::g_V_localXgroupXaX_byXnameX_by_selectXaX_countXlocalXX': <Function>[
-    (GraphTraversalSource g) => g.V().local(Anon.group('a').by('name').by().select('a').count(scope.local)),
+    (GraphTraversalSource g) => g.V().local(Anon.group('a').by('name').by().select('a').count(Scope.local)),
   ],
   'sideEffect/Group.feature::g_V_group_byXvaluesXnameXX_byXboth_countX': <Function>[
     (GraphTraversalSource g) => g.V().group().by(Anon.values('name')).by(Anon.both().count()),
   ],
   'sideEffect/Group.feature::g_V_hasLabelXhabitatX_group_byXlabelX_byXcountX': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('habitat').group().by(t.label).by(Anon.count()),
+    (GraphTraversalSource g) => g.V().hasLabel('habitat').group().by(T.label).by(Anon.count()),
   ],
   'sideEffect/Group.feature::g_V_hasXname_tuxX_group_byXlabelX_byXcountX': <Function>[
     (GraphTraversalSource g) => g.V().has('name', 'tux').group().by(Anon.label()).by(Anon.count()),
@@ -7736,10 +7736,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().repeat(Anon.out().groupCount('a').by('name')).times(2).cap('a'),
   ],
   'sideEffect/GroupCount.feature::g_V_both_groupCountXaX_byXlabelX_asXbX_barrier_whereXselectXaX_selectXsoftwareX_isXgtX2XXX_selectXbX_name': <Function>[
-    (GraphTraversalSource g) => g.V().both().groupCount('a').by(t.label).as_('b').barrier().where(Anon.select('a').select('software').is_(P.gt(GInt(2)))).select('b').values('name'),
+    (GraphTraversalSource g) => g.V().both().groupCount('a').by(T.label).as_('b').barrier().where(Anon.select('a').select('software').is_(P.gt(GInt(2)))).select('b').values('name'),
   ],
   'sideEffect/GroupCount.feature::g_V_unionXoutXknowsX__outXcreatedX_inXcreatedXX_groupCount_selectXvaluesX_unfold_sum': <Function>[
-    (GraphTraversalSource g) => g.V().union(Anon.out('knows'), Anon.out('created').in_('created')).groupCount().select(column.values).unfold().sum(),
+    (GraphTraversalSource g) => g.V().union(Anon.out('knows'), Anon.out('created').in_('created')).groupCount().select(Column.values_).unfold().sum(),
   ],
   'sideEffect/GroupCount.feature::g_V_hasXnoX_groupCount': <Function>[
     (GraphTraversalSource g) => g.V().has('no').groupCount(),
@@ -7757,7 +7757,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().groupCount().by(Anon.bothE().count()),
   ],
   'sideEffect/GroupCount.feature::g_V_both_localXgroupCountXaXX_out_capXaX_selectXkeysX_unfold_both_localXgroupCountXaXX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.V().both().local(Anon.groupCount('a')).out().cap('a').select(column.keys).unfold().both().local(Anon.groupCount('a')).cap('a'),
+    (GraphTraversalSource g) => g.V().both().local(Anon.groupCount('a')).out().cap('a').select(Column.keys).unfold().both().local(Anon.groupCount('a')).cap('a'),
   ],
   'sideEffect/GroupCount.feature::g_V_hasXperson_name_markoX_bothXknowsX_groupCount_byXvaluesXnameX_foldX': <Function>[
     (GraphTraversalSource g) => g.V().has('person', 'name', 'marko').both('knows').groupCount().by(Anon.values('name').fold()),
@@ -7769,19 +7769,19 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().out('created').groupCount('x').by('name').by('age'),
   ],
   'sideEffect/GroupCount.feature::g_V_groupCountXaX_selectXaX_countXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().groupCount('a').select('a').count(scope.local),
+    (GraphTraversalSource g) => g.V().groupCount('a').select('a').count(Scope.local),
   ],
   'sideEffect/GroupCount.feature::g_V_localXgroupCountXaX_selectXaX_countXlocalXX': <Function>[
-    (GraphTraversalSource g) => g.V().local(Anon.groupCount('a').select('a').count(scope.local)),
+    (GraphTraversalSource g) => g.V().local(Anon.groupCount('a').select('a').count(Scope.local)),
   ],
   'sideEffect/GroupCount.feature::g_V_hasXname_tuxX_groupCount_byXlabelX': <Function>[
-    (GraphTraversalSource g) => g.V().has('name', 'tux').groupCount().by(t.label),
+    (GraphTraversalSource g) => g.V().has('name', 'tux').groupCount().by(T.label),
   ],
   'sideEffect/GroupCount.feature::g_V_labels_groupCount': <Function>[
     (GraphTraversalSource g) => throw UnsupportedError('sideEffect/GroupCount.feature::g_V_labels_groupCount: not translatable to Dart: labels(), addLabel(), dropLabel() and dropLabels() are not in the Dart API yet'),
   ],
   'sideEffect/GroupCount.feature::g_V_groupCount_byXlabelX': <Function>[
-    (GraphTraversalSource g) => g.V().groupCount().by(t.label),
+    (GraphTraversalSource g) => g.V().groupCount().by(T.label),
   ],
   'sideEffect/Inject.feature::g_VX1X_out_name_injectXdanielX_asXaX_mapXlengthX_path': <Function>[
     (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).out().values('name').inject('daniel').as_('a').map_(Anon.length()).path(),
@@ -7874,31 +7874,31 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'sideEffect/Property.feature::g_VXvid1X_propertyXlist_friends_outXknowsX_valuesXnameXX': <Function>[
     (GraphTraversalSource g, {dynamic vid1}) => g.addV('person').property('name', 'marko').property('age', GInt(29)).as_('marko').addV('person').property('name', 'vadas').property('age', GInt(27)).as_('vadas').addV('software').property('name', 'lop').property('lang', 'java').addV('person').property('name', 'josh').property('age', GInt(32)).as_('josh').addV('person').property('name', 'peter').property('age', GInt(35)).addV('software').property('name', 'ripple').property('lang', 'java').addE('knows').from_('marko').to('vadas').addE('knows').from_('marko').to('josh'),
-    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).property(cardinality.list, 'friends', Anon.out('knows').values('name')),
+    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).property(Cardinality.list, 'friends', Anon.out('knows').values('name')),
     (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).properties('friends'),
   ],
   'sideEffect/Property.feature::g_VXvid1X_propertyXset_langs_outXcreatedX_valuesXlangXX': <Function>[
     (GraphTraversalSource g, {dynamic vid1}) => g.addV('person').property('name', 'marko').property('age', GInt(29)).addV('person').property('name', 'vadas').property('age', GInt(27)).addV('software').property('name', 'lop').property('lang', 'java').as_('lop').addV('person').property('name', 'josh').property('age', GInt(32)).as_('josh').addV('person').property('name', 'peter').property('age', GInt(35)).addV('software').property('name', 'ripple').property('lang', 'java').as_('ripple').addE('created').from_('josh').to('lop').addE('created').from_('josh').to('ripple'),
-    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).property(cardinality.set_, 'langs', Anon.out('created').values('lang')),
+    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).property(Cardinality.set, 'langs', Anon.out('created').values('lang')),
     (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).properties('langs'),
   ],
   'sideEffect/Property.feature::g_VXvid1X_propertyXsingle_friend_outXknowsX_valuesXnameXX': <Function>[
     (GraphTraversalSource g, {dynamic vid1}) => g.addV('person').property('name', 'marko').property('age', GInt(29)).as_('marko').addV('person').property('name', 'vadas').property('age', GInt(27)).as_('vadas').addV('software').property('name', 'lop').property('lang', 'java').addV('person').property('name', 'josh').property('age', GInt(32)).as_('josh').addV('person').property('name', 'peter').property('age', GInt(35)).addV('software').property('name', 'ripple').property('lang', 'java').addE('knows').from_('marko').to('vadas').addE('knows').from_('marko').to('josh'),
-    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).property(cardinality.single, 'friend', Anon.out('knows').values('name')),
+    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).property(Cardinality.single, 'friend', Anon.out('knows').values('name')),
   ],
   'sideEffect/Property.feature::g_VXvid1X_propertyXVXvid1X_groupX_byXidX_byXvaluesXnameXXX': <Function>[
     (GraphTraversalSource g, {dynamic vid1}) => g.addV('person').property('name', 'marko').property('age', GInt(29)),
     (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).property(Anon.V(vid1).group().by(Anon.id()).by(Anon.values('name'))),
   ],
   'sideEffect/Property.feature::g_addRustToInesSkills': <Function>[
-    (GraphTraversalSource g) => g.addV('employee').property('name', 'Ines Duarte').property(cardinality.set_, 'skills', 'java').property(cardinality.set_, 'skills', 'kafka'),
-    (GraphTraversalSource g) => g.V().has('employee', 'name', 'Ines Duarte').property(cardinality.set_, 'skills', 'rust'),
+    (GraphTraversalSource g) => g.addV('employee').property('name', 'Ines Duarte').property(Cardinality.set, 'skills', 'java').property(Cardinality.set, 'skills', 'kafka'),
+    (GraphTraversalSource g) => g.V().has('employee', 'name', 'Ines Duarte').property(Cardinality.set, 'skills', 'rust'),
     (GraphTraversalSource g) => g.V().has('employee', 'name', 'Ines Duarte').properties('skills'),
     (GraphTraversalSource g) => g.V().has('employee', 'name', 'Ines Duarte').properties('skills').hasValue('rust'),
   ],
   'sideEffect/Property.feature::g_promoteOmarToManager': <Function>[
-    (GraphTraversalSource g) => g.addV('employee').property('name', 'Omar Said').property(cardinality.list, 'title', 'engineer', 'since', DateTime.parse('2018-04-01T00:00Z'), 'until', DateTime.parse('2021-07-01T00:00Z')).property(cardinality.list, 'title', 'senior engineer', 'since', DateTime.parse('2021-07-01T00:00Z')),
-    (GraphTraversalSource g) => g.V().has('employee', 'name', 'Omar Said').sideEffect(Anon.properties('title').hasNot('until').property('until', DateTime.parse('2024-01-01T00:00Z'))).property(cardinality.list, 'title', 'manager', 'since', DateTime.parse('2024-01-01T00:00Z')),
+    (GraphTraversalSource g) => g.addV('employee').property('name', 'Omar Said').property(Cardinality.list, 'title', 'engineer', 'since', DateTime.parse('2018-04-01T00:00Z'), 'until', DateTime.parse('2021-07-01T00:00Z')).property(Cardinality.list, 'title', 'senior engineer', 'since', DateTime.parse('2021-07-01T00:00Z')),
+    (GraphTraversalSource g) => g.V().has('employee', 'name', 'Omar Said').sideEffect(Anon.properties('title').hasNot('until').property('until', DateTime.parse('2024-01-01T00:00Z'))).property(Cardinality.list, 'title', 'manager', 'since', DateTime.parse('2024-01-01T00:00Z')),
     (GraphTraversalSource g) => g.V().has('employee', 'name', 'Omar Said').properties('title'),
     (GraphTraversalSource g) => g.V().has('employee', 'name', 'Omar Said').properties('title').hasValue('senior engineer').has('until', DateTime.parse('2024-01-01T00:00Z')),
     (GraphTraversalSource g) => g.V().has('employee', 'name', 'Omar Said').properties('title').hasValue('manager').has('since', DateTime.parse('2024-01-01T00:00Z')).hasNot('until'),
@@ -7934,91 +7934,91 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.E(),
   ],
   'sideEffect/Sack.feature::g_withSackX127bX_injectX1bX_sackXsumX_sack': <Function>[
-    (GraphTraversalSource g) => g.withSack(GByte(127)).inject(GByte(1)).sack(operator_.sum).sack(),
+    (GraphTraversalSource g) => g.withSack(GByte(127)).inject(GByte(1)).sack(Operator.sum).sack(),
   ],
   'sideEffect/Sack.feature::g_withSackX32767sX_injectX1sX_sackXsumX_sack': <Function>[
-    (GraphTraversalSource g) => g.withSack(GShort(32767)).inject(GShort(1)).sack(operator_.sum).sack(),
+    (GraphTraversalSource g) => g.withSack(GShort(32767)).inject(GShort(1)).sack(Operator.sum).sack(),
   ],
   'sideEffect/Sack.feature::g_withSackX2147483647iX_injectX1iX_sackXsumX_sack': <Function>[
-    (GraphTraversalSource g) => g.withSack(GInt(2147483647)).inject(GInt(1)).sack(operator_.sum).sack(),
+    (GraphTraversalSource g) => g.withSack(GInt(2147483647)).inject(GInt(1)).sack(Operator.sum).sack(),
   ],
   'sideEffect/Sack.feature::g_withSackX1_7976931348623157E_308dX_injectX1_7976931348623157E_308dX_sackXsumX_sack': <Function>[
-    (GraphTraversalSource g) => g.withSack(GDouble(1.7976931348623157e+308)).inject(GDouble(1.7976931348623157e+308)).sack(operator_.sum).sack(),
+    (GraphTraversalSource g) => g.withSack(GDouble(1.7976931348623157e+308)).inject(GDouble(1.7976931348623157e+308)).sack(Operator.sum).sack(),
   ],
   'sideEffect/Sack.feature::g_withSackX_128bX_injectX1bX_sackXminusX_sack': <Function>[
-    (GraphTraversalSource g) => g.withSack(GByte(-128)).inject(GByte(1)).sack(operator_.minus).sack(),
+    (GraphTraversalSource g) => g.withSack(GByte(-128)).inject(GByte(1)).sack(Operator.minus).sack(),
   ],
   'sideEffect/Sack.feature::g_withSackX_32768sX_injectX1sX_sackXminusX_sack': <Function>[
-    (GraphTraversalSource g) => g.withSack(GShort(-32768)).inject(GShort(1)).sack(operator_.minus).sack(),
+    (GraphTraversalSource g) => g.withSack(GShort(-32768)).inject(GShort(1)).sack(Operator.minus).sack(),
   ],
   'sideEffect/Sack.feature::g_withSackX_2147483648iX_injectX1iX_sackXminusX_sack': <Function>[
-    (GraphTraversalSource g) => g.withSack(GInt(-2147483648)).inject(GInt(1)).sack(operator_.minus).sack(),
+    (GraphTraversalSource g) => g.withSack(GInt(-2147483648)).inject(GInt(1)).sack(Operator.minus).sack(),
   ],
   'sideEffect/Sack.feature::g_withSackX_1_7976931348623157E_308dX_injectX1_7976931348623157E_308dX_sackXminusX_sack': <Function>[
-    (GraphTraversalSource g) => g.withSack(GDouble(-1.7976931348623157e+308)).inject(GDouble(1.7976931348623157e+308)).sack(operator_.minus).sack(),
+    (GraphTraversalSource g) => g.withSack(GDouble(-1.7976931348623157e+308)).inject(GDouble(1.7976931348623157e+308)).sack(Operator.minus).sack(),
   ],
   'sideEffect/Sack.feature::g_withSackX127bX_injectX2bX_sackXmultX_sack': <Function>[
-    (GraphTraversalSource g) => g.withSack(GByte(127)).inject(GByte(2)).sack(operator_.mult).sack(),
+    (GraphTraversalSource g) => g.withSack(GByte(127)).inject(GByte(2)).sack(Operator.mult).sack(),
   ],
   'sideEffect/Sack.feature::g_withSackX32767sX_injectX2sX_sackXmultX_sack': <Function>[
-    (GraphTraversalSource g) => g.withSack(GShort(32767)).inject(GShort(2)).sack(operator_.mult).sack(),
+    (GraphTraversalSource g) => g.withSack(GShort(32767)).inject(GShort(2)).sack(Operator.mult).sack(),
   ],
   'sideEffect/Sack.feature::g_withSackX2147483647iX_injectX2iX_sackXmultX_sack': <Function>[
-    (GraphTraversalSource g) => g.withSack(GInt(2147483647)).inject(GInt(2)).sack(operator_.mult).sack(),
+    (GraphTraversalSource g) => g.withSack(GInt(2147483647)).inject(GInt(2)).sack(Operator.mult).sack(),
   ],
   'sideEffect/Sack.feature::g_withSackX1_7976931348623157E_308dX_injectX2dX_sackXmultX_sack': <Function>[
-    (GraphTraversalSource g) => g.withSack(GDouble(1.7976931348623157e+308)).inject(GDouble(2)).sack(operator_.mult).sack(),
+    (GraphTraversalSource g) => g.withSack(GDouble(1.7976931348623157e+308)).inject(GDouble(2)).sack(Operator.mult).sack(),
   ],
   'sideEffect/Sack.feature::g_withSackX127bX_injectX0_5fX_sackXdivX_sack': <Function>[
-    (GraphTraversalSource g) => g.withSack(GByte(127)).inject(GFloat(0.5)).sack(operator_.div).sack(),
+    (GraphTraversalSource g) => g.withSack(GByte(127)).inject(GFloat(0.5)).sack(Operator.div).sack(),
   ],
   'sideEffect/Sack.feature::g_withSackX32767sX_injectX0_5fX_sackXdivX_sack': <Function>[
-    (GraphTraversalSource g) => g.withSack(GShort(32767)).inject(GFloat(0.5)).sack(operator_.div).sack(),
+    (GraphTraversalSource g) => g.withSack(GShort(32767)).inject(GFloat(0.5)).sack(Operator.div).sack(),
   ],
   'sideEffect/Sack.feature::g_withSackX2147483647iX_injectX0_5fX_sackXdivX_sack': <Function>[
-    (GraphTraversalSource g) => g.withSack(GInt(2147483647)).inject(GFloat(0.5)).sack(operator_.div).sack(),
+    (GraphTraversalSource g) => g.withSack(GInt(2147483647)).inject(GFloat(0.5)).sack(Operator.div).sack(),
   ],
   'sideEffect/Sack.feature::g_withSackX1_7976931348623157E_308dX_injectX0_5dX_sackXdivX_sack': <Function>[
-    (GraphTraversalSource g) => g.withSack(GDouble(1.7976931348623157e+308)).inject(GDouble(0.5)).sack(operator_.div).sack(),
+    (GraphTraversalSource g) => g.withSack(GDouble(1.7976931348623157e+308)).inject(GDouble(0.5)).sack(Operator.div).sack(),
   ],
   'sideEffect/Sack.feature::g_withSackX_128bX_injectX_1bX_sackXdivX_sack': <Function>[
-    (GraphTraversalSource g) => g.withSack(GByte(-128)).inject(GByte(-1)).sack(operator_.div).sack(),
+    (GraphTraversalSource g) => g.withSack(GByte(-128)).inject(GByte(-1)).sack(Operator.div).sack(),
   ],
   'sideEffect/Sack.feature::g_withSackX_32768sX_injectX_1sX_sackXdivX_sack': <Function>[
-    (GraphTraversalSource g) => g.withSack(GShort(-32768)).inject(GShort(-1)).sack(operator_.div).sack(),
+    (GraphTraversalSource g) => g.withSack(GShort(-32768)).inject(GShort(-1)).sack(Operator.div).sack(),
   ],
   'sideEffect/Sack.feature::g_withSackX_2147483648iX_injectX_1iX_sackXdivX_sack': <Function>[
-    (GraphTraversalSource g) => g.withSack(GInt(-2147483648)).inject(GInt(-1)).sack(operator_.div).sack(),
+    (GraphTraversalSource g) => g.withSack(GInt(-2147483648)).inject(GInt(-1)).sack(Operator.div).sack(),
   ],
   'sideEffect/Sack.feature::g_withSackXhelloX_V_outE_sackXassignX_byXlabelX_inV_sack': <Function>[
-    (GraphTraversalSource g) => g.withSack('hello').V().outE().sack(operator_.assign).by(t.label).inV().sack(),
+    (GraphTraversalSource g) => g.withSack('hello').V().outE().sack(Operator.assign).by(T.label).inV().sack(),
   ],
   'sideEffect/Sack.feature::g_withSackX0X_V_outE_sackXsumX_byXweightX_inV_sack_sum': <Function>[
-    (GraphTraversalSource g) => g.withSack(GDouble(0.0)).V().outE().sack(operator_.sum).by('weight').inV().sack().sum(),
+    (GraphTraversalSource g) => g.withSack(GDouble(0.0)).V().outE().sack(Operator.sum).by('weight').inV().sack().sum(),
   ],
   'sideEffect/Sack.feature::g_withSackX0X_V_repeatXoutE_sackXsumX_byXweightX_inVX_timesX2X_sack': <Function>[
-    (GraphTraversalSource g) => g.withSack(GDouble(0.0)).V().repeat(Anon.outE().sack(operator_.sum).by('weight').inV()).times(2).sack(),
+    (GraphTraversalSource g) => g.withSack(GDouble(0.0)).V().repeat(Anon.outE().sack(Operator.sum).by('weight').inV()).times(2).sack(),
   ],
   'sideEffect/Sack.feature::g_withBulkXfalseX_withSackX1_sumX_VX1X_localXoutEXknowsX_barrierXnormSackX_inVX_inXknowsX_barrier_sack': <Function>[
-    (GraphTraversalSource g, {dynamic vid1}) => g.withBulk(false).withSack(GDouble(1.0), operator_.sum).V(vid1).local(Anon.outE('knows').barrier(barrier.normSack).inV()).in_('knows').barrier().sack(),
+    (GraphTraversalSource g, {dynamic vid1}) => g.withBulk(false).withSack(GDouble(1.0), Operator.sum).V(vid1).local(Anon.outE('knows').barrier(Barrier.normSack).inV()).in_('knows').barrier().sack(),
   ],
   'sideEffect/Sack.feature::g_withBulkXfalseX_withSackX1_sumX_V_out_barrier_sack': <Function>[
-    (GraphTraversalSource g) => g.withBulk(false).withSack(GInt(1), operator_.sum).V().out().barrier().sack(),
+    (GraphTraversalSource g) => g.withBulk(false).withSack(GInt(1), Operator.sum).V().out().barrier().sack(),
   ],
   'sideEffect/Sack.feature::g_withSackX1_sumX_VX1X_localXoutXknowsX_barrierXnormSackXX_inXknowsX_barrier_sack': <Function>[
-    (GraphTraversalSource g, {dynamic vid1}) => g.withSack(GDouble(1.0), operator_.sum).V(vid1).local(Anon.out('knows').barrier(barrier.normSack)).in_('knows').barrier().sack(),
+    (GraphTraversalSource g, {dynamic vid1}) => g.withSack(GDouble(1.0), Operator.sum).V(vid1).local(Anon.out('knows').barrier(Barrier.normSack)).in_('knows').barrier().sack(),
   ],
   'sideEffect/Sack.feature::g_V_sackXassignX_byXageX_sack': <Function>[
-    (GraphTraversalSource g) => g.V().sack(operator_.assign).by('age').sack(),
+    (GraphTraversalSource g) => g.V().sack(Operator.assign).by('age').sack(),
   ],
   'sideEffect/Sack.feature::g_withSackXBigInteger_TEN_powX1000X_assignX_V_localXoutXknowsX_barrierXnormSackXX_inXknowsX_barrier_sack': <Function>[
-    (GraphTraversalSource g) => g.withSack(BigInt.parse('10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'), operator_.assign).V().local(Anon.out('knows').barrier(barrier.normSack)).in_('knows').barrier().sack(),
+    (GraphTraversalSource g) => g.withSack(BigInt.parse('10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'), Operator.assign).V().local(Anon.out('knows').barrier(Barrier.normSack)).in_('knows').barrier().sack(),
   ],
   'sideEffect/Sack.feature::g_withSackX2X_V_sackXdivX_byXconstantX4_0XX_sack': <Function>[
-    (GraphTraversalSource g) => g.withSack(GInt(2)).V().sack(operator_.div).by(Anon.constant(GDouble(4.0))).sack(),
+    (GraphTraversalSource g) => g.withSack(GInt(2)).V().sack(Operator.div).by(Anon.constant(GDouble(4.0))).sack(),
   ],
   'sideEffect/Sack.feature::g_V_sackXassignX_byXageX_byXnameX_sack': <Function>[
-    (GraphTraversalSource g) => g.V().sack(operator_.assign).by('age').by('name').sack(),
+    (GraphTraversalSource g) => g.V().sack(Operator.assign).by('age').by('name').sack(),
   ],
   'sideEffect/SideEffect.feature::g_V_sideEffectXidentityX': <Function>[
     (GraphTraversalSource g) => g.V().sideEffect(Anon.identity()),
@@ -8027,8 +8027,8 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().sideEffect(Anon.identity().values('name')),
   ],
   'sideEffect/SideEffect.feature::g_V_sideEffectXpropertyXsingle_age_22X': <Function>[
-    (GraphTraversalSource g) => g.addV('person').property(cardinality.single, 'age', GInt(21)),
-    (GraphTraversalSource g) => g.V().sideEffect(Anon.property(cardinality.single, 'age', GInt(22))),
+    (GraphTraversalSource g) => g.addV('person').property(Cardinality.single, 'age', GInt(21)),
+    (GraphTraversalSource g) => g.V().sideEffect(Anon.property(Cardinality.single, 'age', GInt(22))),
     (GraphTraversalSource g) => g.V().has('age', GInt(21)),
     (GraphTraversalSource g) => g.V().has('age', GInt(22)),
   ],
@@ -8054,7 +8054,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().repeat(Anon.out().group('a').by('name').by(Anon.count())).times(2).cap('a'),
   ],
   'sideEffect/SideEffectCap.feature::g_V_groupXaX_byXlabelX_byXoutE_weight_sumX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.V().group('a').by(t.label).by(Anon.outE().values('weight').sum()).cap('a'),
+    (GraphTraversalSource g) => g.V().group('a').by(T.label).by(Anon.outE().values('weight').sum()).cap('a'),
   ],
   'sideEffect/SideEffectCap.feature::g_V_repeatXbothXfollowedByXX_timesX2X_groupXaX_byXsongTypeX_byXcountX_capXaX': <Function>[
     (GraphTraversalSource g) => g.V().repeat(Anon.both('followedBy')).times(2).group('a').by('songType').by(Anon.count()).cap('a'),
@@ -8063,7 +8063,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().group('a').by(Anon.values('name').substring(GInt(0), GInt(1))).by(Anon.constant(GInt(1))).cap('a'),
   ],
   'sideEffect/SideEffectCap.feature::g_V_hasLabelXsongX_groupXaX_byXnameX_byXproperties_groupCount_byXlabelXX_out_capXaX': <Function>[
-    (GraphTraversalSource g) => g.V().hasLabel('song').group('a').by('name').by(Anon.properties().groupCount().by(t.label)).out().cap('a'),
+    (GraphTraversalSource g) => g.V().hasLabel('song').group('a').by('name').by(Anon.properties().groupCount().by(T.label)).out().cap('a'),
   ],
   'sideEffect/SideEffectCap.feature::g_V_hasLabelXpersonX_asXpX_outXcreatedX_groupXaX_byXnameX_byXselectXpX_valuesXageX_sumX_capXaX': <Function>[
     (GraphTraversalSource g) => g.V().hasLabel('person').as_('p').out('created').group('a').by('name').by(Anon.select('p').values('age').sum()).cap('a'),
@@ -8075,7 +8075,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().group('m').by(Anon.label()).by(Anon.label().count()).cap('m'),
   ],
   'sideEffect/SideEffectCap.feature::g_V_chooseXlabel_person__age_groupCountXaX__name_groupCountXbXX_capXa_bX_unfold': <Function>[
-    (GraphTraversalSource g) => g.V().choose(Anon.has(t.label, 'person'), Anon.values('age').groupCount('a'), Anon.values('name').groupCount('b')).cap('a', 'b').unfold(),
+    (GraphTraversalSource g) => g.V().choose(Anon.has(T.label, 'person'), Anon.values('age').groupCount('a'), Anon.values('name').groupCount('b')).cap('a', 'b').unfold(),
   ],
   'sideEffect/SideEffectCap.feature::g_V_hasXperson_name_withinXvadas_peterXX_groupXaX_by_byXout_orderX_capXaX': <Function>[
     (GraphTraversalSource g) => g.V().has('person', 'name', P.within('vadas', 'peter')).group('a').by().by(Anon.out().order()).cap('a'),
@@ -8084,22 +8084,22 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().has('person', 'name', P.within('vadas', 'peter')).group('a').by().by(Anon.out().order().count()).cap('a'),
   ],
   'sideEffect/SideEffectCap.feature::g_V_hasXperson_name_withinXvadas_peterXX_groupXaX_by_byXout_order_fold_countXlocalXX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.V().has('person', 'name', P.within('vadas', 'peter')).group('a').by().by(Anon.out().order().fold().count(scope.local)).cap('a'),
+    (GraphTraversalSource g) => g.V().has('person', 'name', P.within('vadas', 'peter')).group('a').by().by(Anon.out().order().fold().count(Scope.local)).cap('a'),
   ],
   'sideEffect/SideEffectCap.feature::g_V_groupXaX_by_byXout_label_foldX_capXaX_selectXvaluesX_unfold_orderXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().group('a').by().by(Anon.out().label().fold()).cap('a').select(column.values).unfold().order(scope.local),
+    (GraphTraversalSource g) => g.V().group('a').by().by(Anon.out().label().fold()).cap('a').select(Column.values_).unfold().order(Scope.local),
   ],
   'sideEffect/SideEffectCap.feature::g_V_groupXaX_by_byXout_label_dedup_foldX_capXaX_selectXvaluesX_unfold_orderXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().group('a').by().by(Anon.out().label().dedup().fold()).cap('a').select(column.values).unfold().order(scope.local),
+    (GraphTraversalSource g) => g.V().group('a').by().by(Anon.out().label().dedup().fold()).cap('a').select(Column.values_).unfold().order(Scope.local),
   ],
   'sideEffect/SideEffectCap.feature::g_V_groupXaX_by_byXout_label_limitX0X_foldX_capXaX_selectXvaluesX_unfold': <Function>[
-    (GraphTraversalSource g) => g.V().group('a').by().by(Anon.out().label().limit(GInt(0)).fold()).cap('a').select(column.values).unfold(),
+    (GraphTraversalSource g) => g.V().group('a').by().by(Anon.out().label().limit(GInt(0)).fold()).cap('a').select(Column.values_).unfold(),
   ],
   'sideEffect/SideEffectCap.feature::g_V_groupXaX_by_byXout_label_limitX10X_foldX_capXaX_selectXvaluesX_unfold_orderXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().group('a').by().by(Anon.out().label().limit(GInt(10)).fold()).cap('a').select(column.values).unfold().order(scope.local),
+    (GraphTraversalSource g) => g.V().group('a').by().by(Anon.out().label().limit(GInt(10)).fold()).cap('a').select(Column.values_).unfold().order(Scope.local),
   ],
   'sideEffect/SideEffectCap.feature::g_V_groupXaX_by_byXout_label_tailX10X_foldX_capXaX_selectXvaluesX_unfold_orderXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().group('a').by().by(Anon.out().label().tail(GInt(10)).fold()).cap('a').select(column.values).unfold().order(scope.local),
+    (GraphTraversalSource g) => g.V().group('a').by().by(Anon.out().label().tail(GInt(10)).fold()).cap('a').select(Column.values_).unfold().order(Scope.local),
   ],
   'sideEffect/Subgraph.feature::g_VX1X_outEXknowsX_subgraphXsgX_name_capXsgX': <Function>[
     (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).outE('knows').subgraph('sg').values('name').cap('sg'),
@@ -8129,10 +8129,10 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).out().out().tree('a').both().both().cap('a'),
   ],
   'sideEffect/Tree.feature::g_VX1X_out_out_tree_byXlabelX': <Function>[
-    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).out().out().tree().by(t.label),
+    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).out().out().tree().by(T.label),
   ],
   'sideEffect/Tree.feature::g_VX1X_out_out_treeXaX_byXlabelX_both_both_capXaX': <Function>[
-    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).out().out().tree('a').by(t.label).both().both().cap('a'),
+    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).out().out().tree('a').by(T.label).both().both().cap('a'),
   ],
   'sideEffect/Tree.feature::g_VX1X_out_out_out_tree': <Function>[
     (GraphTraversalSource g) => g.V().out().out().out().tree(),
@@ -8141,13 +8141,13 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).outE().inV().bothE().otherV().tree(),
   ],
   'sideEffect/Tree.feature::g_VX1X_outE_inV_bothE_otherV_tree_byXnameX_byXlabelX': <Function>[
-    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).outE().inV().bothE().otherV().tree().by('name').by(t.label),
+    (GraphTraversalSource g, {dynamic vid1}) => g.V(vid1).outE().inV().bothE().otherV().tree().by('name').by(T.label),
   ],
   'sideEffect/Tree.feature::g_V_out_treeXaX_selectXaX_countXlocalX': <Function>[
-    (GraphTraversalSource g) => g.V().out().tree('a').select('a').count(scope.local),
+    (GraphTraversalSource g) => g.V().out().tree('a').select('a').count(Scope.local),
   ],
   'sideEffect/Tree.feature::g_V_out_order_byXnameX_localXtreeXaX_selectXaX_countXlocalXX': <Function>[
-    (GraphTraversalSource g) => g.V().out().local(Anon.tree('a').select('a').count(scope.local)),
+    (GraphTraversalSource g) => g.V().out().local(Anon.tree('a').select('a').count(Scope.local)),
   ],
   'sideEffect/Write.feature::g_io_writeXkryoX': <Function>[
     (GraphTraversalSource g) => g.io('tinkerpop-modern-v3.kryo').write(),
@@ -8439,19 +8439,19 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'strategies/PartitionStrategy.feature::g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_mergeVXlabel_person_name_aliceX_optionXonMatch_name_bobX': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.addV('person').property('_partition', 'a').property('name', 'alice').addV('person').property('_partition', 'b').property('name', 'alice'),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.withStrategies(PartitionStrategy(partitionKey: '_partition', writePartition: 'a', readPartitions: ['a'])).mergeV(xx1).option(merge.onMatch, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.withStrategies(PartitionStrategy(partitionKey: '_partition', writePartition: 'a', readPartitions: ['a'])).mergeV(xx1).option(Merge.onMatch, xx2),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V().has('person', 'name', 'bob').has('_partition', 'a'),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V(),
   ],
   'strategies/PartitionStrategy.feature::g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_mergeV_optionXonCreateX': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.addV('person').property('_partition', 'b').property('name', 'alice'),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.withStrategies(PartitionStrategy(partitionKey: '_partition', writePartition: 'a', readPartitions: ['a'])).mergeV(xx1).option(merge.onCreate, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.withStrategies(PartitionStrategy(partitionKey: '_partition', writePartition: 'a', readPartitions: ['a'])).mergeV(xx1).option(Merge.onCreate, xx2),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V().has('name', 'alice').has('age', GInt(35)).has('_partition', 'a'),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V(),
   ],
   'strategies/PartitionStrategy.feature::g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_injectX0X__mergeV_optionXonCreateX': <Function>[
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.addV('person').property('_partition', 'b').property('name', 'alice'),
-    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.withStrategies(PartitionStrategy(partitionKey: '_partition', writePartition: 'a', readPartitions: ['a'])).inject(GInt(0)).mergeV(xx1).option(merge.onCreate, xx2),
+    (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.withStrategies(PartitionStrategy(partitionKey: '_partition', writePartition: 'a', readPartitions: ['a'])).inject(GInt(0)).mergeV(xx1).option(Merge.onCreate, xx2),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V().has('name', 'alice').has('age', GInt(35)).has('_partition', 'a'),
     (GraphTraversalSource g, {dynamic xx1, dynamic xx2}) => g.V(),
   ],
@@ -8768,7 +8768,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.withStrategies(SubgraphStrategy(vertexProperties: Anon.has('startTime', P.gt(GInt(2005))), vertices: Anon.has('name', P.neq('stephen')))).V().values('location'),
   ],
   'strategies/SubgraphStrategy.feature::g_withStrategiesXSubgraphStrategyXedges_hasLabelXusesX_hasXskill_5XXX_V_outE_valueMap_selectXvaluesX_unfold': <Function>[
-    (GraphTraversalSource g) => g.withStrategies(SubgraphStrategy(edges: Anon.hasLabel('uses').has('skill', GInt(5)))).V().outE().valueMap().select(column.values).unfold(),
+    (GraphTraversalSource g) => g.withStrategies(SubgraphStrategy(edges: Anon.hasLabel('uses').has('skill', GInt(5)))).V().outE().valueMap().select(Column.values_).unfold(),
   ],
   'strategies/SubgraphStrategy.feature::g_withStrategiesXSubgraphStrategyXsubgraphDXX_V': <Function>[
     (GraphTraversalSource g) => g.withStrategies(SubgraphStrategy(checkAdjacentVertices: false, vertices: Anon.has('name', P.within('josh', 'lop', 'ripple')), edges: Anon.or_(Anon.has('weight', GDouble(0.4)).hasLabel('created'), Anon.has('weight', GDouble(1.0)).hasLabel('created')))).V(),
@@ -11577,7 +11577,6 @@ final Map<String, ({String reason, String? owner})> generatedPlaceholders =
   'map/ValueMap.feature::g_V_valueMap_withXtokensX_single_label_default': (reason: 'labels(), addLabel(), dropLabel() and dropLabels() are not in the Dart API yet', owner: 'A4a'),
   'map/ValueMap.feature::g_V_valueMap_withXtokensX_multi_label_default': (reason: 'labels(), addLabel(), dropLabel() and dropLabels() are not in the Dart API yet', owner: 'A4a'),
   'patterns/Aggregation.feature::g_totalLongestRunwayLengthAndRunwayCount': (reason: 'Anon has no value() yet', owner: 'A4a'),
-  'patterns/Lookup.feature::g_contactsWithAgeNotStoredAsNumber': (reason: 'GType.NUMBER is not in the Dart gtype yet', owner: 'A6a'),
   'semantics/Comparability.feature::InjectXemptyPointX_ltXpointX': (reason: 'geometry literals have no Dart type; the DataGeometry tag skips these scenarios', owner: null),
   'semantics/Comparability.feature::InjectXpointX_gtXemptyPointX': (reason: 'geometry literals have no Dart type; the DataGeometry tag skips these scenarios', owner: null),
   'semantics/Comparability.feature::g_V_hasXname_PatX_valuesXlocX_isXltXgeographicPointXX': (reason: 'geometry literals have no Dart type; the DataGeometry tag skips these scenarios', owner: null),

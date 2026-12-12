@@ -121,37 +121,37 @@ void main() {
       expect(_render(_v().dedup('a', 'b', 'c')), "g.V().dedup('a','b','c')");
       expect(_render(_v().dedup(['a', 'b'])), "g.V().dedup('a','b')");
       expect(
-        _render(_v().dedup(scope.local, 'a', 'b')),
+        _render(_v().dedup(Scope.local, 'a', 'b')),
         "g.V().dedup(Scope.local,'a','b')",
       );
       expect(
-        _render(_v().dedup(scope.local, ['a', 'b', 'c'])),
+        _render(_v().dedup(Scope.local, ['a', 'b', 'c'])),
         "g.V().dedup(Scope.local,'a','b','c')",
       );
     });
 
     test('to and toE take a direction and 3 labels and spread a List', () {
       expect(
-        _render(_v().to(direction.OUT, 'a', 'b', 'c')),
+        _render(_v().to(Direction.out, 'a', 'b', 'c')),
         "g.V().to(Direction.OUT,'a','b','c')",
       );
       expect(
-        _render(_v().to(direction.OUT, ['a', 'b', 'c', 'd'])),
+        _render(_v().to(Direction.out, ['a', 'b', 'c', 'd'])),
         "g.V().to(Direction.OUT,'a','b','c','d')",
       );
       expect(
-        _render(_v().toE(direction.OUT, 'a', 'b', 'c')),
+        _render(_v().toE(Direction.out, 'a', 'b', 'c')),
         "g.V().toE(Direction.OUT,'a','b','c')",
       );
       expect(
-        _render(_v().toE(direction.OUT, ['a', 'b', 'c', 'd'])),
+        _render(_v().toE(Direction.out, ['a', 'b', 'c', 'd'])),
         "g.V().toE(Direction.OUT,'a','b','c','d')",
       );
     });
 
     test('property takes 8 arguments and never spreads a List', () {
       expect(
-        _render(_v().property(cardinality.list, 'a', 1, 'b', 2, 'c', 3, 'd')),
+        _render(_v().property(Cardinality.list, 'a', 1, 'b', 2, 'c', 3, 'd')),
         "g.V().property(Cardinality.list,'a',1,'b',2,'c',3,'d')",
       );
       expect(_render(_v().property(['a', 1])), "g.V().property(['a',1])");
@@ -170,27 +170,27 @@ void main() {
       expect(_render(_v().and_(null)), 'g.V().and(null)');
       expect(_render(_v().or_(Anon.out(), null)), 'g.V().or(__.out(),null)');
       expect(
-        _render(_v().limit(scope.local, null)),
+        _render(_v().limit(Scope.local, null)),
         'g.V().limit(Scope.local,null)',
       );
       expect(_render(_v().tail(null)), 'g.V().tail(null)');
       expect(
-        _render(_v().tail(scope.local, null)),
+        _render(_v().tail(Scope.local, null)),
         'g.V().tail(Scope.local,null)',
       );
       expect(_render(_v().range(1, 2, null)), 'g.V().range(1,2,null)');
       expect(
-        _render(_v().skip(scope.local, null)),
+        _render(_v().skip(Scope.local, null)),
         'g.V().skip(Scope.local,null)',
       );
       expect(
-        _render(_v().sample(scope.local, null)),
+        _render(_v().sample(Scope.local, null)),
         'g.V().sample(Scope.local,null)',
       );
       expect(_render(_v().has('a', 'b', null)), "g.V().has('a','b',null)");
       expect(_render(_v().hasValue(1, null)), 'g.V().hasValue(1,null)');
       expect(
-        _render(_v().to(direction.OUT, null)),
+        _render(_v().to(Direction.out, null)),
         'g.V().to(Direction.OUT,null)',
       );
     });
@@ -199,13 +199,13 @@ void main() {
       expect(_render(_v().addV()), 'g.V().addV()');
       expect(_render(_v().and_()), 'g.V().and()');
       expect(_render(_v().tail()), 'g.V().tail()');
-      expect(_render(_v().tail(scope.local)), 'g.V().tail(Scope.local)');
+      expect(_render(_v().tail(Scope.local)), 'g.V().tail(Scope.local)');
       expect(_render(_v().limit(1)), 'g.V().limit(1)');
       expect(_render(_v().range(1, 2)), 'g.V().range(1,2)');
       expect(_render(_v().skip(1)), 'g.V().skip(1)');
       expect(_render(_v().sample(1)), 'g.V().sample(1)');
       expect(_render(_v().where(P.eq('a'))), "g.V().where(eq('a'))");
-      expect(_render(_v().to(direction.OUT)), 'g.V().to(Direction.OUT)');
+      expect(_render(_v().to(Direction.out)), 'g.V().to(Direction.OUT)');
     });
 
     test(
@@ -290,23 +290,23 @@ void main() {
         "g.V().select('a','b','c','d','e')",
       );
       expect(
-        _render(_v().select(pop.last, 'a', 'b', 'c')),
+        _render(_v().select(Pop.last, 'a', 'b', 'c')),
         "g.V().select(Pop.last,'a','b','c')",
       );
       expect(
-        _render(_v().select(pop.last, ['a', 'b', 'c', 'd'])),
+        _render(_v().select(Pop.last, ['a', 'b', 'c', 'd'])),
         "g.V().select(Pop.last,'a','b','c','d')",
       );
     });
 
     test('an explicit null is sent as null', () {
       expect(
-        _render(_v().fold(null, operator_.sum)),
+        _render(_v().fold(null, Operator.sum)),
         'g.V().fold(null,Operator.sum)',
       );
       expect(_render(_v().select('a', null)), "g.V().select('a',null)");
       expect(
-        _render(_v().replace(scope.local, 'a', null)),
+        _render(_v().replace(Scope.local, 'a', null)),
         "g.V().replace(Scope.local,'a',null)",
       );
       expect(_render(_v().split('a', null)), "g.V().split('a',null)");
@@ -438,7 +438,7 @@ void main() {
 
     test('option and with never spread a List', () {
       expect(
-        _render(_v().option(merge.onCreate, [1, 2])),
+        _render(_v().option(Merge.onCreate, [1, 2])),
         'g.V().option(Merge.onCreate,[1,2])',
       );
       expect(_render(_v().with_('a', [1, 2])), "g.V().with('a',[1,2])");
@@ -471,7 +471,7 @@ void main() {
       expect(_render(_v().fail(null)), 'g.V().fail(null)');
       expect(_render(_v().inject(null)), 'g.V().inject(null)');
       expect(
-        _render(_v().option(merge.onCreate, null)),
+        _render(_v().option(Merge.onCreate, null)),
         'g.V().option(Merge.onCreate,null)',
       );
       expect(_render(_v().pageRank(null)), 'g.V().pageRank(null)');
@@ -523,7 +523,7 @@ void main() {
     test('aggregate takes one key', () {
       expect(_render(_v().aggregate('a')), "g.V().aggregate('a')");
       expect(
-        () => Function.apply(_v().aggregate, [scope.local, 'a']),
+        () => Function.apply(_v().aggregate, [Scope.local, 'a']),
         throwsA(isA<NoSuchMethodError>()),
       );
     });

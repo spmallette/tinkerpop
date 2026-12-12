@@ -38,9 +38,8 @@ import java.util.stream.Collectors;
 public class DartTranslateVisitor extends AbstractTranslateVisitor {
 
     /**
-     * Maps Gremlin step names and enum class names to their Dart equivalents.
-     * Step names that clash with Dart reserved words are suffixed with '_'.
-     * Enum class prefixes are lowercased to match the Dart record-based enum pattern.
+     * Maps Gremlin step names to their Dart equivalents. Step names that clash with Dart reserved words or core
+     * members are suffixed with '_'. Token names are mapped by {@link #dartTokenMember(String, String)}.
      */
     private static final Map<String, String> TO_DART_MAP = new HashMap<>();
     static {
@@ -60,21 +59,19 @@ public class DartTranslateVisitor extends AbstractTranslateVisitor {
         TO_DART_MAP.put("or", "or_");
         TO_DART_MAP.put("value", "value_");
         TO_DART_MAP.put("with", "with_");
-        TO_DART_MAP.put("Barrier", "barrier");
-        TO_DART_MAP.put("Cardinality", "cardinality");
-        TO_DART_MAP.put("Column", "column");
-        TO_DART_MAP.put("Direction", "direction");
-        TO_DART_MAP.put("DT", "dt");
-        TO_DART_MAP.put("GType", "gtype");
-        TO_DART_MAP.put("Merge", "merge");
-        TO_DART_MAP.put("Operator", "operator_");
-        TO_DART_MAP.put("Order", "order");
-        TO_DART_MAP.put("Pick", "pick");
-        TO_DART_MAP.put("Pop", "pop");
-        TO_DART_MAP.put("Scope", "scope");
-        TO_DART_MAP.put("T", "t");
-        TO_DART_MAP.put("IN", "in_");
-        TO_DART_MAP.put("set", "set_");
+    }
+
+    /**
+     * The Dart member of each GType constant, by its Java name. The Dart enum members are lowerCamel; {@code null}
+     * takes an underscore because it is a Dart keyword.
+     */
+    private static final Map<String, String> GTYPE_TO_DART = new HashMap<>();
+    static {
+        for (final String member : new String[]{"bigDecimal", "bigInt", "binary", "boolean", "byte", "char",
+                "datetime", "double", "duration", "edge", "float", "graph", "int", "list", "long", "map", "null_",
+                "number", "path", "property", "set", "short", "string", "tree", "uuid", "vertex", "vproperty"}) {
+            GTYPE_TO_DART.put(member.replace("_", "").toUpperCase(Locale.ROOT), member);
+        }
     }
 
     /**
@@ -174,8 +171,7 @@ public class DartTranslateVisitor extends AbstractTranslateVisitor {
         SOURCE_MATCH("GraphTraversalSource has no match(String) yet", "A4a"),
         MULTI_LABEL_STEP("labels(), addLabel(), dropLabel() and dropLabels() are not in the Dart API yet", "A4a"),
         MULTI_LABEL_ADDV("addV() takes one label in the Dart API until multi-label addV is added", "A4a"),
-        ANONYMOUS_VALUE("Anon has no value() yet", "A4a"),
-        GTYPE_NUMBER("GType.NUMBER is not in the Dart gtype yet", "A6a");
+        ANONYMOUS_VALUE("Anon has no value() yet", "A4a");
 
         private final String reason;
         private final String owner;
@@ -560,9 +556,45 @@ public class DartTranslateVisitor extends AbstractTranslateVisitor {
     @Override
     public Void visitTraversalGType(final GremlinParser.TraversalGTypeContext ctx) {
         if (isGeometryGType(ctx)) throw new UnsupportedException(Unsupported.GEOMETRY_GTYPE);
-        if (extractGTypeName(ctx).toUpperCase(Locale.ROOT).equals("NUMBER"))
-            throw new UnsupportedException(Unsupported.GTYPE_NUMBER);
         return super.visitTraversalGType(ctx);
+    }
+
+    @Override
+    public Void visitWithOptionsConstants_map(final GremlinParser.WithOptionsConstants_mapContext ctx) {
+        // the map step is map_ in Dart, but the WithOptions constant is map
+        sb.append("WithOptions.map");
+        return null;
+    }
+
+    /**
+     * Writes a token as its Dart enum class and member, as in {@code Direction.out} for {@code OUT} and
+     * {@code Direction.OUT}.
+     */
+    @Override
+    protected void appendExplicitNaming(final String txt, final String prefix) {
+        final String name = txt.startsWith(prefix + ".") ? txt.substring(prefix.length() + 1) : txt;
+        sb.append(prefix).append(".").append(dartTokenMember(prefix, name));
+    }
+
+    /**
+     * The Dart member of the token {@code name} of the enum {@code prefix}: lowerCamel, with an underscore where the
+     * name is a Dart keyword ({@code Direction.in_}) or clashes with the enum's own {@code values}
+     * ({@code Column.values_}).
+     */
+    private static String dartTokenMember(final String prefix, final String name) {
+        switch (prefix) {
+            case "Direction":
+                if (name.equals("IN")) return "in_";
+                return name.equals("from") || name.equals("to") ? name : name.toLowerCase(Locale.ROOT);
+            case "Column":
+                return name.equals("values") ? "values_" : name;
+            case "GType":
+                final String member = GTYPE_TO_DART.get(name.toUpperCase(Locale.ROOT));
+                if (member == null) throw new TranslatorException("GType." + name + " has no Dart member");
+                return member;
+            default:
+                return name;
+        }
     }
 
     @Override

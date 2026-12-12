@@ -67,9 +67,21 @@ public class DartTranslateVisitorTest {
                                     "Duration(seconds: 5, microseconds: 0 ~/ 1000))"},
                     {"g.inject('it\\'s $x')", "g.inject('it\\'s \\$x')"},
                     {"g.V(x).has('name', y)", "g.V(x).has('name', y)"},
-                    {"g.V().asNumber(GType.INT)", "g.V().asNumber(gtype.INT)"},
+                    {"g.V().asNumber(GType.INT)", "g.V().asNumber(GType.int)"},
+                    // tokens are Dart enums with lowerCamel members
+                    {"g.inject(1).asNumber(GType.NUMBER)", "g.inject(GInt(1)).asNumber(GType.number)"},
+                    {"g.inject(1).is(P.typeOf(GType.NULL))", "g.inject(GInt(1)).is_(P.typeOf(GType.null_))"},
+                    {"g.V().to(Direction.from)", "g.V().to(Direction.from)"},
+                    {"g.V().to(Direction.IN)", "g.V().to(Direction.in_)"},
+                    {"g.V().select(Column.values)", "g.V().select(Column.values_)"},
+                    {"g.V().property(list, 'a', 1)", "g.V().property(Cardinality.list, 'a', GInt(1))"},
+                    {"g.V().property(['a': Cardinality.set('b')])", "g.V().property({'a': Cardinality.set('b')})"},
+                    {"g.V().order().by(T.key, Order.desc)", "g.V().order().by(T.key, Order.desc)"},
+                    {"g.V().sack(Operator.and)", "g.V().sack(Operator.and)"},
+                    {"g.V().index().with(WithOptions.indexer, WithOptions.map)",
+                            "g.V().index().with_(WithOptions.indexer, WithOptions.map)"},
                     // dateAdd() takes a Dart int
-                    {"g.V().dateAdd(DT.day, 1)", "g.V().dateAdd(dt.day, 1)"},
+                    {"g.V().dateAdd(DT.day, 1)", "g.V().dateAdd(DT.day, 1)"},
                     // times() takes a Dart int
                     {"g.V().repeat(__.out()).times(2)", "g.V().repeat(Anon.out()).times(2)"},
                     // value() spawns from Anon only as the first step of a nested traversal
@@ -90,7 +102,7 @@ public class DartTranslateVisitorTest {
                     {"g.union(__.out(),__.in(),__.both(),__.out(),__.in())",
                             "g.union([Anon.out(), Anon.in_(), Anon.both(), Anon.out(), Anon.in_()])"},
                     {"g.V().as('a','b','c','d')", "g.V().as_('a', ['b', 'c', 'd'])"},
-                    {"g.V().dedup(Scope.local,'a','b','c')", "g.V().dedup(scope.local, ['a', 'b', 'c'])"},
+                    {"g.V().dedup(Scope.local,'a','b','c')", "g.V().dedup(Scope.local, ['a', 'b', 'c'])"},
                     {"g.V().map(__.valueMap('a','b'))", "g.V().map_(Anon.valueMap(['a', 'b']))"},
             });
         }
@@ -127,8 +139,6 @@ public class DartTranslateVisitorTest {
                 {"g.V().map(__.addV(__.constant('a'), __.constant('b')))", Unsupported.MULTI_LABEL_ADDV},
                 {"g.inject(1).map(__.value())", Unsupported.ANONYMOUS_VALUE},
                 {"g.V().properties().map(value())", Unsupported.ANONYMOUS_VALUE},
-                {"g.inject(1).asNumber(GType.NUMBER)", Unsupported.GTYPE_NUMBER},
-                {"g.inject(1).is(P.typeOf(number))", Unsupported.GTYPE_NUMBER},
         };
 
         @Parameterized.Parameter(value = 0)

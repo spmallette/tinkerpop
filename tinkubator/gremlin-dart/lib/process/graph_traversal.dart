@@ -347,10 +347,10 @@ List<dynamic>? _varArgs(
 }
 
 /// Whether [arg] is a Scope token, which comes before the varargs of dedup.
-bool _isScope(dynamic arg) => arg is EnumValue && arg.typeName == 'Scope';
+bool _isScope(dynamic arg) => arg is Scope;
 
 /// Whether [arg] is a Pop token, which comes before the varargs of select.
-bool _isPop(dynamic arg) => arg is EnumValue && arg.typeName == 'Pop';
+bool _isPop(dynamic arg) => arg is Pop;
 
 /// A [Vertex] given to from() or to() is sent as `__.V(id)`, as Java's
 /// from(Vertex) and to(Vertex) do; the grammar takes no bare vertex there.

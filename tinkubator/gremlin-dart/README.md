@@ -299,8 +299,17 @@ Gremlin-Dart follows canonical Gremlin closely, with a few changes forced by the
 * **Steps change the traversal they are called on** and return it, as in the other GLVs: after
   `final t = g.V(); t.has('name', 'marko');`, `t` renders `g.V().has('name','marko')`. To build two traversals from a
   shared start, call `clone()` and extend the copy. A step added after a terminal step throws a `StateError`.
-* **Terminal steps are asynchronous.** `toList()`, `next()` and `iterate()` return a `Future`. `toList<T>()` and
-  `next<T>()` take a type argument for the result type.
+* **Tokens are Dart enums with lowerCamel members**, where the other GLVs spell Java's names: `T.id`, `Order.desc`,
+  `Direction.out`, `Direction.in_`, `Direction.both`, `Column.values_`, `GType.int`, `GType.bigDecimal` and
+  `GType.null_`. A member takes an underscore only where Dart rejects the name: `in` and `null` are keywords, and an
+  enum cannot declare a member named `values`. `Direction.from` and `Direction.to` are the same values as
+  `Direction.out` and `Direction.in_`, as in Java. A token is sent under its Java name, so `GType.int` sends
+  `GType.INT` and `Direction.from` sends `Direction.OUT`. `WithOptions` and `IO` are classes of constants:
+  `WithOptions.tokens`, `IO.reader`.
+* **Terminal steps are asynchronous.** `toList()`, `next()` and `iterate()` return a `Future`. `toList<R>()` and
+  `next<R>()` take a type argument for the result type. A type parameter named `T` in your own code hides the token
+  `T`, so there import the library with a prefix and write the token through it:
+  `import 'package:gremlin_dart/gremlin_dart.dart' as gd;` and `gd.T.id`.
 * **Varargs steps take a fixed number of positional arguments, or a List.** Dart has no varargs, so a step that takes
   Java varargs declares a fixed number of optional positional parameters. On `GraphTraversalSource`, `V()` and `E()`
   take up to 6 ids, `union()` and `withStrategies()`/`withoutStrategies()` up to 4, `addV()` one label and `inject()`
@@ -308,10 +317,10 @@ Gremlin-Dart follows canonical Gremlin closely, with a few changes forced by the
   unrolls a collection passed to a varargs parameter. On `GraphTraversal`, `V()` and `E()` take 6 ids, `and_()` and
   `or_()` 4 traversals, `property()` 8 arguments, and `out()`, `in_()`, `both()`, `outE()`, `inE()`, `bothE()`,
   `hasId()`, `hasKey()`, `hasLabel()`, `hasValue()` and `dedup()` 3; `to()` and `toE()` take a direction and 3 labels,
-  and a `List` after the direction is spread: `to(direction.OUT, ['a', 'b', 'c', 'd'])`. `select()`, `propertyMap()`,
+  and a `List` after the direction is spread: `to(Direction.out, ['a', 'b', 'c', 'd'])`. `select()`, `propertyMap()`,
   `elementMap()` and `valueMap()` take 4 arguments, `values()`, `properties()` and `concat()` 3, and `project()` a key
   and 3 more; a `List` is spread after a `Pop` in `select()`, after the boolean in `valueMap()` and after the first key
-  in `project()`: `select(pop.last, ['a', 'b', 'c', 'd'])`. `union()` and `coalesce()` take 4 traversals and
+  in `project()`: `select(Pop.last, ['a', 'b', 'c', 'd'])`. `union()` and `coalesce()` take 4 traversals and
   `match_()` 6, `as_()` and `cap()` a label and 2 more, and a `List` after the first label is spread:
   `as_('a', ['b', 'c', 'd'])`. `match_()` with a `String` query takes only a params map. `inject()`, `hasValue()`,
   `has()`, `property()`, `option()` and `with_()` never spread a `List`, because there a list is one value:
