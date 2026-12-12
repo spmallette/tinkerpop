@@ -63,6 +63,7 @@ services:
       && dart test test/unit/
       && dart test test/integration/
       && dart test test/feature/ --timeout=120s
+      && PARAMETERIZE=true dart test test/feature/ --timeout=120s
       && echo 'Running examples...'
       && dart run example/basic.dart
       && echo 'All examples completed successfully'"

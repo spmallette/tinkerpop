@@ -843,7 +843,9 @@ mvn verify -f tinkubator/gremlin-dart/pom.xml
 This starts a test server on port 45940 with `docker compose` and, in a `dart:3.14` container, runs
 `dart format --output=none --set-exit-if-changed lib test example tool`, `dart analyze --fatal-infos`, the unit
 tests, the integration tests in `test/integration`, the feature tests and `example/basic.dart` (set `DART_VERSION` to
-use another Dart image tag). A file that `dart format` would change, or any analyzer error, warning or info, fails the
+use another Dart image tag). The feature tests run twice: the second run sets `PARAMETERIZE=true`, which passes each
+scenario parameter as a `GValue` so that it is sent in the request's parameters (a `P` or `TextP` parameter is passed
+as it is), and logs how many requests carried parameters. A file that `dart format` would change, or any analyzer error, warning or info, fails the
 run, so format the code with `dart format lib test example tool` before committing. The `dart` job of the GitHub
 Actions build runs the same command. Do not run it at the same time as another GLV's integration tests,
 because they all use the same ports and the tests change the server's graphs.
