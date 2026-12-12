@@ -70,6 +70,8 @@ public class DartTranslateVisitorTest {
                     {"g.V().asNumber(GType.INT)", "g.V().asNumber(gtype.INT)"},
                     // dateAdd() takes a Dart int
                     {"g.V().dateAdd(DT.day, 1)", "g.V().dateAdd(dt.day, 1)"},
+                    // times() takes a Dart int
+                    {"g.V().repeat(__.out()).times(2)", "g.V().repeat(Anon.out()).times(2)"},
                     // value() spawns from Anon only as the first step of a nested traversal
                     {"g.V().properties().value()", "g.V().properties().value_()"},
                     {"g.V().map(__.properties().value())", "g.V().map_(Anon.properties().value_())"},

@@ -19,9 +19,10 @@ import 'package:gremlin_dart/gremlin_dart.dart';
 import 'package:test/test.dart';
 
 // The argument rules of the navigation, mutation and filter steps, of the map
-// and function steps and of P and TextP: each varargs step takes its full
-// positional count and spreads a lone List only where its declaration does,
-// an explicit null is sent as null, and an omitted argument is not sent.
+// and function steps, of the side-effect, branch and modulator steps and of P
+// and TextP: each varargs step takes its full positional count and spreads a
+// lone List only where its declaration does, an explicit null is sent as
+// null, and an omitted argument is not sent.
 
 GraphTraversal _v() => GraphTraversalSource(Graph(), TraversalStrategies()).V();
 
@@ -381,6 +382,150 @@ void main() {
       }
       expect(_render(_v().combine([1, 2])), 'g.V().combine([1,2])');
       expect(_render(_v().dateDiff(Anon.out())), 'g.V().dateDiff(__.out())');
+    });
+  });
+
+  group('side-effect, branch and modulator steps', () {
+    test('as and cap take a label and 2 more and spread a List after it', () {
+      expect(_render(_v().as_('a', 'b', 'c')), "g.V().as('a','b','c')");
+      expect(
+        _render(_v().as_('a', ['b', 'c', 'd'])),
+        "g.V().as('a','b','c','d')",
+      );
+      expect(_render(_v().cap('a', 'b', 'c')), "g.V().cap('a','b','c')");
+      expect(
+        _render(_v().cap('a', ['b', 'c', 'd'])),
+        "g.V().cap('a','b','c','d')",
+      );
+    });
+
+    test('union and coalesce take 4 traversals and spread a lone List', () {
+      final a = Anon.out(), b = Anon.in_(), c = Anon.both(), d = Anon.out();
+      expect(
+        _render(_v().union(a, b, c, d)),
+        'g.V().union(__.out(),__.in(),__.both(),__.out())',
+      );
+      expect(
+        _render(_v().union([a, b, c, d, Anon.in_()])),
+        'g.V().union(__.out(),__.in(),__.both(),__.out(),__.in())',
+      );
+      expect(
+        _render(_v().coalesce(a, b, c, d)),
+        'g.V().coalesce(__.out(),__.in(),__.both(),__.out())',
+      );
+      expect(
+        _render(_v().coalesce([a, b, c, d, Anon.in_()])),
+        'g.V().coalesce(__.out(),__.in(),__.both(),__.out(),__.in())',
+      );
+    });
+
+    test('match takes 6 traversals and spreads a lone List', () {
+      final ts = [for (var i = 0; i < 7; i++) Anon.as_('a$i').out()];
+      final rendered = [for (var i = 0; i < 7; i++) "__.as('a$i').out()"];
+      expect(
+        _render(_v().match_(ts[0], ts[1], ts[2], ts[3], ts[4], ts[5])),
+        'g.V().match(${rendered.take(6).join(',')})',
+      );
+      expect(_render(_v().match_(ts)), 'g.V().match(${rendered.join(',')})');
+    });
+
+    test('match with a String query takes only a params map', () {
+      expect(_render(_v().match_('a')), "g.V().match('a')");
+      expect(_render(_v().match_('a', {'a': 1})), "g.V().match('a',['a':1])");
+      expect(_render(_v().match_('a', null)), "g.V().match('a',null)");
+      expect(() => _v().match_('a', {'a': 1}, Anon.out()), throwsArgumentError);
+    });
+
+    test('option and with never spread a List', () {
+      expect(
+        _render(_v().option(merge.onCreate, [1, 2])),
+        'g.V().option(Merge.onCreate,[1,2])',
+      );
+      expect(_render(_v().with_('a', [1, 2])), "g.V().with('a',[1,2])");
+    });
+
+    test('an explicit null is sent as null', () {
+      expect(_render(_v().as_('a', null)), "g.V().as('a',null)");
+      expect(_render(_v().cap('a', null)), "g.V().cap('a',null)");
+      expect(_render(_v().barrier(null)), 'g.V().barrier(null)');
+      expect(_render(_v().by(null)), 'g.V().by(null)');
+      expect(_render(_v().by('a', null)), "g.V().by('a',null)");
+      expect(_render(_v().call('a', null)), "g.V().call('a',null)");
+      expect(
+        _render(_v().call('a', {'a': 1}, null)),
+        "g.V().call('a',['a':1],null)",
+      );
+      expect(
+        _render(_v().choose(Anon.out(), null)),
+        'g.V().choose(__.out(),null)',
+      );
+      expect(
+        _render(_v().union(Anon.out(), null)),
+        'g.V().union(__.out(),null)',
+      );
+      expect(
+        _render(_v().coalesce(Anon.out(), null)),
+        'g.V().coalesce(__.out(),null)',
+      );
+      expect(_render(_v().emit(null)), 'g.V().emit(null)');
+      expect(_render(_v().fail(null)), 'g.V().fail(null)');
+      expect(_render(_v().inject(null)), 'g.V().inject(null)');
+      expect(
+        _render(_v().option(merge.onCreate, null)),
+        'g.V().option(Merge.onCreate,null)',
+      );
+      expect(_render(_v().pageRank(null)), 'g.V().pageRank(null)');
+      expect(_render(_v().profile(null)), 'g.V().profile(null)');
+      expect(
+        _render(_v().repeat(null, Anon.out())),
+        'g.V().repeat(null,__.out())',
+      );
+      expect(_render(_v().sack(null)), 'g.V().sack(null)');
+      expect(_render(_v().with_('a', null)), "g.V().with('a',null)");
+    });
+
+    test('an omitted argument is not sent', () {
+      for (final MapEntry(key: name, value: step)
+          in <String, GraphTraversal Function(GraphTraversal)>{
+            'barrier': (t) => t.barrier(),
+            'by': (t) => t.by(),
+            'coalesce': (t) => t.coalesce(),
+            'emit': (t) => t.emit(),
+            'fail': (t) => t.fail(),
+            'pageRank': (t) => t.pageRank(),
+            'profile': (t) => t.profile(),
+            'sack': (t) => t.sack(),
+            'union': (t) => t.union(),
+          }.entries) {
+        expect(_render(step(_v())), 'g.V().$name()');
+      }
+      expect(_render(_v().by('a')), "g.V().by('a')");
+      expect(_render(_v().call('a')), "g.V().call('a')");
+      expect(_render(_v().cap('a')), "g.V().cap('a')");
+      expect(_render(_v().choose(Anon.out())), 'g.V().choose(__.out())');
+      expect(_render(_v().repeat(Anon.out())), 'g.V().repeat(__.out())');
+      expect(_render(_v().with_('a')), "g.V().with('a')");
+    });
+
+    test('the anonymous forms still omit what is left out', () {
+      expect(_anon(Anon.call('a')), "__.call('a')");
+      expect(_anon(Anon.choose(Anon.out())), '__.choose(__.out())');
+      expect(_anon(Anon.union(Anon.out())), '__.union(__.out())');
+      expect(_anon(Anon.coalesce(Anon.out())), '__.coalesce(__.out())');
+      expect(_anon(Anon.repeat(Anon.out())), '__.repeat(__.out())');
+      expect(_anon(Anon.emit()), '__.emit()');
+      expect(_anon(Anon.match_(Anon.out())), '__.match(__.out())');
+      expect(_anon(Anon.sack()), '__.sack()');
+      expect(_anon(Anon.fail()), '__.fail()');
+      expect(_anon(Anon.aggregate('a')), "__.aggregate('a')");
+    });
+
+    test('aggregate takes one key', () {
+      expect(_render(_v().aggregate('a')), "g.V().aggregate('a')");
+      expect(
+        () => Function.apply(_v().aggregate, [scope.local, 'a']),
+        throwsA(isA<NoSuchMethodError>()),
+      );
     });
   });
 

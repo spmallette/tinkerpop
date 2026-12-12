@@ -308,9 +308,11 @@ Gremlin-Dart follows canonical Gremlin closely, with a few changes forced by the
   and a `List` after the direction is spread: `to(direction.OUT, ['a', 'b', 'c', 'd'])`. `select()`, `propertyMap()`,
   `elementMap()` and `valueMap()` take 4 arguments, `values()`, `properties()` and `concat()` 3, and `project()` a key
   and 3 more; a `List` is spread after a `Pop` in `select()`, after the boolean in `valueMap()` and after the first key
-  in `project()`: `select(pop.last, ['a', 'b', 'c', 'd'])`. `inject()`, `hasValue()`,
-  `has()` and `property()` never spread a `List`, because there a list is one value: `g.inject([1, 2])` sends
-  `g.inject([1,2])`. An argument left out is not sent, and an explicit `null` is sent as `null`: `g.addV(null)` sends
+  in `project()`: `select(pop.last, ['a', 'b', 'c', 'd'])`. `union()` and `coalesce()` take 4 traversals and
+  `match_()` 6, `as_()` and `cap()` a label and 2 more, and a `List` after the first label is spread:
+  `as_('a', ['b', 'c', 'd'])`. `match_()` with a `String` query takes only a params map. `inject()`, `hasValue()`,
+  `has()`, `property()`, `option()` and `with_()` never spread a `List`, because there a list is one value:
+  `g.inject([1, 2])` sends `g.inject([1,2])`. An argument left out is not sent, and an explicit `null` is sent as `null`: `g.addV(null)` sends
   `g.addV(null)`, not `g.addV()`.
 * **A `Vertex` passed to `from_()` or `to()`** is sent as `__.V(id)`, as Java does.
 * **Predicates compare by value.** `P` and `TextP` implement `==` and `hashCode` on the operator and the operands,

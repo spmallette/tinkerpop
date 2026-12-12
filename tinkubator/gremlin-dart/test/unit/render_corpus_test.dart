@@ -439,6 +439,14 @@ final Map<String, Traversal Function(GraphTraversalSource g)> corpusCases = {
   'traversal-valueMap-null': (g) => g.V().valueMap(null),
   'traversal-valueMap-boolean-null': (g) => g.V().valueMap(true, null),
   'traversal-values-null': (g) => g.V().values(null),
+  'traversal-as-list': (g) => g.V().as_('a', ['b', 'c', 'd']),
+  'traversal-as-null': (g) => g.V().as_('a', null),
+  'traversal-cap-list': (g) => g.V().cap('a', ['b', 'c', 'd']),
+  'traversal-cap-null': (g) => g.V().cap('a', null),
+  'traversal-inject-null': (g) => g.V().inject(null),
+  'traversal-option-m-null': (g) =>
+      g.V().choose(Anon.out()).option(merge.onCreate, null),
+  'traversal-with-string-null': (g) => g.V().with_('a', null),
   'p-between': (g) => g.V().is_(P.between(1, 2)),
   'p-between-null': (g) => g.V().is_(P.between(1, null)),
   'p-inside': (g) => g.V().is_(P.inside(1, 2)),
@@ -692,10 +700,12 @@ void main() {
         fixture,
       ]);
       final output = '${result.stdout}${result.stderr}';
-      final errorLines = [
+      // A line may carry more than one error, as a Scope passed to the
+      // one-key aggregate does (wrong type and one argument too many).
+      final errorLines = {
         for (final line in output.split('\n'))
           if (line.startsWith('ERROR|')) int.parse(line.split('|')[4]),
-      ]..sort();
+      }.toList()..sort();
       expect(errorLines, rejected, reason: output);
     },
     timeout: const Timeout(Duration(minutes: 5)),

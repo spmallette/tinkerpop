@@ -345,8 +345,9 @@ public class DartTranslateVisitor extends AbstractTranslateVisitor {
                 return null;
             case 'i':
             default:
-                // dateAdd() takes a Dart int, as Java's dateAdd(DT, int) does
-                if (ctx.getParent() instanceof GremlinParser.TraversalMethod_dateAddContext)
+                // dateAdd() and times() take a Dart int, as Java's dateAdd(DT, int) and times(int) do
+                if (ctx.getParent() instanceof GremlinParser.TraversalMethod_dateAddContext ||
+                        ctx.getParent() instanceof GremlinParser.TraversalMethod_timesContext)
                     sb.append(value);
                 else
                     sb.append("GInt(").append(value).append(")");
