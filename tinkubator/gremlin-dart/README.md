@@ -106,8 +106,8 @@ final count = await g.V().count().next<int>();
 await cluster.close();
 ```
 
-`ClusterBuilder` also sets the path, TLS, the reconnect interval, the result batch size, the load balancing strategy,
-authentication and the `ConnectionOptions` used for every host.
+`ClusterBuilder` also sets the path, TLS, the reconnect interval, the result batch size, authentication and the
+`ConnectionOptions` used for every host. Load balancing is always round-robin and cannot be configured.
 
 ## Common Imports
 
@@ -141,6 +141,7 @@ example `import 'dart:io' hide HttpRequest;`.
 | `ssl` | `null` | `SslOptions`: trusted certificates, a client certificate and key, or skipping certificate verification. |
 | `compression` | `Compression.deflate` | `Compression.deflate` asks the server to deflate each response (`Accept-Encoding: deflate`) and inflates it as it arrives; `Compression.none` asks for no compression. |
 | `readLimits` | `GraphBinaryReadLimits()` | Bounds on each response; see [Read Limits](#read-limits). |
+| `pdtRegistry` | `null` | A `PdtRegistry` that reads and writes provider-defined types as your own Dart types; see [Provider Defined Types](#provider-defined-types). |
 | `enableUserAgentOnConnect` | `true` | Sends a `User-Agent` header such as `NotAvailable Gremlin-Dart.0.1.0 3.14.0 linux.<os version> x64`: the driver version, the Dart version, the operating system and its version, and the CPU architecture. |
 
 Each `Client` and `DriverRemoteConnection`, and each host of a `Cluster`, keeps its own pool of HTTP connections, so
@@ -543,7 +544,7 @@ example.
 
 ## Differences
 
-Gremlin-Dart follows canonical Gremlin closely, with a few changes forced by the Dart language:
+Gremlin-Dart follows canonical Gremlin closely. Most of its differences are forced by the Dart language:
 
 * **Anonymous traversals** use `Anon` instead of `__`, because identifiers beginning with `_` are private in Dart:
   `g.V().repeat(Anon.out('knows')).times(2)`.
@@ -616,6 +617,21 @@ Gremlin-Dart follows canonical Gremlin closely, with a few changes forced by the
   `GChar` holds one Java `char`, so a code point above 0xFFFF or a surrogate throws an `ArgumentError` when the step
   is added. A Dart `Duration` is sent as a Gremlin `Duration`; Dart keeps microseconds, so use `GDuration(seconds, nanos)`
   for nanoseconds below that precision (see [Serialization](#serialization)).
+* **A `DateTime` read from the server is in UTC.** A Dart `DateTime` is either UTC or local time and has no offset,
+  so a `DateTime` with an offset is read as the UTC `DateTime` of the same instant, and a `DateTime` is written with
+  offset 0. Use `GDateTime` to keep the offset (see [Serialization](#serialization)).
+* **`with_()` drops an unknown key.** On the traversal source, `with_()` checks the value of each request key it
+  sends (`timeoutMillis`, `batchSize`, `materializeProperties`, `bulkResults`, `language`) and throws an
+  `ArgumentError` for a wrong one. Any other key except `multilabel` and `singlelabel` is neither sent nor written into
+  the gremlin text (see [Per Request Settings](#per-request-settings)).
+* **GraphBinary only.** The driver reads and writes GraphBinary 4 and nothing else: there is no GraphSON serializer
+  and the serializer cannot be replaced.
+* **Round-robin load balancing only.** Java's `Cluster` takes a pluggable `LoadBalancingStrategy`. `Cluster` here
+  always uses round-robin, because a strategy interface would expose the driver's host and connection internals.
+* **No public `Connection` or SigV4 signer.** As in the JavaScript and Python drivers, the connection is internal to
+  `Client`, and SigV4 signing is available only as the interceptor `Auth.sigv4()` returns.
+* **`HttpRequest` shares its name with the server-side `HttpRequest` of `dart:io`**, because Java and JavaScript use
+  that name. A file that imports both hides one of them (see [Common Imports](#common-imports)).
 
 ## Limitations
 
