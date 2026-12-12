@@ -14,6 +14,7 @@ import 'dart:typed_data';
 
 import 'package:gremlin_dart/driver/client.dart';
 import 'package:gremlin_dart/driver/request_message.dart';
+import 'package:gremlin_dart/process/gremlin_lang.dart';
 import 'package:gremlin_dart/process/traversal.dart';
 import 'package:gremlin_dart/structure/graph.dart';
 import 'package:gremlin_dart/driver/response_error.dart';
@@ -350,27 +351,302 @@ void main() {
   });
 
   // -------------------------------------------------------------------------
-  // GraphBinary char error handling
+  // Char, Duration and DateTime fidelity
   // -------------------------------------------------------------------------
-  group('GraphBinary char error handling', () {
+  group('Char, Duration and DateTime', () {
     final reader = GraphBinaryReader();
+    final writer = GraphBinaryWriter();
 
-    test(
-      'decodeValue throws FormatException for code point above U+10FFFF',
-      () {
-        // type=char (0x80), flag=0x00, code_point=0x00200000 (> U+10FFFF)
-        final bytes = Uint8List.fromList([0x80, 0x00, 0x00, 0x20, 0x00, 0x00]);
+    // The bytes of the shared *-v4.gbin fixtures in gremlin-test
+    // (structure/io/graphbinary/) and the exact value each holds.
+    final fixtures = <String, (List<int>, Object)>{
+      'single-byte-char': ([0x80, 0x00, 0x61], const GChar(0x61)),
+      'two-byte-char': ([0x80, 0x00, 0xCE, 0xA9], const GChar(0x03A9)),
+      'three-byte-char': ([0x80, 0x00, 0xE2, 0x82, 0xAC], const GChar(0x20AC)),
+      'four-byte-char': (
+        [0x80, 0x00, 0xF0, 0x9F, 0x98, 0x80],
+        const GChar(0x1F600),
+      ),
+      'nanos-duration': (
+        [0x81, 0x00, 0, 0, 0, 0, 0, 0, 0, 0x7B, 0x00, 0x06, 0xF8, 0x55],
+        GDuration(123, 456789),
+      ),
+      'forever-duration': (
+        [
+          ...[0x81, 0x00, 0x7F, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF],
+          ...[0x3B, 0x9A, 0xC9, 0xFF],
+        ],
+        GDuration(9223372036854775807, 999999999),
+      ),
+      'max-offsetdatetime': (
+        [
+          ...[0x04, 0x00, 0x3B, 0x9A, 0xC9, 0xFF, 0x0C, 0x1F],
+          ...[0x00, 0x00, 0x4E, 0x94, 0x91, 0x4E, 0xFF, 0xFF],
+          ...[0xFF, 0xFF, 0x02, 0xE0],
+        ],
+        GDateTime(999999999, 12, 31, 86399999999999, -64800),
+      ),
+      'min-offsetdatetime': (
+        [
+          ...[0x04, 0x00, 0xC4, 0x65, 0x36, 0x01, 0x01, 0x01],
+          ...[0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00],
+          ...[0x00, 0x00, 0xFD, 0x20],
+        ],
+        GDateTime(-999999999, 1, 1, 0, 64800),
+      ),
+    };
+
+    fixtures.forEach((name, fixture) {
+      final (bytes, value) = fixture;
+      test('$name decodes exactly and re-encodes byte for byte', () {
+        final decoded = reader.decodeValue(Uint8List.fromList(bytes));
+        expect(decoded, value);
+        expect(writer.encodeValue(decoded), bytes);
+      });
+    });
+
+    test('the fixture bytes match the files in gremlin-test', () {
+      final dir = Directory(
+        '../../gremlin-test/src/main/resources/org/apache/tinkerpop/gremlin/'
+        'structure/io/graphbinary',
+      );
+      if (!dir.existsSync()) {
+        markTestSkipped('gremlin-test is not mounted here');
+        return;
+      }
+      fixtures.forEach((name, fixture) {
         expect(
-          () => reader.decodeValue(bytes),
-          throwsA(isA<FormatException>()),
+          File('${dir.path}/$name-v4.gbin').readAsBytesSync(),
+          fixture.$1,
+          reason: name,
         );
-      },
-    );
+      });
+    });
 
-    test('decodeValue throws FormatException for negative code point', () {
-      // type=char (0x80), flag=0x00, code_point=0xFFFFFFFF (signed int32 -1)
-      final bytes = Uint8List.fromList([0x80, 0x00, 0xFF, 0xFF, 0xFF, 0xFF]);
-      expect(() => reader.decodeValue(bytes), throwsA(isA<FormatException>()));
+    test('an invalid UTF-8 char is a FormatException', () {
+      for (final bytes in [
+        [0x80, 0x00, 0x80], // continuation byte as the lead
+        [0x80, 0x00, 0xFF], // not a lead byte
+        [0x80, 0x00, 0xC3, 0x41], // bad continuation byte
+        [0x80, 0x00, 0xC0, 0x80], // overlong NUL
+        [0x80, 0x00, 0xED, 0xA0, 0x80], // a surrogate
+        [0x80, 0x00, 0xF4, 0x90, 0x80, 0x80], // above U+10FFFF
+      ]) {
+        expect(
+          () => reader.decodeValue(Uint8List.fromList(bytes)),
+          throwsFormatException,
+          reason: '$bytes',
+        );
+      }
+    });
+
+    test('the writer rejects a GChar that is not a scalar value', () {
+      for (final codePoint in [-1, 0xD800, 0x110000]) {
+        expect(
+          () => writer.encodeValue(GChar(codePoint)),
+          throwsArgumentError,
+          reason: '$codePoint',
+        );
+      }
+    });
+
+    Uint8List duration(int seconds, int nanos) {
+      final b = _Bytes()..header(DataType.duration);
+      b.i64Big(BigInt.from(seconds));
+      b.i32(nanos);
+      return b.done();
+    }
+
+    Uint8List dateTime(int y, int m, int d, int nanoOfDay, int offset) {
+      final b = _Bytes()..header(DataType.dateTime);
+      b.i32(y);
+      b.u8(m);
+      b.u8(d);
+      b.i64Big(BigInt.from(nanoOfDay));
+      b.i32(offset);
+      return b.done();
+    }
+
+    test('an exact duration decodes to a Duration', () {
+      expect(
+        reader.decodeValue(duration(5, 123456000)),
+        const Duration(seconds: 5, microseconds: 123456),
+      );
+      expect(
+        reader.decodeValue(duration(-2, 500000000)),
+        const Duration(milliseconds: -1500),
+      );
+      // The largest Duration: 2^63 - 1 microseconds.
+      expect(
+        reader.decodeValue(duration(9223372036854, 775807000)),
+        const Duration(microseconds: 9223372036854775807),
+      );
+    });
+
+    test('a duration Dart cannot hold decodes to a GDuration', () {
+      expect(
+        reader.decodeValue(duration(5, 123456789)),
+        GDuration(5, 123456789),
+      );
+      expect(
+        reader.decodeValue(duration(9223372036854, 775808000)),
+        GDuration(9223372036854, 775808000),
+      );
+      expect(
+        reader.decodeValue(duration(-9223372036855, 0)),
+        GDuration(-9223372036855, 0),
+      );
+    });
+
+    test('a duration with nanos out of range is a FormatException', () {
+      expect(() => reader.decodeValue(duration(0, -1)), throwsFormatException);
+      expect(
+        () => reader.decodeValue(duration(0, 1000000000)),
+        throwsFormatException,
+      );
+    });
+
+    test('an offset datetime decodes to the UTC DateTime of its instant', () {
+      // 2024-01-01T10:00:00.000001+02:00
+      final decoded = reader.decodeValue(
+        dateTime(2024, 1, 1, 36000000001000, 7200),
+      );
+      expect(decoded, DateTime.utc(2024, 1, 1, 8, 0, 0, 0, 1));
+      expect((decoded as DateTime).isUtc, isTrue);
+      // -18:00 moves the instant into the next year.
+      expect(
+        reader.decodeValue(dateTime(2023, 12, 31, 82800000000000, -64800)),
+        DateTime.utc(2024, 1, 1, 17),
+      );
+    });
+
+    test('a datetime DateTime cannot hold decodes to a GDateTime', () {
+      expect(
+        reader.decodeValue(dateTime(2024, 1, 1, 1, 3600)),
+        GDateTime(2024, 1, 1, 1, 3600),
+      );
+      // DateTime ends at +275760-09-13T00:00:00Z.
+      expect(
+        reader.decodeValue(dateTime(275760, 9, 13, 0, 0)),
+        DateTime.utc(275760, 9, 13),
+      );
+      expect(
+        reader.decodeValue(dateTime(275760, 9, 13, 1000, 0)),
+        GDateTime(275760, 9, 13, 1000, 0),
+      );
+      expect(
+        reader.decodeValue(dateTime(-271821, 4, 20, 0, 0)),
+        DateTime.utc(-271821, 4, 20),
+      );
+      expect(
+        reader.decodeValue(dateTime(-271821, 4, 20, 0, 1)),
+        GDateTime(-271821, 4, 20, 0, 1),
+      );
+    });
+
+    test('a datetime with a field out of range is a FormatException', () {
+      for (final bytes in [
+        dateTime(1000000000, 1, 1, 0, 0),
+        dateTime(2024, 13, 1, 0, 0),
+        dateTime(2023, 2, 29, 0, 0),
+        dateTime(2024, 1, 1, 86400000000000, 0),
+        dateTime(2024, 1, 1, 0, 64801),
+      ]) {
+        expect(() => reader.decodeValue(bytes), throwsFormatException);
+      }
+    });
+
+    test('the writer writes a GDateTime with its offset', () {
+      expect(
+        writer.encodeValue(GDateTime(2024, 1, 1, 36000000001234, 7200)),
+        dateTime(2024, 1, 1, 36000000001234, 7200),
+      );
+    });
+
+    test('the writer still writes Duration and DateTime', () {
+      expect(
+        writer.encodeValue(const Duration(milliseconds: -1500)),
+        duration(-2, 500000000),
+      );
+      expect(
+        writer.encodeValue(DateTime.utc(2024, 1, 1, 8, 0, 0, 0, 1)),
+        dateTime(2024, 1, 1, 28800000001000, 0),
+      );
+    });
+
+    Matcher rejects(String field) =>
+        throwsA(isA<ArgumentError>().having((e) => e.name, 'name', field));
+
+    test('GDuration accepts each nanos limit and rejects one past it', () {
+      expect(GDuration(-9223372036854775808, 0).nanos, 0);
+      expect(GDuration(9223372036854775807, 999999999).nanos, 999999999);
+      expect(() => GDuration(0, -1), rejects('nanos'));
+      expect(() => GDuration(0, 1000000000), rejects('nanos'));
+    });
+
+    test('GDateTime accepts each limit and rejects one past it', () {
+      expect(GDateTime(999999999, 1, 1, 0, 0).year, 999999999);
+      expect(GDateTime(-999999999, 1, 1, 0, 0).year, -999999999);
+      expect(() => GDateTime(1000000000, 1, 1, 0, 0), rejects('year'));
+      expect(() => GDateTime(-1000000000, 1, 1, 0, 0), rejects('year'));
+      expect(GDateTime(2024, 1, 1, 0, 0).month, 1);
+      expect(GDateTime(2024, 12, 1, 0, 0).month, 12);
+      expect(() => GDateTime(2024, 0, 1, 0, 0), rejects('month'));
+      expect(() => GDateTime(2024, 13, 1, 0, 0), rejects('month'));
+      expect(GDateTime(2024, 2, 29, 0, 0).day, 29);
+      expect(() => GDateTime(2023, 2, 29, 0, 0), rejects('day'));
+      expect(() => GDateTime(1900, 2, 29, 0, 0), rejects('day'));
+      expect(GDateTime(2000, 2, 29, 0, 0).day, 29);
+      expect(() => GDateTime(2024, 4, 31, 0, 0), rejects('day'));
+      expect(() => GDateTime(2024, 1, 0, 0, 0), rejects('day'));
+      expect(
+        GDateTime(2024, 1, 1, 86399999999999, 0).nanoOfDay,
+        86399999999999,
+      );
+      expect(
+        () => GDateTime(2024, 1, 1, 86400000000000, 0),
+        rejects('nanoOfDay'),
+      );
+      expect(() => GDateTime(2024, 1, 1, -1, 0), rejects('nanoOfDay'));
+      expect(GDateTime(2024, 1, 1, 0, 64800).offsetSeconds, 64800);
+      expect(GDateTime(2024, 1, 1, 0, -64800).offsetSeconds, -64800);
+      expect(() => GDateTime(2024, 1, 1, 0, 64801), rejects('offsetSeconds'));
+      expect(() => GDateTime(2024, 1, 1, 0, -64801), rejects('offsetSeconds'));
+    });
+
+    test('GDuration and GDateTime are equal by fields', () {
+      expect(GDuration(1, 2), GDuration(1, 2));
+      expect(GDuration(1, 2).hashCode, GDuration(1, 2).hashCode);
+      expect(GDuration(1, 2), isNot(GDuration(1, 3)));
+      expect(GDateTime(2024, 1, 1, 0, 0), GDateTime(2024, 1, 1, 0, 0));
+      expect(
+        GDateTime(2024, 1, 1, 0, 0).hashCode,
+        GDateTime(2024, 1, 1, 0, 0).hashCode,
+      );
+      expect(GDateTime(2024, 1, 1, 0, 0), isNot(GDateTime(2024, 1, 1, 0, 1)));
+    });
+
+    test('GremlinLang renders GDuration and GDateTime', () {
+      String render(Object value) => GremlinLang.valueToGremlinLiteral(value);
+      expect(render(GDuration(5, 123456789)), 'Duration(5,123456789)');
+      expect(render(GDuration(-2, 500000000)), 'Duration(1,500000000,false)');
+      expect(render(GDuration(-1, 0)), 'Duration(1,0,false)');
+      expect(
+        render(GDateTime(999999999, 12, 31, 86399999999999, -64800)),
+        'datetime("+999999999-12-31T23:59:59.999999999-18:00")',
+      );
+      expect(
+        render(GDateTime(-999999999, 1, 1, 0, 64800)),
+        'datetime("-999999999-01-01T00:00:00+18:00")',
+      );
+      expect(
+        render(GDateTime(2024, 2, 29, 3723000000120, 19810)),
+        'datetime("2024-02-29T01:02:03.00000012+05:30:10")',
+      );
+      expect(
+        render(GDateTime(-1, 1, 1, 500000000, 0)),
+        'datetime("-0001-01-01T00:00:00.5Z")',
+      );
     });
   });
 

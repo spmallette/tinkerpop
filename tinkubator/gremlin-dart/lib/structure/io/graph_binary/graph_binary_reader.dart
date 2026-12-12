@@ -495,33 +495,45 @@ class _GraphBinaryValueReader {
     return tree;
   }
 
-  DateTime _readDateTime() {
+  // A UTC DateTime of the same instant when it holds the value exactly,
+  // the offset dropped; a GDateTime otherwise.
+  dynamic _readDateTime() {
     final year = readInt32();
     final month = readUint8();
     final day = readUint8();
-    final nanos = readBigInt64();
+    final nanoOfDay = readInt64();
     final offsetSeconds = readInt32();
+    final GDateTime value;
+    try {
+      value = GDateTime(year, month, day, nanoOfDay, offsetSeconds);
+    } on ArgumentError catch (e) {
+      throw FormatException(
+        'Invalid GraphBinary datetime: ${e.name} ${e.invalidValue} ${e.message}',
+      );
+    }
+    if (nanoOfDay % 1000 != 0) return value;
+    final days = _epochDay(year, month, day);
+    // DateTime holds 100,000,000 days either side of the epoch.
+    if (days.abs() > 100000001) return value;
+    final micros =
+        days * Duration.microsecondsPerDay +
+        nanoOfDay ~/ 1000 -
+        offsetSeconds * Duration.microsecondsPerSecond;
+    if (micros.abs() > _maxDateTimeMicros) return value;
+    return DateTime.fromMicrosecondsSinceEpoch(micros, isUtc: true);
+  }
 
-    final hour = (nanos ~/ BigInt.from(3600000000000)).toInt();
-    var remaining = nanos.remainder(BigInt.from(3600000000000));
-    final minute = (remaining ~/ BigInt.from(60000000000)).toInt();
-    remaining = remaining.remainder(BigInt.from(60000000000));
-    final second = (remaining ~/ BigInt.from(1000000000)).toInt();
-    remaining = remaining.remainder(BigInt.from(1000000000));
-    final millisecond = (remaining ~/ BigInt.from(1000000)).toInt();
-    remaining = remaining.remainder(BigInt.from(1000000));
-    final microsecond = (remaining ~/ BigInt.from(1000)).toInt();
+  static const int _maxDateTimeMicros = 8640000000000000000;
 
-    return DateTime.utc(
-      year,
-      month,
-      day,
-      hour,
-      minute,
-      second,
-      millisecond,
-      microsecond,
-    ).subtract(Duration(seconds: offsetSeconds));
+  // Days from 1970-01-01 to the given proleptic Gregorian date.
+  static int _epochDay(int year, int month, int day) {
+    final y = month <= 2 ? year - 1 : year;
+    final era = (y >= 0 ? y : y - 399) ~/ 400;
+    final yearOfEra = y - era * 400;
+    final dayOfYear = (153 * ((month + 9) % 12) + 2) ~/ 5 + day - 1;
+    final dayOfEra =
+        yearOfEra * 365 + yearOfEra ~/ 4 - yearOfEra ~/ 100 + dayOfYear;
+    return era * 146097 + dayOfEra - 719468;
   }
 
   BigInt _readBigInt() {
@@ -543,21 +555,55 @@ class _GraphBinaryValueReader {
     return GDecimal(scale, unscaled);
   }
 
-  Duration _readDuration() {
+  // A Duration when it holds the value exactly, a GDuration otherwise.
+  dynamic _readDuration() {
     final seconds = readInt64();
     final nanos = readInt32();
-    return Duration(seconds: seconds, microseconds: nanos ~/ 1000);
-  }
-
-  // GraphBinary encodes char as a 4-byte big-endian UTF-32 code point.
-  String _readChar() {
-    final codePoint = readInt32();
-    if (codePoint < 0 || codePoint > 0x10FFFF) {
+    final GDuration value;
+    try {
+      value = GDuration(seconds, nanos);
+    } on ArgumentError catch (e) {
       throw FormatException(
-        'Invalid Unicode code point in GraphBinary char: 0x${codePoint.toRadixString(16)}',
+        'Invalid GraphBinary duration: ${e.name} ${e.invalidValue} ${e.message}',
       );
     }
-    return String.fromCharCode(codePoint);
+    if (nanos % 1000 != 0) return value;
+    final micros =
+        BigInt.from(seconds) * BigInt.from(Duration.microsecondsPerSecond) +
+        BigInt.from(nanos ~/ 1000);
+    if (!micros.isValidInt) return value;
+    return Duration(microseconds: micros.toInt());
+  }
+
+  // GraphBinary encodes char as 1 to 4 UTF-8 bytes; the lead byte gives the
+  // length, as Java's CharSerializer reads it.
+  GChar _readChar() {
+    final lead = readUint8();
+    final length = lead < 0x80
+        ? 1
+        : (lead & 0xF8) == 0xF0
+        ? 4
+        : (lead & 0xF0) == 0xE0
+        ? 3
+        : (lead & 0xE0) == 0xC0
+        ? 2
+        : 0;
+    if (length == 0) {
+      throw FormatException(
+        'Invalid UTF-8 lead byte in GraphBinary char: 0x${lead.toRadixString(16)}',
+      );
+    }
+    final bytes = <int>[lead, ...readBytes(length - 1)];
+    final String text;
+    try {
+      text = utf8.decode(bytes);
+    } on FormatException {
+      throw FormatException(
+        'Invalid UTF-8 sequence in GraphBinary char: '
+        '${bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join(' ')}',
+      );
+    }
+    return GChar(text.runes.single);
   }
 
   // The enum value whose gremlinName is the name read; an unknown name is a

@@ -464,8 +464,8 @@ Gremlin-Dart follows canonical Gremlin closely, with a few changes forced by the
 * **BigDecimal, char and Duration values.** `GDecimal.parse('0.05')` builds a `BigDecimal` with the digits and scale
   of its string, as Java's `new BigDecimal(String)` does, and throws a `FormatException` for a malformed string.
   `GChar` holds one Java `char`, so a code point above 0xFFFF or a surrogate throws an `ArgumentError` when the step
-  is added. A Dart `Duration` is sent as a Gremlin `Duration`; Dart keeps microseconds, so a duration cannot carry
-  nanoseconds below that precision.
+  is added. A Dart `Duration` is sent as a Gremlin `Duration`; Dart keeps microseconds, so use `GDuration(seconds, nanos)`
+  for nanoseconds below that precision (see [Serialization](#serialization)).
 
 ## Limitations
 
@@ -495,6 +495,26 @@ Gremlin-Dart does not support provider-defined types yet.
 
 Gremlin-Dart reads and writes GraphBinary 4 only. Every request is sent with `Content-Type` and `Accept` set to
 `application/vnd.graphbinary-v4.0`, and the serializer cannot be replaced. GraphSON is not supported.
+
+These GraphBinary types map to Dart types without losing a value:
+
+| GraphBinary type | Read as | Written from |
+|---|---|---|
+| `char` | `GChar` | `GChar` |
+| `Duration` | `Duration` when it holds the value exactly, otherwise `GDuration` | `Duration`, `GDuration` |
+| `DateTime` | a UTC `DateTime` when it holds the value exactly, otherwise `GDateTime` | `DateTime`, `GDateTime` |
+
+A `char` is 1 to 4 UTF-8 bytes on the wire; a malformed sequence is a `FormatException`. A Dart `Duration` holds
+microseconds up to 2^63 - 1 of them, and a `DateTime` holds microseconds within 100,000,000 days of 1970-01-01 UTC.
+A value with nanoseconds below a microsecond, or beyond those ranges, is read as `GDuration(seconds, nanos)` or
+`GDateTime(year, month, day, nanoOfDay, offsetSeconds)`, never truncated. Both check Java's ranges and throw an
+`ArgumentError` naming the field: `nanos` in 0..999999999, `year` in -999999999..999999999, a `day` that exists in
+the month, `nanoOfDay` below 86400000000000 and `offsetSeconds` in -64800..64800. A value outside them on the wire is a
+`FormatException`.
+
+A `DateTime` read from the server is the UTC `DateTime` of the same instant, and its offset is dropped:
+`2024-01-01T10:00:00+02:00` is read as `DateTime.utc(2024, 1, 1, 8)`. A `DateTime` is written with offset 0. Only a
+`GDateTime` keeps its offset, both when read and when written.
 
 ### Streaming
 

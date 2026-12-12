@@ -145,6 +145,22 @@ void main() {
       },
     );
 
+    test('char, Duration and offset datetime decode exactly', () async {
+      final result = await conn.submit(
+        RequestMessage.build(
+          'g.inject(\'a\'c,\'\\u00e9\'c,Duration(5,123456789),'
+          'datetime("2024-01-01T10:00:00+02:00"))',
+        ).addG('gmodern').addBulkResults(false).create(),
+      );
+      expect(result.items, [
+        const GChar(0x61),
+        const GChar(0xE9),
+        GDuration(5, 123456789),
+        DateTime.utc(2024, 1, 1, 8),
+      ]);
+      expect((result.items[3] as DateTime).isUtc, isTrue);
+    });
+
     test('Client submits a batchSize request option', () async {
       final client = Client(
         url,
