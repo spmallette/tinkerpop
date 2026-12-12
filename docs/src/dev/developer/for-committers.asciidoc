@@ -1075,9 +1075,8 @@ dev@tinkerpop.apache.org and in a JIRA issue with component gremlin-dart (or und
 . until graduation, a master change that adds or changes a step, overload, predicate, token or scenario need not touch
 gremlin-dart
 . the follow-up gremlin-dart PR, by whoever picks up the JIRA issue the failing `dart` job leads to, either implements
-it or adds a temporary `ignores.dart` or `exclusions.tsv` entry, owned by T9 before T9 is merged (a failure no other
-change set fixes is T9's) and by that JIRA id from T9 on
-. after T9 the registry and exclusion tests accept a temporary entry only with a JIRA owner
+it or adds a temporary `ignores.dart` or `exclusions.tsv` entry whose owner is the JIRA issue (TINKERPOP-<n>) whose
+work removes it; the registry and exclusion tests reject any other owner
 . at graduation the duty to update the GLV moves to whoever changes the step, as for the other GLVs.
 * `@DisallowNullPropertyValues` - The scenario requires that the graph be configured with `AllowNullPropertyValues` as
 `false` (meaning that it cannot store `null` values).

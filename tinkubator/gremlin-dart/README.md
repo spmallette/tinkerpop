@@ -917,15 +917,12 @@ when they finish.
 Until gremlin-dart graduates from the Tinkubator, a failing `dart` job does not block a merge. Report the failure on
 dev@tinkerpop.apache.org and in a JIRA issue with component gremlin-dart (or under TINKERPOP-3251).
 
-Keeping gremlin-dart current:
-
 1. until graduation, a master change that adds or changes a step, overload, predicate, token or scenario need not
    touch gremlin-dart;
 2. the follow-up gremlin-dart PR, by whoever picks up the JIRA issue the failing `dart` job leads to, either
-   implements it or adds a temporary `ignores.dart` or `exclusions.tsv` entry, owned by T9 before T9 is merged (a
-   failure no other change set fixes is T9's) and by that JIRA id from T9 on;
-3. after T9 the registry and exclusion tests accept a temporary entry only with a JIRA owner;
-4. at graduation the duty to update the GLV moves to whoever changes the step, as for the other GLVs.
+   implements it or adds a temporary `ignores.dart` or `exclusions.tsv` entry whose owner is the JIRA issue
+   (TINKERPOP-<n>) whose work removes it; the registry and exclusion tests reject any other owner;
+3. at graduation the duty to update the GLV moves to whoever changes the step, as for the other GLVs.
 
 [tk]: https://tinkerpop.apache.org
 [gremlin]: https://tinkerpop.apache.org/gremlin.html
