@@ -762,7 +762,7 @@ enum GType implements GremlinEnum {
   boolean('BOOLEAN'),
   byte('BYTE'),
   char('CHAR'),
-  datetime('DATETIME'),
+  dateTime('DATETIME'),
   double('DOUBLE'),
   duration('DURATION'),
   edge('EDGE'),

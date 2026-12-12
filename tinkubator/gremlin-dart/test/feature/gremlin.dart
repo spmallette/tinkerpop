@@ -642,33 +642,33 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'data/DateTime.feature::g_V_valuesXdatetimeX_isXtypeOfXGType_DATETIMEXX': <Function>[
     (GraphTraversalSource g) => g.addV('event').property('datetime', DateTime.parse('2023-08-08T00:00Z')),
-    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(GType.datetime)),
+    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(GType.dateTime)),
   ],
   'data/DateTime.feature::g_V_valuesXdatetimeX_isXtypeOfXGType_DATETIMEXX_project_byXidentityX_byXdateAddXDT_dayX1XX': <Function>[
     (GraphTraversalSource g) => g.addV('event').property('datetime', DateTime.parse('2023-08-08T00:00Z')),
-    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(GType.datetime)).project('original', 'nextDay').by(Anon.identity()).by(Anon.dateAdd(DT.day, 1)),
+    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(GType.dateTime)).project('original', 'nextDay').by(Anon.identity()).by(Anon.dateAdd(DT.day, 1)),
   ],
   'data/DateTime.feature::g_V_valuesXdatetimeX_isXtypeOfXGType_DATETIMEXX_dateDiffXdatetimeX2023_08_10XX': <Function>[
     (GraphTraversalSource g) => g.addV('event').property('datetime', DateTime.parse('2023-08-08T00:00Z')),
-    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(GType.datetime)).dateDiff(DateTime.parse('2023-08-08T00:00:30Z')),
+    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(GType.dateTime)).dateDiff(DateTime.parse('2023-08-08T00:00:30Z')),
   ],
   'data/DateTime.feature::g_V_valuesXdatetimeX_isXtypeOfXGType_DATETIMEXX_whereXisXgtXdatetimeX2020_01_01XXXX': <Function>[
     (GraphTraversalSource g) => g.addV('event').property('datetime', DateTime.parse('2023-08-08T12:34:56Z')),
-    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(GType.datetime)).where(Anon.is_(P.gt(DateTime.parse('2020-01-01T00:00Z')))),
+    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(GType.dateTime)).where(Anon.is_(P.gt(DateTime.parse('2020-01-01T00:00Z')))),
   ],
   'data/DateTime.feature::g_V_valuesXdatetimeX_isXtypeOfXGType_DATETIMEXX_chooseXisXeqXdatetimeX2023_08_08XXXX_constantXmatchX_constantXnoMatchXX': <Function>[
     (GraphTraversalSource g) => g.addV('event').property('datetime', DateTime.parse('2023-08-08T00:00Z')),
-    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(GType.datetime)).choose(Anon.is_(P.eq(DateTime.parse('2023-08-08T00:00Z'))), Anon.constant('match'), Anon.constant('noMatch')),
+    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(GType.dateTime)).choose(Anon.is_(P.eq(DateTime.parse('2023-08-08T00:00Z'))), Anon.constant('match'), Anon.constant('noMatch')),
   ],
   'data/DateTime.feature::g_V_valuesXdatetimeX_isXtypeOfXGType_DATETIMEXX_localXaggregateXaX_capXaX': <Function>[
     (GraphTraversalSource g) => g.addV('event').property('datetime', DateTime.parse('2023-08-08T00:00Z')),
-    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(GType.datetime)).local(Anon.aggregate('a')).cap('a'),
+    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(GType.dateTime)).local(Anon.aggregate('a')).cap('a'),
   ],
   'data/DateTime.feature::g_injectXdatetimeX_isXtypeOfXGType_DATETIMEXX_aggregateXaX_capXaX': <Function>[
-    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-08T00:00Z')).is_(P.typeOf(GType.datetime)).aggregate('a').cap('a'),
+    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-08T00:00Z')).is_(P.typeOf(GType.dateTime)).aggregate('a').cap('a'),
   ],
   'data/DateTime.feature::g_injectXdatetimeX_isXtypeOfXGType_DATETIMEXX_groupCount': <Function>[
-    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-08T12:34:56Z')).is_(P.typeOf(GType.datetime)).groupCount(),
+    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-08T12:34:56Z')).is_(P.typeOf(GType.dateTime)).groupCount(),
   ],
   'data/Double.feature::g_V_valuesXdoubleX_isXtypeOfXGType_DOUBLEXX': <Function>[
     (GraphTraversalSource g) => g.addV('data').property('double', GDouble(1.5)),
@@ -2341,7 +2341,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.uuid)),
   ],
   'filter/TypeOf.feature::g_V_valuesXageX_isXtypeOfXGType_DATETIMEXX': <Function>[
-    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.datetime)),
+    (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.dateTime)),
   ],
   'filter/TypeOf.feature::g_V_valuesXageX_isXtypeOfXGType_DURATIONXX': <Function>[
     (GraphTraversalSource g) => g.V().values('age').is_(P.typeOf(GType.duration)),

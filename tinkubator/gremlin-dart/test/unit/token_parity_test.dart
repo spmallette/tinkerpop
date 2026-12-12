@@ -59,7 +59,7 @@ final Map<String, GremlinEnum> enumTokens = {
   'GType\tBOOLEAN': GType.boolean,
   'GType\tBYTE': GType.byte,
   'GType\tCHAR': GType.char,
-  'GType\tDATETIME': GType.datetime,
+  'GType\tDATETIME': GType.dateTime,
   'GType\tDOUBLE': GType.double,
   'GType\tDURATION': GType.duration,
   'GType\tEDGE': GType.edge,

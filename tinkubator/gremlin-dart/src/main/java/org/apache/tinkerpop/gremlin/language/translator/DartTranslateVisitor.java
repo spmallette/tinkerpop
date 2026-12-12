@@ -55,7 +55,7 @@ public class DartTranslateVisitor extends AbstractTranslateVisitor {
     private static final Map<String, String> GTYPE_TO_DART = new HashMap<>();
     static {
         for (final String member : new String[]{"bigDecimal", "bigInt", "binary", "boolean", "byte", "char",
-                "datetime", "double", "duration", "edge", "float", "graph", "int", "list", "long", "map", "null_",
+                "dateTime", "double", "duration", "edge", "float", "graph", "int", "list", "long", "map", "null_",
                 "number", "path", "property", "set", "short", "string", "tree", "uuid", "vertex", "vproperty"}) {
             GTYPE_TO_DART.put(member.replace("_", "").toUpperCase(Locale.ROOT), member);
         }

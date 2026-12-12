@@ -369,10 +369,10 @@ Gremlin-Dart follows canonical Gremlin closely, with a few changes forced by the
   `final t = g.V(); t.has('name', 'marko');`, `t` renders `g.V().has('name','marko')`. To build two traversals from a
   shared start, call `clone()` and extend the copy. A step added after a terminal step throws a `StateError`.
 * **Tokens are Dart enums with lowerCamel members**, where the other GLVs spell Java's names: `T.id`, `Order.desc`,
-  `Direction.out`, `Direction.in_`, `Direction.both`, `Column.values_`, `GType.int`, `GType.bigDecimal` and
-  `GType.null_`. A member takes an underscore only where Dart rejects the name: `in` and `null` are keywords, and an
-  enum cannot declare a member named `values`. `Direction.from` and `Direction.to` are the same values as
-  `Direction.out` and `Direction.in_`, as in Java. A token is sent under its Java name, so `GType.int` sends
+  `Direction.out`, `Direction.in_`, `Direction.both`, `Column.values_`, `GType.int`, `GType.bigDecimal`,
+  `GType.dateTime` and `GType.null_`. A member takes an underscore only where Dart rejects the name: `in` and `null`
+  are keywords, and an enum cannot declare a member named `values`. `Direction.from` and `Direction.to` are the same
+  values as `Direction.out` and `Direction.in_`, as in Java. A token is sent under its Java name, so `GType.int` sends
   `GType.INT` and `Direction.from` sends `Direction.OUT`. `WithOptions` and `IO` are classes of constants:
   `WithOptions.tokens`, `IO.reader`.
 * **Terminal steps are asynchronous.** `hasNext()`, `next()`, `nextN(n)`, `toList()`, `toSet()` and `iterate()` return
