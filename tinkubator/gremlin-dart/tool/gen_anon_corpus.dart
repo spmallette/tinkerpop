@@ -62,11 +62,15 @@ Map<String, String> generateAnonCorpus() {
   final traversalRows = <String, List<String>>{};
   for (final cols in _rows(corpusFile)) {
     if (cols[0] != 'GraphTraversal') continue;
+    // The first row of an overload gives the `__` sample; later rows of the
+    // same overload (its null and List forms) have no `__` row.
     final key = erase(cols[1]);
-    if (traversalRows.containsKey(key)) {
-      throw StateError('two GraphTraversal rows erase to $key');
+    final previous = traversalRows[key];
+    if (previous == null) {
+      traversalRows[key] = cols;
+    } else if (previous[1] != cols[1]) {
+      throw StateError('two GraphTraversal overloads erase to $key');
     }
-    traversalRows[key] = cols;
   }
   final calls = _traversalCalls(File(_testFile).readAsStringSync());
 

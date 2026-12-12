@@ -42,6 +42,16 @@ class GremlinLang {
   // -------------------------------------------------------------------------
 
   String _predicateAsString(dynamic p) {
+    // TextP is a P, so it is matched first.
+    if (p is TextP) {
+      final buf = StringBuffer('${p.operator}(');
+      buf.write(_argAsString(p.value));
+      if (p.hasOther) {
+        buf.write(',${_argAsString(p.other)}');
+      }
+      buf.write(')');
+      return buf.toString();
+    }
     if (p is P) {
       final operatorName = p.operator.endsWith('_')
           ? p.operator.substring(0, p.operator.length - 1)
@@ -56,18 +66,9 @@ class GremlinLang {
         buf.write(']');
       } else {
         buf.write(_argAsString(p.value));
-        if (p.other != null) {
+        if (p.hasOther) {
           buf.write(',${_argAsString(p.other)}');
         }
-      }
-      buf.write(')');
-      return buf.toString();
-    }
-    if (p is TextP) {
-      final buf = StringBuffer('${p.operator}(');
-      buf.write(_argAsString(p.value));
-      if (p.other != null) {
-        buf.write(',${_argAsString(p.other)}');
       }
       buf.write(')');
       return buf.toString();
@@ -118,7 +119,7 @@ class GremlinLang {
       return "'$escaped'";
     }
 
-    if (arg is P || arg is TextP) return _predicateAsString(arg);
+    if (arg is P) return _predicateAsString(arg);
 
     if (arg is EnumValue) return arg.toString();
 

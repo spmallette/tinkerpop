@@ -99,9 +99,20 @@ class Traverser<T> {
 class P {
   final String operator;
   final dynamic value;
-  final dynamic other;
+  final dynamic _other;
 
-  const P(this.operator, this.value, this.other);
+  /// A predicate [operator] applied to [value]. [other] is the second operand
+  /// of a two-operand predicate (`between`, `inside`, `outside`, `and`, `or`);
+  /// leave it out for a one-operand predicate. An explicit `null` is an
+  /// operand and is sent as `null`.
+  const P(this.operator, this.value, [dynamic other = _predicateUnspecified])
+    : _other = other;
+
+  /// The second operand, or null when the predicate has none.
+  dynamic get other => hasOther ? _other : null;
+
+  /// Whether the predicate has a second operand, which may be `null`.
+  bool get hasOther => !identical(_other, _predicateUnspecified);
 
   P and_(dynamic arg) => P('and', this, arg);
   P or_(dynamic arg) => P('or', this, arg);
@@ -113,7 +124,7 @@ class P {
     dynamic d = _predicateUnspecified,
     dynamic e = _predicateUnspecified,
     dynamic f = _predicateUnspecified,
-  ]) => P('within', _normalizePredicateArgs([a, b, c, d, e, f]), null);
+  ]) => P('within', _normalizePredicateArgs([a, b, c, d, e, f]));
   static P without([
     dynamic a = _predicateUnspecified,
     dynamic b = _predicateUnspecified,
@@ -121,53 +132,121 @@ class P {
     dynamic d = _predicateUnspecified,
     dynamic e = _predicateUnspecified,
     dynamic f = _predicateUnspecified,
-  ]) => P('without', _normalizePredicateArgs([a, b, c, d, e, f]), null);
+  ]) => P('without', _normalizePredicateArgs([a, b, c, d, e, f]));
   static P between(dynamic a, dynamic b) => P('between', a, b);
-  static P eq(dynamic a) => P('eq', a, null);
-  static P neq(dynamic a) => P('neq', a, null);
-  static P gt(dynamic a) => P('gt', a, null);
-  static P gte(dynamic a) => P('gte', a, null);
-  static P lt(dynamic a) => P('lt', a, null);
-  static P lte(dynamic a) => P('lte', a, null);
+  static P eq(dynamic a) => P('eq', a);
+  static P neq(dynamic a) => P('neq', a);
+  static P gt(dynamic a) => P('gt', a);
+  static P gte(dynamic a) => P('gte', a);
+  static P lt(dynamic a) => P('lt', a);
+  static P lte(dynamic a) => P('lte', a);
   static P inside(dynamic a, dynamic b) => P('inside', a, b);
   static P outside(dynamic a, dynamic b) => P('outside', a, b);
-  static P not_(dynamic a) => P('not', a, null);
-  static P typeOf(dynamic a) => P('typeOf', a, null);
+  static P not_(dynamic a) => P('not', a);
+  static P typeOf(dynamic a) => P('typeOf', a);
+
+  /// Two predicates are equal when they are of the same class and have the
+  /// same operator and operands. Operands compare by type as well as value,
+  /// as in Java, so `P.gt(1) != P.gt(1.0)`; list operands compare element by
+  /// element.
+  @override
+  bool operator ==(Object o) =>
+      o is P &&
+      o.runtimeType == runtimeType &&
+      o.operator == operator &&
+      _operandEquals(o.value, value) &&
+      _operandEquals(o._other, _other);
+
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    operator,
+    _operandHash(value),
+    _operandHash(_other),
+  );
 
   @override
   String toString() {
     final name = operator.endsWith('_')
         ? operator.substring(0, operator.length - 1)
         : operator;
-    if (other == null) return '$name($value)';
+    if (!hasOther) return '$name($value)';
     return '$name($value, $other)';
   }
 }
 
-class TextP {
-  final String operator;
-  final dynamic value;
-  final dynamic other;
+bool _operandEquals(dynamic a, dynamic b) {
+  if (a is List && b is List) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (!_operandEquals(a[i], b[i])) return false;
+    }
+    return true;
+  }
+  return a.runtimeType == b.runtimeType && a == b;
+}
 
-  const TextP(this.operator, this.value, [this.other]);
+int _operandHash(dynamic a) => a is List
+    ? Object.hashAll(a.map(_operandHash))
+    : Object.hash(a.runtimeType, a);
 
-  P and_(dynamic arg) => P('and', this, arg);
-  P or_(dynamic arg) => P('or', this, arg);
+/// A text predicate. As in Java, a TextP is a [P], so it can be used wherever
+/// a predicate is expected.
+class TextP extends P {
+  const TextP(
+    super.operator,
+    super.value, [
+    super.other = _predicateUnspecified,
+  ]);
 
-  static TextP containing(String a) => TextP('containing', a);
-  static TextP notContaining(String a) => TextP('notContaining', a);
-  static TextP startingWith(String a) => TextP('startingWith', a);
-  static TextP notStartingWith(String a) => TextP('notStartingWith', a);
-  static TextP endingWith(String a) => TextP('endingWith', a);
-  static TextP notEndingWith(String a) => TextP('notEndingWith', a);
-  static TextP regex(String a) => TextP('regex', a);
-  static TextP notRegex(String a) => TextP('notRegex', a);
+  /// containing, notContaining, startingWith, notStartingWith, endingWith and
+  /// notEndingWith take a String or an anonymous traversal, as Java's TextP
+  /// does; regex and notRegex take a String. `null` is sent as `null`.
+  static TextP containing(Object? value) =>
+      TextP('containing', _textOperand('containing', value, traversal: true));
+  static TextP notContaining(Object? value) => TextP(
+    'notContaining',
+    _textOperand('notContaining', value, traversal: true),
+  );
+  static TextP startingWith(Object? value) => TextP(
+    'startingWith',
+    _textOperand('startingWith', value, traversal: true),
+  );
+  static TextP notStartingWith(Object? value) => TextP(
+    'notStartingWith',
+    _textOperand('notStartingWith', value, traversal: true),
+  );
+  static TextP endingWith(Object? value) =>
+      TextP('endingWith', _textOperand('endingWith', value, traversal: true));
+  static TextP notEndingWith(Object? value) => TextP(
+    'notEndingWith',
+    _textOperand('notEndingWith', value, traversal: true),
+  );
+  static TextP regex(Object? value) =>
+      TextP('regex', _textOperand('regex', value, traversal: false));
+  static TextP notRegex(Object? value) =>
+      TextP('notRegex', _textOperand('notRegex', value, traversal: false));
 
   @override
   String toString() {
-    if (other == null) return "$operator('$value')";
+    if (!hasOther) return "$operator('$value')";
     return "$operator('$value', '$other')";
   }
+}
+
+Object? _textOperand(
+  String predicate,
+  Object? value, {
+  required bool traversal,
+}) {
+  if (value == null || value is String) return value;
+  if (traversal && value is Traversal) return value;
+  throw ArgumentError.value(
+    value,
+    'value',
+    'TextP.$predicate takes a String${traversal ? ' or an anonymous '
+              'traversal' : ''}, not ${value.runtimeType}',
+  );
 }
 
 List<dynamic> _normalizePredicateArgs(List<dynamic> args) {

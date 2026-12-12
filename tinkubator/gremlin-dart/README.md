@@ -302,9 +302,18 @@ Gremlin-Dart follows canonical Gremlin closely, with a few changes forced by the
   Java varargs declares a fixed number of optional positional parameters. On `GraphTraversalSource`, `V()` and `E()`
   take up to 6 ids, `union()` and `withStrategies()`/`withoutStrategies()` up to 4, `addV()` one label and `inject()`
   up to 30 values. For more, pass one `List` instead: `g.V([1, 2, 3, 4, 5, 6, 7])` sends `g.V(1,2,3,4,5,6,7)`, as Java
-  unrolls a collection passed to a varargs parameter. `inject()` never spreads a `List`, because there a list is one
-  value: `g.inject([1, 2])` sends `g.inject([1,2])`. An argument left out is not sent, and an explicit `null` is
-  sent as `null`: `g.addV(null)` sends `g.addV(null)`, not `g.addV()`.
+  unrolls a collection passed to a varargs parameter. On `GraphTraversal`, `V()` and `E()` take 6 ids, `and_()` and
+  `or_()` 4 traversals, `property()` 8 arguments, and `out()`, `in_()`, `both()`, `outE()`, `inE()`, `bothE()`,
+  `hasId()`, `hasKey()`, `hasLabel()`, `hasValue()` and `dedup()` 3; `to()` and `toE()` take a direction and 3 labels,
+  and a `List` after the direction is spread: `to(direction.OUT, ['a', 'b', 'c', 'd'])`. `inject()`, `hasValue()`,
+  `has()` and `property()` never spread a `List`, because there a list is one value: `g.inject([1, 2])` sends
+  `g.inject([1,2])`. An argument left out is not sent, and an explicit `null` is sent as `null`: `g.addV(null)` sends
+  `g.addV(null)`, not `g.addV()`.
+* **A `Vertex` passed to `from_()` or `to()`** is sent as `__.V(id)`, as Java does.
+* **Predicates compare by value.** `P` and `TextP` implement `==` and `hashCode` on the operator and the operands,
+  and an operand's type counts, as in Java: `P.gt(1) == P.gt(1)`, but `P.gt(1) != P.gt(1.0)`. A `TextP` is a `P`. The
+  `TextP` text factories (`containing()`, `startingWith()`, `endingWith()` and their negations) take a `String` or an
+  anonymous traversal, `regex()` and `notRegex()` a `String`; any other value throws an `ArgumentError`.
 * **Numeric types.** Dart has a single `int` and `double`, so use `GInt`, `GLong`, `GShort`, `GByte`, `GFloat`,
   `GDouble`, `GDecimal` and `GChar` when the exact Gremlin type matters.
 * **BigDecimal, char and Duration values.** `GDecimal.parse('0.05')` builds a `BigDecimal` with the digits and scale

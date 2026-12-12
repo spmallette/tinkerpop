@@ -45,8 +45,6 @@ GraphTraversal	dropLabel(Traversal<?, String>, Traversal<?, String>...)	temporar
 GraphTraversal	dropLabels()	temporary	A4a
 GraphTraversal	flatMap(Function<Traverser<E>, Iterator<E2>>)	permanent	only a lambda fits; with the token sample Java renders g.V().flatMap(T.id) and the grammar rejects it: Gremlin.g4:533 (traversal only). The Dart parameter is typed GraphTraversal
 GraphTraversal	from(GValue<?>)	permanent	Java GValue overload the grammar cannot carry as a variable: Gremlin.g4:546-547 (string or traversal only); a GValue argument here throws ArgumentError in Dart (A2)
-# g.addE('x').from_(Vertex(1, 'v')) renders g.addE('x').from(1), which the grammar rejects: no viable alternative at input 'g.addE('x').from(1'.
-GraphTraversal	from(Vertex)	temporary	A5b
 GraphTraversal	has(GValue<String>, String, Object)	temporary	A2
 GraphTraversal	has(GValue<String>, String, P<?>)	temporary	A2
 GraphTraversal	hasLabel(GValue<String>, GValue<String>...)	temporary	A2
@@ -74,8 +72,6 @@ GraphTraversal	tail(GValue<Long>)	temporary	A2
 GraphTraversal	tail(Scope, GValue<Long>)	temporary	A2
 GraphTraversal	to(Direction, GValue<String>...)	temporary	A2
 GraphTraversal	to(GValue<?>)	permanent	Java GValue overload the grammar cannot carry as a variable: Gremlin.g4:924-926 (direction, string or traversal only); a GValue argument here throws ArgumentError in Dart (A2)
-# g.addE('x').to(Vertex(1, 'v')) renders g.addE('x').to(1), which the grammar rejects: no viable alternative at input 'g.addE('x').to(1'.
-GraphTraversal	to(Vertex)	temporary	A5b
 GraphTraversal	toE(Direction, GValue<String>...)	temporary	A2
 GraphTraversalSource	addE(GValue<String>)	temporary	A2
 GraphTraversalSource	addV(GValue<String>, GValue<String>...)	temporary	A2
@@ -101,66 +97,26 @@ GraphTraversalSource	withSack(Supplier<A>, UnaryOperator<A>, BinaryOperator<A>)	
 GraphTraversalSource	withSideEffect(String, Supplier<A>)	permanent	needs a Java lambda (Supplier/UnaryOperator): no Gremlin token implements it; Java writes the lambda with toString() and the grammar rejects it, Gremlin.g4:82-85 (string, genericLiteral [, traversalBiFunction] only)
 GraphTraversalSource	withSideEffect(String, Supplier<A>, BinaryOperator<A>)	permanent	needs a Java lambda (Supplier/UnaryOperator): no Gremlin token implements it; Java writes the lambda with toString() and the grammar rejects it, Gremlin.g4:82-85 (string, genericLiteral [, traversalBiFunction] only)
 P	between(GValue<V>, GValue<V>)	temporary	A2
-P	between(V, V)	temporary	A5b
 P	eq(GValue<V>)	temporary	A2
-P	eq(Traversal<?, ?>)	temporary	A5b
-P	eq(V)	temporary	A5b
 P	gt(GValue<V>)	temporary	A2
-P	gt(Traversal<?, ?>)	temporary	A5b
-P	gt(V)	temporary	A5b
 P	gte(GValue<V>)	temporary	A2
-P	gte(Traversal<?, ?>)	temporary	A5b
-P	gte(V)	temporary	A5b
 P	inside(GValue<V>, GValue<V>)	temporary	A2
-P	inside(V, V)	temporary	A5b
 P	lt(GValue<V>)	temporary	A2
-P	lt(Traversal<?, ?>)	temporary	A5b
-P	lt(V)	temporary	A5b
 P	lte(GValue<V>)	temporary	A2
-P	lte(Traversal<?, ?>)	temporary	A5b
-P	lte(V)	temporary	A5b
 P	neq(GValue<V>)	temporary	A2
-P	neq(Traversal<?, ?>)	temporary	A5b
-P	neq(V)	temporary	A5b
-P	not(P<V>)	temporary	A5b
 P	outside(GValue<V>, GValue<V>)	temporary	A2
-P	outside(V, V)	temporary	A5b
-P	test(PBiPredicate, Object)	temporary	A5b
-P	typeOf(Class<?>)	temporary	A5b
-P	typeOf(GType)	temporary	A5b
-P	typeOf(String)	temporary	A5b
-P	within(Collection<V>)	temporary	A5b
+P	test(PBiPredicate, Object)	permanent	takes a Java PBiPredicate: Java renders a built-in one as the named predicate (P.test(Compare.gt,1) renders P.gt(1), the gt(V) row) and a custom one as P.<name>(...), which the grammar rejects (Gremlin.g4:1206-1233, the fixed predicate names only); Dart has no P.test (test/fixtures/removed_api.dart)
+P	typeOf(Class<?>)	permanent	Java-only sugar taking a Java class: Java renders P.typeOf(Integer), which the grammar rejects: Gremlin.g4:1276-1279 (GType or string only); the Dart forms are typeOf(GType) and typeOf(String)
 P	within(GValue<V>...)	temporary	A2
-P	within(Traversal<?, ?>)	temporary	A5b
-P	within(Traversal<?, ?>, Traversal<?, ?>...)	temporary	A5b
-P	within(V...)	temporary	A5b
-P	without(Collection<V>)	temporary	A5b
 P	without(GValue<V>...)	temporary	A2
-P	without(Traversal<?, ?>)	temporary	A5b
-P	without(Traversal<?, ?>, Traversal<?, ?>...)	temporary	A5b
-P	without(V...)	temporary	A5b
 TextP	containing(GValue<String>)	temporary	A2
-TextP	containing(String)	temporary	A5b
-TextP	containing(Traversal<?, ?>)	temporary	A5b
 TextP	endingWith(GValue<String>)	temporary	A2
-TextP	endingWith(String)	temporary	A5b
-TextP	endingWith(Traversal<?, ?>)	temporary	A5b
 TextP	notContaining(GValue<String>)	temporary	A2
-TextP	notContaining(String)	temporary	A5b
-TextP	notContaining(Traversal<?, ?>)	temporary	A5b
 TextP	notEndingWith(GValue<String>)	temporary	A2
-TextP	notEndingWith(String)	temporary	A5b
-TextP	notEndingWith(Traversal<?, ?>)	temporary	A5b
 TextP	notRegex(GValue<String>)	temporary	A2
-TextP	notRegex(String)	temporary	A5b
 TextP	notStartingWith(GValue<String>)	temporary	A2
-TextP	notStartingWith(String)	temporary	A5b
-TextP	notStartingWith(Traversal<?, ?>)	temporary	A5b
 TextP	regex(GValue<String>)	temporary	A2
-TextP	regex(String)	temporary	A5b
 TextP	startingWith(GValue<String>)	temporary	A2
-TextP	startingWith(String)	temporary	A5b
-TextP	startingWith(Traversal<?, ?>)	temporary	A5b
 __	__(A...)	permanent	__.__(starts) returns inject(starts) (__.java:69) and renders as __.inject(...); a public Dart member cannot be named __ (a leading _ makes it library-private), so Anon.inject is the Dart form. Not one of the 128 __ step names
 __	addE(GValue<String>)	temporary	A2
 # g.inject(1).map_(Anon.addLabel('a', 'b', 'c')) does not compile: The method 'addLabel' isn't defined for the type 'Anon'.

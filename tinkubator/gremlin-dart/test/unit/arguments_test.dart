@@ -1,0 +1,324 @@
+// Licensed to the Apache Software Foundation (ASF) under one
+// or more contributor license agreements. See the NOTICE file
+// distributed with this work for additional information
+// regarding copyright ownership. The ASF licenses this file
+// to you under the Apache License, Version 2.0 (the
+// "License"); you may not use this file except in compliance
+// with the License. You may obtain a copy of the License at
+//
+//   http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing,
+// software distributed under the License is distributed on an
+// "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+// KIND, either express or implied. See the License for the
+// specific language governing permissions and limitations
+// under the License.
+
+import 'package:gremlin_dart/gremlin_dart.dart';
+import 'package:test/test.dart';
+
+// The argument rules of the navigation, mutation and filter steps and of P
+// and TextP: each varargs step takes its full positional count and spreads a
+// lone List only where its declaration does, an explicit null is sent as null,
+// and an omitted argument is not sent.
+
+GraphTraversal _v() => GraphTraversalSource(Graph(), TraversalStrategies()).V();
+
+String _render(GraphTraversal t) => t.gremlinLang.getGremlin();
+
+String _anon(GraphTraversal t) => t.gremlinLang.getGremlin('__');
+
+void main() {
+  group('varargs steps', () {
+    test('V and E take 6 ids and spread a lone List', () {
+      expect(_render(_v().V(1, 2, 3, 4, 5, 6)), 'g.V().V(1,2,3,4,5,6)');
+      expect(_render(_v().V([1, 2])), 'g.V().V(1,2)');
+      expect(_render(_v().E(1, 2, 3, 4, 5, 6)), 'g.V().E(1,2,3,4,5,6)');
+      expect(_render(_v().E([1, 2])), 'g.V().E(1,2)');
+    });
+
+    test('the edge-label steps take 3 labels and spread a lone List', () {
+      final steps = <String, GraphTraversal Function(GraphTraversal, List)>{
+        'out': (t, a) => Function.apply(t.out, a) as GraphTraversal,
+        'in': (t, a) => Function.apply(t.in_, a) as GraphTraversal,
+        'both': (t, a) => Function.apply(t.both, a) as GraphTraversal,
+        'outE': (t, a) => Function.apply(t.outE, a) as GraphTraversal,
+        'inE': (t, a) => Function.apply(t.inE, a) as GraphTraversal,
+        'bothE': (t, a) => Function.apply(t.bothE, a) as GraphTraversal,
+      };
+      for (final MapEntry(key: name, value: call) in steps.entries) {
+        expect(
+          _render(call(_v(), ['a', 'b', 'c'])),
+          "g.V().$name('a','b','c')",
+        );
+        expect(
+          _render(
+            call(_v(), [
+              ['a', 'b'],
+            ]),
+          ),
+          "g.V().$name('a','b')",
+        );
+      }
+    });
+
+    test('hasId, hasKey and hasLabel take 3 values and spread a lone List', () {
+      expect(_render(_v().hasId(1, 2, 3)), 'g.V().hasId(1,2,3)');
+      expect(_render(_v().hasId([1, 2])), 'g.V().hasId(1,2)');
+      expect(_render(_v().hasKey('a', 'b', 'c')), "g.V().hasKey('a','b','c')");
+      expect(_render(_v().hasKey(['a', 'b'])), "g.V().hasKey('a','b')");
+      expect(
+        _render(_v().hasLabel('a', 'b', 'c')),
+        "g.V().hasLabel('a','b','c')",
+      );
+      expect(_render(_v().hasLabel(['a', 'b'])), "g.V().hasLabel('a','b')");
+    });
+
+    test('hasValue takes 3 values and never spreads a List', () {
+      expect(_render(_v().hasValue(1, 2, 3)), 'g.V().hasValue(1,2,3)');
+      expect(
+        _render(_v().properties().hasValue([1, 2])),
+        'g.V().properties().hasValue([1,2])',
+      );
+    });
+
+    test('has never spreads a List', () {
+      expect(_render(_v().has('a', [1, 2])), "g.V().has('a',[1,2])");
+      expect(_render(_v().has(['a'])), "g.V().has(['a'])");
+    });
+
+    test('and and or take 4 traversals and spread a lone List', () {
+      final four = [Anon.out(), Anon.in_(), Anon.both(), Anon.out()];
+      expect(
+        _render(Function.apply(_v().and_, four) as GraphTraversal),
+        'g.V().and(__.out(),__.in(),__.both(),__.out())',
+      );
+      expect(
+        _render(_v().and_([Anon.out(), Anon.in_()])),
+        'g.V().and(__.out(),__.in())',
+      );
+      expect(
+        _render(
+          Function.apply(_v().or_, [
+                Anon.out(),
+                Anon.in_(),
+                Anon.both(),
+                Anon.out(),
+              ])
+              as GraphTraversal,
+        ),
+        'g.V().or(__.out(),__.in(),__.both(),__.out())',
+      );
+      expect(
+        _render(_v().or_([Anon.out(), Anon.in_()])),
+        'g.V().or(__.out(),__.in())',
+      );
+    });
+
+    test('dedup takes 3 arguments and spreads a List after a Scope', () {
+      expect(_render(_v().dedup('a', 'b', 'c')), "g.V().dedup('a','b','c')");
+      expect(_render(_v().dedup(['a', 'b'])), "g.V().dedup('a','b')");
+      expect(
+        _render(_v().dedup(scope.local, 'a', 'b')),
+        "g.V().dedup(Scope.local,'a','b')",
+      );
+      expect(
+        _render(_v().dedup(scope.local, ['a', 'b', 'c'])),
+        "g.V().dedup(Scope.local,'a','b','c')",
+      );
+    });
+
+    test('to and toE take a direction and 3 labels and spread a List', () {
+      expect(
+        _render(_v().to(direction.OUT, 'a', 'b', 'c')),
+        "g.V().to(Direction.OUT,'a','b','c')",
+      );
+      expect(
+        _render(_v().to(direction.OUT, ['a', 'b', 'c', 'd'])),
+        "g.V().to(Direction.OUT,'a','b','c','d')",
+      );
+      expect(
+        _render(_v().toE(direction.OUT, 'a', 'b', 'c')),
+        "g.V().toE(Direction.OUT,'a','b','c')",
+      );
+      expect(
+        _render(_v().toE(direction.OUT, ['a', 'b', 'c', 'd'])),
+        "g.V().toE(Direction.OUT,'a','b','c','d')",
+      );
+    });
+
+    test('property takes 8 arguments and never spreads a List', () {
+      expect(
+        _render(_v().property(cardinality.list, 'a', 1, 'b', 2, 'c', 3, 'd')),
+        "g.V().property(Cardinality.list,'a',1,'b',2,'c',3,'d')",
+      );
+      expect(_render(_v().property(['a', 1])), "g.V().property(['a',1])");
+    });
+
+    test('addV takes 1 label and spreads a lone List', () {
+      expect(_render(_v().addV('a')), "g.V().addV('a')");
+      expect(_render(_v().addV(['a', 'b'])), "g.V().addV('a','b')");
+    });
+  });
+
+  group('explicit null and omitted arguments', () {
+    test('an explicit null is sent as null', () {
+      expect(_render(_v().addV(null)), 'g.V().addV(null)');
+      expect(_render(_v().where('a', null)), "g.V().where('a',null)");
+      expect(_render(_v().and_(null)), 'g.V().and(null)');
+      expect(_render(_v().or_(Anon.out(), null)), 'g.V().or(__.out(),null)');
+      expect(
+        _render(_v().limit(scope.local, null)),
+        'g.V().limit(Scope.local,null)',
+      );
+      expect(_render(_v().tail(null)), 'g.V().tail(null)');
+      expect(
+        _render(_v().tail(scope.local, null)),
+        'g.V().tail(Scope.local,null)',
+      );
+      expect(_render(_v().range(1, 2, null)), 'g.V().range(1,2,null)');
+      expect(
+        _render(_v().skip(scope.local, null)),
+        'g.V().skip(Scope.local,null)',
+      );
+      expect(
+        _render(_v().sample(scope.local, null)),
+        'g.V().sample(Scope.local,null)',
+      );
+      expect(_render(_v().has('a', 'b', null)), "g.V().has('a','b',null)");
+      expect(_render(_v().hasValue(1, null)), 'g.V().hasValue(1,null)');
+      expect(
+        _render(_v().to(direction.OUT, null)),
+        'g.V().to(Direction.OUT,null)',
+      );
+    });
+
+    test('an omitted argument is not sent', () {
+      expect(_render(_v().addV()), 'g.V().addV()');
+      expect(_render(_v().and_()), 'g.V().and()');
+      expect(_render(_v().tail()), 'g.V().tail()');
+      expect(_render(_v().tail(scope.local)), 'g.V().tail(Scope.local)');
+      expect(_render(_v().limit(1)), 'g.V().limit(1)');
+      expect(_render(_v().range(1, 2)), 'g.V().range(1,2)');
+      expect(_render(_v().skip(1)), 'g.V().skip(1)');
+      expect(_render(_v().sample(1)), 'g.V().sample(1)');
+      expect(_render(_v().where(P.eq('a'))), "g.V().where(eq('a'))");
+      expect(_render(_v().to(direction.OUT)), 'g.V().to(Direction.OUT)');
+    });
+
+    test(
+      'the anonymous forms of the same steps still omit what is left out',
+      () {
+        expect(_anon(Anon.addV()), '__.addV()');
+        expect(_anon(Anon.where(P.eq('a'))), "__.where(eq('a'))");
+        expect(_anon(Anon.and_(Anon.out())), '__.and(__.out())');
+        expect(_anon(Anon.or_(Anon.out())), '__.or(__.out())');
+        expect(_anon(Anon.limit(1)), '__.limit(1)');
+        expect(_anon(Anon.tail()), '__.tail()');
+        expect(_anon(Anon.range(1, 2)), '__.range(1,2)');
+        expect(_anon(Anon.skip(1)), '__.skip(1)');
+        expect(_anon(Anon.sample(1)), '__.sample(1)');
+      },
+    );
+  });
+
+  group('from and to', () {
+    test('a Vertex is sent as __.V(id)', () {
+      final g = GraphTraversalSource(Graph(), TraversalStrategies());
+      expect(
+        _render(g.addE('x').from_(Vertex(1, 'v')).to(Vertex(2, 'v'))),
+        "g.addE('x').from(__.V(1)).to(__.V(2))",
+      );
+      expect(
+        _render(g.addE('x').from_('a').to('b')),
+        "g.addE('x').from('a').to('b')",
+      );
+    });
+  });
+
+  group('P and TextP', () {
+    test('compare by operator, operand type and operand value', () {
+      expect(P.gt(1), P.gt(1));
+      expect(P.gt(1).hashCode, P.gt(1).hashCode);
+      expect(P.gt(1), isNot(P.gt(1.0)));
+      expect(P.gt(1), isNot(P.gte(1)));
+      expect(P.between(1, 2), P.between(1, 2));
+      expect(P.between(1, 2), isNot(P.between(1, 3)));
+      expect(P.between(1, null), isNot(P.eq(1)));
+      expect(P.within(1, 2), P.within([1, 2]));
+      expect(P.within(1, 2).hashCode, P.within([1, 2]).hashCode);
+      expect(P.within(1, 2), isNot(P.within(1, 2.0)));
+      expect(P.gt(1).and_(P.lt(3)), P.gt(1).and_(P.lt(3)));
+      expect(TextP.containing('a'), TextP.containing('a'));
+      expect(TextP.containing('a').hashCode, TextP.containing('a').hashCode);
+      expect(TextP.containing('a'), isNot(TextP.containing('b')));
+      expect(TextP.containing('a'), isNot(P('containing', 'a')));
+      expect({P.gt(1), P.gt(1), P.gt(2)}, hasLength(2));
+    });
+
+    test('an explicit null operand is sent as null', () {
+      expect(
+        _render(_v().is_(P.between(1, null))),
+        'g.V().is(between(1,null))',
+      );
+      expect(_render(_v().is_(P.inside(null, 2))), 'g.V().is(inside(null,2))');
+      expect(
+        _render(_v().is_(P.outside(1, null))),
+        'g.V().is(outside(1,null))',
+      );
+      expect(_render(_v().is_(P.eq(null))), 'g.V().is(eq(null))');
+      expect(
+        _render(_v().has('a', TextP.containing(null))),
+        "g.V().has('a',containing(null))",
+      );
+    });
+
+    test('the TextP text factories take a String or a traversal', () {
+      expect(
+        _render(_v().has('name', TextP.startingWith(Anon.constant('m')))),
+        "g.V().has('name',startingWith(__.constant('m')))",
+      );
+      expect(
+        _render(_v().has('name', TextP.notEndingWith(Anon.values('name')))),
+        "g.V().has('name',notEndingWith(__.values('name')))",
+      );
+      expect(
+        _render(_v().has('name', TextP.regex('^m'))),
+        "g.V().has('name',regex('^m'))",
+      );
+    });
+
+    test('a TextP factory rejects any other value', () {
+      expect(
+        () => TextP.containing(1),
+        throwsA(
+          isA<ArgumentError>().having(
+            (e) => e.message,
+            'message',
+            allOf(contains('TextP.containing'), contains('traversal')),
+          ),
+        ),
+      );
+      expect(
+        () => TextP.regex(Anon.constant('m')),
+        throwsA(
+          isA<ArgumentError>().having(
+            (e) => e.message,
+            'message',
+            allOf(contains('TextP.regex'), isNot(contains('traversal'))),
+          ),
+        ),
+      );
+      expect(() => TextP.notRegex(1), throwsArgumentError);
+    });
+
+    test('a TextP is a P', () {
+      expect(TextP.startingWith('a'), isA<P>());
+      expect(
+        _render(_v().all(TextP.startingWith('a'))),
+        "g.V().all(startingWith('a'))",
+      );
+    });
+  });
+}

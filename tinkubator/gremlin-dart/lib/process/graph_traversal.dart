@@ -324,23 +324,35 @@ List<dynamic> _strategyArgs(List<dynamic> args) {
 /// An explicit `null` is an argument and is sent as `null`. Returns null when
 /// no argument was passed, so the step renders with empty parentheses.
 ///
-/// With [spread], a lone `List` is the argument list, as Java unrolls a
-/// collection passed to a varargs parameter; without it a `List` is one value.
-/// An empty lone list is not spread: that would drop the argument entirely
-/// and emit invalid gremlin such as `hasId()`.
-List<dynamic>? _varArgs(List<dynamic> args, {required bool spread}) {
+/// With [spread], a lone `List` in the first varargs position [at] (after the
+/// [at] fixed arguments) is the varargs list, as Java unrolls a collection
+/// passed to a varargs parameter; without it a `List` is one value. An empty
+/// lone list is not spread: that would drop the argument entirely and emit
+/// invalid gremlin such as `hasId()`.
+List<dynamic>? _varArgs(
+  List<dynamic> args, {
+  required bool spread,
+  int at = 0,
+}) {
   final values = List<dynamic>.from(args);
   while (values.isNotEmpty && identical(values.last, _unspecified)) {
     values.removeLast();
   }
   if (values.isEmpty) return null;
-  return spread &&
-          values.length == 1 &&
-          values.first is List &&
-          (values.first as List).isNotEmpty
-      ? List<dynamic>.from(values.first as List)
-      : values;
+  if (spread && values.length == at + 1) {
+    final last = values[at];
+    if (last is List && last.isNotEmpty) return [...values.take(at), ...last];
+  }
+  return values;
 }
+
+/// Whether [arg] is a Scope token, which comes before the varargs of dedup.
+bool _isScope(dynamic arg) => arg is EnumValue && arg.typeName == 'Scope';
+
+/// A [Vertex] given to from() or to() is sent as `__.V(id)`, as Java's
+/// from(Vertex) and to(Vertex) do; the grammar takes no bare vertex there.
+dynamic _vertexTarget(dynamic target) =>
+    target is Vertex ? (GremlinLang()..addStep('V', [target.id])) : target;
 
 // ---------------------------------------------------------------------------
 // GraphTraversal — the core DSL
@@ -493,16 +505,21 @@ class GraphTraversal extends Traversal {
   );
 
   GraphTraversal to(
-    dynamic toVertexOrDirection, [
+    dynamic directionOrTarget, [
     dynamic first = _unspecified,
     dynamic second = _unspecified,
     dynamic third = _unspecified,
   ]) => _step(
     'to',
-    _varArgs([toVertexOrDirection, first, second, third], spread: false),
+    _varArgs(
+      [_vertexTarget(directionOrTarget), first, second, third],
+      spread: true,
+      at: 1,
+    ),
   );
 
-  GraphTraversal from_(dynamic fromVertex) => _step('from', [fromVertex]);
+  GraphTraversal from_(dynamic fromStepLabelOrVertex) =>
+      _step('from', [_vertexTarget(fromStepLabelOrVertex)]);
 
   GraphTraversal out([
     dynamic first = _unspecified,
@@ -617,31 +634,25 @@ class GraphTraversal extends Traversal {
 
   GraphTraversal path() => _step('path');
 
-  GraphTraversal limit(dynamic scopeOrCount, [dynamic count]) {
-    if (count != null) return _step('limit', [scopeOrCount, count]);
-    return _step('limit', [scopeOrCount]);
-  }
+  GraphTraversal limit(dynamic first, [dynamic second = _unspecified]) =>
+      _step('limit', _varArgs([first, second], spread: false));
 
-  GraphTraversal tail([dynamic scopeOrCount, dynamic count]) {
-    if (count != null) return _step('tail', [scopeOrCount, count]);
-    if (scopeOrCount != null) return _step('tail', [scopeOrCount]);
-    return _step('tail');
-  }
+  GraphTraversal tail([
+    dynamic first = _unspecified,
+    dynamic second = _unspecified,
+  ]) => _step('tail', _varArgs([first, second], spread: false));
 
-  GraphTraversal range(dynamic start, dynamic end, [dynamic count]) =>
-      count == null
-      ? _step('range', [start, end])
-      : _step('range', [start, end, count]);
+  GraphTraversal range(
+    dynamic first,
+    dynamic second, [
+    dynamic third = _unspecified,
+  ]) => _step('range', _varArgs([first, second, third], spread: false));
 
-  GraphTraversal skip(dynamic scopeOrCount, [dynamic count]) {
-    if (count != null) return _step('skip', [scopeOrCount, count]);
-    return _step('skip', [scopeOrCount]);
-  }
+  GraphTraversal skip(dynamic first, [dynamic second = _unspecified]) =>
+      _step('skip', _varArgs([first, second], spread: false));
 
-  GraphTraversal sample(dynamic scopeOrAmount, [dynamic amount]) {
-    if (amount != null) return _step('sample', [scopeOrAmount, amount]);
-    return _step('sample', [scopeOrAmount]);
-  }
+  GraphTraversal sample(dynamic first, [dynamic second = _unspecified]) =>
+      _step('sample', _varArgs([first, second], spread: false));
 
   GraphTraversal count([dynamic scope]) =>
       _step('count', scope != null ? [scope] : null);
@@ -679,7 +690,7 @@ class GraphTraversal extends Traversal {
     dynamic first, [
     dynamic second = _unspecified,
     dynamic third = _unspecified,
-  ]) => _step('has', _varArgs([first, second, third], spread: true));
+  ]) => _step('has', _varArgs([first, second, third], spread: false));
 
   GraphTraversal hasLabel(
     dynamic first, [
@@ -703,34 +714,29 @@ class GraphTraversal extends Traversal {
     dynamic first, [
     dynamic second = _unspecified,
     dynamic third = _unspecified,
-  ]) => _step('hasValue', _varArgs([first, second, third], spread: true));
+  ]) => _step('hasValue', _varArgs([first, second, third], spread: false));
 
   GraphTraversal hasNot(String key) => _step('hasNot', [key]);
 
   GraphTraversal and_([
-    dynamic first,
-    dynamic second,
-    dynamic third,
-    dynamic fourth,
-  ]) => _step(
-    'and',
-    first == null ? null : _toTraversalList(first, second, third, fourth),
-  );
+    dynamic first = _unspecified,
+    dynamic second = _unspecified,
+    dynamic third = _unspecified,
+    dynamic fourth = _unspecified,
+  ]) => _step('and', _varArgs([first, second, third, fourth], spread: true));
 
   GraphTraversal or_([
-    dynamic first,
-    dynamic second,
-    dynamic third,
-    dynamic fourth,
-  ]) => _step(
-    'or',
-    first == null ? null : _toTraversalList(first, second, third, fourth),
-  );
+    dynamic first = _unspecified,
+    dynamic second = _unspecified,
+    dynamic third = _unspecified,
+    dynamic fourth = _unspecified,
+  ]) => _step('or', _varArgs([first, second, third, fourth], spread: true));
 
-  GraphTraversal not_(dynamic traversal) => _step('not', [traversal]);
+  GraphTraversal not_(GraphTraversal notTraversal) =>
+      _step('not', [notTraversal]);
 
-  GraphTraversal where(dynamic predicateOrTraversal, [dynamic predicate]) =>
-      _step('where', [predicateOrTraversal, if (predicate != null) predicate]);
+  GraphTraversal where(dynamic first, [dynamic second = _unspecified]) =>
+      _step('where', _varArgs([first, second], spread: false));
 
   GraphTraversal is_(dynamic predicateOrValue) =>
       _step('is', [predicateOrValue]);
@@ -739,7 +745,10 @@ class GraphTraversal extends Traversal {
     dynamic first = _unspecified,
     dynamic second = _unspecified,
     dynamic third = _unspecified,
-  ]) => _step('dedup', _varArgs([first, second, third], spread: true));
+  ]) => _step(
+    'dedup',
+    _varArgs([first, second, third], spread: true, at: _isScope(first) ? 1 : 0),
+  );
 
   GraphTraversal simplePath() => _step('simplePath');
 
@@ -769,7 +778,7 @@ class GraphTraversal extends Traversal {
     dynamic third = _unspecified,
   ]) => _step('cap', _varArgs([first, second, third], spread: true));
 
-  GraphTraversal timeLimit(dynamic millis) => _step('timeLimit', [millis]);
+  GraphTraversal timeLimit(int timeLimit) => _step('timeLimit', [timeLimit]);
 
   GraphTraversal profile([String? key]) =>
       _step('profile', key != null ? [key] : null);
@@ -794,7 +803,7 @@ class GraphTraversal extends Traversal {
       sixth,
       seventh,
       eighth,
-    ], spread: true),
+    ], spread: false),
   );
 
   // ---- Branch steps --------------------------------------------------------
@@ -847,10 +856,10 @@ class GraphTraversal extends Traversal {
 
   // ---- Mutation steps ------------------------------------------------------
 
-  GraphTraversal addV_([dynamic label]) =>
-      _step('addV', label != null ? [label] : null);
+  GraphTraversal addV_([dynamic first = _unspecified]) =>
+      _step('addV', _varArgs([first], spread: true));
 
-  GraphTraversal addV([dynamic label]) => addV_(label);
+  GraphTraversal addV([dynamic first = _unspecified]) => addV_(first);
 
   GraphTraversal addE_(dynamic label) => _step('addE', [label]);
 
@@ -941,8 +950,7 @@ class GraphTraversal extends Traversal {
 
   GraphTraversal index() => _step('index');
 
-  GraphTraversal none(dynamic traversalOrPredicate) =>
-      _step('none', [traversalOrPredicate]);
+  GraphTraversal none(P predicate) => _step('none', [predicate]);
 
   GraphTraversal read() => _step('read');
 
@@ -972,11 +980,9 @@ class GraphTraversal extends Traversal {
   GraphTraversal all_(dynamic traversalOrPredicate) =>
       _step('all', [traversalOrPredicate]);
 
-  GraphTraversal any(dynamic traversalOrPredicate) =>
-      any_(traversalOrPredicate);
+  GraphTraversal any(P predicate) => any_(predicate);
 
-  GraphTraversal all(dynamic traversalOrPredicate) =>
-      all_(traversalOrPredicate);
+  GraphTraversal all(P predicate) => all_(predicate);
 
   // ignore: non_constant_identifier_names
   GraphTraversal none__(dynamic traversalOrPredicate) =>
@@ -1040,7 +1046,10 @@ class GraphTraversal extends Traversal {
     dynamic first = _unspecified,
     dynamic second = _unspecified,
     dynamic third = _unspecified,
-  ]) => _step('toE', _varArgs([direction, first, second, third], spread: true));
+  ]) => _step(
+    'toE',
+    _varArgs([direction, first, second, third], spread: true, at: 1),
+  );
 
   GraphTraversal asBool() => _step('asBool');
 

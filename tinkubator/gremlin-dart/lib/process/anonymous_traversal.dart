@@ -166,7 +166,8 @@ class Anon {
     ),
   );
 
-  static GraphTraversal addV([dynamic label]) => _a().addV_(label);
+  static GraphTraversal addV([dynamic label = _anonUnspecified]) =>
+      _a().addV_(label);
   static GraphTraversal addE(dynamic label) => _a().addE(label);
 
   // Vertex/edge traversal steps
@@ -278,7 +279,7 @@ class Anon {
   static GraphTraversal hasNot(String key) => _a().hasNot(key);
   static GraphTraversal where(
     dynamic predicateOrTraversal, [
-    dynamic predicate,
+    dynamic predicate = _anonUnspecified,
   ]) => _a().where(predicateOrTraversal, predicate);
   static GraphTraversal is_(dynamic predicateOrValue) =>
       _a().is_(predicateOrValue);
@@ -323,16 +324,16 @@ class Anon {
 
   // Logic
   static GraphTraversal and_([
-    dynamic first,
-    dynamic second,
-    dynamic third,
-    dynamic fourth,
+    dynamic first = _anonUnspecified,
+    dynamic second = _anonUnspecified,
+    dynamic third = _anonUnspecified,
+    dynamic fourth = _anonUnspecified,
   ]) => _a().and_(first, second, third, fourth);
   static GraphTraversal or_([
-    dynamic first,
-    dynamic second,
-    dynamic third,
-    dynamic fourth,
+    dynamic first = _anonUnspecified,
+    dynamic second = _anonUnspecified,
+    dynamic third = _anonUnspecified,
+    dynamic fourth = _anonUnspecified,
   ]) => _a().or_(first, second, third, fourth);
 
   // Ordering
@@ -342,14 +343,23 @@ class Anon {
   static GraphTraversal path() => _a().path();
 
   // Range / limit / tail
-  static GraphTraversal limit(dynamic scopeOrCount, [dynamic count]) =>
-      _a().limit(scopeOrCount, count);
-  static GraphTraversal tail([dynamic scopeOrCount, dynamic count]) =>
-      _a().tail(scopeOrCount, count);
-  static GraphTraversal range(dynamic start, dynamic end, [dynamic count]) =>
-      _a().range(start, end, count);
-  static GraphTraversal skip(dynamic scopeOrCount, [dynamic count]) =>
-      _a().skip(scopeOrCount, count);
+  static GraphTraversal limit(
+    dynamic scopeOrCount, [
+    dynamic count = _anonUnspecified,
+  ]) => _a().limit(scopeOrCount, count);
+  static GraphTraversal tail([
+    dynamic scopeOrCount = _anonUnspecified,
+    dynamic count = _anonUnspecified,
+  ]) => _a().tail(scopeOrCount, count);
+  static GraphTraversal range(
+    dynamic start,
+    dynamic end, [
+    dynamic count = _anonUnspecified,
+  ]) => _a().range(start, end, count);
+  static GraphTraversal skip(
+    dynamic scopeOrCount, [
+    dynamic count = _anonUnspecified,
+  ]) => _a().skip(scopeOrCount, count);
 
   // Branch steps
   static GraphTraversal branch(dynamic traversal) => _a().branch(traversal);
@@ -428,8 +438,10 @@ class Anon {
       ? _a().intersect(first)
       : _a().intersect(first, second);
   static GraphTraversal length([dynamic scope]) => _a().length(scope);
-  static GraphTraversal sample(dynamic scopeOrAmount, [dynamic amount]) =>
-      _a().sample(scopeOrAmount, amount);
+  static GraphTraversal sample(
+    dynamic scopeOrAmount, [
+    dynamic amount = _anonUnspecified,
+  ]) => _a().sample(scopeOrAmount, amount);
   static GraphTraversal split(dynamic separator, [dynamic delimiter]) =>
       _a().split(separator, delimiter);
   static GraphTraversal dateAdd(dynamic chronoUnit, dynamic amount) =>
