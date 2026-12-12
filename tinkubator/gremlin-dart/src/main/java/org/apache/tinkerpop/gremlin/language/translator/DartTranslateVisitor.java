@@ -82,7 +82,6 @@ public class DartTranslateVisitor extends AbstractTranslateVisitor {
     /**
      * The Dart form of each grammar rule that takes Java varargs, keyed by the rule's context class. The counts are
      * the positional parameters of the Dart methods; the spread marks are those of the plan's per-step declarations.
-     * Rules the visitor does not translate (addLabel, dropLabel, multi-label addV) are left out.
      */
     private static final Map<Class<? extends ParserRuleContext>, VarargsStep> VARARGS_STEPS = new HashMap<>();
 
@@ -96,6 +95,8 @@ public class DartTranslateVisitor extends AbstractTranslateVisitor {
         VARARGS_STEPS.put(GremlinParser.TraversalSourceSpawnMethod_EContext.class, new VarargsStep(6, true, 0));
         VARARGS_STEPS.put(GremlinParser.TraversalSourceSpawnMethod_injectContext.class, new VarargsStep(30, false, 0));
         VARARGS_STEPS.put(GremlinParser.TraversalSourceSpawnMethod_unionContext.class, new VarargsStep(4, true, 0));
+        VARARGS_STEPS.put(GremlinParser.TraversalSourceSpawnMethod_addV_StringContext.class, new VarargsStep(1, true, 0));
+        VARARGS_STEPS.put(GremlinParser.TraversalSourceSpawnMethod_addV_TraversalContext.class, new VarargsStep(1, true, 0));
 
         VARARGS_STEPS.put(GremlinParser.TraversalMethod_VContext.class, new VarargsStep(6, true, 0));
         VARARGS_STEPS.put(GremlinParser.TraversalMethod_EContext.class, new VarargsStep(6, true, 0));
@@ -134,6 +135,12 @@ public class DartTranslateVisitor extends AbstractTranslateVisitor {
         VARARGS_STEPS.put(GremlinParser.TraversalMethod_toEContext.class, new VarargsStep(4, true, 1));
         VARARGS_STEPS.put(GremlinParser.TraversalMethod_property_Object_Object_ObjectContext.class, new VarargsStep(8, false, 0));
         VARARGS_STEPS.put(GremlinParser.TraversalMethod_property_Cardinality_Object_Object_ObjectContext.class, new VarargsStep(8, false, 0));
+        VARARGS_STEPS.put(GremlinParser.TraversalMethod_addV_StringContext.class, new VarargsStep(1, true, 0));
+        VARARGS_STEPS.put(GremlinParser.TraversalMethod_addV_TraversalContext.class, new VarargsStep(1, true, 0));
+        VARARGS_STEPS.put(GremlinParser.TraversalMethod_addLabel_StringContext.class, new VarargsStep(3, true, 0));
+        VARARGS_STEPS.put(GremlinParser.TraversalMethod_addLabel_TraversalContext.class, new VarargsStep(3, true, 0));
+        VARARGS_STEPS.put(GremlinParser.TraversalMethod_dropLabel_StringContext.class, new VarargsStep(3, true, 0));
+        VARARGS_STEPS.put(GremlinParser.TraversalMethod_dropLabel_TraversalContext.class, new VarargsStep(3, true, 0));
 
         ANONYMOUS_COUNTS.put(GremlinParser.TraversalMethod_propertyMapContext.class, 1);
         ANONYMOUS_COUNTS.put(GremlinParser.TraversalMethod_elementMapContext.class, 1);
@@ -154,11 +161,7 @@ public class DartTranslateVisitor extends AbstractTranslateVisitor {
         GEOMETRY_LITERAL("geometry literals have no Dart type; the DataGeometry tag skips these scenarios", null),
         GEO_MODEL("geometry models have no Dart type; the DataGeometry tag skips these scenarios", null),
         GEO_PREDICATE("GeoP predicates have no Dart type; the DataGeometry tag skips these scenarios", null),
-        RANGE_LITERAL("range literals have no Dart form; no feature scenario uses one", null),
-        SOURCE_MATCH("GraphTraversalSource has no match(String) yet", "A4a"),
-        MULTI_LABEL_STEP("labels(), addLabel(), dropLabel() and dropLabels() are not in the Dart API yet", "A4a"),
-        MULTI_LABEL_ADDV("addV() takes one label in the Dart API until multi-label addV is added", "A4a"),
-        ANONYMOUS_VALUE("Anon has no value() yet", "A4a");
+        RANGE_LITERAL("range literals have no Dart form; no feature scenario uses one", null);
 
         private final String reason;
         private final String owner;
@@ -607,78 +610,6 @@ public class DartTranslateVisitor extends AbstractTranslateVisitor {
     @Override
     public Void visitGenericRangeLiteral(final GremlinParser.GenericRangeLiteralContext ctx) {
         throw new UnsupportedException(Unsupported.RANGE_LITERAL);
-    }
-
-    @Override
-    public Void visitTraversalSourceSpawnMethod_match_string(final GremlinParser.TraversalSourceSpawnMethod_match_stringContext ctx) {
-        throw new UnsupportedException(Unsupported.SOURCE_MATCH);
-    }
-
-    @Override
-    public Void visitTraversalSourceSpawnMethod_match_string_map(final GremlinParser.TraversalSourceSpawnMethod_match_string_mapContext ctx) {
-        throw new UnsupportedException(Unsupported.SOURCE_MATCH);
-    }
-
-    @Override
-    public Void visitTraversalMethod_labels(final GremlinParser.TraversalMethod_labelsContext ctx) {
-        throw new UnsupportedException(Unsupported.MULTI_LABEL_STEP);
-    }
-
-    @Override
-    public Void visitTraversalMethod_addLabel_String(final GremlinParser.TraversalMethod_addLabel_StringContext ctx) {
-        throw new UnsupportedException(Unsupported.MULTI_LABEL_STEP);
-    }
-
-    @Override
-    public Void visitTraversalMethod_addLabel_Traversal(final GremlinParser.TraversalMethod_addLabel_TraversalContext ctx) {
-        throw new UnsupportedException(Unsupported.MULTI_LABEL_STEP);
-    }
-
-    @Override
-    public Void visitTraversalMethod_dropLabels_Empty(final GremlinParser.TraversalMethod_dropLabels_EmptyContext ctx) {
-        throw new UnsupportedException(Unsupported.MULTI_LABEL_STEP);
-    }
-
-    @Override
-    public Void visitTraversalMethod_dropLabel_String(final GremlinParser.TraversalMethod_dropLabel_StringContext ctx) {
-        throw new UnsupportedException(Unsupported.MULTI_LABEL_STEP);
-    }
-
-    @Override
-    public Void visitTraversalMethod_dropLabel_Traversal(final GremlinParser.TraversalMethod_dropLabel_TraversalContext ctx) {
-        throw new UnsupportedException(Unsupported.MULTI_LABEL_STEP);
-    }
-
-    @Override
-    public Void visitTraversalSourceSpawnMethod_addV_String(final GremlinParser.TraversalSourceSpawnMethod_addV_StringContext ctx) {
-        if (ctx.stringArgumentVarargs().stringArgument().size() > 1)
-            throw new UnsupportedException(Unsupported.MULTI_LABEL_ADDV);
-        return super.visitTraversalSourceSpawnMethod_addV_String(ctx);
-    }
-
-    @Override
-    public Void visitTraversalSourceSpawnMethod_addV_Traversal(final GremlinParser.TraversalSourceSpawnMethod_addV_TraversalContext ctx) {
-        if (ctx.nestedTraversal().size() > 1) throw new UnsupportedException(Unsupported.MULTI_LABEL_ADDV);
-        return super.visitTraversalSourceSpawnMethod_addV_Traversal(ctx);
-    }
-
-    @Override
-    public Void visitTraversalMethod_addV_String(final GremlinParser.TraversalMethod_addV_StringContext ctx) {
-        if (ctx.stringArgumentVarargs().stringArgument().size() > 1)
-            throw new UnsupportedException(Unsupported.MULTI_LABEL_ADDV);
-        return super.visitTraversalMethod_addV_String(ctx);
-    }
-
-    @Override
-    public Void visitTraversalMethod_addV_Traversal(final GremlinParser.TraversalMethod_addV_TraversalContext ctx) {
-        if (ctx.nestedTraversal().size() > 1) throw new UnsupportedException(Unsupported.MULTI_LABEL_ADDV);
-        return super.visitTraversalMethod_addV_Traversal(ctx);
-    }
-
-    @Override
-    public Void visitTraversalMethod_value(final GremlinParser.TraversalMethod_valueContext ctx) {
-        if (startsAnonymousTraversal(ctx)) throw new UnsupportedException(Unsupported.ANONYMOUS_VALUE);
-        return super.visitTraversalMethod_value(ctx);
     }
 
     /**

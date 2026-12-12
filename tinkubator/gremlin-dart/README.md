@@ -395,19 +395,20 @@ Gremlin-Dart follows canonical Gremlin closely, with a few changes forced by the
   up to 30 values. For more, pass one `List` instead: `g.V([1, 2, 3, 4, 5, 6, 7])` sends `g.V(1,2,3,4,5,6,7)`, as Java
   unrolls a collection passed to a varargs parameter. On `GraphTraversal`, `V()` and `E()` take 6 ids, `and()` and
   `or()` 4 traversals, `property()` 8 arguments, and `out()`, `in_()`, `both()`, `outE()`, `inE()`, `bothE()`,
-  `hasId()`, `hasKey()`, `hasLabel()`, `hasValue()` and `dedup()` 3; `to()` and `toE()` take a direction and 3 labels,
-  and a `List` after the direction is spread: `to(Direction.out, ['a', 'b', 'c', 'd'])`. `select()`, `propertyMap()`,
-  `elementMap()` and `valueMap()` take 4 arguments, `values()`, `properties()` and `concat()` 3, and `project()` a key
-  and 3 more; a `List` is spread after a `Pop` in `select()`, after the boolean in `valueMap()` and after the first key
-  in `project()`: `select(Pop.last, ['a', 'b', 'c', 'd'])`. `union()` and `coalesce()` take 4 traversals and
-  `match()` 6, `as()` and `cap()` a label and 2 more, and a `List` after the first label is spread:
-  `as('a', ['b', 'c', 'd'])`. `match()` with a `String` query takes only a params map. `inject()`, `hasValue()`,
-  `has()`, `property()`, `option()` and `with_()` never spread a `List`, because there a list is one value:
-  `g.inject([1, 2])` sends `g.inject([1,2])`. Each `Anon` method takes the arguments of the `GraphTraversal` step
-  it starts, except that `propertyMap()` and `elementMap()` take one argument, `valueMap()` two and `cap()` a key
-  and one more, so pass the keys as one `List`: `Anon.valueMap(true, ['a', 'b'])` sends `__.valueMap(true,'a','b')`.
-  An argument left out is not sent, and an explicit `null` is sent as `null`: `g.addV(null)` sends
-  `g.addV(null)`, not `g.addV()`.
+  `hasId()`, `hasKey()`, `hasLabel()`, `hasValue()`, `dedup()`, `addLabel()` and `dropLabel()` 3, and `addV()` one
+  label, so several labels go in one `List`: `g.addV(['a', 'b'])` sends `g.addV('a','b')`; `to()` and `toE()` take a
+  direction and 3 labels, and a `List` after the direction is spread: `to(Direction.out, ['a', 'b', 'c', 'd'])`.
+  `select()`, `propertyMap()`, `elementMap()` and `valueMap()` take 4 arguments, `values()`, `properties()` and
+  `concat()` 3, and `project()` a key and 3 more; a `List` is spread after a `Pop` in `select()`, after the boolean in
+  `valueMap()` and after the first key in `project()`: `select(Pop.last, ['a', 'b', 'c', 'd'])`. `union()` and
+  `coalesce()` take 4 traversals and `match()` 6, `as()` and `cap()` a label and 2 more, and a `List` after the first
+  label is spread: `as('a', ['b', 'c', 'd'])`. `match()` with a `String` query, on `GraphTraversalSource` as on
+  `GraphTraversal`, takes only a params map. `inject()`, `hasValue()`, `has()`, `property()`, `option()` and `with_()`
+  never spread a `List`, because there a list is one value: `g.inject([1, 2])` sends `g.inject([1,2])`. Each `Anon`
+  method takes the arguments of the `GraphTraversal` step it starts, except that `propertyMap()` and `elementMap()`
+  take one argument, `valueMap()` two and `cap()` a key and one more, so pass the keys as one `List`:
+  `Anon.valueMap(true, ['a', 'b'])` sends `__.valueMap(true,'a','b')`. An argument left out is not sent, and an
+  explicit `null` is sent as `null`: `g.addV(null)` sends `g.addV(null)`, not `g.addV()`.
 * **A `Vertex` passed to `from()` or `to()`** is sent as `__.V(id)`, as Java does.
 * **Predicates compare by value.** `P` and `TextP` implement `==` and `hashCode` on the operator and the operands,
   and an operand's type counts, as in Java: `P.gt(1) == P.gt(1)`, but `P.gt(1) != P.gt(1.0)`. A `TextP` is a `P`. The

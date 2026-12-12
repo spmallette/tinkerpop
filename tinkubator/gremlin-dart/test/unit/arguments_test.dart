@@ -673,4 +673,83 @@ void main() {
       );
     });
   });
+
+  group('match(String) and the multi-label steps', () {
+    final g = GraphTraversalSource(Graph(), TraversalStrategies());
+
+    test('the source match takes a query and an optional params map', () {
+      expect(
+        _render(g.match('MATCH (n) RETURN n')),
+        "g.match('MATCH (n) RETURN n')",
+      );
+      expect(
+        _render(g.match('MATCH (n) RETURN n', {'a': 1})),
+        "g.match('MATCH (n) RETURN n',['a':1])",
+      );
+      expect(_render(g.match('q', null)), "g.match('q',null)");
+      expect(
+        () => Function.apply(g.match, [
+          'q',
+          {'a': 1},
+          Anon.out(),
+        ]),
+        throwsA(isA<NoSuchMethodError>()),
+      );
+    });
+
+    test('the anonymous match with a String query takes only a params map', () {
+      expect(_anon(Anon.match('q')), "__.match('q')");
+      expect(_anon(Anon.match('q', null)), "__.match('q',null)");
+      expect(() => Anon.match('q', {'a': 1}, Anon.out()), throwsArgumentError);
+    });
+
+    test('addLabel and dropLabel take 3 labels and spread a lone List', () {
+      final steps = <String, GraphTraversal Function(GraphTraversal, List)>{
+        'addLabel': (t, a) => Function.apply(t.addLabel, a) as GraphTraversal,
+        'dropLabel': (t, a) => Function.apply(t.dropLabel, a) as GraphTraversal,
+      };
+      for (final MapEntry(key: name, value: call) in steps.entries) {
+        expect(
+          _render(call(_v(), ['a', 'b', 'c'])),
+          "g.V().$name('a','b','c')",
+        );
+        expect(
+          _render(
+            call(_v(), [
+              ['a', 'b', 'c', 'd'],
+            ]),
+          ),
+          "g.V().$name('a','b','c','d')",
+        );
+        expect(
+          _render(call(_v(), [Anon.constant('a'), Anon.constant('b')])),
+          "g.V().$name(__.constant('a'),__.constant('b'))",
+        );
+        expect(
+          () => call(_v(), ['a', 'b', 'c', 'd']),
+          throwsA(isA<NoSuchMethodError>()),
+        );
+      }
+      expect(_anon(Anon.addLabel(['a', 'b'])), "__.addLabel('a','b')");
+      expect(_anon(Anon.dropLabel('a', 'b', 'c')), "__.dropLabel('a','b','c')");
+    });
+
+    test('labels, dropLabels and value take no argument', () {
+      expect(_render(_v().labels()), 'g.V().labels()');
+      expect(_render(_v().dropLabels()), 'g.V().dropLabels()');
+      expect(_anon(Anon.labels()), '__.labels()');
+      expect(_anon(Anon.dropLabels()), '__.dropLabels()');
+      expect(_anon(Anon.value()), '__.value()');
+    });
+
+    test('addV takes several labels as a List', () {
+      expect(_render(g.addV(['a', 'b'])), "g.addV('a','b')");
+      expect(_render(_v().addV(['a', 'b'])), "g.V().addV('a','b')");
+      expect(_anon(Anon.addV(['a', 'b'])), "__.addV('a','b')");
+      expect(
+        _render(g.addV([Anon.constant('a'), Anon.constant('b')])),
+        "g.addV(__.constant('a'),__.constant('b'))",
+      );
+    });
+  });
 }

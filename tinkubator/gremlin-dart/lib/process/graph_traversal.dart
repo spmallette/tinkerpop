@@ -197,6 +197,14 @@ class GraphTraversalSource {
   GraphTraversal addE(dynamic label) =>
       _spawnTraversal(GremlinLang(gremlinLang)..addStep('addE', [label]));
 
+  /// Spawns a traversal from a declarative pattern [matchQuery], with
+  /// optional query [params]. An explicit `null` [params] is sent as `null`.
+  GraphTraversal match(String matchQuery, [dynamic params = _unspecified]) =>
+      _spawnTraversal(
+        GremlinLang(gremlinLang)
+          ..addStep('match', _varArgs([matchQuery, params], spread: false)),
+      );
+
   GraphTraversal mergeV(dynamic searchCreate) => _spawnTraversal(
     GremlinLang(gremlinLang)..addStep('mergeV', [searchCreate]),
   );
@@ -399,6 +407,8 @@ class GraphTraversal extends Traversal {
 
   @Deprecated('As of release 4.0.0, replaced by labels().')
   GraphTraversal label() => _step('label');
+
+  GraphTraversal labels() => _step('labels');
 
   GraphTraversal identity() => _step('identity');
 
@@ -857,6 +867,24 @@ class GraphTraversal extends Traversal {
       _step('addV', _varArgs([first], spread: true));
 
   GraphTraversal addE(dynamic label) => _step('addE', [label]);
+
+  /// Adds labels to the current element: label strings, or traversals that
+  /// produce them. A lone List is the list of labels.
+  GraphTraversal addLabel(
+    dynamic first, [
+    dynamic second = _unspecified,
+    dynamic third = _unspecified,
+  ]) => _step('addLabel', _varArgs([first, second, third], spread: true));
+
+  /// Removes labels from the current element: label strings, or traversals
+  /// that produce them. A lone List is the list of labels.
+  GraphTraversal dropLabel(
+    dynamic first, [
+    dynamic second = _unspecified,
+    dynamic third = _unspecified,
+  ]) => _step('dropLabel', _varArgs([first, second, third], spread: true));
+
+  GraphTraversal dropLabels() => _step('dropLabels');
 
   GraphTraversal drop() => _step('drop');
 

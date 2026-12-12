@@ -56,6 +56,10 @@ final Map<String, Traversal Function(GraphTraversalSource g)> corpusCases = {
   'source-addE-string': (g) => g.addE('a'),
   'source-addE-traversal': (g) => g.addE(Anon.out()),
   'source-addV-none': (g) => g.addV(),
+  'source-addV-strings': (g) => g.addV(['a', 'b', 'c']),
+  'source-addV-traversals': (g) => g.addV([Anon.out(), Anon.out(), Anon.in_()]),
+  'source-match-string': (g) => g.match('MATCH (n) RETURN n'),
+  'source-match-string-map': (g) => g.match('MATCH (n) RETURN n', {'a': 1}),
   'source-call-none': (g) => g.call(),
   'source-call-string': (g) => g.call('a'),
   'source-call-string-map': (g) => g.call('a', {'a': 1}),
@@ -138,6 +142,18 @@ final Map<String, Traversal Function(GraphTraversalSource g)> corpusCases = {
   'traversal-addE-string': (g) => g.V().addE('a'),
   'traversal-addE-traversal': (g) => g.V().addE(Anon.out()),
   'traversal-addV-none': (g) => g.V().addV(),
+  'traversal-addV-strings': (g) => g.V().addV(['a', 'b', 'c']),
+  'traversal-addV-traversals': (g) =>
+      g.V().addV([Anon.out(), Anon.out(), Anon.in_()]),
+  'traversal-addLabel-strings': (g) => g.V().addLabel('a', 'b', 'c'),
+  'traversal-addLabel-list': (g) => g.V().addLabel(['a', 'b', 'c', 'd']),
+  'traversal-addLabel-traversals': (g) =>
+      g.V().addLabel(Anon.out(), Anon.out(), Anon.in_()),
+  'traversal-dropLabel-strings': (g) => g.V().dropLabel('a', 'b', 'c'),
+  'traversal-dropLabel-list': (g) => g.V().dropLabel(['a', 'b', 'c', 'd']),
+  'traversal-dropLabel-traversals': (g) =>
+      g.V().dropLabel(Anon.out(), Anon.out(), Anon.in_()),
+  'traversal-dropLabels-none': (g) => g.V().dropLabels(),
   'traversal-aggregate-string': (g) => g.V().aggregate('a'),
   'traversal-all-predicate': (g) => g.V().all(P.gt(1)),
   'traversal-and-traversals': (g) => g.V().and(Anon.out(), Anon.in_()),
@@ -279,6 +295,7 @@ final Map<String, Traversal Function(GraphTraversalSource g)> corpusCases = {
   'traversal-lTrim-scope': (g) => g.V().lTrim(Scope.local),
   // ignore: deprecated_member_use_from_same_package
   'traversal-label-none': (g) => g.V().label(),
+  'traversal-labels-none': (g) => g.V().labels(),
   'traversal-length-none': (g) => g.V().length(),
   'traversal-length-scope': (g) => g.V().length(Scope.local),
   'traversal-limit-scope-long': (g) => g.V().limit(Scope.local, 1),
@@ -287,10 +304,12 @@ final Map<String, Traversal Function(GraphTraversalSource g)> corpusCases = {
   'traversal-loops-none': (g) => g.V().loops(),
   'traversal-loops-string': (g) => g.V().loops('a'),
   'traversal-map-traversal': (g) => g.V().map(Anon.out()),
-  'traversal-match-string': (g) => g.V().match('a'),
-  'traversal-match-string-map': (g) => g.V().match('a', {'a': 1}),
+  'traversal-match-string': (g) => g.V().match('MATCH (n) RETURN n'),
+  'traversal-match-string-map': (g) =>
+      g.V().match('MATCH (n) RETURN n', {'a': 1}),
   'traversal-match-traversals': (g) =>
       g.V().match(Anon.as('a').out().as('b'), Anon.as('b').in_().as('c')),
+  'traversal-match-traversal': (g) => g.V().match(Anon.as('a').out().as('b')),
   'traversal-math-string': (g) => g.V().math('a'),
   'traversal-max-none': (g) => g.V().max(),
   'traversal-max-scope': (g) => g.V().max(Scope.local),

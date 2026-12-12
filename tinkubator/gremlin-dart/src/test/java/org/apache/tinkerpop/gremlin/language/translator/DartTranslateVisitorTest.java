@@ -87,11 +87,29 @@ public class DartTranslateVisitorTest {
                     // value() spawns from Anon only as the first step of a nested traversal
                     {"g.V().properties().value()", "g.V().properties().value()"},
                     {"g.V().map(__.properties().value())", "g.V().map(Anon.properties().value())"},
-                    // addV with one label translates; only several labels are unsupported
+                    {"g.inject(1).map(__.value())", "g.inject(GInt(1)).map(Anon.value())"},
+                    {"g.V().properties().map(value())", "g.V().properties().map(Anon.value())"},
+                    // addV takes one label positionally; several are written in the List form
                     {"g.addV('person')", "g.addV('person')"},
                     {"g.V().map(__.addV('person'))", "g.V().map(Anon.addV('person'))"},
-                    // match(String) is unsupported on the source only
+                    {"g.addV('a', 'b')", "g.addV(['a', 'b'])"},
+                    {"g.addV(__.constant('a'), __.constant('b'))",
+                            "g.addV([Anon.constant('a'), Anon.constant('b')])"},
+                    {"g.V().addV('a', 'b')", "g.V().addV(['a', 'b'])"},
+                    {"g.V().map(__.addV(__.constant('a'), __.constant('b')))",
+                            "g.V().map(Anon.addV([Anon.constant('a'), Anon.constant('b')]))"},
+                    // match(String) on the source and on a traversal
+                    {"g.match('MATCH (n) RETURN n')", "g.match('MATCH (n) RETURN n')"},
+                    {"g.match('MATCH (n) RETURN n', ['a':1])", "g.match('MATCH (n) RETURN n', {'a': GInt(1)})"},
                     {"g.V().match('MATCH (n) RETURN n')", "g.V().match('MATCH (n) RETURN n')"},
+                    // the multi-label steps
+                    {"g.V().labels()", "g.V().labels()"},
+                    {"g.V().addLabel('a', 'b')", "g.V().addLabel('a', 'b')"},
+                    {"g.V().addLabel(__.constant('a'))", "g.V().addLabel(Anon.constant('a'))"},
+                    {"g.V().addLabel('a','b','c','d')", "g.V().addLabel(['a', 'b', 'c', 'd'])"},
+                    {"g.V().dropLabel('a')", "g.V().dropLabel('a')"},
+                    {"g.V().dropLabel(__.constant('a'))", "g.V().dropLabel(Anon.constant('a'))"},
+                    {"g.V().dropLabels()", "g.V().dropLabels()"},
                     // a varargs call that fits the Dart positional count stays positional
                     {"g.V().out('a','b','c')", "g.V().out('a', 'b', 'c')"},
                     {"g.inject(1,2)", "g.inject(GInt(1), GInt(2))"},
@@ -125,20 +143,6 @@ public class DartTranslateVisitorTest {
                 {"g.V().has('loc', geoWithin(Geometry(\"POINT(1 2)\")))", Unsupported.GEO_PREDICATE},
                 {"g.V().has('loc', GeoP.geoContains(Geometry(\"POINT(1 2)\")))", Unsupported.GEO_PREDICATE},
                 {"g.inject(0..5)", Unsupported.RANGE_LITERAL},
-                {"g.match('MATCH (n) RETURN n')", Unsupported.SOURCE_MATCH},
-                {"g.match('MATCH (n) RETURN n', ['a':1])", Unsupported.SOURCE_MATCH},
-                {"g.V().labels()", Unsupported.MULTI_LABEL_STEP},
-                {"g.V().addLabel('a', 'b')", Unsupported.MULTI_LABEL_STEP},
-                {"g.V().addLabel(__.constant('a'))", Unsupported.MULTI_LABEL_STEP},
-                {"g.V().dropLabel('a')", Unsupported.MULTI_LABEL_STEP},
-                {"g.V().dropLabel(__.constant('a'))", Unsupported.MULTI_LABEL_STEP},
-                {"g.V().dropLabels()", Unsupported.MULTI_LABEL_STEP},
-                {"g.addV('a', 'b')", Unsupported.MULTI_LABEL_ADDV},
-                {"g.addV(__.constant('a'), __.constant('b'))", Unsupported.MULTI_LABEL_ADDV},
-                {"g.V().addV('a', 'b')", Unsupported.MULTI_LABEL_ADDV},
-                {"g.V().map(__.addV(__.constant('a'), __.constant('b')))", Unsupported.MULTI_LABEL_ADDV},
-                {"g.inject(1).map(__.value())", Unsupported.ANONYMOUS_VALUE},
-                {"g.V().properties().map(value())", Unsupported.ANONYMOUS_VALUE},
         };
 
         @Parameterized.Parameter(value = 0)

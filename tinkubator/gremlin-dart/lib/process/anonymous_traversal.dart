@@ -146,6 +146,17 @@ class Anon {
   static GraphTraversal addV([dynamic label = _anonUnspecified]) =>
       _a().addV(label);
   static GraphTraversal addE(dynamic label) => _a().addE(label);
+  static GraphTraversal addLabel(
+    dynamic first, [
+    dynamic second = _anonUnspecified,
+    dynamic third = _anonUnspecified,
+  ]) => _a().addLabel(first, second, third);
+  static GraphTraversal dropLabel(
+    dynamic first, [
+    dynamic second = _anonUnspecified,
+    dynamic third = _anonUnspecified,
+  ]) => _a().dropLabel(first, second, third);
+  static GraphTraversal dropLabels() => _a().dropLabels();
 
   // Vertex/edge traversal steps
   static GraphTraversal out([
@@ -189,6 +200,7 @@ class Anon {
     dynamic second = _anonUnspecified,
     dynamic third = _anonUnspecified,
   ]) => _a().values(first, second, third);
+  static GraphTraversal value() => _a().value();
   static GraphTraversal properties([
     dynamic first = _anonUnspecified,
     dynamic second = _anonUnspecified,
@@ -234,6 +246,7 @@ class Anon {
   // Java's __.label() is not deprecated.
   // ignore: deprecated_member_use_from_same_package
   static GraphTraversal label() => _a().label();
+  static GraphTraversal labels() => _a().labels();
   static GraphTraversal identity() => _a().identity();
   static GraphTraversal constant(dynamic value) => _a().constant(value);
 
