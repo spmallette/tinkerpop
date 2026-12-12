@@ -118,8 +118,6 @@ class GremlinLang {
       return "'$escaped'";
     }
 
-    if (arg is GremlinRawLiteral) return arg.text;
-
     if (arg is P || arg is TextP) return _predicateAsString(arg);
 
     if (arg is EnumValue) return arg.toString();
@@ -258,11 +256,6 @@ class GremlinLang {
   }
 
   GremlinLang addSource(String name, [List<dynamic>? args]) {
-    if (name == 'CardinalityValueTraversal' && args != null) {
-      final card = args[0] as EnumValue;
-      _gremlin += 'Cardinality.${card.elementName}(${_argAsString(args[1])})';
-      return this;
-    }
     if (name == 'withStrategies' && args != null) {
       final options = args.whereType<OptionsStrategy>().toList();
       final nonOptions = args.where((s) => s is! OptionsStrategy).toList();

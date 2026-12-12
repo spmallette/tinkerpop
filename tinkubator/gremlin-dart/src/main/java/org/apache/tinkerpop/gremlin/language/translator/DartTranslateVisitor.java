@@ -46,7 +46,6 @@ public class DartTranslateVisitor extends AbstractTranslateVisitor {
     static {
         TO_DART_MAP.put("and", "and_");
         TO_DART_MAP.put("as", "as_");
-        TO_DART_MAP.put("clone", "clone_");
         TO_DART_MAP.put("filter", "filter_");
         TO_DART_MAP.put("format", "format_");
         TO_DART_MAP.put("from", "from_");

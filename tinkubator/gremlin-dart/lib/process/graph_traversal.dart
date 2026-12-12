@@ -280,11 +280,6 @@ class GraphTraversalSource {
   GraphTraversal io(String file) =>
       _spawnTraversal(GremlinLang(gremlinLang)..addStep('io', [file]));
 
-  GraphTraversal call_(String procedure, [List<dynamic>? args]) =>
-      _spawnTraversal(
-        GremlinLang(gremlinLang)..addStep('call', [procedure, ...?args]),
-      );
-
   GraphTraversal call([
     dynamic first = _unspecified,
     dynamic second = _unspecified,
@@ -763,8 +758,6 @@ class GraphTraversal extends Traversal {
             : [procedure, if (second != null) second, if (third != null) third],
       );
 
-  GraphTraversal store(String key) => _step('store', [key]);
-
   GraphTraversal aggregate(dynamic first, [String? key]) =>
       _step('aggregate', [first, if (key != null) key]);
 
@@ -948,8 +941,6 @@ class GraphTraversal extends Traversal {
 
   GraphTraversal index() => _step('index');
 
-  GraphTraversal none_() => _step('none');
-
   GraphTraversal none(dynamic traversalOrPredicate) =>
       _step('none', [traversalOrPredicate]);
 
@@ -1063,8 +1054,6 @@ class GraphTraversal extends Traversal {
 
   GraphTraversal dateDiff(dynamic other, [dynamic chronoUnit]) =>
       _step('dateDiff', [other, if (chronoUnit != null) chronoUnit]);
-
-  GraphTraversal clone_() => _step('clone');
 
   // ---- OLAP steps ----
 

@@ -593,6 +593,30 @@ void main() {
   }, timeout: const Timeout(Duration(minutes: 5)));
 
   // ---------------------------------------------------------------------------
+  // Names that could not produce a valid request
+  // ---------------------------------------------------------------------------
+  test('each removed name is an analyzer error', () async {
+    const fixture = 'test/fixtures/removed_api.dart';
+    final lines = File(fixture).readAsLinesSync();
+    final expected = <int>[
+      for (var i = 0; i < lines.length; i++)
+        if (lines[i].endsWith('// removed')) i + 1,
+    ];
+    expect(expected, hasLength(7));
+
+    final result = await Process.run(Platform.resolvedExecutable, [
+      'analyze',
+      '--format=machine',
+      fixture,
+    ]);
+    final errorLines = [
+      for (final line in '${result.stdout}${result.stderr}'.split('\n'))
+        if (line.startsWith('ERROR|')) int.parse(line.split('|')[4]),
+    ]..sort();
+    expect(errorLines, expected, reason: '${result.stdout}${result.stderr}');
+  }, timeout: const Timeout(Duration(minutes: 5)));
+
+  // ---------------------------------------------------------------------------
   // GraphTraversal.disjunct
   // ---------------------------------------------------------------------------
   group('GraphTraversal.disjunct', () {

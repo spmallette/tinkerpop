@@ -438,12 +438,6 @@ class Anon {
       _a().dateDiff(other, chronoUnit);
 
   // Service / call step
-  static GraphTraversal call_(String procedure, [List<dynamic>? args]) =>
-      GraphTraversal(
-        null,
-        null,
-        GremlinLang()..addStep('call', [procedure, ...?args]),
-      );
   static GraphTraversal call([
     dynamic procedure,
     dynamic second,

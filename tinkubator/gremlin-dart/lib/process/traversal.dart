@@ -132,7 +132,6 @@ class P {
   static P inside(dynamic a, dynamic b) => P('inside', a, b);
   static P outside(dynamic a, dynamic b) => P('outside', a, b);
   static P not_(dynamic a) => P('not', a, null);
-  static P test(dynamic a) => P('test', a, null);
   static P typeOf(dynamic a) => P('typeOf', a, null);
 
   @override
@@ -307,17 +306,6 @@ class GDecimal {
 
   @override
   String toString() => 'GDecimal($unscaled e-$scale)';
-}
-
-/// Preserves a gremlin-lang literal exactly as parsed when there is no native
-/// Dart representation or when fidelity is more important than normalization.
-class GremlinRawLiteral {
-  final String text;
-
-  const GremlinRawLiteral(this.text);
-
-  @override
-  String toString() => text;
 }
 
 // ---------------------------------------------------------------------------
