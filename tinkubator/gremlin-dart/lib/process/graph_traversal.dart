@@ -349,6 +349,9 @@ List<dynamic>? _varArgs(
 /// Whether [arg] is a Scope token, which comes before the varargs of dedup.
 bool _isScope(dynamic arg) => arg is EnumValue && arg.typeName == 'Scope';
 
+/// Whether [arg] is a Pop token, which comes before the varargs of select.
+bool _isPop(dynamic arg) => arg is EnumValue && arg.typeName == 'Pop';
+
 /// A [Vertex] given to from() or to() is sent as `__.V(id)`, as Java's
 /// from(Vertex) and to(Vertex) do; the grammar takes no bare vertex there.
 dynamic _vertexTarget(dynamic target) =>
@@ -399,11 +402,11 @@ class GraphTraversal extends Traversal {
 
   // ---- Map steps -----------------------------------------------------------
 
-  GraphTraversal map_(dynamic traversalOrLambda) =>
-      _step('map', [traversalOrLambda]);
+  GraphTraversal map_(GraphTraversal mapTraversal) =>
+      _step('map', [mapTraversal]);
 
-  GraphTraversal flatMap(dynamic traversalOrLambda) =>
-      _step('flatMap', [traversalOrLambda]);
+  GraphTraversal flatMap(GraphTraversal flatMapTraversal) =>
+      _step('flatMap', [flatMapTraversal]);
 
   GraphTraversal id() => _step('id');
 
@@ -565,8 +568,8 @@ class GraphTraversal extends Traversal {
 
   GraphTraversal otherV() => _step('otherV');
 
-  GraphTraversal order([dynamic scope]) =>
-      _step('order', scope != null ? [scope] : null);
+  GraphTraversal order([dynamic scope = _unspecified]) =>
+      _step('order', _varArgs([scope], spread: false));
 
   GraphTraversal properties([
     dynamic first = _unspecified,
@@ -605,30 +608,36 @@ class GraphTraversal extends Traversal {
     dynamic second = _unspecified,
     dynamic third = _unspecified,
     dynamic fourth = _unspecified,
-  ]) =>
-      _step('valueMap', _varArgs([first, second, third, fourth], spread: true));
+  ]) => _step(
+    'valueMap',
+    _varArgs(
+      [first, second, third, fourth],
+      spread: true,
+      at: first is bool ? 1 : 0,
+    ),
+  );
 
   GraphTraversal select(
     dynamic first, [
-    dynamic second,
-    dynamic third,
-    dynamic fourth,
-  ]) => _step('select', [
-    first,
-    if (second != null) second,
-    if (third != null) third,
-    if (fourth != null) fourth,
-  ]);
+    dynamic second = _unspecified,
+    dynamic third = _unspecified,
+    dynamic fourth = _unspecified,
+  ]) => _step(
+    'select',
+    _varArgs(
+      [first, second, third, fourth],
+      spread: true,
+      at: _isPop(first) ? 1 : 0,
+    ),
+  );
 
   GraphTraversal by([dynamic arg, dynamic order]) =>
       _step('by', arg == null ? null : [arg, if (order != null) order]);
 
-  GraphTraversal fold([dynamic seed, dynamic foldFunction]) {
-    if (seed != null && foldFunction != null) {
-      return _step('fold', [seed, foldFunction]);
-    }
-    return _step('fold');
-  }
+  GraphTraversal fold([
+    dynamic seed = _unspecified,
+    dynamic foldFunction = _unspecified,
+  ]) => _step('fold', _varArgs([seed, foldFunction], spread: false));
 
   GraphTraversal unfold() => _step('unfold');
 
@@ -654,29 +663,29 @@ class GraphTraversal extends Traversal {
   GraphTraversal sample(dynamic first, [dynamic second = _unspecified]) =>
       _step('sample', _varArgs([first, second], spread: false));
 
-  GraphTraversal count([dynamic scope]) =>
-      _step('count', scope != null ? [scope] : null);
+  GraphTraversal count([dynamic scope = _unspecified]) =>
+      _step('count', _varArgs([scope], spread: false));
 
-  GraphTraversal sum([dynamic scope]) =>
-      _step('sum', scope != null ? [scope] : null);
+  GraphTraversal sum([dynamic scope = _unspecified]) =>
+      _step('sum', _varArgs([scope], spread: false));
 
-  GraphTraversal max([dynamic scope]) =>
-      _step('max', scope != null ? [scope] : null);
+  GraphTraversal max([dynamic scope = _unspecified]) =>
+      _step('max', _varArgs([scope], spread: false));
 
-  GraphTraversal min([dynamic scope]) =>
-      _step('min', scope != null ? [scope] : null);
+  GraphTraversal min([dynamic scope = _unspecified]) =>
+      _step('min', _varArgs([scope], spread: false));
 
-  GraphTraversal mean([dynamic scope]) =>
-      _step('mean', scope != null ? [scope] : null);
+  GraphTraversal mean([dynamic scope = _unspecified]) =>
+      _step('mean', _varArgs([scope], spread: false));
 
-  GraphTraversal group([dynamic sideEffectKey]) =>
-      _step('group', sideEffectKey != null ? [sideEffectKey] : null);
+  GraphTraversal group([dynamic sideEffectKey = _unspecified]) =>
+      _step('group', _varArgs([sideEffectKey], spread: false));
 
-  GraphTraversal groupCount([String? sideEffectKey]) =>
-      _step('groupCount', sideEffectKey != null ? [sideEffectKey] : null);
+  GraphTraversal groupCount([dynamic sideEffectKey = _unspecified]) =>
+      _step('groupCount', _varArgs([sideEffectKey], spread: false));
 
-  GraphTraversal tree([String? sideEffectKey]) =>
-      _step('tree', sideEffectKey != null ? [sideEffectKey] : null);
+  GraphTraversal tree([dynamic sideEffectKey = _unspecified]) =>
+      _step('tree', _varArgs([sideEffectKey], spread: false));
 
   // ---- Filter steps --------------------------------------------------------
 
@@ -895,47 +904,45 @@ class GraphTraversal extends Traversal {
     dynamic third = _unspecified,
   ]) => _step('concat', _varArgs([first, second, third], spread: true));
 
-  GraphTraversal toLower([dynamic scope]) =>
-      _step('toLower', scope == null ? null : [scope]);
+  GraphTraversal toLower([dynamic scope = _unspecified]) =>
+      _step('toLower', _varArgs([scope], spread: false));
 
-  GraphTraversal toUpper([dynamic scope]) =>
-      _step('toUpper', scope == null ? null : [scope]);
+  GraphTraversal toUpper([dynamic scope = _unspecified]) =>
+      _step('toUpper', _varArgs([scope], spread: false));
 
-  GraphTraversal trim([dynamic scope]) =>
-      _step('trim', scope == null ? null : [scope]);
+  GraphTraversal trim([dynamic scope = _unspecified]) =>
+      _step('trim', _varArgs([scope], spread: false));
 
-  GraphTraversal lTrim([dynamic scope]) =>
-      _step('lTrim', scope == null ? null : [scope]);
+  GraphTraversal lTrim([dynamic scope = _unspecified]) =>
+      _step('lTrim', _varArgs([scope], spread: false));
 
-  GraphTraversal rTrim([dynamic scope]) =>
-      _step('rTrim', scope == null ? null : [scope]);
+  GraphTraversal rTrim([dynamic scope = _unspecified]) =>
+      _step('rTrim', _varArgs([scope], spread: false));
 
-  GraphTraversal length_([dynamic scope]) =>
-      _step('length', scope == null ? null : [scope]);
+  GraphTraversal length_([dynamic scope = _unspecified]) =>
+      _step('length', _varArgs([scope], spread: false));
 
-  GraphTraversal length([dynamic scope]) => length_(scope);
+  GraphTraversal length([dynamic scope = _unspecified]) => length_(scope);
 
   GraphTraversal reverse() => _step('reverse');
 
-  GraphTraversal replace(dynamic from, dynamic to, [dynamic replacement]) =>
-      replacement == null
-      ? _step('replace', [from, to])
-      : _step('replace', [from, to, replacement]);
+  GraphTraversal replace(
+    dynamic first,
+    String second, [
+    dynamic third = _unspecified,
+  ]) => _step('replace', _varArgs([first, second, third], spread: false));
 
-  GraphTraversal split(dynamic separator, [dynamic delimiter]) =>
-      delimiter == null
-      ? _step('split', [separator])
-      : _step('split', [separator, delimiter]);
+  GraphTraversal split(dynamic first, [dynamic second = _unspecified]) =>
+      _step('split', _varArgs([first, second], spread: false));
 
-  GraphTraversal substring(dynamic start, [dynamic end, dynamic limit]) =>
-      _step('substring', [
-        start,
-        if (end != null) end,
-        if (limit != null) limit,
-      ]);
+  GraphTraversal substring(
+    dynamic first, [
+    dynamic second = _unspecified,
+    dynamic third = _unspecified,
+  ]) => _step('substring', _varArgs([first, second, third], spread: false));
 
-  GraphTraversal asString([dynamic scope]) =>
-      _step('asString', scope == null ? null : [scope]);
+  GraphTraversal asString([dynamic scope = _unspecified]) =>
+      _step('asString', _varArgs([scope], spread: false));
 
   // ---- Misc steps ----------------------------------------------------------
 
@@ -968,11 +975,9 @@ class GraphTraversal extends Traversal {
   GraphTraversal fail([String? message]) =>
       _step('fail', message != null ? [message] : null);
 
-  GraphTraversal intersect_(dynamic first, [dynamic second = _unspecified]) =>
-      _step('intersect', _varArgs([first, second], spread: false));
+  GraphTraversal intersect_(dynamic values) => _step('intersect', [values]);
 
-  GraphTraversal intersect(dynamic first, [dynamic second = _unspecified]) =>
-      intersect_(first, second);
+  GraphTraversal intersect(dynamic values) => intersect_(values);
 
   GraphTraversal any_(dynamic traversalOrPredicate) =>
       _step('any', [traversalOrPredicate]);
@@ -988,25 +993,21 @@ class GraphTraversal extends Traversal {
   GraphTraversal none__(dynamic traversalOrPredicate) =>
       _step('none', [traversalOrPredicate]);
 
-  GraphTraversal difference(dynamic first, [dynamic second = _unspecified]) =>
-      _step('difference', _varArgs([first, second], spread: false));
+  GraphTraversal difference(dynamic values) => _step('difference', [values]);
 
-  GraphTraversal product(dynamic first, [dynamic second = _unspecified]) =>
-      _step('product', _varArgs([first, second], spread: false));
+  GraphTraversal product(dynamic values) => _step('product', [values]);
 
-  GraphTraversal combine(dynamic first, [dynamic second = _unspecified]) =>
-      _step('combine', _varArgs([first, second], spread: false));
+  GraphTraversal combine(dynamic values) => _step('combine', [values]);
 
-  GraphTraversal merge_(dynamic first, [dynamic second = _unspecified]) =>
-      _step('merge', _varArgs([first, second], spread: false));
+  GraphTraversal merge_(dynamic values) => _step('merge', [values]);
 
   // ---- Additional steps ----
 
   GraphTraversal sack([dynamic operatorOrTraversal]) =>
       _step('sack', operatorOrTraversal != null ? [operatorOrTraversal] : null);
 
-  GraphTraversal loops([String? variable]) =>
-      _step('loops', variable != null ? [variable] : null);
+  GraphTraversal loops([dynamic loopName = _unspecified]) =>
+      _step('loops', _varArgs([loopName], spread: false));
 
   GraphTraversal match_(
     dynamic first, [
@@ -1021,11 +1022,14 @@ class GraphTraversal extends Traversal {
   );
 
   GraphTraversal project(
-    dynamic key, [
+    String projectKey, [
     dynamic second = _unspecified,
     dynamic third = _unspecified,
     dynamic fourth = _unspecified,
-  ]) => _step('project', _varArgs([key, second, third, fourth], spread: true));
+  ]) => _step(
+    'project',
+    _varArgs([projectKey, second, third, fourth], spread: true, at: 1),
+  );
 
   GraphTraversal conjoin(String delimiter) => _step('conjoin', [delimiter]);
 
@@ -1055,14 +1059,13 @@ class GraphTraversal extends Traversal {
 
   GraphTraversal asDate() => _step('asDate');
 
-  GraphTraversal asNumber([dynamic type]) =>
-      _step('asNumber', type != null ? [type] : null);
+  GraphTraversal asNumber([dynamic typeToken = _unspecified]) =>
+      _step('asNumber', _varArgs([typeToken], spread: false));
 
-  GraphTraversal dateAdd(dynamic chronoUnit, dynamic amount) =>
-      _step('dateAdd', [chronoUnit, amount]);
+  GraphTraversal dateAdd(dynamic dateToken, int value) =>
+      _step('dateAdd', [dateToken, value]);
 
-  GraphTraversal dateDiff(dynamic other, [dynamic chronoUnit]) =>
-      _step('dateDiff', [other, if (chronoUnit != null) chronoUnit]);
+  GraphTraversal dateDiff(dynamic first) => _step('dateDiff', [first]);
 
   // ---- OLAP steps ----
 

@@ -18,10 +18,10 @@
 import 'package:gremlin_dart/gremlin_dart.dart';
 import 'package:test/test.dart';
 
-// The argument rules of the navigation, mutation and filter steps and of P
-// and TextP: each varargs step takes its full positional count and spreads a
-// lone List only where its declaration does, an explicit null is sent as null,
-// and an omitted argument is not sent.
+// The argument rules of the navigation, mutation and filter steps, of the map
+// and function steps and of P and TextP: each varargs step takes its full
+// positional count and spreads a lone List only where its declaration does,
+// an explicit null is sent as null, and an omitted argument is not sent.
 
 GraphTraversal _v() => GraphTraversalSource(Graph(), TraversalStrategies()).V();
 
@@ -221,6 +221,167 @@ void main() {
         expect(_anon(Anon.sample(1)), '__.sample(1)');
       },
     );
+  });
+
+  group('map and function steps', () {
+    test('the property-key steps take their full count and spread a List', () {
+      expect(_render(_v().values('a', 'b', 'c')), "g.V().values('a','b','c')");
+      expect(_render(_v().values(['a', 'b'])), "g.V().values('a','b')");
+      expect(
+        _render(_v().properties('a', 'b', 'c')),
+        "g.V().properties('a','b','c')",
+      );
+      expect(_render(_v().properties(['a', 'b'])), "g.V().properties('a','b')");
+      expect(
+        _render(_v().propertyMap('a', 'b', 'c', 'd')),
+        "g.V().propertyMap('a','b','c','d')",
+      );
+      expect(
+        _render(_v().propertyMap(['a', 'b'])),
+        "g.V().propertyMap('a','b')",
+      );
+      expect(
+        _render(_v().elementMap('a', 'b', 'c', 'd')),
+        "g.V().elementMap('a','b','c','d')",
+      );
+      expect(_render(_v().elementMap(['a', 'b'])), "g.V().elementMap('a','b')");
+    });
+
+    test('valueMap takes 4 arguments and spreads a List after a boolean', () {
+      expect(
+        _render(_v().valueMap('a', 'b', 'c', 'd')),
+        "g.V().valueMap('a','b','c','d')",
+      );
+      expect(_render(_v().valueMap(['a', 'b'])), "g.V().valueMap('a','b')");
+      expect(
+        _render(_v().valueMap(true, 'a', 'b', 'c')),
+        "g.V().valueMap(true,'a','b','c')",
+      );
+      expect(
+        _render(_v().valueMap(true, ['a', 'b', 'c', 'd'])),
+        "g.V().valueMap(true,'a','b','c','d')",
+      );
+    });
+
+    test('concat takes 3 arguments and spreads a lone List', () {
+      expect(_render(_v().concat('a', 'b', 'c')), "g.V().concat('a','b','c')");
+      expect(_render(_v().concat(['a', 'b'])), "g.V().concat('a','b')");
+    });
+
+    test('project takes a key and 3 more and spreads a List after the key', () {
+      expect(
+        _render(_v().project('a', 'b', 'c', 'd')),
+        "g.V().project('a','b','c','d')",
+      );
+      expect(
+        _render(_v().project('a', ['b', 'c', 'd', 'e'])),
+        "g.V().project('a','b','c','d','e')",
+      );
+    });
+
+    test('select takes 4 arguments and spreads a List, after a Pop too', () {
+      expect(
+        _render(_v().select('a', 'b', 'c', 'd')),
+        "g.V().select('a','b','c','d')",
+      );
+      expect(
+        _render(_v().select(['a', 'b', 'c', 'd', 'e'])),
+        "g.V().select('a','b','c','d','e')",
+      );
+      expect(
+        _render(_v().select(pop.last, 'a', 'b', 'c')),
+        "g.V().select(Pop.last,'a','b','c')",
+      );
+      expect(
+        _render(_v().select(pop.last, ['a', 'b', 'c', 'd'])),
+        "g.V().select(Pop.last,'a','b','c','d')",
+      );
+    });
+
+    test('an explicit null is sent as null', () {
+      expect(
+        _render(_v().fold(null, operator_.sum)),
+        'g.V().fold(null,Operator.sum)',
+      );
+      expect(_render(_v().select('a', null)), "g.V().select('a',null)");
+      expect(
+        _render(_v().replace(scope.local, 'a', null)),
+        "g.V().replace(Scope.local,'a',null)",
+      );
+      expect(_render(_v().split('a', null)), "g.V().split('a',null)");
+      expect(_render(_v().substring(1, null)), 'g.V().substring(1,null)');
+      expect(_render(_v().count(null)), 'g.V().count(null)');
+      expect(_render(_v().order(null)), 'g.V().order(null)');
+      expect(_render(_v().toLower(null)), 'g.V().toLower(null)');
+      expect(_render(_v().length(null)), 'g.V().length(null)');
+      expect(_render(_v().asNumber(null)), 'g.V().asNumber(null)');
+      expect(_render(_v().groupCount(null)), 'g.V().groupCount(null)');
+      expect(_render(_v().tree(null)), 'g.V().tree(null)');
+      expect(_render(_v().loops(null)), 'g.V().loops(null)');
+    });
+
+    test('an omitted argument is not sent', () {
+      expect(_render(_v().fold()), 'g.V().fold()');
+      expect(_render(_v().select('a')), "g.V().select('a')");
+      expect(_render(_v().replace('a', 'b')), "g.V().replace('a','b')");
+      expect(_render(_v().split('a')), "g.V().split('a')");
+      expect(_render(_v().substring(1)), 'g.V().substring(1)');
+      for (final MapEntry(key: name, value: step)
+          in <String, GraphTraversal Function(GraphTraversal)>{
+            'count': (t) => t.count(),
+            'sum': (t) => t.sum(),
+            'max': (t) => t.max(),
+            'min': (t) => t.min(),
+            'mean': (t) => t.mean(),
+            'order': (t) => t.order(),
+            'group': (t) => t.group(),
+            'groupCount': (t) => t.groupCount(),
+            'tree': (t) => t.tree(),
+            'loops': (t) => t.loops(),
+            'toLower': (t) => t.toLower(),
+            'toUpper': (t) => t.toUpper(),
+            'trim': (t) => t.trim(),
+            'lTrim': (t) => t.lTrim(),
+            'rTrim': (t) => t.rTrim(),
+            'length': (t) => t.length(),
+            'asString': (t) => t.asString(),
+            'asNumber': (t) => t.asNumber(),
+          }.entries) {
+        expect(_render(step(_v())), 'g.V().$name()');
+      }
+    });
+
+    test('the anonymous forms still omit what is left out', () {
+      expect(_anon(Anon.fold()), '__.fold()');
+      expect(_anon(Anon.select('a')), "__.select('a')");
+      expect(_anon(Anon.split('a')), "__.split('a')");
+      expect(_anon(Anon.count()), '__.count()');
+      expect(_anon(Anon.order()), '__.order()');
+      expect(_anon(Anon.length()), '__.length()');
+      expect(_anon(Anon.group()), '__.group()');
+      expect(_anon(Anon.groupCount()), '__.groupCount()');
+      expect(_anon(Anon.tree()), '__.tree()');
+      expect(_anon(Anon.loops()), '__.loops()');
+    });
+
+    test('the one-value steps take exactly one argument', () {
+      final t = _v();
+      for (final step in <Function>[
+        t.combine,
+        t.difference,
+        t.intersect,
+        t.product,
+        t.merge_,
+        t.dateDiff,
+      ]) {
+        expect(
+          () => Function.apply(step, [1, 2]),
+          throwsA(isA<NoSuchMethodError>()),
+        );
+      }
+      expect(_render(_v().combine([1, 2])), 'g.V().combine([1,2])');
+      expect(_render(_v().dateDiff(Anon.out())), 'g.V().dateDiff(__.out())');
+    });
   });
 
   group('from and to', () {

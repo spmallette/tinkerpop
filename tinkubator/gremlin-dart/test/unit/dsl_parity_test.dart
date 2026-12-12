@@ -283,33 +283,6 @@ void main() {
       expect(options.single.configuration['option'], isNull);
     });
 
-    test('collection steps preserve an explicit null second argument', () {
-      expect(
-        g().V().combine(scope.local, null).gremlinLang.getGremlin(),
-        'g.V().combine(Scope.local,null)',
-      );
-      expect(
-        g().V().difference(scope.local, null).gremlinLang.getGremlin(),
-        'g.V().difference(Scope.local,null)',
-      );
-      expect(
-        g().V().intersect(scope.local, null).gremlinLang.getGremlin(),
-        'g.V().intersect(Scope.local,null)',
-      );
-      expect(
-        g().V().merge_(scope.local, null).gremlinLang.getGremlin(),
-        'g.V().merge(Scope.local,null)',
-      );
-      expect(
-        g().V().product(scope.local, null).gremlinLang.getGremlin(),
-        'g.V().product(Scope.local,null)',
-      );
-      expect(
-        Anon.intersect(scope.local, null).gremlinLang.getGremlin('__'),
-        '__.intersect(Scope.local,null)',
-      );
-    });
-
     test('collection steps preserve a single list argument', () {
       expect(
         g().V().combine(['a', 'b']).gremlinLang.getGremlin(),

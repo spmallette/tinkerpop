@@ -295,13 +295,20 @@ class Anon {
       _a().filter(traversalOrPredicate);
 
   // Aggregation / reduction
-  static GraphTraversal count([dynamic scope]) => _a().count(scope);
-  static GraphTraversal sum([dynamic scope]) => _a().sum(scope);
-  static GraphTraversal max([dynamic scope]) => _a().max(scope);
-  static GraphTraversal min([dynamic scope]) => _a().min(scope);
-  static GraphTraversal mean([dynamic scope]) => _a().mean(scope);
-  static GraphTraversal fold([dynamic seed, dynamic foldFunction]) =>
-      _a().fold(seed, foldFunction);
+  static GraphTraversal count([dynamic scope = _anonUnspecified]) =>
+      _a().count(scope);
+  static GraphTraversal sum([dynamic scope = _anonUnspecified]) =>
+      _a().sum(scope);
+  static GraphTraversal max([dynamic scope = _anonUnspecified]) =>
+      _a().max(scope);
+  static GraphTraversal min([dynamic scope = _anonUnspecified]) =>
+      _a().min(scope);
+  static GraphTraversal mean([dynamic scope = _anonUnspecified]) =>
+      _a().mean(scope);
+  static GraphTraversal fold([
+    dynamic seed = _anonUnspecified,
+    dynamic foldFunction = _anonUnspecified,
+  ]) => _a().fold(seed, foldFunction);
   static GraphTraversal unfold() => _a().unfold();
 
   // Map / select
@@ -311,9 +318,9 @@ class Anon {
       _a().flatMap(traversalOrLambda);
   static GraphTraversal select(
     dynamic first, [
-    dynamic second,
-    dynamic third,
-    dynamic fourth,
+    dynamic second = _anonUnspecified,
+    dynamic third = _anonUnspecified,
+    dynamic fourth = _anonUnspecified,
   ]) => _a().select(first, second, third, fourth);
   static GraphTraversal project(
     dynamic key, [
@@ -337,7 +344,8 @@ class Anon {
   ]) => _a().or_(first, second, third, fourth);
 
   // Ordering
-  static GraphTraversal order([dynamic scope]) => _a().order(scope);
+  static GraphTraversal order([dynamic scope = _anonUnspecified]) =>
+      _a().order(scope);
 
   // Path
   static GraphTraversal path() => _a().path();
@@ -388,7 +396,8 @@ class Anon {
   static GraphTraversal until(dynamic traversalOrPredicate) =>
       _a().until(traversalOrPredicate);
   static GraphTraversal times(dynamic count) => _a().times(count);
-  static GraphTraversal loops([String? loopName]) => _a().loops(loopName);
+  static GraphTraversal loops([dynamic loopName = _anonUnspecified]) =>
+      _a().loops(loopName);
   static GraphTraversal local(dynamic traversal) => _a().local(traversal);
 
   // Matching
@@ -407,14 +416,16 @@ class Anon {
   ]) => _a().as_(labels, second, third);
 
   // Group / aggregate
-  static GraphTraversal group([dynamic sideEffectKey]) =>
+  static GraphTraversal group([dynamic sideEffectKey = _anonUnspecified]) =>
       _a().group(sideEffectKey);
-  static GraphTraversal groupCount([String? key]) => _a().groupCount(key);
+  static GraphTraversal groupCount([dynamic key = _anonUnspecified]) =>
+      _a().groupCount(key);
   static GraphTraversal aggregate(dynamic first, [String? key]) =>
       _a().aggregate(first, key);
   static GraphTraversal cap(String first, [List<String>? rest]) =>
       _a().cap(first, rest);
-  static GraphTraversal tree([String? key]) => _a().tree(key);
+  static GraphTraversal tree([dynamic key = _anonUnspecified]) =>
+      _a().tree(key);
   static GraphTraversal sack([dynamic operatorOrTraversal]) =>
       _a().sack(operatorOrTraversal);
   static GraphTraversal sideEffect(dynamic traversalOrLambda) =>
@@ -431,23 +442,20 @@ class Anon {
     dynamic second = _anonUnspecified,
     dynamic third = _anonUnspecified,
   ]) => _a().concat(first, second, third);
-  static GraphTraversal intersect(
-    dynamic first, [
-    dynamic second = _anonUnspecified,
-  ]) => identical(second, _anonUnspecified)
-      ? _a().intersect(first)
-      : _a().intersect(first, second);
-  static GraphTraversal length([dynamic scope]) => _a().length(scope);
+  static GraphTraversal intersect(dynamic values) => _a().intersect(values);
+  static GraphTraversal length([dynamic scope = _anonUnspecified]) =>
+      _a().length(scope);
   static GraphTraversal sample(
     dynamic scopeOrAmount, [
     dynamic amount = _anonUnspecified,
   ]) => _a().sample(scopeOrAmount, amount);
-  static GraphTraversal split(dynamic separator, [dynamic delimiter]) =>
-      _a().split(separator, delimiter);
+  static GraphTraversal split(
+    dynamic separator, [
+    dynamic delimiter = _anonUnspecified,
+  ]) => _a().split(separator, delimiter);
   static GraphTraversal dateAdd(dynamic chronoUnit, dynamic amount) =>
       _a().dateAdd(chronoUnit, amount);
-  static GraphTraversal dateDiff(dynamic other, [dynamic chronoUnit]) =>
-      _a().dateDiff(other, chronoUnit);
+  static GraphTraversal dateDiff(dynamic other) => _a().dateDiff(other);
 
   // Service / call step
   static GraphTraversal call([

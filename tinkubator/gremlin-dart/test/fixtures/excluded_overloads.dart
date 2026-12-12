@@ -35,7 +35,7 @@ void excludedOverloads(GraphTraversalSource g) {
   // GraphTraversal.branch(Function<Traverser<E>, M>)
   g.V().branch((x) => x); // accepted until A5d
   // GraphTraversal.flatMap(Function<Traverser<E>, Iterator<E2>>)
-  g.V().flatMap((x) => x); // accepted until A5c
+  g.V().flatMap((x) => x); // rejected
   // GraphTraversal.map(Function<Traverser<E>, E2>)
   g.V().map((x) => x); // rejected
   // GraphTraversal.sideEffect(Consumer<Traverser<E>>)

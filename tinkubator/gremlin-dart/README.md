@@ -305,7 +305,10 @@ Gremlin-Dart follows canonical Gremlin closely, with a few changes forced by the
   unrolls a collection passed to a varargs parameter. On `GraphTraversal`, `V()` and `E()` take 6 ids, `and_()` and
   `or_()` 4 traversals, `property()` 8 arguments, and `out()`, `in_()`, `both()`, `outE()`, `inE()`, `bothE()`,
   `hasId()`, `hasKey()`, `hasLabel()`, `hasValue()` and `dedup()` 3; `to()` and `toE()` take a direction and 3 labels,
-  and a `List` after the direction is spread: `to(direction.OUT, ['a', 'b', 'c', 'd'])`. `inject()`, `hasValue()`,
+  and a `List` after the direction is spread: `to(direction.OUT, ['a', 'b', 'c', 'd'])`. `select()`, `propertyMap()`,
+  `elementMap()` and `valueMap()` take 4 arguments, `values()`, `properties()` and `concat()` 3, and `project()` a key
+  and 3 more; a `List` is spread after a `Pop` in `select()`, after the boolean in `valueMap()` and after the first key
+  in `project()`: `select(pop.last, ['a', 'b', 'c', 'd'])`. `inject()`, `hasValue()`,
   `has()` and `property()` never spread a `List`, because there a list is one value: `g.inject([1, 2])` sends
   `g.inject([1,2])`. An argument left out is not sent, and an explicit `null` is sent as `null`: `g.addV(null)` sends
   `g.addV(null)`, not `g.addV()`.

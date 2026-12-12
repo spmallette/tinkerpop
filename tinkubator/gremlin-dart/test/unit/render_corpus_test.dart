@@ -424,6 +424,21 @@ final Map<String, Traversal Function(GraphTraversalSource g)> corpusCases = {
   'traversal-property-null': (g) => g.V().property('a', null),
   'traversal-property-cardinality-null': (g) =>
       g.V().property(cardinality.list, 'a', null),
+  'traversal-concat-null': (g) => g.V().concat(null),
+  'traversal-elementMap-null': (g) => g.V().elementMap(null),
+  'traversal-fold-null-bifunction': (g) => g.V().fold(null, operator_.sum),
+  'traversal-project-null': (g) => g.V().project('a', null),
+  'traversal-properties-null': (g) => g.V().properties(null),
+  'traversal-propertyMap-null': (g) => g.V().propertyMap(null),
+  'traversal-replace-scope-string-null': (g) =>
+      g.V().replace(scope.local, 'a', null),
+  'traversal-select-pop-strings': (g) =>
+      g.V().select(pop.last, ['a', 'b', 'c', 'd']),
+  'traversal-select-strings-null': (g) => g.V().select('a', 'b', null),
+  'traversal-split-scope-null': (g) => g.V().split(scope.local, null),
+  'traversal-valueMap-null': (g) => g.V().valueMap(null),
+  'traversal-valueMap-boolean-null': (g) => g.V().valueMap(true, null),
+  'traversal-values-null': (g) => g.V().values(null),
   'p-between': (g) => g.V().is_(P.between(1, 2)),
   'p-between-null': (g) => g.V().is_(P.between(1, null)),
   'p-inside': (g) => g.V().is_(P.inside(1, 2)),

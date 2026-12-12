@@ -646,7 +646,7 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
   ],
   'data/DateTime.feature::g_V_valuesXdatetimeX_isXtypeOfXGType_DATETIMEXX_project_byXidentityX_byXdateAddXDT_dayX1XX': <Function>[
     (GraphTraversalSource g) => g.addV('event').property('datetime', DateTime.parse('2023-08-08T00:00Z')),
-    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(gtype.DATETIME)).project('original', 'nextDay').by(Anon.identity()).by(Anon.dateAdd(dt.day, GInt(1))),
+    (GraphTraversalSource g) => g.V().values('datetime').is_(P.typeOf(gtype.DATETIME)).project('original', 'nextDay').by(Anon.identity()).by(Anon.dateAdd(dt.day, 1)),
   ],
   'data/DateTime.feature::g_V_valuesXdatetimeX_isXtypeOfXGType_DATETIMEXX_dateDiffXdatetimeX2023_08_10XX': <Function>[
     (GraphTraversalSource g) => g.addV('event').property('datetime', DateTime.parse('2023-08-08T00:00Z')),
@@ -3468,26 +3468,26 @@ final Map<String, List<Function>> generatedTraversals = <String, List<Function>>
     (GraphTraversalSource g) => g.V().group().by(t.label).count(scope.local),
   ],
   'map/DateAdd.feature::g_injectXdatetimeXstrXX_dateAddXDT_hour_2X': <Function>[
-    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-02T00:00Z'), DateTime.parse('2023-08-02T00:00Z')).dateAdd(dt.hour, GInt(2)),
+    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-02T00:00Z'), DateTime.parse('2023-08-02T00:00Z')).dateAdd(dt.hour, 2),
   ],
   'map/DateAdd.feature::g_injectXdatetimeXstrXX_dateAddXhour_2X': <Function>[
-    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-02T00:00Z'), DateTime.parse('2023-08-02T00:00Z')).dateAdd(dt.hour, GInt(2)),
+    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-02T00:00Z'), DateTime.parse('2023-08-02T00:00Z')).dateAdd(dt.hour, 2),
   ],
   'map/DateAdd.feature::g_injectXdatetimeXstrXX_dateAddXhour_1X': <Function>[
-    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-02T00:00Z'), DateTime.parse('2023-08-02T00:00Z')).dateAdd(dt.hour, GInt(-1)),
+    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-02T00:00Z'), DateTime.parse('2023-08-02T00:00Z')).dateAdd(dt.hour, -1),
   ],
   'map/DateAdd.feature::g_injectXdatetimeXstrXX_dateAddXminute_10X': <Function>[
-    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-02T00:00Z'), DateTime.parse('2023-08-02T00:00Z')).dateAdd(dt.minute, GInt(10)),
+    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-02T00:00Z'), DateTime.parse('2023-08-02T00:00Z')).dateAdd(dt.minute, 10),
   ],
   'map/DateAdd.feature::g_injectXdatetimeXstrXX_dateAddXsecond_20X': <Function>[
-    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-02T00:00Z'), DateTime.parse('2023-08-02T00:00Z')).dateAdd(dt.second, GInt(20)),
+    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-02T00:00Z'), DateTime.parse('2023-08-02T00:00Z')).dateAdd(dt.second, 20),
   ],
   'map/DateAdd.feature::g_injectXdatetimeXstrXX_dateAddXday_11X': <Function>[
-    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-09-06T00:00Z'), DateTime.parse('2023-09-06T00:00Z')).dateAdd(dt.day, GInt(11)),
+    (GraphTraversalSource g) => g.inject(DateTime.parse('2023-09-06T00:00Z'), DateTime.parse('2023-09-06T00:00Z')).dateAdd(dt.day, 11),
   ],
   'map/DateAdd.feature::g_V_hasLabelXorderX_projectXnumber_dueX_byXnumberX_byXvaluesXplacedX_asDate_dateAddXday_30XX': <Function>[
     (GraphTraversalSource g) => g.addV('product').property('name', 'lamp').property('price', '1999').property('inStock', 'true').addV('product').property('name', 'desk').property('price', '12000').property('inStock', 'false').addV('product').property('name', 'chair').property('price', '4550').property('inStock', 'true').addV('order').property('number', 'A1').property('placed', '2024-03-05T10:00:00Z').property('shipped', '2024-03-07T16:00:00Z').addV('order').property('number', 'A2').property('placed', '2024-04-12T09:30:00Z').property('shipped', '2024-04-13T09:30:00Z').addV('order').property('number', 'A3').property('placed', '2024-03-28T18:15:00Z').property('shipped', '2024-04-02T08:00:00Z'),
-    (GraphTraversalSource g) => g.V().hasLabel('order').project('number', 'due').by('number').by(Anon.values('placed').asDate().dateAdd(dt.day, GInt(30))),
+    (GraphTraversalSource g) => g.V().hasLabel('order').project('number', 'due').by('number').by(Anon.values('placed').asDate().dateAdd(dt.day, 30)),
   ],
   'map/DateDiff.feature::g_injectXdatetimeXstr1XX_dateDiffXdatetimeXstr2XX': <Function>[
     (GraphTraversalSource g) => g.inject(DateTime.parse('2023-08-02T00:00Z'), DateTime.parse('2023-08-02T00:00Z')).dateDiff(DateTime.parse('2023-08-09T00:00Z')),

@@ -63,8 +63,6 @@ GraphTraversal	outE(GValue<String>...)	temporary	A2
 GraphTraversal	program(VertexProgram<?>)	permanent	no program rule in the grammar (Gremlin.g4:184-330); no GLV has it
 GraphTraversal	range(GValue<Long>, GValue<Long>)	temporary	A2
 GraphTraversal	range(Scope, GValue<Long>, GValue<Long>)	temporary	A2
-# g.V().select(pop.last, 'a', 'b', 'c', 'd') does not compile: Too many positional arguments: 4 expected, but 5 found.
-GraphTraversal	select(Pop, String, String, String...)	temporary	A5c
 GraphTraversal	sideEffect(Consumer<Traverser<E>>)	permanent	only a lambda fits; with the token sample Java renders g.V().sideEffect(Barrier.normSack) and the grammar rejects it: Gremlin.g4:875 (traversal only). The Dart parameter is typed GraphTraversal
 GraphTraversal	skip(GValue<Long>)	temporary	A2
 GraphTraversal	skip(Scope, GValue<Long>)	temporary	A2
