@@ -19,8 +19,11 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:gremlin_dart/src/driver/connection.dart';
+import 'package:gremlin_dart/src/driver/driver_remote_connection.dart';
 import 'package:gremlin_dart/src/driver/read_limits.dart';
 import 'package:gremlin_dart/src/driver/request_message.dart';
+import 'package:gremlin_dart/src/process/anonymous_traversal.dart';
+import 'package:gremlin_dart/src/process/gremlin_lang.dart';
 import 'package:gremlin_dart/src/structure/graph.dart';
 import 'package:gremlin_dart/src/structure/io/graph_binary/graph_binary_reader.dart';
 import 'package:gremlin_dart/src/structure/io/graph_binary/graph_binary_writer.dart';
@@ -512,6 +515,73 @@ void main() {
       );
       expect(results.items.single, isA<Point>());
       expect((results.items.single as Point).y, 2);
+    });
+  });
+  group('GremlinLang rendering', () {
+    test('a source from a DriverRemoteConnection renders registered types '
+        'through its pdtRegistry', () async {
+      final registry = PdtRegistry();
+      registerPoint(registry);
+      registerUint8(registry);
+      final conn = DriverRemoteConnection(
+        'http://127.0.0.1:1/gremlin',
+        ConnectionOptions(pdtRegistry: registry),
+      );
+      addTearDown(conn.close);
+      final g = traversal().with_(conn);
+
+      expect(
+        g.inject(Point(1, 2)).gremlinLang.getGremlin(),
+        "g.inject(PDT('Point',['x':1,'y':2]))",
+      );
+      expect(
+        g.V().has('a', Uint8(5)).gremlinLang.getGremlin(),
+        "g.V().has('a',PDT('Uint8','5'))",
+      );
+    });
+
+    test('a registered value among the fields of a CompositePdt is rendered '
+        'through its adapter', () {
+      final registry = PdtRegistry();
+      registerPoint(registry);
+      final gremlinLang = GremlinLang.withPdtRegistry(registry)
+        ..addStep('inject', [
+          CompositePdt('Segment', {'from': Point(1, 2), 'to': null}),
+        ]);
+      expect(
+        gremlinLang.getGremlin(),
+        "g.inject(PDT('Segment',['from':PDT('Point',['x':1,'y':2]),'to':null]))",
+      );
+    });
+
+    test('an adapter that throws gives an ArgumentError and leaves the '
+        'GremlinLang unchanged', () {
+      final registry = PdtRegistry()
+        ..register<Point>(
+          'Point',
+          fromFields: (f) => Point(0, 0),
+          toFields: (p) => throw StateError('no fields'),
+        );
+      final gremlinLang = GremlinLang.withPdtRegistry(registry)..addStep('V');
+      expect(
+        () => gremlinLang.addStep('inject', [Point(1, 2)]),
+        throwsA(
+          isA<ArgumentError>().having(
+            (e) => e.message,
+            'message',
+            contains('no fields'),
+          ),
+        ),
+      );
+      expect(gremlinLang.getGremlin(), 'g.V()');
+    });
+
+    test('a value of a registered type cannot be rendered without the '
+        'registry', () {
+      expect(
+        () => GremlinLang().addStep('inject', [Point(1, 2)]),
+        throwsArgumentError,
+      );
     });
   });
 }

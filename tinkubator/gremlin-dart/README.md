@@ -695,6 +695,13 @@ written gives an `ArgumentError`, and nothing is sent. One that throws while a r
 non-empty string, whose fields are not a map with string keys or whose primitive value is not a string is also a
 `FormatException`.
 
+A step argument that is a PDT is written into the Gremlin text as Java's `GremlinLang` writes it: a `CompositePdt` as
+`PDT('Point',['x':1,'y':2])` and a `PrimitivePdt` as `PDT('Uint8','5')`. A traversal source from
+`traversal().with_(DriverRemoteConnection(url, ConnectionOptions(pdtRegistry: registry)))`, or from a transaction of
+that connection, writes a value of a registered type the same way through its adapter, so `g.inject(Point(1, 2))` is
+sent as `g.inject(PDT('Point',['x':1,'y':2]))`. An anonymous traversal (`Anon`) has no registry, so a registered
+value inside one throws an `ArgumentError`; pass a `CompositePdt` or a `PrimitivePdt` there instead.
+
 ## Serialization
 
 Gremlin-Dart reads and writes GraphBinary 4 only. Every request is sent with `Content-Type` and `Accept` set to
