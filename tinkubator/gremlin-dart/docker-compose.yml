@@ -41,6 +41,19 @@ services:
       retries: 30
       start_period: 30s
 
+  gremlin-socket-server-test-dart:
+    container_name: gremlin-socket-server-test-dart
+    image: tinkerpop/gremlin-socket-server:${GREMLIN_SERVER}
+    build:
+      context: ../../
+      dockerfile: gremlin-tools/gremlin-socket-server/Dockerfile
+      args:
+        - SOCKET_SERVER_DIR=gremlin-tools/gremlin-socket-server/target/
+        - SOCKET_SERVER_VERSION=${GREMLIN_SERVER}
+    ports:
+      - "45943:45943"
+      - "45944:45944"
+
   gremlin-dart-integration-tests:
     container_name: gremlin-dart-integration-tests
     image: dart:${DART_VERSION:-3.14}
@@ -53,6 +66,8 @@ services:
     environment:
       - GREMLIN_SERVER_URL=http://gremlin-server-test-dart:45940/gremlin
       - GREMLIN_SERVER_BASIC_AUTH_URL=https://gremlin-server-test-dart:45941/gremlin
+      - GREMLIN_SOCKET_SERVER_URL=http://gremlin-socket-server-test-dart:45943/gremlin
+      - GREMLIN_SOCKET_SERVER_PROXY_URL=http://gremlin-socket-server-test-dart:45944
       - CUCUMBER_FEATURE_FOLDER=/gremlin-test
       - GREMLIN_TEST_GRAPHBINARY=/gremlin-test-graphbinary
     working_dir: /dart_app
@@ -70,3 +85,5 @@ services:
     depends_on:
       gremlin-server-test-dart:
         condition: service_healthy
+      gremlin-socket-server-test-dart:
+        condition: service_started

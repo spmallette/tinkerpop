@@ -220,8 +220,8 @@ A request that fails throws one of two exceptions:
   failure status at the end of the results. It carries the `statusCode`, the server's `serverMessage` and, when the
   server names one, its `serverException`. The connection stays usable.
 * `ConnectionException` when the server could not be reached or the response could not be read: a refused
-  connection, an unknown host, a failed TLS handshake, a connect or read timeout, or a reset. It carries the `uri`,
-  a `message` and the original error as `cause`.
+  connection, an unknown host, a failed TLS handshake, a connect or read timeout, a reset, or a 2xx response with an
+  empty body. It carries the `uri`, a `message` and the original error as `cause`.
 
 A response the driver cannot decode, or one that goes past a [read limit](#read-limits), throws a
 `FormatException`. Invalid settings throw an `ArgumentError` when the connection is created, as described above.
@@ -775,10 +775,11 @@ the repository. The module needs a local `4.0.0-SNAPSHOT` build of the TinkerPop
 from the repository root:
 
 ```bash
-mvn clean install -DskipTests -pl gremlin-server,gremlin-test,gremlin-language -am
+mvn clean install -DskipTests -pl gremlin-server,gremlin-test,gremlin-language,gremlin-tools/gremlin-socket-server -am
 ```
 
-This also builds the Gremlin Server test Docker image that `mvn verify` uses. The build fails early if the version in
+This also builds the Gremlin Server test Docker image that `mvn verify` uses, and the `gremlin-socket-server` jar that
+its socket server image is built from. The build fails early if the version in
 `tinkubator/gremlin-dart/pom.xml` differs from the version of the root `pom.xml`.
 
 The unit tests need only the Dart SDK:
@@ -840,7 +841,8 @@ To run all of the tests, including the feature tests and the example, against Gr
 mvn verify -f tinkubator/gremlin-dart/pom.xml
 ```
 
-This starts a test server on port 45940 with `docker compose` and, in a `dart:3.14` container, runs
+This starts a test server on port 45940 and `gremlin-socket-server` on port 45943 with `docker compose` and, in a
+`dart:3.14` container, runs
 `dart format --output=none --set-exit-if-changed lib test example tool`, `dart analyze --fatal-infos`, the unit
 tests, the integration tests in `test/integration`, the feature tests and `example/basic.dart` (set `DART_VERSION` to
 use another Dart image tag). The feature tests run twice: the second run sets `PARAMETERIZE=true`, which passes each
@@ -850,14 +852,24 @@ run, so format the code with `dart format lib test example tool` before committi
 Actions build runs the same command. Do not run it at the same time as another GLV's integration tests,
 because they all use the same ports and the tests change the server's graphs.
 
-To run the integration or feature tests against a server you started yourself, set `GREMLIN_SERVER_URL`:
+To run the integration or feature tests against a server you started yourself, set `GREMLIN_SERVER_URL`, and for the
+integration tests also `GREMLIN_SOCKET_SERVER_URL`:
 
 ```bash
-GREMLIN_SERVER_URL=http://localhost:45940/gremlin dart test test/integration/
+GREMLIN_SERVER_URL=http://localhost:45940/gremlin GREMLIN_SOCKET_SERVER_URL=http://localhost:45943/gremlin \
+  dart test test/integration/
 GREMLIN_SERVER_URL=http://localhost:45940/gremlin dart test test/feature/ --timeout=120s
 ```
 
-The integration tests fail when `GREMLIN_SERVER_URL` is not set.
+The integration tests fail when `GREMLIN_SERVER_URL` or `GREMLIN_SOCKET_SERVER_URL` is not set.
+`test/integration/driver_behavior_test.dart` checks how the driver handles each canned response of
+`gremlin-socket-server` (a close before or during the response, an error status, a malformed or empty body, a slow
+response, no response) and that the client is usable afterwards.
+
+The unit test `test/unit/graphbinary/model_test.dart` reads every `*-v4.gbin` fixture in gremlin-test and compares it
+with its Dart value in `test/unit/graphbinary/model.dart`, then writes that value and compares the bytes. The fixtures
+whose value has no Dart type that keeps the difference (Byte, Short and Float, Long ids, typed nulls, bulked lists and
+the ordered map) are only read; the comment on each entry names the reason.
 
 If `GREMLIN_SERVER_URL` is not set and no server is listening on `http://localhost:45940/gremlin`, the feature tests
 are reported as skipped.
