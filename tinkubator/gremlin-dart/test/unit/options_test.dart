@@ -96,8 +96,8 @@ void main() {
     g = traversal().with_(connection);
   });
 
-  group('request fields', () {
-    test('batchSize is sent as an Int field', () {
+  group('with_() request fields', () {
+    test('batchSize is sent as an Int request field', () {
       final gl = g.with_('batchSize', 1).V().gremlinLang;
       expect(_contains(_requestBytes(gl), _field('batchSize', GInt(1))), true);
     });
@@ -188,9 +188,9 @@ void main() {
     });
   });
 
-  group('unknown keys', () {
+  group('an unknown with_() key is dropped', () {
     for (final (key, value) in [('providerKey', 1), ('evaluationTimeout', 5)]) {
-      test('$key is neither sent nor rendered', () async {
+      test('$key is not sent nor rendered', () async {
         final gl = g.with_(key, value).V().gremlinLang;
         expect(gl.getGremlin(), g.V().gremlinLang.getGremlin());
         final text = latin1.decode(_requestBytes(gl));
