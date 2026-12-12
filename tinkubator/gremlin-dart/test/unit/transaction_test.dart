@@ -20,15 +20,15 @@ import 'dart:io';
 import 'dart:async';
 import 'dart:typed_data';
 
-import 'package:gremlin_dart/driver/connection.dart';
-import 'package:gremlin_dart/driver/driver_remote_connection.dart';
-import 'package:gremlin_dart/driver/response_error.dart';
-import 'package:gremlin_dart/driver/transaction.dart';
-import 'package:gremlin_dart/process/anonymous_traversal.dart';
-import 'package:gremlin_dart/process/graph_traversal.dart';
-import 'package:gremlin_dart/process/traversal_strategy.dart';
-import 'package:gremlin_dart/structure/graph.dart';
-import 'package:gremlin_dart/structure/io/graph_binary/data_type.dart';
+import 'package:gremlin_dart/src/driver/connection.dart';
+import 'package:gremlin_dart/src/driver/driver_remote_connection.dart';
+import 'package:gremlin_dart/src/driver/response_error.dart';
+import 'package:gremlin_dart/src/driver/transaction.dart';
+import 'package:gremlin_dart/src/process/anonymous_traversal.dart';
+import 'package:gremlin_dart/src/process/graph_traversal.dart';
+import 'package:gremlin_dart/src/process/traversal_strategy.dart';
+import 'package:gremlin_dart/src/structure/graph.dart';
+import 'package:gremlin_dart/src/structure/io/graph_binary/data_type.dart';
 import 'package:test/test.dart';
 
 void main() {

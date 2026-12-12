@@ -12,15 +12,15 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:gremlin_dart/driver/client.dart';
-import 'package:gremlin_dart/driver/request_message.dart';
-import 'package:gremlin_dart/process/gremlin_lang.dart';
-import 'package:gremlin_dart/process/traversal.dart';
-import 'package:gremlin_dart/structure/graph.dart';
-import 'package:gremlin_dart/driver/response_error.dart';
-import 'package:gremlin_dart/structure/io/graph_binary/data_type.dart';
-import 'package:gremlin_dart/structure/io/graph_binary/graph_binary_reader.dart';
-import 'package:gremlin_dart/structure/io/graph_binary/graph_binary_writer.dart';
+import 'package:gremlin_dart/src/driver/client.dart';
+import 'package:gremlin_dart/src/driver/request_message.dart';
+import 'package:gremlin_dart/src/process/gremlin_lang.dart';
+import 'package:gremlin_dart/src/process/traversal.dart';
+import 'package:gremlin_dart/src/structure/graph.dart';
+import 'package:gremlin_dart/src/driver/response_error.dart';
+import 'package:gremlin_dart/src/structure/io/graph_binary/data_type.dart';
+import 'package:gremlin_dart/src/structure/io/graph_binary/graph_binary_reader.dart';
+import 'package:gremlin_dart/src/structure/io/graph_binary/graph_binary_writer.dart';
 import 'package:test/test.dart';
 import 'package:uuid/uuid_value.dart';
 

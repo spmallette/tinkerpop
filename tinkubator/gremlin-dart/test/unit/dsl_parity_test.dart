@@ -19,13 +19,13 @@ import 'package:test/test.dart';
 import 'package:uuid/uuid_value.dart';
 import 'dart:io';
 
-import 'package:gremlin_dart/process/anonymous_traversal.dart';
-import 'package:gremlin_dart/process/graph_traversal.dart';
-import 'package:gremlin_dart/process/traversal.dart';
-import 'package:gremlin_dart/process/traversal_strategy.dart';
-import 'package:gremlin_dart/structure/graph.dart';
-import 'package:gremlin_dart/structure/io/graph_binary/graph_binary_reader.dart';
-import 'package:gremlin_dart/structure/io/graph_binary/graph_binary_writer.dart';
+import 'package:gremlin_dart/src/process/anonymous_traversal.dart';
+import 'package:gremlin_dart/src/process/graph_traversal.dart';
+import 'package:gremlin_dart/src/process/traversal.dart';
+import 'package:gremlin_dart/src/process/traversal_strategy.dart';
+import 'package:gremlin_dart/src/structure/graph.dart';
+import 'package:gremlin_dart/src/structure/io/graph_binary/graph_binary_reader.dart';
+import 'package:gremlin_dart/src/structure/io/graph_binary/graph_binary_writer.dart';
 
 void main() {
   GraphTraversalSource g() =>

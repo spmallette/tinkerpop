@@ -113,7 +113,9 @@ authentication and the `ConnectionOptions` used for every host.
 
 The library `package:gremlin_dart/gremlin_dart.dart` exports the traversal API (`traversal()`, `Anon`, `P`,
 `TextP`, the tokens and the strategies), the structure types, and the driver classes, including `SslOptions`,
-`HttpRequest`, `RequestInterceptor` and `Auth`. No other package is needed to write a request interceptor:
+`HttpRequest`, `RequestInterceptor` and `Auth`. It is the only library to import: everything under the package's
+`lib/src/` directory is internal and can change in any release. No other package is needed to write a request
+interceptor:
 
 ```dart
 import 'package:gremlin_dart/gremlin_dart.dart';
@@ -141,7 +143,8 @@ example `import 'dart:io' hide HttpRequest;`.
 | `readLimits` | `GraphBinaryReadLimits()` | Bounds on each response; see [Read Limits](#read-limits). |
 | `enableUserAgentOnConnect` | `true` | Sends a `User-Agent` header such as `NotAvailable Gremlin-Dart.0.1.0 3.14.0 linux.<os version> x64`: the driver version, the Dart version, the operating system and its version, and the CPU architecture. |
 
-Each `Connection` keeps its own pool of HTTP connections, so the limits apply per host. A connection goes back to
+Each `Client` and `DriverRemoteConnection`, and each host of a `Cluster`, keeps its own pool of HTTP connections, so
+the limits apply per host. A connection goes back to
 the pool once its response has been read to the end, whatever the status code; one whose response exceeds
 `readTimeout`, cannot be decoded or goes past a read limit is closed instead. Gremlin Server ends each response
 with HTTP trailing headers, which `dart:io` does not read, so a connection to Gremlin Server is closed after each
@@ -154,7 +157,7 @@ or as a file path, not both. A client certificate needs a private key and the ot
 `privateKeyPassword` needs a private key, and `skipCertificateVerification: true` cannot be combined with trusted
 certificates.
 
-The `Client`, `DriverRemoteConnection` and `Connection` constructors and `ClusterBuilder.create()` check the settings
+The `Client` and `DriverRemoteConnection` constructors and `ClusterBuilder.create()` check the settings
 before they open any connection, and throw an `ArgumentError` naming the field that is wrong. The URL must be an
 absolute `http` or `https` URL with a host and no fragment. A `ClusterBuilder` contact point must be a host name, an
 IPv4 address or an IPv6 address in brackets (`[::1]`), with no scheme, port or path; the port and path are set with

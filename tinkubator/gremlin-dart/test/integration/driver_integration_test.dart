@@ -19,18 +19,18 @@ import 'dart:io';
 
 import 'package:test/test.dart';
 
-import 'package:gremlin_dart/driver/auth.dart';
-import 'package:gremlin_dart/driver/connection.dart';
-import 'package:gremlin_dart/driver/client.dart';
-import 'package:gremlin_dart/driver/cluster.dart';
-import 'package:gremlin_dart/driver/driver_remote_connection.dart';
-import 'package:gremlin_dart/driver/request_message.dart';
-import 'package:gremlin_dart/driver/response_error.dart';
-import 'package:gremlin_dart/process/anonymous_traversal.dart';
-import 'package:gremlin_dart/process/graph_traversal.dart';
-import 'package:gremlin_dart/process/gvalue.dart';
-import 'package:gremlin_dart/process/traversal.dart';
-import 'package:gremlin_dart/structure/graph.dart';
+import 'package:gremlin_dart/src/driver/auth.dart';
+import 'package:gremlin_dart/src/driver/connection.dart';
+import 'package:gremlin_dart/src/driver/client.dart';
+import 'package:gremlin_dart/src/driver/cluster.dart';
+import 'package:gremlin_dart/src/driver/driver_remote_connection.dart';
+import 'package:gremlin_dart/src/driver/request_message.dart';
+import 'package:gremlin_dart/src/driver/response_error.dart';
+import 'package:gremlin_dart/src/process/anonymous_traversal.dart';
+import 'package:gremlin_dart/src/process/graph_traversal.dart';
+import 'package:gremlin_dart/src/process/gvalue.dart';
+import 'package:gremlin_dart/src/process/traversal.dart';
+import 'package:gremlin_dart/src/structure/graph.dart';
 
 // Tests in this file require a live Gremlin Server at GREMLIN_SERVER_URL
 // (e.g. http://localhost:45940/gremlin). docker compose always sets it.
