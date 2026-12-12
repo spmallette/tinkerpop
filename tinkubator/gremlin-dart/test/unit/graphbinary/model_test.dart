@@ -29,11 +29,13 @@ import 'package:test/test.dart';
 
 import 'model.dart';
 
-// gremlin-test's GraphBinary fixture files: GREMLIN_TEST_GRAPHBINARY when set
-// (docker compose mounts them there), else the path within the source tree.
+// gremlin-test's GraphBinary fixture files: IO_TEST_DIRECTORY when set, as in
+// the official GLVs' model tests, then GREMLIN_TEST_GRAPHBINARY (docker compose
+// mounts them there), else the path within the source tree.
 Directory _fixtureDir() {
   final dir = Directory(
-    Platform.environment['GREMLIN_TEST_GRAPHBINARY'] ??
+    Platform.environment['IO_TEST_DIRECTORY'] ??
+        Platform.environment['GREMLIN_TEST_GRAPHBINARY'] ??
         '../../gremlin-test/src/main/resources/org/apache/tinkerpop/gremlin/'
             'structure/io/graphbinary',
   );
@@ -41,7 +43,7 @@ Directory _fixtureDir() {
     fail(
       'gremlin-test GraphBinary fixtures not found at ${dir.path}; run from '
       'tinkubator/gremlin-dart in the TinkerPop tree or set '
-      'GREMLIN_TEST_GRAPHBINARY',
+      'IO_TEST_DIRECTORY',
     );
   }
   return dir;

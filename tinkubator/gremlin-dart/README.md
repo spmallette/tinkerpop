@@ -896,7 +896,9 @@ response, no response) and that the client is usable afterwards.
 The unit test `test/unit/graphbinary/model_test.dart` reads every `*-v4.gbin` fixture in gremlin-test and compares it
 with its Dart value in `test/unit/graphbinary/model.dart`, then writes that value and compares the bytes. The fixtures
 whose value has no Dart type that keeps the difference (Byte, Short and Float, Long ids, typed nulls, bulked lists and
-the ordered map) are only read; the comment on each entry names the reason.
+the ordered map) are only read; the comment on each entry names the reason. The GraphBinary tests read the fixtures
+from `IO_TEST_DIRECTORY` when it is set, as the other GLVs' model tests do, then from `GREMLIN_TEST_GRAPHBINARY`
+(which docker compose sets), else from the gremlin-test source tree.
 
 If `GREMLIN_SERVER_URL` is not set and no server is listening on `http://localhost:45940/gremlin`, the feature tests
 are reported as skipped.
