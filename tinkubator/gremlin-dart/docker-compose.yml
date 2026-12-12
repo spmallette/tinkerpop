@@ -78,9 +78,9 @@ services:
       && dart format --output=none --set-exit-if-changed lib test example tool
       && dart analyze --fatal-infos
       && timeout -k 30s 10m dart test test/unit
-      && rm -rf coverage
-      && { timeout -k 30s 10m dart run coverage:test_with_coverage --out coverage -- test/unit --reporter=failures-only
-      && dart run tool/coverage_summary.dart coverage/lcov.info
+      && rm -rf .dart_tool/coverage
+      && { timeout -k 30s 10m dart run coverage:test_with_coverage --out .dart_tool/coverage -- test/unit --reporter=failures-only
+      && dart run tool/coverage_summary.dart .dart_tool/coverage/lcov.info
       || echo 'No unit-test coverage report: collecting coverage failed, see above. The unit tests passed.'; }
       && dart test test/integration/
       && dart test test/feature/ --timeout=120s

@@ -17,7 +17,7 @@
 
 // Prints the line coverage of an lcov file:
 //
-//   dart run tool/coverage_summary.dart coverage/lcov.info
+//   dart run tool/coverage_summary.dart .dart_tool/coverage/lcov.info
 //
 // A line is counted once per source file, covered when any record of that
 // file hit it, so a file or line listed more than once is not counted twice.

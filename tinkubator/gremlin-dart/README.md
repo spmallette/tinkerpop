@@ -812,8 +812,8 @@ elements and paths, `ResultSet`, `RequestMessage`) and names the test of each.
 To print the line coverage of `lib/` by the unit tests (there is no threshold):
 
 ```bash
-dart run coverage:test_with_coverage --out coverage -- test/unit
-dart run tool/coverage_summary.dart coverage/lcov.info
+dart run coverage:test_with_coverage --out .dart_tool/coverage -- test/unit
+dart run tool/coverage_summary.dart .dart_tool/coverage/lcov.info
 ```
 
 `test/unit/readme_snippets_test.dart` checks the Dart examples in this README. It writes every `dart` code block to
