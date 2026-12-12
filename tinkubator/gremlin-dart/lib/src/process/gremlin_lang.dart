@@ -440,7 +440,11 @@ class GremlinLang {
     return '$prefix$_gremlin';
   }
 
-  /// Converts a single value to its gremlin-lang literal representation.
-  static String valueToGremlinLiteral(dynamic value) =>
-      GremlinLang()._argAsString(value);
+  /// Converts a single value to its gremlin-lang literal representation. A
+  /// value of a type registered in [pdtRegistry] is written as the PDT its
+  /// adapter gives.
+  static String valueToGremlinLiteral(
+    dynamic value, [
+    PdtRegistry? pdtRegistry,
+  ]) => GremlinLang.withPdtRegistry(pdtRegistry)._argAsString(value);
 }

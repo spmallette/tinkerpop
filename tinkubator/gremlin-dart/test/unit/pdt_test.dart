@@ -24,6 +24,7 @@ import 'package:gremlin_dart/src/driver/read_limits.dart';
 import 'package:gremlin_dart/src/driver/request_message.dart';
 import 'package:gremlin_dart/src/process/anonymous_traversal.dart';
 import 'package:gremlin_dart/src/process/gremlin_lang.dart';
+import 'package:gremlin_dart/src/process/gvalue.dart';
 import 'package:gremlin_dart/src/structure/graph.dart';
 import 'package:gremlin_dart/src/structure/io/graph_binary/graph_binary_reader.dart';
 import 'package:gremlin_dart/src/structure/io/graph_binary/graph_binary_writer.dart';
@@ -574,6 +575,36 @@ void main() {
         ),
       );
       expect(gremlinLang.getGremlin(), 'g.V()');
+    });
+
+    test('a GValue holding a registered type is sent as a PDT in the '
+        'request parameters', () async {
+      final bodies = <List<int>>[];
+      final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      server.listen((req) async {
+        bodies.add(await req.expand((b) => b).toList());
+        req.response.statusCode = 500;
+        await req.response.close();
+      });
+      addTearDown(() => server.close(force: true));
+      final registry = PdtRegistry();
+      registerPoint(registry);
+      final conn = DriverRemoteConnection(
+        'http://127.0.0.1:${server.port}/gremlin',
+        ConnectionOptions(pdtRegistry: registry, compression: Compression.none),
+      );
+      addTearDown(conn.close);
+      final g = traversal().with_(conn);
+
+      await expectLater(
+        g.inject(GValue('p', Point(3, 4))).toList(),
+        throwsA(isNot(isA<ArgumentError>())),
+      );
+      expect(bodies, hasLength(1));
+      expect(
+        String.fromCharCodes(bodies.single),
+        contains("['p':PDT('Point',['x':3,'y':4])]"),
+      );
     });
 
     test('a value of a registered type cannot be rendered without the '
