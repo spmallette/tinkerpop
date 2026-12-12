@@ -646,19 +646,19 @@ void main() {
     final writer = GraphBinaryWriter();
     final reader = GraphBinaryReader();
 
-    test('ASCII char encodes and decodes correctly', () {
+    test('ASCII char encodes and decodes correctly', () async {
       final bytes = writer.encodeValue(const GChar(0x41));
-      expect(reader.decodeValue(bytes), const GChar(0x41));
+      expect(await reader.decodeValue(bytes), const GChar(0x41));
     });
 
-    test('BMP Unicode char encodes and decodes correctly', () {
+    test('BMP Unicode char encodes and decodes correctly', () async {
       final bytes = writer.encodeValue(const GChar(0x00E9)); // é
-      expect(reader.decodeValue(bytes), const GChar(0x00E9));
+      expect(await reader.decodeValue(bytes), const GChar(0x00E9));
     });
 
-    test('supplementary plane char encodes and decodes correctly', () {
+    test('supplementary plane char encodes and decodes correctly', () async {
       final bytes = writer.encodeValue(const GChar(0x1F600)); // 😀
-      expect(reader.decodeValue(bytes), const GChar(0x1F600));
+      expect(await reader.decodeValue(bytes), const GChar(0x1F600));
     });
 
     test('type byte is 0x80 (DataType.char)', () {
@@ -693,10 +693,10 @@ void main() {
       expect(bytes[0], 0xFE);
     });
 
-    test('round-trip survives for all printable ASCII', () {
+    test('round-trip survives for all printable ASCII', () async {
       for (var cp = 0x20; cp <= 0x7E; cp++) {
         final bytes = writer.encodeValue(GChar(cp));
-        final result = reader.decodeValue(bytes);
+        final result = await reader.decodeValue(bytes);
         expect(
           result,
           GChar(cp),

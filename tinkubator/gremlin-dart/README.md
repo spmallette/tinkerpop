@@ -190,7 +190,7 @@ bytes, so a malformed or oversized response fails instead of exhausting memory. 
 | `maxNestingDepth` | 512 | Nesting of collections, maps and elements. |
 | `maxDecodedValues` | 2^26 | Values decoded, each nested value counted once: per response in `submit()`, where a result with bulk b counts b, and per result in `stream()`. |
 | `maxTopLevelValueBytes` | 1 GiB | Bytes of one result, its bulk included. |
-| `maxResponseBytes` | 1 GiB | Bytes of the whole response body after it is inflated. |
+| `maxResponseBytes` | 1 GiB | Bytes of the whole response body after it is inflated; it also caps the response storage the driver retains while streaming (see [Streaming](#streaming)). |
 
 `maxValueLength` and `maxBulkedListLength` have the Java driver's defaults. The other limits are specific to
 Gremlin-Dart: with the defaults it rejects a response that Java would read only when a collection has more than 2^24
@@ -557,11 +557,10 @@ Gremlin-Dart follows canonical Gremlin closely, with a few changes forced by the
 
 ## Limitations
 
-Gremlin-Dart has no release and is not published to pub.dev. It does not parse Gremlin strings, so a Gremlin string
-can only be sent to the server with `Client`. It supports GraphBinary 4 over HTTP only, and it reads each response in
-full before returning results (see [Streaming](#streaming)). The driver never resends a request: a request that
-fails, for example with an HTTP 503 or a connection error, throws to the caller, as in every official Gremlin language
-variant.
+Gremlin-Dart has no release and is not published to pub.dev. It does not parse Gremlin strings, so a Gremlin string can
+only be sent to the server with `Client`. It supports GraphBinary 4 over HTTP only. The driver never resends a request:
+a request that fails, for example with an HTTP 503 or a connection error, throws to the caller, as in every official
+Gremlin language variant.
 
 ## Application Examples
 
@@ -669,8 +668,8 @@ deprecated `label` is the first label, or `''` when there is none, as Java's `la
 ### Streaming
 
 `Client.stream()` returns a `Stream` of results, and a remote traversal reads its results from such a stream, which
-`toStream()` hands to the caller (see [Differences](#differences)). The driver still reads the whole HTTP response
-before it decodes the first result, so results arrive only after the server has finished the response:
+`toStream()` hands to the caller (see [Differences](#differences)). The driver decodes each result as soon as its
+bytes arrive, so the first results reach the caller while the server is still sending the rest:
 
 ```dart
 final client = Client('http://localhost:8182/gremlin');
@@ -679,6 +678,26 @@ await for (final name in client.stream('g.V().values("name")')) {
 }
 await client.close();
 ```
+
+A result of a bulked response is one `Traverser` with its bulk, which a remote traversal reads as that many results.
+When the server reports a failure after some results, those results stay delivered and the stream ends with a
+`ResponseException`. Cancelling the subscription before the end of the response closes its connection instead of
+reading the rest. `submit()` reads the same results to the end and returns them all.
+
+While the subscriber is paused, the driver stops reading from the socket once it holds 1 MiB of unread response
+bytes. The response storage it retains is then at most `maxResponseBytes` + 1 MiB + 264192 bytes:
+
+* up to 1 MiB of unread bytes, in blocks the driver allocates and owns;
+* up to `maxResponseBytes` for the part of a chunk from `dart:io` that did not fit in that 1 MiB, kept until it fits;
+* up to 264192 bytes of inflated output from one 256-byte slice of a deflated body, 1032 times the slice at
+  deflate's largest expansion.
+
+On top of that comes the chunk `dart:io` is delivering. `dart:io` allocates it and chooses its size before the driver
+sees it, so the driver does not cap it: an 8 MiB response over loopback arrived in chunks of up to about 3.8 MB.
+`maxResponseBytes` caps the retained terms. A response whose chunks hold more bytes in total than `maxResponseBytes`
+fails, and a chunk whose backing buffer is larger than `maxResponseBytes` (`dart:io` can deliver a small view of a large
+buffer) is not kept after it is delivered: the driver copies the bytes it still needs. The result being decoded is
+bounded separately, by `maxTopLevelValueBytes` and `maxDecodedValues` (see [Read Limits](#read-limits)).
 
 ## Building and Testing
 

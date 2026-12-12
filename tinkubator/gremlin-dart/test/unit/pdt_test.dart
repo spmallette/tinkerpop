@@ -113,8 +113,8 @@ void main() {
       );
     });
 
-    test('point-composite-pdt round-trips raw, byte for byte', () {
-      final value = GraphBinaryReader().decodeValue(_bytes(_pointBytes));
+    test('point-composite-pdt round-trips raw, byte for byte', () async {
+      final value = await GraphBinaryReader().decodeValue(_bytes(_pointBytes));
       expect(value, isA<CompositePdt>());
       final pdt = value as CompositePdt;
       expect(pdt.name, 'Point');
@@ -122,8 +122,8 @@ void main() {
       expect(GraphBinaryWriter().encodeValue(pdt), _pointBytes);
     });
 
-    test('uint8-primitive-pdt round-trips raw, byte for byte', () {
-      final value = GraphBinaryReader().decodeValue(_bytes(_uint8Bytes));
+    test('uint8-primitive-pdt round-trips raw, byte for byte', () async {
+      final value = await GraphBinaryReader().decodeValue(_bytes(_uint8Bytes));
       expect(value, isA<PrimitivePdt>());
       final pdt = value as PrimitivePdt;
       expect(pdt.name, 'Uint8');
@@ -131,20 +131,20 @@ void main() {
       expect(GraphBinaryWriter().encodeValue(pdt), _uint8Bytes);
     });
 
-    test('both round-trip byte for byte through registered adapters', () {
+    test('both round-trip byte for byte through registered adapters', () async {
       final registry = PdtRegistry();
       registerPoint(registry);
       registerUint8(registry);
       final reader = GraphBinaryReader(const GraphBinaryReadLimits(), registry);
       final writer = GraphBinaryWriter(registry);
 
-      final point = reader.decodeValue(_bytes(_pointBytes));
+      final point = await reader.decodeValue(_bytes(_pointBytes));
       expect(point, isA<Point>());
       expect((point as Point).x, 1);
       expect(point.y, 2);
       expect(writer.encodeValue(point), _pointBytes);
 
-      final uint8 = reader.decodeValue(_bytes(_uint8Bytes));
+      final uint8 = await reader.decodeValue(_bytes(_uint8Bytes));
       expect(uint8, isA<Uint8>());
       expect((uint8 as Uint8).value, 10);
       expect(writer.encodeValue(uint8), _uint8Bytes);
@@ -237,14 +237,14 @@ void main() {
           r.register('point', fromFields: (f) => f, toFields: (m) => m),
     };
     unusable.forEach((what, register) {
-      test('rejects $what and stays unchanged', () {
+      test('rejects $what and stays unchanged', () async {
         final registry = PdtRegistry();
         expect(
           () => register(registry),
           throwsA(isA<ArgumentError>().having((e) => e.name, 'name', 'R')),
         );
         registerPoint(registry, 'point');
-        final point = GraphBinaryReader(
+        final point = await GraphBinaryReader(
           const GraphBinaryReadLimits(),
           registry,
         ).decodeValue(GraphBinaryWriter(registry).encodeValue(Point(3, 4)));
@@ -348,7 +348,7 @@ void main() {
   });
 
   group('reading', () {
-    test('an unknown name is read as the raw PDT', () {
+    test('an unknown name is read as the raw PDT', () async {
       final registry = PdtRegistry()
         ..register<Point>(
           'Other',
@@ -356,8 +356,14 @@ void main() {
           toFields: (p) => {},
         );
       final reader = GraphBinaryReader(const GraphBinaryReadLimits(), registry);
-      expect(reader.decodeValue(_bytes(_pointBytes)), isA<CompositePdt>());
-      expect(reader.decodeValue(_bytes(_uint8Bytes)), isA<PrimitivePdt>());
+      expect(
+        await reader.decodeValue(_bytes(_pointBytes)),
+        isA<CompositePdt>(),
+      );
+      expect(
+        await reader.decodeValue(_bytes(_uint8Bytes)),
+        isA<PrimitivePdt>(),
+      );
     });
 
     test('a fromFields that throws gives a FormatException', () {
@@ -420,7 +426,7 @@ void main() {
       );
     });
 
-    test('nested PDT fields hydrate before the outer one', () {
+    test('nested PDT fields hydrate before the outer one', () async {
       final seen = <Object?>[];
       final registry = PdtRegistry();
       registerPoint(registry);
@@ -435,7 +441,7 @@ void main() {
       final writer = GraphBinaryWriter(registry);
       final bytes = writer.encodeValue(Segment(Point(1, 2), Point(3, 4)));
 
-      final segment = GraphBinaryReader(
+      final segment = await GraphBinaryReader(
         const GraphBinaryReadLimits(),
         registry,
       ).decodeValue(bytes);
@@ -447,7 +453,7 @@ void main() {
       // With no adapter for the outer name, nested ones still hydrate.
       final rawOuter = PdtRegistry();
       registerPoint(rawOuter);
-      final raw = GraphBinaryReader(
+      final raw = await GraphBinaryReader(
         const GraphBinaryReadLimits(),
         rawOuter,
       ).decodeValue(bytes);
