@@ -168,10 +168,13 @@ void main() {
 
     test('requests in flight when the server closes fail and the client '
         'recovers', () async {
-      final first = client.submit(_closeConnection);
-      final second = client.submit(_closeConnection);
-      await expectLater(first, _isConnectionException);
-      await expectLater(second, _isConnectionException);
+      // Both expectations listen before either request fails; awaiting them
+      // one after the other leaves the second future without a listener
+      // when it fails, which the test reports as an uncaught error.
+      await Future.wait([
+        expectLater(client.submit(_closeConnection), _isConnectionException),
+        expectLater(client.submit(_closeConnection), _isConnectionException),
+      ]);
       await _expectSingleVertex(client);
     });
   });
