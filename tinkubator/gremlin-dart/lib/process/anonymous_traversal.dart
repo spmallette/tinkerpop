@@ -320,7 +320,6 @@ class Anon {
     dynamic third = _anonUnspecified,
     dynamic fourth = _anonUnspecified,
   ]) => _a().project(key, second, third, fourth);
-  static GraphTraversal by(dynamic arg, [dynamic order]) => _a().by(arg, order);
 
   // Logic
   static GraphTraversal and_([
@@ -458,12 +457,6 @@ class Anon {
   // Mutation steps
   static GraphTraversal drop() => _a().drop();
   static GraphTraversal addE_(dynamic label) => _a().addE_(label);
-
-  // OLAP
-  static GraphTraversal pageRank([dynamic alpha]) => _a().pageRank(alpha);
-  static GraphTraversal peerPressure() => _a().peerPressure();
-  static GraphTraversal connectedComponent() => _a().connectedComponent();
-  static GraphTraversal shortestPath() => _a().shortestPath();
 }
 
 List<dynamic>? _normalizeAnonVarArgs(List<dynamic> args) {
