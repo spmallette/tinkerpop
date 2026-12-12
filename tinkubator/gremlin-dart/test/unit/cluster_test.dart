@@ -20,13 +20,10 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:dio/dio.dart';
 import 'package:test/test.dart';
 
 import 'package:gremlin_dart/driver/cluster.dart';
 import 'package:gremlin_dart/driver/connection.dart';
-import 'package:gremlin_dart/driver/request_message.dart';
-import 'package:gremlin_dart/driver/response_error.dart';
 import 'package:gremlin_dart/driver/transaction.dart';
 import 'package:gremlin_dart/process/gremlin_lang.dart';
 
@@ -362,48 +359,6 @@ void main() {
       expect(copy.traversalSource, 'tx');
       expect(copy.maxConnections, 2);
       expect(copy.connectTimeout, const Duration(seconds: 5));
-    });
-  });
-
-  // -------------------------------------------------------------------------
-  // Connection cancellation
-  // -------------------------------------------------------------------------
-  group('Connection cancellation', () {
-    test('cancelling a CancelToken aborts an in-flight request', () async {
-      // Never responds, so the request only ends via cancellation or a timeout.
-      final server = await HttpServer.bind('127.0.0.1', 0);
-      final serverSawRequest = Completer<void>();
-      unawaited(
-        server
-            .forEach((req) {
-              serverSawRequest.complete();
-              // Deliberately never respond.
-            })
-            .catchError((_) {}),
-      );
-
-      final connection = Connection('http://127.0.0.1:${server.port}/');
-      final cancelToken = CancelToken();
-
-      final future = connection.submit(
-        RequestMessage.build('g.V()').addG('g').create(),
-        cancelToken: cancelToken,
-      );
-
-      await serverSawRequest.future;
-      cancelToken.cancel('test cancellation');
-
-      await expectLater(
-        future,
-        throwsA(
-          isA<ConnectionException>()
-              .having((e) => e.message, 'message', 'request cancelled')
-              .having((e) => e.cause, 'cause', 'test cancellation'),
-        ),
-      ).timeout(const Duration(seconds: 5));
-
-      await connection.close();
-      await server.close(force: true);
     });
   });
 

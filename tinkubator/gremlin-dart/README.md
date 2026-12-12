@@ -107,13 +107,15 @@ authentication and the `ConnectionOptions` used for every host.
 ## Common Imports
 
 The library `package:gremlin_dart/gremlin_dart.dart` exports the traversal API (`traversal()`, `Anon`, `P`,
-`TextP`, the tokens and the strategies), the structure types, and the driver classes, including `SslOptions`.
-Request interceptors are [Dio](https://pub.dev/packages/dio) interceptors, so writing one needs the `dio` package:
+`TextP`, the tokens and the strategies), the structure types, and the driver classes, including `SslOptions`,
+`HttpRequest`, `RequestInterceptor` and `Auth`. No other package is needed to write a request interceptor:
 
 ```dart
-import 'package:dio/dio.dart' show Interceptor;
 import 'package:gremlin_dart/gremlin_dart.dart';
 ```
+
+The library exports a class named `HttpRequest`, as `dart:io` does. A file that imports both hides one of them, for
+example `import 'dart:io' hide HttpRequest;`.
 
 ## Configuration
 
@@ -123,8 +125,8 @@ import 'package:gremlin_dart/gremlin_dart.dart';
 |---|---|---|
 | `traversalSource` | `'g'` | The name of the traversal source on the server. |
 | `headers` | `{}` | HTTP headers added to every request. |
-| `auth` | `null` | `BasicAuth` or `SigV4Auth`, see [Request Interceptors and Authentication](#request-interceptors-and-authentication). |
-| `interceptors` | `[]` | Dio interceptors that see every request. |
+| `auth` | `null` | `Auth.basic(...)` or `Auth.sigv4(...)`, run after `interceptors`; see [Request Interceptors and Authentication](#request-interceptors-and-authentication). |
+| `interceptors` | `[]` | `RequestInterceptor` functions run in list order on every request. |
 | `connectTimeout` | 5 seconds | Time allowed to open a connection, including the TLS handshake. Must be greater than zero. |
 | `readTimeout` | `null` (no limit) | Longest wait for the next bytes of a response: the headers, then each part of the body. `null` or greater than zero. |
 | `idleTimeout` | 180 seconds | Time an unused connection stays open. Must be greater than zero. |
@@ -150,7 +152,7 @@ final conn = DriverRemoteConnection(
   'https://localhost:8182/gremlin',
   ConnectionOptions(
     traversalSource: 'g',
-    auth: BasicAuth(username: 'stephen', password: 'password'),
+    auth: Auth.basic('stephen', 'password'),
     ssl: SslOptions(trustedCertificatesPath: 'ca.pem'),
     readTimeout: Duration(seconds: 30),
   ),
@@ -172,47 +174,55 @@ Invalid settings throw an `ArgumentError` when the connection is created, as des
 
 ## Request Interceptors and Authentication
 
-The `interceptors` option takes [Dio](https://pub.dev/packages/dio) interceptors. They run in list order before the
-request is sent, and can read or change its headers and body:
+A `RequestInterceptor` is a function that receives each `HttpRequest` before it is sent and may change it. It can
+replace the `method`, the `uri` and the `body`, and edit the `headers`. The `interceptors` option runs them in list
+order, and a function may be `async`:
 
 ```dart
-import 'package:dio/dio.dart' show Interceptor, RequestInterceptorHandler, RequestOptions;
-import 'package:gremlin_dart/gremlin_dart.dart' hide RequestOptions;
-
-class TenantHeader extends Interceptor {
-  @override
-  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
-    options.headers['x-tenant'] = 'example';
-    handler.next(options);
-  }
-}
-
 final conn = DriverRemoteConnection(
   'http://localhost:8182/gremlin',
-  ConnectionOptions(interceptors: [TenantHeader()]),
+  ConnectionOptions(
+    interceptors: [
+      (request) => request.headers['x-tenant'] = 'example',
+    ],
+  ),
 );
 ```
 
-`BasicAuth` sends an HTTP `Authorization: Basic` header built from a user name and password.
+Header names are case-insensitive. They are kept in lower case, and setting `Content-Type` replaces the driver's
+`content-type` rather than adding a second header. The body starts as the `RequestMessage`. `serializeBody()` writes
+it as GraphBinary, replaces the body with the bytes and returns them; an interceptor may also set the body to a
+`Uint8List` of its own. After the interceptors, and again after `auth`, the driver checks the request and throws an
+`ArgumentError` without sending it if the method is not a valid HTTP token, the URI is not an absolute `http` or
+`https` URI with a host and no fragment, the body is not a `RequestMessage` or `Uint8List`, or a header name or value
+is invalid. An exception thrown by an interceptor reaches the caller unchanged, and nothing is sent.
 
-You may use `SigV4Auth` to sign requests with AWS Signature Version 4 for systems secured that way. Give it the
-region and the service name that the system expects. Credentials come from a `StaticCredentialsProvider` or from
-the standard AWS environment variables with `EnvironmentCredentialsProvider`:
+The `auth` option takes one more interceptor, which runs after all the others, so it sees the request as it will be
+sent. `Auth` builds the two the driver provides. `Auth.basic` sends an HTTP `Authorization: Basic` header built from a
+user name and password; a user name containing `:` is an `ArgumentError`.
+
+You may use `Auth.sigv4` to sign requests with AWS Signature Version 4 for systems secured that way. Give it the
+region and the service name that the system expects; neither may be empty and the service has no default. Credentials
+come from a `StaticCredentialsProvider`, from your own `AwsCredentialsProvider`, or, when you pass none, from the
+standard AWS environment variables through an `EnvironmentCredentialsProvider` created on the first request. Dart has
+no AWS SDK credential chain, so profiles and instance roles need a provider of your own. The signature covers the
+final body bytes, the `content-type` and `host` headers and the `x-amz-*` headers it adds:
 
 ```dart
 final conn = DriverRemoteConnection(
   'https://host.example.com/gremlin',
   ConnectionOptions(
-    auth: SigV4Auth(
-      credentials: EnvironmentCredentialsProvider(),
+    auth: Auth.sigv4(
       region: 'service-region-1',
       service: 'service-name',
+      credentials: EnvironmentCredentialsProvider(),
     ),
   ),
 );
 ```
 
-Requests are signed after the interceptors in `interceptors` have run, so the signature covers their changes.
+`ClusterBuilder.auth()` takes the same interceptor, for example `Cluster.build().auth(Auth.basic('stephen',
+'password'))`.
 
 ## Traversal Strategies
 

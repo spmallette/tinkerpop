@@ -19,6 +19,7 @@ import 'dart:io';
 
 import 'package:test/test.dart';
 
+import 'package:gremlin_dart/driver/auth.dart';
 import 'package:gremlin_dart/driver/connection.dart';
 import 'package:gremlin_dart/driver/client.dart';
 import 'package:gremlin_dart/driver/cluster.dart';
@@ -35,6 +36,11 @@ import 'package:gremlin_dart/structure/graph.dart';
 // (e.g. http://localhost:45940/gremlin). docker compose always sets it.
 
 String? get _serverUrl => Platform.environment['GREMLIN_SERVER_URL'];
+
+// The server's TLS port with basic authentication (user stephen, password
+// password); docker compose sets it.
+String? get _basicAuthUrl =>
+    Platform.environment['GREMLIN_SERVER_BASIC_AUTH_URL'];
 
 void main() {
   final url = _serverUrl;
@@ -612,5 +618,49 @@ void main() {
         await remote.close();
       }
     });
+  });
+
+  // ---------------------------------------------------------------------------
+  // Basic authentication
+  // ---------------------------------------------------------------------------
+  group('Auth.basic', () {
+    final authUrl = _basicAuthUrl;
+    final skip = authUrl == null
+        ? 'GREMLIN_SERVER_BASIC_AUTH_URL is not set'
+        : null;
+
+    ConnectionOptions withAuth(String password) => ConnectionOptions(
+      traversalSource: 'gmodern',
+      auth: Auth.basic('stephen', password),
+      ssl: const SslOptions(skipCertificateVerification: true),
+    );
+
+    test('the right password is accepted', () async {
+      final remote = DriverRemoteConnection(authUrl!, withAuth('password'));
+      try {
+        final count = await traversal().with_(remote).V().count().next();
+        expect(count, 6);
+      } finally {
+        await remote.close();
+      }
+    }, skip: skip);
+
+    test('a wrong password is a 401 ResponseException', () async {
+      final remote = DriverRemoteConnection(authUrl!, withAuth('wrong'));
+      try {
+        await expectLater(
+          traversal().with_(remote).V().count().next(),
+          throwsA(
+            isA<ResponseException>().having(
+              (e) => e.statusCode,
+              'statusCode',
+              401,
+            ),
+          ),
+        );
+      } finally {
+        await remote.close();
+      }
+    }, skip: skip);
   });
 }

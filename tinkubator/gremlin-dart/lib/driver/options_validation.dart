@@ -20,8 +20,11 @@
 // before any socket is opened.
 
 import 'dart:io' show InternetAddress, InternetAddressType;
+import 'dart:typed_data';
 
 import 'connection.dart';
+import 'http_request.dart';
+import 'request_message.dart';
 
 /// Checks every field of [options], including its [SslOptions].
 void validateConnectionOptions(ConnectionOptions options) {
@@ -114,20 +117,68 @@ Uri validateConnectionUrl(String url, [String name = 'url']) {
   if (uri == null) {
     throw ArgumentError.value(url, name, 'is not a valid URI');
   }
+  _checkUri(uri, url, name);
+  return uri;
+}
+
+void _checkUri(Uri uri, Object value, String name) {
   if (uri.scheme != 'http' && uri.scheme != 'https') {
     throw ArgumentError.value(
-      url,
+      value,
       name,
       'must be an absolute URI with scheme http or https',
     );
   }
   if (uri.host.isEmpty) {
-    throw ArgumentError.value(url, name, 'must have a host');
+    throw ArgumentError.value(value, name, 'must have a host');
   }
   if (uri.hasFragment) {
-    throw ArgumentError.value(url, name, 'must not have a fragment');
+    throw ArgumentError.value(value, name, 'must not have a fragment');
   }
-  return uri;
+}
+
+// An RFC 9110 token: one or more tchar.
+final _token = RegExp(r"^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$");
+final _badHeaderValue = RegExp('[\r\n\x00]');
+
+/// Checks the request an interceptor left: [HttpRequest.method] is an RFC
+/// 9110 token, [HttpRequest.uri] follows the rule of
+/// [validateConnectionUrl], the body is a [RequestMessage] or a [Uint8List],
+/// every header name is a token and no header value holds CR, LF or NUL.
+/// Throws an [ArgumentError] named `method`, `uri`, `body` or `headers`.
+void validateHttpRequest(HttpRequest request) {
+  if (!_token.hasMatch(request.method)) {
+    throw ArgumentError.value(
+      request.method,
+      'method',
+      'must be a non-empty RFC 9110 token',
+    );
+  }
+  _checkUri(request.uri, request.uri, 'uri');
+  final body = request.body;
+  if (body is! RequestMessage && body is! Uint8List) {
+    throw ArgumentError.value(
+      body.runtimeType,
+      'body',
+      'must be a RequestMessage or a Uint8List',
+    );
+  }
+  request.headers.forEach((name, value) {
+    if (!_token.hasMatch(name)) {
+      throw ArgumentError.value(
+        name,
+        'headers',
+        'header name must be an RFC 9110 token',
+      );
+    }
+    if (_badHeaderValue.hasMatch(value)) {
+      throw ArgumentError.value(
+        value,
+        'headers',
+        'value of header "$name" must not contain CR, LF or NUL',
+      );
+    }
+  });
 }
 
 final _hostLabel = RegExp(r'^[A-Za-z0-9]([A-Za-z0-9_-]{0,61}[A-Za-z0-9])?$');

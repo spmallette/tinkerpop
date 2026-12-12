@@ -17,17 +17,14 @@
 
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io' as io;
 import 'dart:typed_data';
-
-import 'package:dio/dio.dart';
 
 import '../structure/io/graph_binary/graph_binary_reader.dart';
 import '../structure/io/graph_binary/graph_binary_writer.dart';
-import 'auth.dart';
+import 'http_request.dart';
+import 'http_sender.dart';
 import 'options_validation.dart';
 import 'request_message.dart';
-import 'sigv4.dart';
 import 'response_error.dart';
 import 'result_set.dart';
 
@@ -99,8 +96,13 @@ class ConnectionOptions {
   final bool enableUserAgentOnConnect;
   final Map<String, String> headers;
   final String traversalSource;
-  final AuthOptions? auth;
-  final List<Interceptor> interceptors;
+
+  /// Authenticates each request, for example `Auth.basic` or `Auth.sigv4`.
+  /// It runs after [interceptors], so it sees their changes.
+  final RequestInterceptor? auth;
+
+  /// Run in list order on every request before [auth] and the send.
+  final List<RequestInterceptor> interceptors;
 
   /// Time allowed to open a TCP connection, including the TLS handshake.
   final Duration connectTimeout;
@@ -133,8 +135,8 @@ class ConnectionOptions {
     bool? enableUserAgentOnConnect,
     Map<String, String>? headers,
     String? traversalSource,
-    AuthOptions? auth,
-    List<Interceptor>? interceptors,
+    RequestInterceptor? auth,
+    List<RequestInterceptor>? interceptors,
     Duration? connectTimeout,
     Duration? readTimeout,
     Duration? idleTimeout,
@@ -177,7 +179,7 @@ class Connection {
   final ConnectionOptions options;
   final GraphBinaryReader _reader;
   final GraphBinaryWriter _writer;
-  late final Dio _dio;
+  final HttpSender _sender;
 
   bool isOpen = true;
 
@@ -188,32 +190,16 @@ class Connection {
     : _uri = validateConnectionUrl(url),
       options = _validated(options ?? const ConnectionOptions()),
       _reader = GraphBinaryReader(),
-      _writer = GraphBinaryWriter() {
-    _dio = Dio(
-      BaseOptions(
-        connectTimeout: this.options.connectTimeout,
-        // Let our own _handleResponse deal with non-2xx status codes.
-        validateStatus: (_) => true,
-      ),
-    );
+      _writer = GraphBinaryWriter(),
+      _sender = _newSender(options ?? const ConnectionOptions());
 
-    _dio.httpClientAdapter = _TrailerTolerantAdapter(
-      idleTimeout: this.options.idleTimeout,
-      connectTimeout: this.options.connectTimeout,
-      readTimeout: this.options.readTimeout,
-      maxConnections: this.options.maxConnections,
-      ssl: this.options.ssl,
-    );
-
-    for (final interceptor in this.options.interceptors) {
-      _dio.interceptors.add(interceptor);
-    }
-
-    // SigV4 runs after user interceptors so it signs the final request.
-    if (this.options.auth is SigV4Auth) {
-      _dio.interceptors.add(SigV4Interceptor(this.options.auth as SigV4Auth));
-    }
-  }
+  static HttpSender _newSender(ConnectionOptions options) => HttpSender(
+    connectTimeout: options.connectTimeout,
+    readTimeout: options.readTimeout,
+    idleTimeout: options.idleTimeout,
+    maxConnections: options.maxConnections,
+    ssl: options.ssl,
+  );
 
   static ConnectionOptions _validated(ConnectionOptions options) {
     validateConnectionOptions(options);
@@ -222,86 +208,53 @@ class Connection {
 
   Future<void> open() async {}
 
-  Future<ResultSet<dynamic>> submit(
-    RequestMessage request, {
-    CancelToken? cancelToken,
-  }) async {
-    final body = _writer.writeRequest(request);
-    final response = await _makeHttpRequest(request, body, cancelToken);
+  Future<ResultSet<dynamic>> submit(RequestMessage request) async {
+    final response = await _makeHttpRequest(request);
     return _handleResponse(response);
   }
 
-  Stream<dynamic> stream(
-    RequestMessage request, {
-    CancelToken? cancelToken,
-  }) async* {
-    final body = _writer.writeRequest(request);
-    final response = await _makeHttpRequest(request, body, cancelToken);
+  Stream<dynamic> stream(RequestMessage request) async* {
+    final response = await _makeHttpRequest(request);
     yield* _streamResponse(response);
   }
 
-  Future<_RawResponse> _makeHttpRequest(
-    RequestMessage request,
-    Uint8List body,
-    CancelToken? cancelToken,
-  ) async {
+  // Builds the request, runs the interceptors and then auth, checking the
+  // request after each, and sends it. A failed check sends nothing.
+  Future<_RawResponse> _makeHttpRequest(RequestMessage message) async {
     final reqHeaders = <String, String>{
-      'Content-Type': _writer.mimeType,
-      'Accept': _reader.mimeType,
+      'content-type': _writer.mimeType,
+      'accept': _reader.mimeType,
     };
-
     if (options.enableUserAgentOnConnect) {
       reqHeaders['x-gremlin-useragent'] = _userAgent();
     }
-    reqHeaders.addAll(options.headers);
-    if (options.auth is BasicAuth) {
-      reqHeaders['Authorization'] = (options.auth as BasicAuth).headerValue;
-    }
-    if (request.transactionId != null) {
-      reqHeaders[transactionIdHeader] = request.transactionId!;
+    final request = HttpRequest('POST', _uri, reqHeaders, message);
+    request.headers.addAll(options.headers);
+    if (message.transactionId != null) {
+      request.headers[_transactionIdHeaderLower] = message.transactionId!;
     }
 
-    final Response<Uint8List> response;
-    try {
-      response = await _dio.post<Uint8List>(
-        url,
-        data: body,
-        cancelToken: cancelToken,
-        options: Options(
-          headers: reqHeaders,
-          responseType: ResponseType.bytes,
-          // sendTimeout per-request if needed in future
-        ),
-      );
-    } on DioException catch (e) {
-      throw _connectionException(e);
+    for (final interceptor in options.interceptors) {
+      await interceptor(request);
     }
+    validateHttpRequest(request);
+    final auth = options.auth;
+    if (auth != null) await auth(request);
+    validateHttpRequest(request);
+    final body = request.serializeBody();
 
-    final statusCode = response.statusCode ?? 0;
-    final contentType = response.headers['content-type']?.firstOrNull;
-    final transactionId = response.headers.value(_transactionIdHeaderLower);
-    final bytes = response.data ?? Uint8List(0);
-    return _RawResponse(statusCode, contentType, transactionId, bytes);
-  }
-
-  // Keeps Dio's error type away from callers: the error Dio wrapped becomes
-  // the cause.
-  ConnectionException _connectionException(DioException e) {
-    Object cause = e;
-    while (cause is DioException && cause.error != null) {
-      cause = cause.error!;
-    }
-    final String message;
-    if (e.type == DioExceptionType.cancel) {
-      message = 'request cancelled';
-    } else if (cause is TimeoutException) {
-      message =
-          'no response bytes within the read timeout of '
-          '${options.readTimeout?.inMilliseconds} ms';
-    } else {
-      message = 'request failed: $cause';
-    }
-    return ConnectionException(_uri, message, cause);
+    final response = await _sender.send(
+      request.method,
+      request.uri,
+      request.headers,
+      body,
+    );
+    return _RawResponse(
+      response.statusCode,
+      response.headers['content-type'],
+      response.headers[_transactionIdHeaderLower],
+      response.body,
+    );
   }
 
   Future<ResultSet<dynamic>> _handleResponse(_RawResponse response) async {
@@ -387,211 +340,8 @@ class Connection {
 
   Future<void> close() async {
     isOpen = false;
-    _dio.close(force: true);
+    _sender.close();
   }
 
   static String _userAgent() => 'gremlin-dart/0.1.0 Dart/unknown';
-}
-
-// ---------------------------------------------------------------------------
-// Custom HTTP adapter — wraps dart:io so we can tolerate the non-standard
-// HTTP trailers that TinkerPop's Netty server appends after the final 0\r\n
-// chunk.  Dart's built-in HTTP parser throws HttpException when it sees those
-// trailer bytes; we catch it (after the body is already fully buffered) and
-// fall back to manual chunked-encoding decoding when needed.
-// ---------------------------------------------------------------------------
-class _TrailerTolerantAdapter implements HttpClientAdapter {
-  final io.HttpClient _client;
-  final Duration? _readTimeout;
-
-  _TrailerTolerantAdapter({
-    required Duration idleTimeout,
-    required Duration connectTimeout,
-    required Duration? readTimeout,
-    required int maxConnections,
-    SslOptions? ssl,
-  }) : _readTimeout = readTimeout,
-       _client = _buildClient(idleTimeout, connectTimeout, maxConnections, ssl);
-
-  static io.HttpClient _buildClient(
-    Duration idleTimeout,
-    Duration connectTimeout,
-    int maxConnections,
-    SslOptions? ssl,
-  ) {
-    io.SecurityContext? ctx;
-
-    if (ssl != null) {
-      final needsCtx =
-          ssl.trustedCertificates != null ||
-          ssl.trustedCertificatesPath != null ||
-          ssl.clientCertificate != null ||
-          ssl.clientCertificatePath != null ||
-          ssl.privateKey != null ||
-          ssl.privateKeyPath != null;
-
-      if (needsCtx) {
-        ctx = io.SecurityContext(withTrustedRoots: true);
-
-        if (ssl.trustedCertificates != null) {
-          ctx.setTrustedCertificatesBytes(ssl.trustedCertificates!);
-        } else if (ssl.trustedCertificatesPath != null) {
-          ctx.setTrustedCertificates(ssl.trustedCertificatesPath!);
-        }
-
-        if (ssl.clientCertificate != null) {
-          ctx.useCertificateChainBytes(ssl.clientCertificate!);
-        } else if (ssl.clientCertificatePath != null) {
-          ctx.useCertificateChain(ssl.clientCertificatePath!);
-        }
-
-        if (ssl.privateKey != null) {
-          ctx.usePrivateKeyBytes(
-            ssl.privateKey!,
-            password: ssl.privateKeyPassword,
-          );
-        } else if (ssl.privateKeyPath != null) {
-          ctx.usePrivateKey(
-            ssl.privateKeyPath!,
-            password: ssl.privateKeyPassword,
-          );
-        }
-      }
-    }
-
-    final client = ctx != null ? io.HttpClient(context: ctx) : io.HttpClient();
-
-    client
-      ..idleTimeout = idleTimeout
-      ..connectionTimeout = connectTimeout
-      ..maxConnectionsPerHost = maxConnections;
-
-    if (ssl?.skipCertificateVerification == true) {
-      client.badCertificateCallback = (_, __, ___) => true;
-    }
-
-    return client;
-  }
-
-  @override
-  Future<ResponseBody> fetch(
-    RequestOptions options,
-    Stream<Uint8List>? requestStream,
-    Future<dynamic>? cancelFuture,
-  ) async {
-    final ioReq = await _client.openUrl(options.method, options.uri);
-    options.headers.forEach((name, value) {
-      if (value != null) ioReq.headers.set(name, value.toString());
-    });
-
-    // dio hands adapters a CancelToken's future so an in-flight request can
-    // actually be aborted; without wiring it up, cancel() has no effect on the
-    // underlying socket and the request/response runs to completion anyway.
-    var done = false;
-    unawaited(
-      cancelFuture?.then((error) {
-        if (done) return;
-        ioReq.abort(
-          DioException(
-            requestOptions: options,
-            type: DioExceptionType.cancel,
-            error: error,
-          ),
-        );
-      }),
-    );
-
-    try {
-      if (requestStream != null) {
-        await requestStream.forEach(ioReq.add);
-      }
-      // readTimeout bounds every wait for response bytes: the status line
-      // and headers, then each chunk of the body.
-      final readTimeout = _readTimeout;
-      final ioResp = readTimeout == null
-          ? await ioReq.close()
-          : await ioReq.close().timeout(
-              readTimeout,
-              onTimeout: () {
-                ioReq.abort();
-                throw TimeoutException('no response headers', readTimeout);
-              },
-            );
-      final Stream<List<int>> body = readTimeout == null
-          ? ioResp
-          : ioResp.timeout(readTimeout);
-
-      final bodyBytes = BytesBuilder(copy: false);
-      bool trailerException = false;
-      try {
-        await for (final chunk in body) {
-          bodyBytes.add(chunk);
-        }
-      } on io.HttpException catch (_) {
-        if (bodyBytes.isEmpty) rethrow;
-        trailerException = true;
-      } on StateError catch (_) {
-        if (bodyBytes.isEmpty) rethrow;
-        trailerException = true;
-      }
-
-      final raw = bodyBytes.takeBytes();
-      final decoded = trailerException ? _decodeChunked(raw) : raw;
-
-      final headersMap = <String, List<String>>{};
-      ioResp.headers.forEach((name, values) => headersMap[name] = values);
-
-      return ResponseBody.fromBytes(
-        decoded,
-        ioResp.statusCode,
-        headers: headersMap,
-      );
-    } finally {
-      done = true;
-    }
-  }
-
-  @override
-  void close({bool force = false}) => _client.close(force: force);
-
-  // Decodes HTTP chunked transfer encoding manually. When dart:io throws an
-  // HttpException due to trailing headers, the stream may yield raw wire bytes
-  // (chunk-size CRLF chunk-data CRLF ... 0 CRLF) instead of decoded payload.
-  // If the buffer doesn't look like chunked encoding, return it unchanged.
-  static Uint8List _decodeChunked(Uint8List raw) {
-    if (raw.isEmpty) return raw;
-    final first = raw[0];
-    final isHex =
-        (first >= 0x30 && first <= 0x39) ||
-        (first >= 0x41 && first <= 0x46) ||
-        (first >= 0x61 && first <= 0x66);
-    if (!isHex) return raw;
-
-    final out = BytesBuilder();
-    int pos = 0;
-    while (pos < raw.length) {
-      int crPos = pos;
-      while (crPos < raw.length - 1 &&
-          !(raw[crPos] == 0x0D && raw[crPos + 1] == 0x0A)) {
-        crPos++;
-      }
-      if (crPos >= raw.length - 1) break;
-
-      final sizeHex = String.fromCharCodes(raw.sublist(pos, crPos));
-      final chunkSize = int.tryParse(sizeHex.trim(), radix: 16);
-      if (chunkSize == null) return raw;
-      if (chunkSize == 0) break;
-
-      pos = crPos + 2;
-      if (pos + chunkSize > raw.length) {
-        out.add(raw.sublist(pos));
-        break;
-      }
-      out.add(raw.sublist(pos, pos + chunkSize));
-      pos += chunkSize + 2;
-    }
-
-    final result = out.takeBytes();
-    return result.isEmpty ? raw : result;
-  }
 }

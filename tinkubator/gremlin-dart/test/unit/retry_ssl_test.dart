@@ -103,8 +103,8 @@ void main() {
       cluster.close();
     });
 
-    test('auth() sets SigV4Auth on cluster options', () {
-      final auth = SigV4Auth(
+    test('auth() with Auth.sigv4 builds cluster without errors', () {
+      final auth = Auth.sigv4(
         credentials: StaticCredentialsProvider(
           const AwsCredentials(accessKeyId: 'AKID', secretAccessKey: 'SECRET'),
         ),
@@ -116,9 +116,10 @@ void main() {
       cluster.close();
     });
 
-    test('auth() with BasicAuth builds cluster without errors', () {
-      final auth = BasicAuth(username: 'alice', password: 'secret');
-      final cluster = Cluster.build().auth(auth).create();
+    test('auth() with Auth.basic builds cluster without errors', () {
+      final cluster = Cluster.build()
+          .auth(Auth.basic('alice', 'secret'))
+          .create();
       expect(cluster.hosts, isNotEmpty);
       cluster.close();
     });

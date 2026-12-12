@@ -25,6 +25,7 @@ import 'auth.dart';
 import 'client.dart';
 import 'connection.dart';
 import 'driver_remote_connection.dart';
+import 'http_request.dart';
 import 'options_validation.dart';
 import 'remote_connection.dart';
 import 'request_message.dart';
@@ -413,8 +414,9 @@ class ClusterBuilder {
     return this;
   }
 
-  /// Authentication strategy (e.g. [BasicAuth] or [SigV4Auth]).
-  ClusterBuilder auth(AuthOptions auth) {
+  /// Authenticates every request, for example with [Auth.basic] or
+  /// [Auth.sigv4]. It runs after the interceptors of [options].
+  ClusterBuilder auth(RequestInterceptor auth) {
     _options = _options.copyWith(auth: auth);
     return this;
   }
