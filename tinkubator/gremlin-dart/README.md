@@ -537,6 +537,9 @@ Gremlin-Dart follows canonical Gremlin closely, with a few changes forced by the
   take one argument, `valueMap()` two and `cap()` a key and one more, so pass the keys as one `List`:
   `Anon.valueMap(true, ['a', 'b'])` sends `__.valueMap(true,'a','b')`. An argument left out is not sent, and an
   explicit `null` is sent as `null`: `g.addV(null)` sends `g.addV(null)`, not `g.addV()`.
+* **Provider-defined types are `CompositePdt`, `PrimitivePdt` and `PdtRegistry`**, where the other GLVs spell
+  `CompositePDT`, `PrimitivePDT` and `PDTRegistry`, because Dart capitalizes an acronym of more than two letters as
+  a word (see [Provider Defined Types](#provider-defined-types)).
 * **A `Vertex` passed to `from()` or `to()`** is sent as `__.V(id)`, as Java does.
 * **Predicates compare by value.** `P` and `TextP` implement `==` and `hashCode` on the operator and the operands,
   and an operand's type counts, as in Java: `P.gt(1) == P.gt(1)`, but `P.gt(1) != P.gt(1.0)`. A `TextP` is a `P`. The
@@ -574,7 +577,62 @@ GREMLIN_SERVER_URL=http://localhost:8182/gremlin dart run example/basic.dart
 
 ## Provider Defined Types
 
-Gremlin-Dart does not support provider-defined types yet.
+A provider-defined type (PDT) is a value type of a graph provider that GraphBinary carries as a type name and either
+a map of fields (a CompositePDT) or a string (a PrimitivePDT). Gremlin-Dart reads one as a `CompositePdt`, with its
+`name` and an unmodifiable `fields` map, or as a `PrimitivePdt`, with its `name` and string `value`, and writes those
+types back unchanged.
+
+A `PdtRegistry` passed as `ConnectionOptions.pdtRegistry` reads and writes a PDT as your own Dart type instead.
+`register()` adds a composite type and `registerPrimitive()` a primitive one:
+
+```dart
+import 'package:gremlin_dart/gremlin_dart.dart';
+
+final class Point {
+  final int x;
+  final int y;
+  Point(this.x, this.y);
+}
+
+final class Uint8 {
+  final int value;
+  Uint8(this.value);
+}
+
+final registry = PdtRegistry()
+  ..register<Point>(
+    'Point',
+    fromFields: (fields) => Point(fields['x'] as int, fields['y'] as int),
+    toFields: (point) => {'x': point.x, 'y': point.y},
+  )
+  ..registerPrimitive<Uint8>(
+    'Uint8',
+    parse: (value) => Uint8(int.parse(value)),
+    format: (uint8) => '${uint8.value}',
+  );
+
+final client = Client(
+  'http://localhost:8182/gremlin',
+  ConnectionOptions(pdtRegistry: registry),
+);
+```
+
+A PDT whose name is registered is read through its adapter, after any PDTs among its fields, so `fromFields` sees
+your types; a name with no adapter is read as a `CompositePdt` or a `PrimitivePdt`. A value is written through an
+adapter when its `runtimeType` is exactly the registered type: an instance of a subclass, or of a class implementing a
+registered interface, is not matched. A value with neither a GraphBinary type nor an adapter throws an
+`ArgumentError` when the request is written.
+
+Registration throws an `ArgumentError` and leaves the registry unchanged when the name is empty or already
+registered, when the type is already registered, or when the type is `Object`, `Never` or a subtype of a type
+Gremlin-Dart writes itself (`bool`, `num`, `String`, `BigInt`, `DateTime`, `Duration`, `Iterable`, `Map`,
+`UuidValue`, the graph structure types, the `G` wrappers, the token enums, `CardinalityValue`, `CompositePdt` and
+`PrimitivePdt`), whose adapter could never be used. Give the type argument explicitly: a `fromFields` that returns its
+argument makes the type `Map<String, dynamic>`, which is rejected. An adapter callback that throws while a request is
+written gives an `ArgumentError`, and nothing is sent. One that throws while a response is read gives a
+`FormatException('PDT adapter for <name> failed: <error>')` for that response. A PDT on the wire whose name is not a
+non-empty string, whose fields are not a map with string keys or whose primitive value is not a string is also a
+`FormatException`.
 
 ## Serialization
 

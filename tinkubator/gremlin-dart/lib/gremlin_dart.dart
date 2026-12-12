@@ -23,6 +23,7 @@ library gremlin_dart;
 // Structure
 export 'src/structure/graph.dart'
     show Graph, Tree, Element, Vertex, Edge, VertexProperty, Property, Path;
+export 'src/structure/pdt.dart' show CompositePdt, PrimitivePdt, PdtRegistry;
 
 // Process
 export 'src/process/traversal.dart'

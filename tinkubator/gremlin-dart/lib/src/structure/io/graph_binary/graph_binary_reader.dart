@@ -24,6 +24,7 @@ import '../../../driver/read_limits.dart';
 import '../../../driver/response_error.dart';
 import '../../../process/traversal.dart';
 import '../../../structure/graph.dart';
+import '../../../structure/pdt.dart';
 import 'data_type.dart';
 
 class GraphBinaryReader {
@@ -34,14 +35,20 @@ class GraphBinaryReader {
   /// The bounds every read checks before it reads, allocates or iterates.
   final GraphBinaryReadLimits limits;
 
-  GraphBinaryReader([this.limits = const GraphBinaryReadLimits()]);
+  /// The adapters that provider-defined types are read through.
+  final PdtRegistry? pdtRegistry;
+
+  GraphBinaryReader([
+    this.limits = const GraphBinaryReadLimits(),
+    this.pdtRegistry,
+  ]);
 
   String get mimeType => _mimeType;
 
   /// Decodes a single fully-qualified value previously encoded by
   /// [GraphBinaryWriter.encodeValue].
   dynamic decodeValue(Uint8List bytes) =>
-      _GraphBinaryValueReader(bytes, limits).readAny();
+      _GraphBinaryValueReader(bytes, limits, pdtRegistry).readAny();
 
   Future<Map<String, dynamic>> readResponse(Uint8List bytes) async =>
       decodeResponse(bytes);
@@ -61,7 +68,7 @@ class GraphBinaryReader {
       throw ArgumentError('GraphBinary response is empty.');
     }
 
-    final reader = _GraphBinaryValueReader(bytes, limits);
+    final reader = _GraphBinaryValueReader(bytes, limits, pdtRegistry);
     final version = reader.readUint8();
     if (version != _version) {
       throw FormatException(
@@ -137,6 +144,7 @@ class _GraphBinaryValueReader {
   final Uint8List _bytes;
   final ByteData _data;
   final GraphBinaryReadLimits _limits;
+  final PdtRegistry? _pdtRegistry;
   int _offset = 0;
 
   // Collections, maps and elements being read, the current one included.
@@ -148,7 +156,7 @@ class _GraphBinaryValueReader {
   // Where the top-level result being read starts, or null outside one.
   int? _resultStart;
 
-  _GraphBinaryValueReader(this._bytes, this._limits)
+  _GraphBinaryValueReader(this._bytes, this._limits, this._pdtRegistry)
     : _data = ByteData.sublistView(_bytes);
 
   /// Whether the next value is the end marker that follows the results.
@@ -328,6 +336,7 @@ class _GraphBinaryValueReader {
       case DataType.path:
       case DataType.tree:
       case DataType.bulkSet:
+      case DataType.compositePdt:
         return _nested(() => _readNested(type, valueFlag));
       default:
         return _readScalar(type);
@@ -378,6 +387,8 @@ class _GraphBinaryValueReader {
         return _readTree();
       case DataType.bulkSet:
         return _readBulkSet();
+      case DataType.compositePdt:
+        return _readCompositePdt();
       default:
         throw FormatException('Unsupported GraphBinary type: $type');
     }
@@ -415,6 +426,8 @@ class _GraphBinaryValueReader {
         return _readDuration();
       case DataType.char:
         return _readChar();
+      case DataType.primitivePdt:
+        return _readPrimitivePdt();
       case DataType.marker:
         final marker = readUint8();
         if (marker != 0x00) {
@@ -703,6 +716,48 @@ class _GraphBinaryValueReader {
       tree[readAny()] = _nested(_readTree);
     }
     return tree;
+  }
+
+  // Reads a CompositePDT, its fields first, so a provider-defined type among
+  // them is converted before the adapter for this one sees it.
+  Object _readCompositePdt() {
+    final offset = _offset;
+    final name = _readPdtName('composite', offset);
+    final fields = readAny();
+    if (fields is! Map || fields.keys.any((key) => key is! String)) {
+      throw FormatException(
+        'GraphBinary composite PDT $name at offset $offset has fields that '
+        'are not a Map with String keys: $fields',
+      );
+    }
+    return readPdt(
+      _pdtRegistry,
+      CompositePdt(name, fields.cast<String, dynamic>()),
+    );
+  }
+
+  Object _readPrimitivePdt() {
+    final offset = _offset;
+    final name = _readPdtName('primitive', offset);
+    final value = readAny();
+    if (value is! String) {
+      throw FormatException(
+        'GraphBinary primitive PDT $name at offset $offset has a value that '
+        'is not a String: $value',
+      );
+    }
+    return readPdt(_pdtRegistry, PrimitivePdt(name, value));
+  }
+
+  String _readPdtName(String kind, int offset) {
+    final name = readAny();
+    if (name is! String || name.isEmpty) {
+      throw FormatException(
+        'GraphBinary $kind PDT at offset $offset has a name that is not a '
+        'non-empty String: $name',
+      );
+    }
+    return name;
   }
 
   // A UTC DateTime of the same instant when it holds the value exactly,

@@ -24,6 +24,7 @@ import 'package:meta/meta.dart';
 
 import '../structure/io/graph_binary/graph_binary_reader.dart';
 import '../structure/io/graph_binary/graph_binary_writer.dart';
+import '../structure/pdt.dart';
 import '../version.dart';
 import 'http_request.dart';
 import 'http_sender.dart';
@@ -141,6 +142,10 @@ class ConnectionOptions {
   /// Bounds on the size and shape of each GraphBinary response.
   final GraphBinaryReadLimits readLimits;
 
+  /// Adapters that read and write provider-defined types as Dart types, or
+  /// null to read them as [CompositePdt] and [PrimitivePdt].
+  final PdtRegistry? pdtRegistry;
+
   const ConnectionOptions({
     this.enableUserAgentOnConnect = true,
     this.compression = Compression.deflate,
@@ -154,6 +159,7 @@ class ConnectionOptions {
     this.maxConnections = 128,
     this.ssl,
     this.readLimits = const GraphBinaryReadLimits(),
+    this.pdtRegistry,
   });
 
   ConnectionOptions copyWith({
@@ -169,6 +175,7 @@ class ConnectionOptions {
     int? maxConnections,
     SslOptions? ssl,
     GraphBinaryReadLimits? readLimits,
+    PdtRegistry? pdtRegistry,
   }) => ConnectionOptions(
     enableUserAgentOnConnect:
         enableUserAgentOnConnect ?? this.enableUserAgentOnConnect,
@@ -183,6 +190,7 @@ class ConnectionOptions {
     maxConnections: maxConnections ?? this.maxConnections,
     ssl: ssl ?? this.ssl,
     readLimits: readLimits ?? this.readLimits,
+    pdtRegistry: pdtRegistry ?? this.pdtRegistry,
   );
 }
 
@@ -220,8 +228,9 @@ class Connection {
       options = _validated(options ?? const ConnectionOptions()),
       _reader = GraphBinaryReader(
         (options ?? const ConnectionOptions()).readLimits,
+        options?.pdtRegistry,
       ),
-      _writer = GraphBinaryWriter(),
+      _writer = GraphBinaryWriter(options?.pdtRegistry),
       _sender = _newSender(options ?? const ConnectionOptions());
 
   static HttpSender _newSender(ConnectionOptions options) => HttpSender(
@@ -270,6 +279,7 @@ class Connection {
       reqHeaders['user-agent'] = userAgent;
     }
     final request = HttpRequest('POST', _uri, reqHeaders, message);
+    useBodyWriter(request, _writer);
     request.headers.addAll(options.headers);
     if (message.transactionId != null) {
       request.headers[_transactionIdHeaderLower] = message.transactionId!;

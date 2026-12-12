@@ -33,6 +33,7 @@ Cluster
 ClusterBuilder
 ClusterRemoteConnection
 Column
+CompositePdt
 Compression
 ComputerFinalizationStrategy
 ComputerVerificationStrategy
@@ -91,8 +92,10 @@ PartitionStrategy
 Path
 PathProcessorStrategy
 PathRetractionStrategy
+PdtRegistry
 Pick
 Pop
+PrimitivePdt
 ProductiveByStrategy
 ProfileStrategy
 Property

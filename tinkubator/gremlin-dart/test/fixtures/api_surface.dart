@@ -37,6 +37,7 @@ const publicTypes = <Type>[
   ClusterBuilder,
   ClusterRemoteConnection,
   Column,
+  CompositePdt,
   Compression,
   ComputerFinalizationStrategy,
   ComputerVerificationStrategy,
@@ -95,8 +96,10 @@ const publicTypes = <Type>[
   Path,
   PathProcessorStrategy,
   PathRetractionStrategy,
+  PdtRegistry,
   Pick,
   Pop,
+  PrimitivePdt,
   // ignore: deprecated_member_use_from_same_package
   ProductiveByStrategy,
   ProfileStrategy,
