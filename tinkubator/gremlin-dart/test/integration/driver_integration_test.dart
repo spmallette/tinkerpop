@@ -614,6 +614,29 @@ void main() {
       }
     });
 
+    test('executeInTx commits the writes of its work', () async {
+      final remote = DriverRemoteConnection(
+        url,
+        const ConnectionOptions(traversalSource: 'gtx'),
+      );
+      try {
+        final g = traversal().with_(remote);
+        final name = 'erin-${DateTime.now().microsecondsSinceEpoch}';
+
+        final added = await g.executeInTx((gtx) async {
+          await gtx.addV('person').property('name', name).iterate();
+          await gtx.addV('person').property('name', name).iterate();
+          return gtx.V().has('name', name).count().next<int>();
+        });
+
+        expect(added, 2);
+        expect(await g.V().has('name', name).count().next(), 2);
+        await g.V().has('name', name).drop().iterate();
+      } finally {
+        await remote.close();
+      }
+    });
+
     test('a closed transaction cannot begin again', () async {
       final remote = DriverRemoteConnection(
         url,

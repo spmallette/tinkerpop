@@ -353,6 +353,27 @@ await client.submit('g.tx().commit()', requestOptions: inTx);
 await client.close();
 ```
 
+### Managed Transaction Blocks
+
+`executeInTx()` on a traversal source runs a block of work in a new transaction. It begins the transaction, passes
+the transaction-bound source to the block, commits when the block completes, and returns the block's value:
+
+```dart
+final conn = DriverRemoteConnection('http://localhost:8182/gremlin');
+final g = traversal().with_(conn);
+await g.executeInTx((gtx) async {
+  await gtx.addV('person').property('name', 'jorge').iterate();
+  await gtx.addV('person').property('name', 'josh').iterate();
+});
+final count = await g.executeInTx((gtx) => gtx.V().count().next<int>());
+await conn.close();
+```
+
+The transaction runs exactly once, with no retry. If the block throws, the transaction is rolled back and the
+block's error is rethrown with its stack trace. If the commit fails, a rollback is attempted and the commit error is
+rethrown. A rollback that fails during this cleanup is discarded: it never replaces the first error, and the driver
+does not log it. On a source without a remote connection, `executeInTx()` throws the `StateError` that `tx()` throws.
+
 ## GValue Parameterization
 
 A `GValue` passes a step argument as a named parameter: the gremlin text carries the name, and the request carries
