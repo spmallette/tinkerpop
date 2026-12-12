@@ -840,9 +840,12 @@ To run all of the tests, including the feature tests and the example, against Gr
 mvn verify -f tinkubator/gremlin-dart/pom.xml
 ```
 
-This starts a test server on port 45940 with `docker compose` and, in a `dart:3.14` container, runs `dart analyze`,
-the unit tests, the integration tests in `test/integration`, the feature tests and `example/basic.dart` (set
-`DART_VERSION` to use another Dart image tag). Do not run it at the same time as another GLV's integration tests,
+This starts a test server on port 45940 with `docker compose` and, in a `dart:3.14` container, runs
+`dart format --output=none --set-exit-if-changed lib test example tool`, `dart analyze --fatal-infos`, the unit
+tests, the integration tests in `test/integration`, the feature tests and `example/basic.dart` (set `DART_VERSION` to
+use another Dart image tag). A file that `dart format` would change, or any analyzer error, warning or info, fails the
+run, so format the code with `dart format lib test example tool` before committing. The `dart` job of the GitHub
+Actions build runs the same command. Do not run it at the same time as another GLV's integration tests,
 because they all use the same ports and the tests change the server's graphs.
 
 To run the integration or feature tests against a server you started yourself, set `GREMLIN_SERVER_URL`:
@@ -864,6 +867,21 @@ and why it is skipped, and `test/unit/ignores_registry_test.dart` checks that ev
 requires. A scenario whose traversal is a placeholder is reported as skipped with the placeholder's reason. The
 feature tests print the registry size and every skipped scenario with its reason when they start and
 when they finish.
+
+### Keeping gremlin-dart current
+
+Until gremlin-dart graduates from the Tinkubator, a failing `dart` job does not block a merge. Report the failure on
+dev@tinkerpop.apache.org and in a JIRA issue with component gremlin-dart (or under TINKERPOP-3251).
+
+Keeping gremlin-dart current:
+
+1. until graduation, a master change that adds or changes a step, overload, predicate, token or scenario need not
+   touch gremlin-dart;
+2. the follow-up gremlin-dart PR, by whoever picks up the JIRA issue the failing `dart` job leads to, either
+   implements it or adds a temporary `ignores.dart` or `exclusions.tsv` entry, owned by T9 before T9 is merged (a
+   failure no other change set fixes is T9's) and by that JIRA id from T9 on;
+3. after T9 the registry and exclusion tests accept a temporary entry only with a JIRA owner;
+4. at graduation the duty to update the GLV moves to whoever changes the step, as for the other GLVs.
 
 [tk]: https://tinkerpop.apache.org
 [gremlin]: https://tinkerpop.apache.org/gremlin.html

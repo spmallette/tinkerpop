@@ -58,7 +58,8 @@ services:
     working_dir: /dart_app
     command: >
       bash -c "dart pub get --enforce-lockfile
-      && dart analyze
+      && dart format --output=none --set-exit-if-changed lib test example tool
+      && dart analyze --fatal-infos
       && dart test test/unit/
       && dart test test/integration/
       && dart test test/feature/ --timeout=120s
