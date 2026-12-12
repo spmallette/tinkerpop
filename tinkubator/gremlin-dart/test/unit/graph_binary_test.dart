@@ -24,6 +24,24 @@ import 'package:gremlin_dart/structure/io/graph_binary/graph_binary_writer.dart'
 import 'package:test/test.dart';
 import 'package:uuid/uuid_value.dart';
 
+// gremlin-test's GraphBinary fixture files: GREMLIN_TEST_GRAPHBINARY when set
+// (docker compose mounts them there), else the path within the source tree.
+Directory _graphBinaryFixtureDir() {
+  final dir = Directory(
+    Platform.environment['GREMLIN_TEST_GRAPHBINARY'] ??
+        '../../gremlin-test/src/main/resources/org/apache/tinkerpop/gremlin/'
+            'structure/io/graphbinary',
+  );
+  if (!dir.existsSync()) {
+    fail(
+      'gremlin-test GraphBinary fixtures not found at ${dir.path}; run from '
+      'tinkubator/gremlin-dart in the TinkerPop tree or set '
+      'GREMLIN_TEST_GRAPHBINARY',
+    );
+  }
+  return dir;
+}
+
 void main() {
   group('GraphBinary v4', () {
     test('writer encodes a request as binary GraphBinary v4', () {
@@ -401,14 +419,7 @@ void main() {
     });
 
     test('the fixture bytes match the files in gremlin-test', () {
-      final dir = Directory(
-        '../../gremlin-test/src/main/resources/org/apache/tinkerpop/gremlin/'
-        'structure/io/graphbinary',
-      );
-      if (!dir.existsSync()) {
-        markTestSkipped('gremlin-test is not mounted here');
-        return;
-      }
+      final dir = _graphBinaryFixtureDir();
       fixtures.forEach((name, fixture) {
         expect(
           File('${dir.path}/$name-v4.gbin').readAsBytesSync(),
@@ -588,14 +599,7 @@ void main() {
     });
 
     test('the fixture bytes match the files in gremlin-test', () {
-      final dir = Directory(
-        '../../gremlin-test/src/main/resources/org/apache/tinkerpop/gremlin/'
-        'structure/io/graphbinary',
-      );
-      if (!dir.existsSync()) {
-        markTestSkipped('gremlin-test is not mounted here');
-        return;
-      }
+      final dir = _graphBinaryFixtureDir();
       fixtures.forEach((name, fixture) {
         expect(
           File('${dir.path}/$name-v4.gbin').readAsBytesSync(),

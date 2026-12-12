@@ -38,9 +38,11 @@ import 'package:gremlin_dart/structure/graph.dart';
 String? get _serverUrl => Platform.environment['GREMLIN_SERVER_URL'];
 
 // The server's TLS port with basic authentication (user stephen, password
-// password); docker compose sets it.
-String? get _basicAuthUrl =>
-    Platform.environment['GREMLIN_SERVER_BASIC_AUTH_URL'];
+// password). docker compose sets it; otherwise it is the same host as
+// GREMLIN_SERVER_URL on the test server's TLS port 45941.
+String _basicAuthUrl(String serverUrl) =>
+    Platform.environment['GREMLIN_SERVER_BASIC_AUTH_URL'] ??
+    Uri.parse(serverUrl).replace(scheme: 'https', port: 45941).toString();
 
 void main() {
   final url = _serverUrl;
@@ -644,10 +646,7 @@ void main() {
   // Basic authentication
   // ---------------------------------------------------------------------------
   group('Auth.basic', () {
-    final authUrl = _basicAuthUrl;
-    final skip = authUrl == null
-        ? 'GREMLIN_SERVER_BASIC_AUTH_URL is not set'
-        : null;
+    final authUrl = _basicAuthUrl(url);
 
     ConnectionOptions withAuth(String password) => ConnectionOptions(
       traversalSource: 'gmodern',
@@ -656,17 +655,17 @@ void main() {
     );
 
     test('the right password is accepted', () async {
-      final remote = DriverRemoteConnection(authUrl!, withAuth('password'));
+      final remote = DriverRemoteConnection(authUrl, withAuth('password'));
       try {
         final count = await traversal().with_(remote).V().count().next();
         expect(count, 6);
       } finally {
         await remote.close();
       }
-    }, skip: skip);
+    });
 
     test('a wrong password is a 401 ResponseException', () async {
-      final remote = DriverRemoteConnection(authUrl!, withAuth('wrong'));
+      final remote = DriverRemoteConnection(authUrl, withAuth('wrong'));
       try {
         await expectLater(
           traversal().with_(remote).V().count().next(),
@@ -681,6 +680,6 @@ void main() {
       } finally {
         await remote.close();
       }
-    }, skip: skip);
+    });
   });
 }
