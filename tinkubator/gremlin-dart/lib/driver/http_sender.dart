@@ -178,7 +178,13 @@ class HttpSender {
     Map<String, String> headers,
     Uint8List body,
   ) async {
-    final request = await _client.openUrl(method, uri);
+    final io.HttpClientRequest request;
+    try {
+      request = await _client.openUrl(method, uri);
+    } catch (e) {
+      // No request exists yet, so no byte has reached the server.
+      throw OpenFailedException(uri, 'could not connect: $e', e);
+    }
     if (_closed) {
       request.abort();
       throw ConnectionException(uri, 'connection closed', null);
@@ -305,6 +311,14 @@ class HttpSender {
       }
     });
   }
+}
+
+/// A [ConnectionException] raised when `HttpClient.openUrl` fails: the
+/// connection was refused, the host was not found, the connect timeout
+/// expired or the TLS handshake failed. Nothing was sent, so `Cluster` may
+/// try another host.
+class OpenFailedException extends ConnectionException {
+  const OpenFailedException(super.uri, super.message, super.cause);
 }
 
 class _InflateException implements Exception {

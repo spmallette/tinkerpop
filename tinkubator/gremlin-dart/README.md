@@ -87,8 +87,13 @@ final count = await g.V().count().next<int>();
 await conn.close();
 ```
 
-`Cluster` spreads requests over several hosts with round-robin load balancing. It stops sending to a host after a
-connection failure and starts again once the host responds:
+`Cluster` spreads requests over several hosts with round-robin load balancing. A request goes to another host only
+when no connection to the first one could be opened: the connection was refused, the host was not found, the
+connect timeout expired or the TLS handshake failed. That host is then left out until a probe sent every reconnect
+interval succeeds. Once a connection is open, nothing is resent. A failure after that point (the server closing the
+connection during or after the upload, a read timeout) reaches the caller as a `ConnectionException`, because the
+server may already have run the request, and the host stays in the rotation. `NoHostAvailableException` means no
+host could be reached:
 
 ```dart
 final cluster = Cluster.build()

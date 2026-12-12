@@ -26,10 +26,10 @@ import 'client.dart';
 import 'connection.dart';
 import 'driver_remote_connection.dart';
 import 'http_request.dart';
+import 'http_sender.dart' show OpenFailedException;
 import 'options_validation.dart';
 import 'remote_connection.dart';
 import 'request_message.dart';
-import 'response_error.dart';
 import 'transaction.dart';
 
 // ---------------------------------------------------------------------------
@@ -200,13 +200,17 @@ class Cluster {
       if (host == null) break;
       tried.add(host);
       try {
-        yield* host.open(_baseOptions).stream(request);
+        // await for, not yield*: yield* forwards an error to the caller's
+        // stream instead of throwing it here, so it could not be caught.
+        await for (final result in host.open(_baseOptions).stream(request)) {
+          yield result;
+        }
         return;
-      } catch (e) {
-        // Only eject the host for transport-level failures (socket, timeout).
-        // Application errors (400/500, bad traversal, auth failure) come from a
-        // healthy server and must NOT poison the host pool.
-        if (!_isTransportError(e)) rethrow;
+      } on OpenFailedException catch (e) {
+        // HttpClient.openUrl failed, so no request exists and nothing reached
+        // the server: the request can go to the next host. Any later failure,
+        // a ConnectionException included, reaches the caller and is not
+        // resent, because the server may already have run it.
         lastError = e;
         _markUnavailable(host);
       }
@@ -215,8 +219,6 @@ class Cluster {
       lastError?.toString() ?? 'All hosts are unavailable',
     );
   }
-
-  static bool _isTransportError(Object e) => e is ConnectionException;
 
   void _markUnavailable(HostEntry host) {
     _lb.onUnavailable(host);
