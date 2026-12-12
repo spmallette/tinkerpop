@@ -20,6 +20,7 @@ import 'dart:typed_data';
 
 import 'package:uuid/uuid_value.dart';
 
+import '../../../driver/read_limits.dart';
 import '../../../driver/response_error.dart';
 import '../../../process/traversal.dart';
 import '../../../structure/graph.dart';
@@ -30,19 +31,37 @@ class GraphBinaryReader {
   static const int _version = 0x84;
   static const Object _endOfStream = Object();
 
+  /// The bounds every read checks before it reads, allocates or iterates.
+  final GraphBinaryReadLimits limits;
+
+  GraphBinaryReader([this.limits = const GraphBinaryReadLimits()]);
+
   String get mimeType => _mimeType;
 
   /// Decodes a single fully-qualified value previously encoded by
   /// [GraphBinaryWriter.encodeValue].
   dynamic decodeValue(Uint8List bytes) =>
-      _GraphBinaryValueReader(bytes).readAny();
+      _GraphBinaryValueReader(bytes, limits).readAny();
 
-  Future<Map<String, dynamic>> readResponse(Uint8List bytes) async {
+  Future<Map<String, dynamic>> readResponse(Uint8List bytes) async =>
+      decodeResponse(bytes);
+
+  /// Decodes a whole response body, synchronously.
+  ///
+  /// [limits].maxDecodedValues counts the values of the whole response, a
+  /// result with bulk b counting b, unless [perResult] is true; then it
+  /// counts the values of each result, its bulk not multiplying them.
+  /// Throws a [FormatException] when the bytes cannot be decoded or go past
+  /// one of [limits].
+  Map<String, dynamic> decodeResponse(
+    Uint8List bytes, {
+    bool perResult = false,
+  }) {
     if (bytes.isEmpty) {
       throw ArgumentError('GraphBinary response is empty.');
     }
 
-    final reader = _GraphBinaryValueReader(bytes);
+    final reader = _GraphBinaryValueReader(bytes, limits);
     final version = reader.readUint8();
     if (version != _version) {
       throw FormatException(
@@ -52,20 +71,21 @@ class GraphBinaryReader {
 
     final bulked = reader.readUint8() == 0x01;
     final data = <dynamic>[];
-    while (true) {
+    while (!reader.atEndMarker()) {
+      reader.startResult(perResult);
       final value = reader.readAny();
-      if (identical(value, _endOfStream)) break;
 
       if (bulked) {
-        // bulk count is a fully-typed value (type + flag + int64), not raw bytes
-        final bulk = reader.readAny();
-        data.add({
-          'v': value,
-          'bulk': bulk is int ? bulk : (bulk as num).toInt(),
-        });
+        final bulk = reader.readResponseBulk();
+        if (!perResult) reader.countCopies(bulk - 1);
+        data.add({'v': value, 'bulk': bulk});
       } else {
         data.add(value);
       }
+      reader.endResult();
+    }
+    if (!identical(reader.readAny(), _endOfStream)) {
+      throw const FormatException('Expected the GraphBinary end marker');
     }
 
     final status = _readStatus(reader);
@@ -80,21 +100,27 @@ class GraphBinaryReader {
     await for (final chunk in source) {
       chunks.addAll(chunk);
     }
-    final response = await readResponse(Uint8List.fromList(chunks));
+    yield* Stream.fromIterable(
+      results(decodeResponse(Uint8List.fromList(chunks), perResult: true)),
+    );
+  }
+
+  /// The results of a decoded [response], each with its bulk as a
+  /// [Traverser] when the response is bulked. Throws a [ResponseException]
+  /// when the response's status is a failure.
+  Iterable<dynamic> results(Map<String, dynamic> response) {
     ResponseException.throwIfFailed(
       response['status'] as Map<String, dynamic>?,
     );
     final result = response['result'] as Map<String, dynamic>;
     final data = result['data'] as List;
     if (result['bulked'] == true) {
-      for (final item in data.cast<Map>()) {
-        yield Traverser(item['v'], item['bulk'] as int? ?? 1);
-      }
-    } else {
-      for (final item in data) {
-        yield item;
-      }
+      return [
+        for (final item in data.cast<Map>())
+          Traverser(item['v'], item['bulk'] as int? ?? 1),
+      ];
     }
+    return data;
   }
 
   Map<String, dynamic> _readStatus(_GraphBinaryValueReader reader) {
@@ -110,9 +136,72 @@ class _GraphBinaryValueReader {
 
   final Uint8List _bytes;
   final ByteData _data;
+  final GraphBinaryReadLimits _limits;
   int _offset = 0;
 
-  _GraphBinaryValueReader(this._bytes) : _data = ByteData.sublistView(_bytes);
+  // Collections, maps and elements being read, the current one included.
+  int _depth = 0;
+
+  // Values decoded so far: in the response, or in the current result.
+  int _decoded = 0;
+
+  // Where the top-level result being read starts, or null outside one.
+  int? _resultStart;
+
+  _GraphBinaryValueReader(this._bytes, this._limits)
+    : _data = ByteData.sublistView(_bytes);
+
+  /// Whether the next value is the end marker that follows the results.
+  bool atEndMarker() {
+    _require(1);
+    return _bytes[_offset] == DataType.marker.code;
+  }
+
+  /// Starts measuring a top-level result against maxTopLevelValueBytes, and
+  /// with [perResult] starts counting its values from 0.
+  void startResult(bool perResult) {
+    _resultStart = _offset;
+    if (perResult) _decoded = 0;
+  }
+
+  void endResult() => _resultStart = null;
+
+  /// Reads the bulk of a result in a bulked response: a Long, between 1 and
+  /// maxBulkedListLength. It is not counted as a value.
+  int readResponseBulk() {
+    final offset = _offset;
+    final bulk = _readAnyValue(false);
+    if (bulk is! int) {
+      throw FormatException(
+        'GraphBinary result bulk at offset $offset is not a Long: $bulk',
+      );
+    }
+    _checkBulk(bulk, offset);
+    if (bulk > _limits.maxBulkedListLength) {
+      throw _limitError(
+        'maxBulkedListLength',
+        _limits.maxBulkedListLength,
+        'result bulk',
+        bulk,
+        offset,
+      );
+    }
+    return bulk;
+  }
+
+  /// Counts [copies] more values against maxDecodedValues.
+  void countCopies(int copies) {
+    if (_decoded + copies > _limits.maxDecodedValues) {
+      throw _limitError(
+        'maxDecodedValues',
+        _limits.maxDecodedValues,
+        'decoded values',
+        _decoded + copies,
+        _offset,
+      );
+    }
+    _decoded += copies;
+  }
 
   int readUint8() {
     _require(1);
@@ -172,7 +261,7 @@ class _GraphBinaryValueReader {
 
   Uint8List readBytes(int length) {
     if (length < 0) {
-      throw FormatException('Negative byte length: $length');
+      throw FormatException('Negative byte length: $length at offset $_offset');
     }
     _require(length);
     final value = Uint8List.sublistView(_bytes, _offset, _offset + length);
@@ -180,7 +269,12 @@ class _GraphBinaryValueReader {
     return value;
   }
 
-  dynamic readAny() {
+  dynamic readAny() => _readAnyValue(true);
+
+  // Reads a fully qualified value; with [counted], the value counts against
+  // maxDecodedValues, checked before it is decoded. The end marker is not a
+  // value.
+  dynamic _readAnyValue(bool counted) {
     final position = _offset;
     final typeCode = readUint8();
     final type = DataType.fromCode(typeCode);
@@ -189,6 +283,7 @@ class _GraphBinaryValueReader {
         'Unknown GraphBinary type 0x${typeCode.toRadixString(16)} at $position',
       );
     }
+    if (counted && type != DataType.marker) countCopies(1);
 
     final valueFlag = readUint8();
     if (valueFlag == 0x01) return null;
@@ -222,26 +317,51 @@ class _GraphBinaryValueReader {
 
   dynamic _readValue(DataType type, int valueFlag) {
     switch (type) {
-      case DataType.int_:
-        return readInt32();
-      case DataType.long:
-        return readInt64();
-      case DataType.float_:
-        return readFloat32();
-      case DataType.double_:
-        return readFloat64();
-      case DataType.string:
-        return _readString();
-      case DataType.boolean:
-        return _readBoolean();
+      case DataType.list:
+      case DataType.set_:
+      case DataType.map:
+      case DataType.vertex:
+      case DataType.edge:
+      case DataType.vertexProperty:
+      case DataType.property:
+      case DataType.graph:
+      case DataType.path:
+      case DataType.tree:
+      case DataType.bulkSet:
+        return _nested(() => _readNested(type, valueFlag));
+      default:
+        return _readScalar(type);
+    }
+  }
+
+  // Reads the members of a collection, map or element one level deeper,
+  // failing before the first member once maxNestingDepth is reached.
+  T _nested<T>(T Function() read) {
+    if (_depth >= _limits.maxNestingDepth) {
+      throw _limitError(
+        'maxNestingDepth',
+        _limits.maxNestingDepth,
+        'nesting depth',
+        _depth + 1,
+        _offset,
+      );
+    }
+    _depth++;
+    try {
+      return read();
+    } finally {
+      _depth--;
+    }
+  }
+
+  dynamic _readNested(DataType type, int valueFlag) {
+    switch (type) {
       case DataType.list:
         return _readList(valueFlag == _bulkFlag);
       case DataType.set_:
         return _readSet(valueFlag == _bulkFlag);
       case DataType.map:
         return _readMap();
-      case DataType.uuid:
-        return _readUuid();
       case DataType.vertex:
         return _readVertex();
       case DataType.edge:
@@ -258,10 +378,31 @@ class _GraphBinaryValueReader {
         return _readTree();
       case DataType.bulkSet:
         return _readBulkSet();
+      default:
+        throw FormatException('Unsupported GraphBinary type: $type');
+    }
+  }
+
+  dynamic _readScalar(DataType type) {
+    switch (type) {
+      case DataType.int_:
+        return readInt32();
+      case DataType.long:
+        return readInt64();
+      case DataType.float_:
+        return readFloat32();
+      case DataType.double_:
+        return readFloat64();
+      case DataType.string:
+        return _readString();
+      case DataType.boolean:
+        return _readBoolean();
+      case DataType.uuid:
+        return _readUuid();
       case DataType.dateTime:
         return _readDateTime();
       case DataType.binary:
-        return readBytes(readInt32());
+        return readBytes(_readValueLength('Binary'));
       case DataType.byte_:
         return readInt8();
       case DataType.short:
@@ -291,10 +432,70 @@ class _GraphBinaryValueReader {
   }
 
   String _readString() {
-    final length = readInt32();
-    final bytes = readBytes(length);
+    final bytes = readBytes(_readValueLength('String'));
     return utf8.decode(bytes);
   }
+
+  // Reads the byte length of a String, BigInteger or Binary value and checks
+  // it against maxValueLength before any of its bytes are read.
+  int _readValueLength(String what) {
+    final offset = _offset;
+    final length = readInt32();
+    if (length < 0 || length > _limits.maxValueLength) {
+      throw _limitError(
+        'maxValueLength',
+        _limits.maxValueLength,
+        '$what length',
+        length,
+        offset,
+      );
+    }
+    return length;
+  }
+
+  // Reads a count prefix and checks it against maxCollectionLength before
+  // any member is read. Nothing is allocated from the count.
+  int _readCount(String what) {
+    final offset = _offset;
+    final count = readInt32();
+    if (count < 0 || count > _limits.maxCollectionLength) {
+      throw _limitError(
+        'maxCollectionLength',
+        _limits.maxCollectionLength,
+        '$what count',
+        count,
+        offset,
+      );
+    }
+    return count;
+  }
+
+  // Reads the bulk of a bulked list, bulked set or BulkSet entry.
+  int _readBulk() {
+    final offset = _offset;
+    final bulk = readInt64();
+    _checkBulk(bulk, offset);
+    return bulk;
+  }
+
+  void _checkBulk(int bulk, int offset) {
+    if (bulk < 1) {
+      throw FormatException(
+        'GraphBinary bulk $bulk at offset $offset is less than 1',
+      );
+    }
+  }
+
+  FormatException _limitError(
+    String limit,
+    int limitValue,
+    String what,
+    int value,
+    int offset,
+  ) => FormatException(
+    'GraphBinary $what $value at offset $offset is outside the read limit '
+    '$limit ($limitValue)',
+  );
 
   bool _readBoolean() {
     final value = readUint8();
@@ -305,13 +506,18 @@ class _GraphBinaryValueReader {
   }
 
   List<dynamic> _readList(bool bulked) {
-    final length = readInt32();
-    if (length < 0) throw FormatException('Negative list length: $length');
+    final length = _readCount('List');
     final values = <dynamic>[];
+    var expanded = 0;
     for (var i = 0; i < length; i++) {
       final value = readAny();
       if (bulked) {
-        final bulk = readInt64();
+        final offset = _offset;
+        final bulk = _readBulk();
+        expanded = _expand(expanded, bulk, offset);
+        // The copies count as values, so maxDecodedValues bounds what nested
+        // bulked lists expand to.
+        countCopies(bulk - 1);
         for (var j = 0; j < bulk; j++) {
           values.add(value);
         }
@@ -322,21 +528,38 @@ class _GraphBinaryValueReader {
     return values;
   }
 
+  // The expanded size of a bulked list or set after [bulk] more elements,
+  // checked against maxBulkedListLength.
+  int _expand(int expanded, int bulk, int offset) {
+    if (expanded + bulk > _limits.maxBulkedListLength) {
+      throw _limitError(
+        'maxBulkedListLength',
+        _limits.maxBulkedListLength,
+        'bulked size',
+        expanded + bulk,
+        offset,
+      );
+    }
+    return expanded + bulk;
+  }
+
   Set<dynamic> _readSet(bool bulked) {
-    final length = readInt32();
-    if (length < 0) throw FormatException('Negative set length: $length');
+    final length = _readCount('Set');
     final values = <dynamic>{};
+    var expanded = 0;
     for (var i = 0; i < length; i++) {
       final value = readAny();
-      if (bulked) readInt64();
+      if (bulked) {
+        final offset = _offset;
+        expanded = _expand(expanded, _readBulk(), offset);
+      }
       values.add(value);
     }
     return values;
   }
 
   Map<dynamic, dynamic> _readMap() {
-    final length = readInt32();
-    if (length < 0) throw FormatException('Negative map length: $length');
+    final length = _readCount('Map');
     final values = <dynamic, dynamic>{};
     for (var i = 0; i < length; i++) {
       final key = readAny();
@@ -346,11 +569,10 @@ class _GraphBinaryValueReader {
   }
 
   List<Traverser<dynamic>> _readBulkSet() {
-    final length = readInt32();
-    if (length < 0) throw FormatException('Negative bulk set length: $length');
+    final length = _readCount('BulkSet');
     final values = <Traverser<dynamic>>[];
     for (var i = 0; i < length; i++) {
-      values.add(Traverser(readAny(), readInt64()));
+      values.add(Traverser(readAny(), _readBulk()));
     }
     return values;
   }
@@ -401,22 +623,14 @@ class _GraphBinaryValueReader {
   }
 
   Graph _readGraph() {
-    final vertexCount = readInt32();
-    if (vertexCount < 0) {
-      throw FormatException('Negative graph vertex count: $vertexCount');
-    }
+    final vertexCount = _readCount('Graph vertex');
 
     final vertices = <Vertex>[];
     final verticesById = <dynamic, Vertex>{};
     for (var i = 0; i < vertexCount; i++) {
       final id = readAny();
       final labels = _labels(_readList(false));
-      final propertyCount = readInt32();
-      if (propertyCount < 0) {
-        throw FormatException(
-          'Negative graph vertex property count: $propertyCount',
-        );
-      }
+      final propertyCount = _readCount('Graph vertex property');
       final properties = <VertexProperty>[];
       for (var j = 0; j < propertyCount; j++) {
         properties.add(_readGraphVertexProperty());
@@ -426,10 +640,7 @@ class _GraphBinaryValueReader {
       verticesById[id] = vertex;
     }
 
-    final edgeCount = readInt32();
-    if (edgeCount < 0) {
-      throw FormatException('Negative graph edge count: $edgeCount');
-    }
+    final edgeCount = _readCount('Graph edge');
     final edges = <Edge>[];
     for (var i = 0; i < edgeCount; i++) {
       final id = readAny();
@@ -486,11 +697,10 @@ class _GraphBinaryValueReader {
   }
 
   Tree _readTree() {
-    final length = readInt32();
-    if (length < 0) throw FormatException('Negative tree length: $length');
+    final length = _readCount('Tree');
     final tree = Tree();
     for (var i = 0; i < length; i++) {
-      tree[readAny()] = _readTree();
+      tree[readAny()] = _nested(_readTree);
     }
     return tree;
   }
@@ -537,7 +747,7 @@ class _GraphBinaryValueReader {
   }
 
   BigInt _readBigInt() {
-    final bytes = readBytes(readInt32());
+    final bytes = readBytes(_readValueLength('BigInteger'));
     if (bytes.isEmpty) return BigInt.zero;
     BigInt value = BigInt.zero;
     for (final byte in bytes) {
@@ -658,7 +868,20 @@ class _GraphBinaryValueReader {
     return _asProperties(value);
   }
 
+  // Checks that [count] more bytes are there, after checking that reading
+  // them keeps the current top-level result within maxTopLevelValueBytes.
   void _require(int count) {
+    final start = _resultStart;
+    if (start != null &&
+        _offset + count - start > _limits.maxTopLevelValueBytes) {
+      throw _limitError(
+        'maxTopLevelValueBytes',
+        _limits.maxTopLevelValueBytes,
+        'result size',
+        _offset + count - start,
+        _offset,
+      );
+    }
     if (_offset + count > _bytes.length) {
       throw FormatException('Unexpected end of GraphBinary buffer at $_offset');
     }

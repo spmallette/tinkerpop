@@ -138,12 +138,14 @@ example `import 'dart:io' hide HttpRequest;`.
 | `maxConnections` | 128 | Most connections open to one host at a time; a request beyond it waits for a free one. At least 1. |
 | `ssl` | `null` | `SslOptions`: trusted certificates, a client certificate and key, or skipping certificate verification. |
 | `compression` | `Compression.deflate` | `Compression.deflate` asks the server to deflate each response (`Accept-Encoding: deflate`) and inflates it as it arrives; `Compression.none` asks for no compression. |
+| `readLimits` | `GraphBinaryReadLimits()` | Bounds on each response; see [Read Limits](#read-limits). |
 | `enableUserAgentOnConnect` | `true` | Sends a `User-Agent` header such as `NotAvailable Gremlin-Dart.0.1.0 3.14.0 linux.<os version> x64`: the driver version, the Dart version, the operating system and its version, and the CPU architecture. |
 
 Each `Connection` keeps its own pool of HTTP connections, so the limits apply per host. A connection goes back to
 the pool once its response has been read to the end, whatever the status code; one whose response exceeds
-`readTimeout` is closed instead. Gremlin Server ends each response with HTTP trailing headers, which `dart:io` does
-not read, so a connection to Gremlin Server is closed after each response rather than reused. `close()` closes every
+`readTimeout`, cannot be decoded or goes past a read limit is closed instead. Gremlin Server ends each response
+with HTTP trailing headers, which `dart:io` does not read, so a connection to Gremlin Server is closed after each
+response rather than reused. `close()` closes every
 connection: a request in flight ends with a
 `ConnectionException`, and a request made afterwards throws a `StateError`.
 
@@ -172,6 +174,41 @@ final conn = DriverRemoteConnection(
 );
 ```
 
+### Read Limits
+
+`GraphBinaryReadLimits` bounds what the driver accepts in a response before it reads, allocates or waits for the
+bytes, so a malformed or oversized response fails instead of exhausting memory. Each limit must be at least 1:
+
+| Limit | Default | What it bounds |
+|---|---|---|
+| `maxValueLength` | 64 MiB | Bytes of one String, BigInteger, BigDecimal unscaled value or Binary value. |
+| `maxBulkedListLength` | 2^24 | Elements a bulked list or bulked set expands to, and the bulk of one result. |
+| `maxCollectionLength` | 2^24 | Members of one List, Set, Map, BulkSet, Tree, Path, element property list or Graph vertex or edge list. |
+| `maxNestingDepth` | 512 | Nesting of collections, maps and elements. |
+| `maxDecodedValues` | 2^26 | Values decoded, each nested value counted once: per response in `submit()`, where a result with bulk b counts b, and per result in `stream()`. |
+| `maxTopLevelValueBytes` | 1 GiB | Bytes of one result, its bulk included. |
+| `maxResponseBytes` | 1 GiB | Bytes of the whole response body after it is inflated. |
+
+`maxValueLength` and `maxBulkedListLength` have the Java driver's defaults. The other limits are specific to
+Gremlin-Dart: with the defaults it rejects a response that Java would read only when a collection has more than 2^24
+members, the response decodes to more than 2^26 values, or its body is larger than 1 GiB. A response that goes past
+a limit fails with a `FormatException` naming the limit, the value read and its offset, and the connection it came on
+is closed rather than reused. To read larger responses, raise the limit that failed:
+
+```dart
+import 'package:gremlin_dart/gremlin_dart.dart';
+
+final client = Client(
+  'http://localhost:8182/gremlin',
+  const ConnectionOptions(
+    readLimits: GraphBinaryReadLimits(
+      maxResponseBytes: 4 * 1024 * 1024 * 1024,
+      maxDecodedValues: 1 << 28,
+    ),
+  ),
+);
+```
+
 ### Errors
 
 A request that fails throws one of two exceptions:
@@ -183,7 +220,8 @@ A request that fails throws one of two exceptions:
   connection, an unknown host, a failed TLS handshake, a connect or read timeout, or a reset. It carries the `uri`,
   a `message` and the original error as `cause`.
 
-Invalid settings throw an `ArgumentError` when the connection is created, as described above.
+A response the driver cannot decode, or one that goes past a [read limit](#read-limits), throws a
+`FormatException`. Invalid settings throw an `ArgumentError` when the connection is created, as described above.
 
 ## Request Interceptors and Authentication
 

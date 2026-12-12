@@ -20,12 +20,15 @@ import 'dart:convert';
 import 'dart:io' show Platform;
 import 'dart:typed_data';
 
+import 'package:meta/meta.dart';
+
 import '../structure/io/graph_binary/graph_binary_reader.dart';
 import '../structure/io/graph_binary/graph_binary_writer.dart';
 import '../version.dart';
 import 'http_request.dart';
 import 'http_sender.dart';
 import 'options_validation.dart';
+import 'read_limits.dart';
 import 'request_message.dart';
 import 'response_error.dart';
 import 'result_set.dart';
@@ -135,6 +138,9 @@ class ConnectionOptions {
   final int maxConnections;
   final SslOptions? ssl;
 
+  /// Bounds on the size and shape of each GraphBinary response.
+  final GraphBinaryReadLimits readLimits;
+
   const ConnectionOptions({
     this.enableUserAgentOnConnect = true,
     this.compression = Compression.deflate,
@@ -147,6 +153,7 @@ class ConnectionOptions {
     this.idleTimeout = const Duration(seconds: 180),
     this.maxConnections = 128,
     this.ssl,
+    this.readLimits = const GraphBinaryReadLimits(),
   });
 
   ConnectionOptions copyWith({
@@ -161,6 +168,7 @@ class ConnectionOptions {
     Duration? idleTimeout,
     int? maxConnections,
     SslOptions? ssl,
+    GraphBinaryReadLimits? readLimits,
   }) => ConnectionOptions(
     enableUserAgentOnConnect:
         enableUserAgentOnConnect ?? this.enableUserAgentOnConnect,
@@ -174,6 +182,7 @@ class ConnectionOptions {
     idleTimeout: idleTimeout ?? this.idleTimeout,
     maxConnections: maxConnections ?? this.maxConnections,
     ssl: ssl ?? this.ssl,
+    readLimits: readLimits ?? this.readLimits,
   );
 }
 
@@ -209,7 +218,9 @@ class Connection {
   Connection(this.url, [ConnectionOptions? options])
     : _uri = validateConnectionUrl(url),
       options = _validated(options ?? const ConnectionOptions()),
-      _reader = GraphBinaryReader(),
+      _reader = GraphBinaryReader(
+        (options ?? const ConnectionOptions()).readLimits,
+      ),
       _writer = GraphBinaryWriter(),
       _sender = _newSender(options ?? const ConnectionOptions());
 
@@ -218,8 +229,14 @@ class Connection {
     readTimeout: options.readTimeout,
     idleTimeout: options.idleTimeout,
     maxConnections: options.maxConnections,
+    maxResponseBytes: options.readLimits.maxResponseBytes,
     ssl: options.ssl,
   );
+
+  /// The largest response body, in bytes, held in memory so far: never more
+  /// than [GraphBinaryReadLimits.maxResponseBytes].
+  @visibleForTesting
+  int get largestResponseBuffer => _sender.largestBuffer;
 
   static ConnectionOptions _validated(ConnectionOptions options) {
     validateConnectionOptions(options);
@@ -281,6 +298,18 @@ class Connection {
     );
   }
 
+  // Decodes a 2xx body, [perResult] choosing how maxDecodedValues counts. A
+  // body that cannot be decoded or goes past a read limit throws a
+  // FormatException, and the socket it came on is closed, not reused.
+  Map<String, dynamic> _decode(Uint8List body, {required bool perResult}) {
+    try {
+      return _reader.decodeResponse(body, perResult: perResult);
+    } catch (_) {
+      _sender.discardIdleSockets();
+      rethrow;
+    }
+  }
+
   Future<ResultSet<dynamic>> _handleResponse(_RawResponse response) async {
     if (response.statusCode < 200 || response.statusCode >= 300) {
       await _throwResponseException(
@@ -293,7 +322,7 @@ class Connection {
 
     if (response.bodyBytes.isEmpty) return ResultSet<dynamic>([]);
 
-    final deserialized = await _reader.readResponse(response.bodyBytes);
+    final deserialized = _decode(response.bodyBytes, perResult: false);
 
     ResponseException.throwIfFailed(
       deserialized['status'] as Map<String, dynamic>?,
@@ -326,7 +355,8 @@ class Connection {
       );
     }
     if (response.bodyBytes.isEmpty) return;
-    yield* _reader.readResponseStream(Stream.value(response.bodyBytes));
+    final deserialized = _decode(response.bodyBytes, perResult: true);
+    yield* Stream.fromIterable(_reader.results(deserialized));
   }
 
   Future<void> _throwResponseException(

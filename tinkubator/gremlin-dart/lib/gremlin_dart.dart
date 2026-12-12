@@ -36,6 +36,7 @@ export 'driver/cluster.dart';
 export 'driver/connection.dart'
     show Compression, Connection, ConnectionOptions, SslOptions;
 export 'driver/driver_remote_connection.dart';
+export 'driver/read_limits.dart';
 export 'driver/http_request.dart';
 export 'driver/remote_connection.dart';
 export 'driver/request_message.dart';

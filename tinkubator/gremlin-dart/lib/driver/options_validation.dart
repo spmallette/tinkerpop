@@ -24,9 +24,11 @@ import 'dart:typed_data';
 
 import 'connection.dart';
 import 'http_request.dart';
+import 'read_limits.dart';
 import 'request_message.dart';
 
-/// Checks every field of [options], including its [SslOptions].
+/// Checks every field of [options], including its [SslOptions] and its
+/// [GraphBinaryReadLimits].
 void validateConnectionOptions(ConnectionOptions options) {
   if (options.connectTimeout <= Duration.zero) {
     throw ArgumentError.value(
@@ -59,6 +61,28 @@ void validateConnectionOptions(ConnectionOptions options) {
   }
   final ssl = options.ssl;
   if (ssl != null) _validateSsl(ssl);
+  _validateReadLimits(options.readLimits);
+}
+
+void _validateReadLimits(GraphBinaryReadLimits limits) {
+  final fields = {
+    'maxValueLength': limits.maxValueLength,
+    'maxBulkedListLength': limits.maxBulkedListLength,
+    'maxCollectionLength': limits.maxCollectionLength,
+    'maxNestingDepth': limits.maxNestingDepth,
+    'maxDecodedValues': limits.maxDecodedValues,
+    'maxTopLevelValueBytes': limits.maxTopLevelValueBytes,
+    'maxResponseBytes': limits.maxResponseBytes,
+  };
+  fields.forEach((field, value) {
+    if (value < 1) {
+      throw ArgumentError.value(
+        value,
+        'readLimits.$field',
+        'must be at least 1',
+      );
+    }
+  });
 }
 
 void _validateSsl(SslOptions ssl) {
