@@ -115,8 +115,8 @@ class P {
   /// Whether the predicate has a second operand, which may be `null`.
   bool get hasOther => !identical(_other, _predicateUnspecified);
 
-  P and_(dynamic arg) => P('and', this, arg);
-  P or_(dynamic arg) => P('or', this, arg);
+  P and(dynamic arg) => P('and', this, arg);
+  P or(dynamic arg) => P('or', this, arg);
 
   static P within([
     dynamic a = _predicateUnspecified,
@@ -143,7 +143,7 @@ class P {
   static P lte(dynamic a) => P('lte', a);
   static P inside(dynamic a, dynamic b) => P('inside', a, b);
   static P outside(dynamic a, dynamic b) => P('outside', a, b);
-  static P not_(dynamic a) => P('not', a);
+  static P not(dynamic a) => P('not', a);
   static P typeOf(dynamic a) => P('typeOf', a);
 
   /// Two predicates are equal when they are of the same class and have the

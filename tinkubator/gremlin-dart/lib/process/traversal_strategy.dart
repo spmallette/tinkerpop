@@ -93,6 +93,7 @@ String strategyNameOf(dynamic strategy) {
     OrderLimitStrategy: 'OrderLimitStrategy',
     PathProcessorStrategy: 'PathProcessorStrategy',
     PathRetractionStrategy: 'PathRetractionStrategy',
+    // ignore: deprecated_member_use_from_same_package
     ProductiveByStrategy: 'ProductiveByStrategy',
     ProfileStrategy: 'ProfileStrategy',
     ReferenceElementStrategy: 'ReferenceElementStrategy',
@@ -385,6 +386,10 @@ class PathRetractionStrategy extends TraversalStrategy {
   PathRetractionStrategy() : super(strategyName: 'PathRetractionStrategy');
 }
 
+@Deprecated(
+  'As of release 3.7.7, not replaced. This strategy was added as a temporary '
+  'way to mimic pre-3.5.0 null processing behavior.',
+)
 class ProductiveByStrategy extends TraversalStrategy {
   ProductiveByStrategy() : super(strategyName: 'ProductiveByStrategy');
 }

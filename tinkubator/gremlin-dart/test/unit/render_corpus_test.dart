@@ -140,9 +140,9 @@ final Map<String, Traversal Function(GraphTraversalSource g)> corpusCases = {
   'traversal-addV-none': (g) => g.V().addV(),
   'traversal-aggregate-string': (g) => g.V().aggregate('a'),
   'traversal-all-predicate': (g) => g.V().all(P.gt(1)),
-  'traversal-and-traversals': (g) => g.V().and_(Anon.out(), Anon.in_()),
+  'traversal-and-traversals': (g) => g.V().and(Anon.out(), Anon.in_()),
   'traversal-any-predicate': (g) => g.V().any(P.gt(1)),
-  'traversal-as-strings': (g) => g.V().as_('a', 'b', 'c'),
+  'traversal-as-strings': (g) => g.V().as('a', 'b', 'c'),
   'traversal-asBool-none': (g) => g.V().asBool(),
   'traversal-asDate-none': (g) => g.V().asDate(),
   'traversal-asNumber-none': (g) => g.V().asNumber(),
@@ -227,9 +227,9 @@ final Map<String, Traversal Function(GraphTraversalSource g)> corpusCases = {
   'traversal-flatMap-traversal': (g) => g.V().flatMap(Anon.out()),
   'traversal-fold-none': (g) => g.V().fold(),
   'traversal-fold-object-bifunction': (g) => g.V().fold(1, Operator.sum),
-  'traversal-format-string': (g) => g.V().format_('a'),
-  'traversal-from-string': (g) => g.addE('x').from_('a'),
-  'traversal-from-traversal': (g) => g.addE('x').from_(Anon.out()),
+  'traversal-format-string': (g) => g.V().format('a'),
+  'traversal-from-string': (g) => g.addE('x').from('a'),
+  'traversal-from-traversal': (g) => g.addE('x').from(Anon.out()),
   'traversal-group-none': (g) => g.V().group(),
   'traversal-group-string': (g) => g.V().group('a'),
   'traversal-groupCount-none': (g) => g.V().groupCount(),
@@ -237,6 +237,11 @@ final Map<String, Traversal Function(GraphTraversalSource g)> corpusCases = {
   'traversal-has-string': (g) => g.V().has('a'),
   'traversal-has-string-object': (g) => g.V().has('a', 1),
   'traversal-has-string-predicate': (g) => g.V().has('a', P.gt(1)),
+  'traversal-has-string-predicate-and': (g) =>
+      g.V().has('age', P.gt(1).and(P.lt(3))),
+  'traversal-has-string-predicate-not': (g) => g.V().has('age', P.not(P.eq(1))),
+  'traversal-has-string-textp-or': (g) =>
+      g.V().has('name', TextP.containing('a').or(TextP.endingWith('b'))),
   'traversal-has-string-string-object': (g) => g.V().has('a', 'b', 1),
   'traversal-has-string-string-predicate': (g) => g.V().has('a', 'b', P.gt(1)),
   'traversal-has-string-string-traversal': (g) =>
@@ -269,9 +274,10 @@ final Map<String, Traversal Function(GraphTraversalSource g)> corpusCases = {
   'traversal-intersect-object': (g) => g.V().intersect(1),
   'traversal-is-object': (g) => g.V().is_(1),
   'traversal-is-predicate': (g) => g.V().is_(P.gt(1)),
-  'traversal-key-none': (g) => g.V().key_(),
+  'traversal-key-none': (g) => g.V().key(),
   'traversal-lTrim-none': (g) => g.V().lTrim(),
   'traversal-lTrim-scope': (g) => g.V().lTrim(Scope.local),
+  // ignore: deprecated_member_use_from_same_package
   'traversal-label-none': (g) => g.V().label(),
   'traversal-length-none': (g) => g.V().length(),
   'traversal-length-scope': (g) => g.V().length(Scope.local),
@@ -280,17 +286,17 @@ final Map<String, Traversal Function(GraphTraversalSource g)> corpusCases = {
   'traversal-local-traversal': (g) => g.V().local(Anon.out()),
   'traversal-loops-none': (g) => g.V().loops(),
   'traversal-loops-string': (g) => g.V().loops('a'),
-  'traversal-map-traversal': (g) => g.V().map_(Anon.out()),
-  'traversal-match-string': (g) => g.V().match_('a'),
-  'traversal-match-string-map': (g) => g.V().match_('a', {'a': 1}),
+  'traversal-map-traversal': (g) => g.V().map(Anon.out()),
+  'traversal-match-string': (g) => g.V().match('a'),
+  'traversal-match-string-map': (g) => g.V().match('a', {'a': 1}),
   'traversal-match-traversals': (g) =>
-      g.V().match_(Anon.as_('a').out().as_('b'), Anon.as_('b').in_().as_('c')),
-  'traversal-math-string': (g) => g.V().math_('a'),
+      g.V().match(Anon.as('a').out().as('b'), Anon.as('b').in_().as('c')),
+  'traversal-math-string': (g) => g.V().math('a'),
   'traversal-max-none': (g) => g.V().max(),
   'traversal-max-scope': (g) => g.V().max(Scope.local),
   'traversal-mean-none': (g) => g.V().mean(),
   'traversal-mean-scope': (g) => g.V().mean(Scope.local),
-  'traversal-merge-object': (g) => g.V().merge_(1),
+  'traversal-merge-object': (g) => g.V().merge(1),
   'traversal-mergeE-none': (g) => g.V().mergeE(),
   'traversal-mergeE-map': (g) => g.V().mergeE({'a': 1}),
   'traversal-mergeE-traversal': (g) => g.V().mergeE(Anon.out()),
@@ -300,7 +306,7 @@ final Map<String, Traversal Function(GraphTraversalSource g)> corpusCases = {
   'traversal-min-none': (g) => g.V().min(),
   'traversal-min-scope': (g) => g.V().min(Scope.local),
   'traversal-none-predicate': (g) => g.V().none(P.gt(1)),
-  'traversal-not-traversal': (g) => g.V().not_(Anon.out()),
+  'traversal-not-traversal': (g) => g.V().not(Anon.out()),
   'traversal-option-m-map': (g) =>
       g.V().choose(Anon.out()).option(Merge.onCreate, {'a': 1}),
   'traversal-option-m-traversal': (g) =>
@@ -310,7 +316,7 @@ final Map<String, Traversal Function(GraphTraversalSource g)> corpusCases = {
   'traversal-option-traversal': (g) =>
       g.V().branch(Anon.out()).option(Anon.out()),
   'traversal-optional-traversal': (g) => g.V().optional(Anon.out()),
-  'traversal-or-traversals': (g) => g.V().or_(Anon.out(), Anon.in_()),
+  'traversal-or-traversals': (g) => g.V().or(Anon.out(), Anon.in_()),
   'traversal-order-none': (g) => g.V().order(),
   'traversal-order-scope': (g) => g.V().order(Scope.local),
   'traversal-otherV-none': (g) => g.V().otherV(),
@@ -396,7 +402,7 @@ final Map<String, Traversal Function(GraphTraversalSource g)> corpusCases = {
   'traversal-union-traversals': (g) => g.V().union(Anon.out(), Anon.in_()),
   'traversal-until-predicate': (g) => g.V().until(P.gt(1)),
   'traversal-until-traversal': (g) => g.V().until(Anon.out()),
-  'traversal-value-none': (g) => g.V().value_(),
+  'traversal-value-none': (g) => g.V().value(),
   'traversal-valueMap-strings': (g) => g.V().valueMap('a', 'b'),
   'traversal-valueMap-boolean-strings': (g) => g.V().valueMap(true, 'a', 'b'),
   'traversal-valueMap-list': (g) => g.V().valueMap(['a', 'b']),
@@ -409,9 +415,9 @@ final Map<String, Traversal Function(GraphTraversalSource g)> corpusCases = {
   'traversal-with-string-object': (g) => g.V().with_('a', 1),
   'traversal-write-none': (g) => g.io('a.json').write(),
   'traversal-out-string': (g) => g.V().out('a'),
-  'traversal-from-vertex': (g) => g.addE('x').from_(Vertex(1, 'v')),
+  'traversal-from-vertex': (g) => g.addE('x').from(Vertex(1, 'v')),
   'traversal-to-vertex': (g) =>
-      g.addE('x').from_(Vertex(1, 'v')).to(Vertex(1, 'v')),
+      g.addE('x').from(Vertex(1, 'v')).to(Vertex(1, 'v')),
   'traversal-hasValue-list': (g) => g.V().properties().hasValue([1, 2]),
   'traversal-has-string-null': (g) => g.V().has('a', null),
   'traversal-has-string-string-null': (g) => g.V().has('a', 'b', null),
@@ -451,8 +457,8 @@ final Map<String, Traversal Function(GraphTraversalSource g)> corpusCases = {
   'traversal-valueMap-null': (g) => g.V().valueMap(null),
   'traversal-valueMap-boolean-null': (g) => g.V().valueMap(true, null),
   'traversal-values-null': (g) => g.V().values(null),
-  'traversal-as-list': (g) => g.V().as_('a', ['b', 'c', 'd']),
-  'traversal-as-null': (g) => g.V().as_('a', null),
+  'traversal-as-list': (g) => g.V().as('a', ['b', 'c', 'd']),
+  'traversal-as-null': (g) => g.V().as('a', null),
   'traversal-cap-list': (g) => g.V().cap('a', ['b', 'c', 'd']),
   'traversal-cap-null': (g) => g.V().cap('a', null),
   'traversal-inject-null': (g) => g.V().inject(null),
@@ -463,7 +469,7 @@ final Map<String, Traversal Function(GraphTraversalSource g)> corpusCases = {
   'p-between-null': (g) => g.V().is_(P.between(1, null)),
   'p-inside': (g) => g.V().is_(P.inside(1, 2)),
   'p-outside': (g) => g.V().is_(P.outside(1, 2)),
-  'p-not': (g) => g.V().is_(P.not_(P.gt(1))),
+  'p-not': (g) => g.V().is_(P.not(P.gt(1))),
   'p-typeOf-gtype': (g) => g.V().is_(P.typeOf(GType.int)),
   'p-typeOf-string': (g) => g.V().is_(P.typeOf('INT')),
   'p-eq': (g) => g.V().is_(P.eq(1)),
@@ -696,8 +702,9 @@ List<String> coverageProblems(
   for (final key in overloads) {
     final inCorpus = covered.contains(key);
     final isExcluded = excluded.contains(key);
-    if (!inCorpus && !isExcluded)
+    if (!inCorpus && !isExcluded) {
       problems.add('neither corpus nor excluded: $key');
+    }
     if (inCorpus && isExcluded) problems.add('both corpus and excluded: $key');
   }
   for (final key in {...covered, ...excluded}) {

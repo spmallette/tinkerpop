@@ -92,16 +92,16 @@ void main() {
     test('and and or take 4 traversals and spread a lone List', () {
       final four = [Anon.out(), Anon.in_(), Anon.both(), Anon.out()];
       expect(
-        _render(Function.apply(_v().and_, four) as GraphTraversal),
+        _render(Function.apply(_v().and, four) as GraphTraversal),
         'g.V().and(__.out(),__.in(),__.both(),__.out())',
       );
       expect(
-        _render(_v().and_([Anon.out(), Anon.in_()])),
+        _render(_v().and([Anon.out(), Anon.in_()])),
         'g.V().and(__.out(),__.in())',
       );
       expect(
         _render(
-          Function.apply(_v().or_, [
+          Function.apply(_v().or, [
                 Anon.out(),
                 Anon.in_(),
                 Anon.both(),
@@ -112,7 +112,7 @@ void main() {
         'g.V().or(__.out(),__.in(),__.both(),__.out())',
       );
       expect(
-        _render(_v().or_([Anon.out(), Anon.in_()])),
+        _render(_v().or([Anon.out(), Anon.in_()])),
         'g.V().or(__.out(),__.in())',
       );
     });
@@ -167,8 +167,8 @@ void main() {
     test('an explicit null is sent as null', () {
       expect(_render(_v().addV(null)), 'g.V().addV(null)');
       expect(_render(_v().where('a', null)), "g.V().where('a',null)");
-      expect(_render(_v().and_(null)), 'g.V().and(null)');
-      expect(_render(_v().or_(Anon.out(), null)), 'g.V().or(__.out(),null)');
+      expect(_render(_v().and(null)), 'g.V().and(null)');
+      expect(_render(_v().or(Anon.out(), null)), 'g.V().or(__.out(),null)');
       expect(
         _render(_v().limit(Scope.local, null)),
         'g.V().limit(Scope.local,null)',
@@ -197,7 +197,7 @@ void main() {
 
     test('an omitted argument is not sent', () {
       expect(_render(_v().addV()), 'g.V().addV()');
-      expect(_render(_v().and_()), 'g.V().and()');
+      expect(_render(_v().and()), 'g.V().and()');
       expect(_render(_v().tail()), 'g.V().tail()');
       expect(_render(_v().tail(Scope.local)), 'g.V().tail(Scope.local)');
       expect(_render(_v().limit(1)), 'g.V().limit(1)');
@@ -213,8 +213,8 @@ void main() {
       () {
         expect(_anon(Anon.addV()), '__.addV()');
         expect(_anon(Anon.where(P.eq('a'))), "__.where(eq('a'))");
-        expect(_anon(Anon.and_(Anon.out())), '__.and(__.out())');
-        expect(_anon(Anon.or_(Anon.out())), '__.or(__.out())');
+        expect(_anon(Anon.and(Anon.out())), '__.and(__.out())');
+        expect(_anon(Anon.or(Anon.out())), '__.or(__.out())');
         expect(_anon(Anon.limit(1)), '__.limit(1)');
         expect(_anon(Anon.tail()), '__.tail()');
         expect(_anon(Anon.range(1, 2)), '__.range(1,2)');
@@ -372,7 +372,7 @@ void main() {
         t.difference,
         t.intersect,
         t.product,
-        t.merge_,
+        t.merge,
         t.dateDiff,
       ]) {
         expect(
@@ -387,9 +387,9 @@ void main() {
 
   group('side-effect, branch and modulator steps', () {
     test('as and cap take a label and 2 more and spread a List after it', () {
-      expect(_render(_v().as_('a', 'b', 'c')), "g.V().as('a','b','c')");
+      expect(_render(_v().as('a', 'b', 'c')), "g.V().as('a','b','c')");
       expect(
-        _render(_v().as_('a', ['b', 'c', 'd'])),
+        _render(_v().as('a', ['b', 'c', 'd'])),
         "g.V().as('a','b','c','d')",
       );
       expect(_render(_v().cap('a', 'b', 'c')), "g.V().cap('a','b','c')");
@@ -420,20 +420,20 @@ void main() {
     });
 
     test('match takes 6 traversals and spreads a lone List', () {
-      final ts = [for (var i = 0; i < 7; i++) Anon.as_('a$i').out()];
+      final ts = [for (var i = 0; i < 7; i++) Anon.as('a$i').out()];
       final rendered = [for (var i = 0; i < 7; i++) "__.as('a$i').out()"];
       expect(
-        _render(_v().match_(ts[0], ts[1], ts[2], ts[3], ts[4], ts[5])),
+        _render(_v().match(ts[0], ts[1], ts[2], ts[3], ts[4], ts[5])),
         'g.V().match(${rendered.take(6).join(',')})',
       );
-      expect(_render(_v().match_(ts)), 'g.V().match(${rendered.join(',')})');
+      expect(_render(_v().match(ts)), 'g.V().match(${rendered.join(',')})');
     });
 
     test('match with a String query takes only a params map', () {
-      expect(_render(_v().match_('a')), "g.V().match('a')");
-      expect(_render(_v().match_('a', {'a': 1})), "g.V().match('a',['a':1])");
-      expect(_render(_v().match_('a', null)), "g.V().match('a',null)");
-      expect(() => _v().match_('a', {'a': 1}, Anon.out()), throwsArgumentError);
+      expect(_render(_v().match('a')), "g.V().match('a')");
+      expect(_render(_v().match('a', {'a': 1})), "g.V().match('a',['a':1])");
+      expect(_render(_v().match('a', null)), "g.V().match('a',null)");
+      expect(() => _v().match('a', {'a': 1}, Anon.out()), throwsArgumentError);
     });
 
     test('option and with never spread a List', () {
@@ -445,7 +445,7 @@ void main() {
     });
 
     test('an explicit null is sent as null', () {
-      expect(_render(_v().as_('a', null)), "g.V().as('a',null)");
+      expect(_render(_v().as('a', null)), "g.V().as('a',null)");
       expect(_render(_v().cap('a', null)), "g.V().cap('a',null)");
       expect(_render(_v().barrier(null)), 'g.V().barrier(null)');
       expect(_render(_v().by(null)), 'g.V().by(null)');
@@ -514,7 +514,7 @@ void main() {
       expect(_anon(Anon.coalesce(Anon.out())), '__.coalesce(__.out())');
       expect(_anon(Anon.repeat(Anon.out())), '__.repeat(__.out())');
       expect(_anon(Anon.emit()), '__.emit()');
-      expect(_anon(Anon.match_(Anon.out())), '__.match(__.out())');
+      expect(_anon(Anon.match(Anon.out())), '__.match(__.out())');
       expect(_anon(Anon.sack()), '__.sack()');
       expect(_anon(Anon.fail()), '__.fail()');
       expect(_anon(Anon.aggregate('a')), "__.aggregate('a')");
@@ -579,11 +579,11 @@ void main() {
     test('a Vertex is sent as __.V(id)', () {
       final g = GraphTraversalSource(Graph(), TraversalStrategies());
       expect(
-        _render(g.addE('x').from_(Vertex(1, 'v')).to(Vertex(2, 'v'))),
+        _render(g.addE('x').from(Vertex(1, 'v')).to(Vertex(2, 'v'))),
         "g.addE('x').from(__.V(1)).to(__.V(2))",
       );
       expect(
-        _render(g.addE('x').from_('a').to('b')),
+        _render(g.addE('x').from('a').to('b')),
         "g.addE('x').from('a').to('b')",
       );
     });
@@ -601,7 +601,7 @@ void main() {
       expect(P.within(1, 2), P.within([1, 2]));
       expect(P.within(1, 2).hashCode, P.within([1, 2]).hashCode);
       expect(P.within(1, 2), isNot(P.within(1, 2.0)));
-      expect(P.gt(1).and_(P.lt(3)), P.gt(1).and_(P.lt(3)));
+      expect(P.gt(1).and(P.lt(3)), P.gt(1).and(P.lt(3)));
       expect(TextP.containing('a'), TextP.containing('a'));
       expect(TextP.containing('a').hashCode, TextP.containing('a').hashCode);
       expect(TextP.containing('a'), isNot(TextP.containing('b')));

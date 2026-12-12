@@ -55,7 +55,7 @@ public class DartTranslateVisitorTest {
         public static Collection<Object[]> data() {
             return Arrays.asList(new Object[][]{
                     {"g.V().out('knows')", "g.V().out('knows')"},
-                    {"g.V().has('age', 29).as('a')", "g.V().has('age', GInt(29)).as_('a')"},
+                    {"g.V().has('age', 29).as('a')", "g.V().has('age', GInt(29)).as('a')"},
                     {"g.V().where(__.in('created').count().is(1l))",
                             "g.V().where(Anon.in_('created').count().is_(GLong(1)))"},
                     {"g.inject(1.5d, 2.5f, 3b, 4s, 5n)",
@@ -85,13 +85,13 @@ public class DartTranslateVisitorTest {
                     // times() takes a Dart int
                     {"g.V().repeat(__.out()).times(2)", "g.V().repeat(Anon.out()).times(2)"},
                     // value() spawns from Anon only as the first step of a nested traversal
-                    {"g.V().properties().value()", "g.V().properties().value_()"},
-                    {"g.V().map(__.properties().value())", "g.V().map_(Anon.properties().value_())"},
+                    {"g.V().properties().value()", "g.V().properties().value()"},
+                    {"g.V().map(__.properties().value())", "g.V().map(Anon.properties().value())"},
                     // addV with one label translates; only several labels are unsupported
                     {"g.addV('person')", "g.addV('person')"},
-                    {"g.V().map(__.addV('person'))", "g.V().map_(Anon.addV('person'))"},
+                    {"g.V().map(__.addV('person'))", "g.V().map(Anon.addV('person'))"},
                     // match(String) is unsupported on the source only
-                    {"g.V().match('MATCH (n) RETURN n')", "g.V().match_('MATCH (n) RETURN n')"},
+                    {"g.V().match('MATCH (n) RETURN n')", "g.V().match('MATCH (n) RETURN n')"},
                     // a varargs call that fits the Dart positional count stays positional
                     {"g.V().out('a','b','c')", "g.V().out('a', 'b', 'c')"},
                     {"g.inject(1,2)", "g.inject(GInt(1), GInt(2))"},
@@ -101,9 +101,9 @@ public class DartTranslateVisitorTest {
                             "g.V([GInt(1), GInt(2), GInt(3), GInt(4), GInt(5), GInt(6), GInt(7)])"},
                     {"g.union(__.out(),__.in(),__.both(),__.out(),__.in())",
                             "g.union([Anon.out(), Anon.in_(), Anon.both(), Anon.out(), Anon.in_()])"},
-                    {"g.V().as('a','b','c','d')", "g.V().as_('a', ['b', 'c', 'd'])"},
+                    {"g.V().as('a','b','c','d')", "g.V().as('a', ['b', 'c', 'd'])"},
                     {"g.V().dedup(Scope.local,'a','b','c')", "g.V().dedup(Scope.local, ['a', 'b', 'c'])"},
-                    {"g.V().map(__.valueMap('a','b'))", "g.V().map_(Anon.valueMap(['a', 'b']))"},
+                    {"g.V().map(__.valueMap('a','b'))", "g.V().map(Anon.valueMap(['a', 'b']))"},
             });
         }
 

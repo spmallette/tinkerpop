@@ -241,7 +241,7 @@ void main() {
     final cases = <String, void Function()>{
       'coin': () => _g.V().coin(gv),
       'constant': () => _g.V().constant(gv),
-      'from': () => _g.addE('a').from_(gv),
+      'from': () => _g.addE('a').from(gv),
       'to': () => _g.addE('a').to(gv),
       '__.constant': () => Anon.constant(gv),
     };

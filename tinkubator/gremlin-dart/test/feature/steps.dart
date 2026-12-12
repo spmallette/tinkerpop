@@ -247,7 +247,7 @@ class FeatureSteps {
     // @GraphComputerOnly scenarios run with g.withComputer(), as gremlin-dotnet
     // routes them (CommonSteps.cs:168-171).
     final g = traversal()
-        .withRemote(graph.connection)
+        .with_(graph.connection)
         .with_('language', 'gremlin-lang');
     world.g = world.tags.contains('GraphComputerOnly') ? g.withComputer() : g;
     if (emptiedGraphs.contains(graphName)) {

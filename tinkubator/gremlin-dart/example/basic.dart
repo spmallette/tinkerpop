@@ -19,7 +19,7 @@ Future<void> main() async {
   final conn = DriverRemoteConnection(url);
 
   // g is the graph traversal source — all queries start here
-  final g = traversal().withRemote(conn);
+  final g = traversal().with_(conn);
 
   // Buffered query: returns Future<List<T>>
   final vertices = await g.V().hasLabel('person').toList();

@@ -389,7 +389,7 @@ class GraphTraversal extends Traversal {
 
   // ---- Map steps -----------------------------------------------------------
 
-  GraphTraversal map_(GraphTraversal mapTraversal) =>
+  GraphTraversal map(GraphTraversal mapTraversal) =>
       _step('map', [mapTraversal]);
 
   GraphTraversal flatMap(GraphTraversal flatMapTraversal) =>
@@ -397,6 +397,7 @@ class GraphTraversal extends Traversal {
 
   GraphTraversal id() => _step('id');
 
+  @Deprecated('As of release 4.0.0, replaced by labels().')
   GraphTraversal label() => _step('label');
 
   GraphTraversal identity() => _step('identity');
@@ -509,7 +510,7 @@ class GraphTraversal extends Traversal {
     ),
   );
 
-  GraphTraversal from_(dynamic fromStepLabelOrVertex) =>
+  GraphTraversal from(dynamic fromStepLabelOrVertex) =>
       _step('from', [_vertexTarget(_noGValue('from', fromStepLabelOrVertex))]);
 
   GraphTraversal out([
@@ -591,6 +592,10 @@ class GraphTraversal extends Traversal {
     _varArgs([first, second, third, fourth], spread: true),
   );
 
+  /// Java deprecates the form with a leading `bool` (`valueMap(true, 'a')`):
+  /// as of release 3.4.0, deprecated in favor of valueMap(String...) in
+  /// conjunction with with(String, Object) or simple prefer
+  /// elementMap(String...).
   GraphTraversal valueMap([
     dynamic first = _unspecified,
     dynamic second = _unspecified,
@@ -682,9 +687,6 @@ class GraphTraversal extends Traversal {
   GraphTraversal filter(dynamic traversalOrPredicate) =>
       _step('filter', [traversalOrPredicate]);
 
-  GraphTraversal filter_(dynamic traversalOrPredicate) =>
-      filter(traversalOrPredicate);
-
   GraphTraversal has(
     dynamic first, [
     dynamic second = _unspecified,
@@ -717,21 +719,21 @@ class GraphTraversal extends Traversal {
 
   GraphTraversal hasNot(String key) => _step('hasNot', [key]);
 
-  GraphTraversal and_([
+  GraphTraversal and([
     dynamic first = _unspecified,
     dynamic second = _unspecified,
     dynamic third = _unspecified,
     dynamic fourth = _unspecified,
   ]) => _step('and', _varArgs([first, second, third, fourth], spread: true));
 
-  GraphTraversal or_([
+  GraphTraversal or([
     dynamic first = _unspecified,
     dynamic second = _unspecified,
     dynamic third = _unspecified,
     dynamic fourth = _unspecified,
   ]) => _step('or', _varArgs([first, second, third, fourth], spread: true));
 
-  GraphTraversal not_(GraphTraversal notTraversal) =>
+  GraphTraversal not(GraphTraversal notTraversal) =>
       _step('not', [notTraversal]);
 
   GraphTraversal where(dynamic first, [dynamic second = _unspecified]) =>
@@ -851,26 +853,18 @@ class GraphTraversal extends Traversal {
 
   // ---- Mutation steps ------------------------------------------------------
 
-  GraphTraversal addV_([dynamic first = _unspecified]) =>
+  GraphTraversal addV([dynamic first = _unspecified]) =>
       _step('addV', _varArgs([first], spread: true));
 
-  GraphTraversal addV([dynamic first = _unspecified]) => addV_(first);
-
-  GraphTraversal addE_(dynamic label) => _step('addE', [label]);
-
-  GraphTraversal addE(dynamic label) => addE_(label);
+  GraphTraversal addE(dynamic label) => _step('addE', [label]);
 
   GraphTraversal drop() => _step('drop');
 
-  GraphTraversal mergeV_([dynamic args = _unspecified]) =>
+  GraphTraversal mergeV([dynamic args = _unspecified]) =>
       _step('mergeV', args != _unspecified ? [args] : null);
 
-  GraphTraversal mergeV([dynamic args = _unspecified]) => mergeV_(args);
-
-  GraphTraversal mergeE_([dynamic args = _unspecified]) =>
+  GraphTraversal mergeE([dynamic args = _unspecified]) =>
       _step('mergeE', args != _unspecified ? [args] : null);
-
-  GraphTraversal mergeE([dynamic args = _unspecified]) => mergeE_(args);
 
   GraphTraversal option(
     dynamic first, [
@@ -880,9 +874,7 @@ class GraphTraversal extends Traversal {
 
   // ---- Math / string steps -------------------------------------------------
 
-  GraphTraversal math_(String expression) => _step('math', [expression]);
-
-  GraphTraversal concat_(List<dynamic> args) => _step('concat', args);
+  GraphTraversal math(String expression) => _step('math', [expression]);
 
   GraphTraversal concat([
     dynamic first = _unspecified,
@@ -905,10 +897,8 @@ class GraphTraversal extends Traversal {
   GraphTraversal rTrim([dynamic scope = _unspecified]) =>
       _step('rTrim', _varArgs([scope], spread: false));
 
-  GraphTraversal length_([dynamic scope = _unspecified]) =>
+  GraphTraversal length([dynamic scope = _unspecified]) =>
       _step('length', _varArgs([scope], spread: false));
-
-  GraphTraversal length([dynamic scope = _unspecified]) => length_(scope);
 
   GraphTraversal reverse() => _step('reverse');
 
@@ -932,7 +922,7 @@ class GraphTraversal extends Traversal {
 
   // ---- Misc steps ----------------------------------------------------------
 
-  GraphTraversal as_(
+  GraphTraversal as(
     String stepLabel, [
     dynamic second = _unspecified,
     dynamic third = _unspecified,
@@ -962,23 +952,11 @@ class GraphTraversal extends Traversal {
   GraphTraversal fail([dynamic message = _unspecified]) =>
       _step('fail', _varArgs([message], spread: false));
 
-  GraphTraversal intersect_(dynamic values) => _step('intersect', [values]);
+  GraphTraversal intersect(dynamic values) => _step('intersect', [values]);
 
-  GraphTraversal intersect(dynamic values) => intersect_(values);
+  GraphTraversal any(P predicate) => _step('any', [predicate]);
 
-  GraphTraversal any_(dynamic traversalOrPredicate) =>
-      _step('any', [traversalOrPredicate]);
-
-  GraphTraversal all_(dynamic traversalOrPredicate) =>
-      _step('all', [traversalOrPredicate]);
-
-  GraphTraversal any(P predicate) => any_(predicate);
-
-  GraphTraversal all(P predicate) => all_(predicate);
-
-  // ignore: non_constant_identifier_names
-  GraphTraversal none__(dynamic traversalOrPredicate) =>
-      _step('none', [traversalOrPredicate]);
+  GraphTraversal all(P predicate) => _step('all', [predicate]);
 
   GraphTraversal difference(dynamic values) => _step('difference', [values]);
 
@@ -986,7 +964,7 @@ class GraphTraversal extends Traversal {
 
   GraphTraversal combine(dynamic values) => _step('combine', [values]);
 
-  GraphTraversal merge_(dynamic values) => _step('merge', [values]);
+  GraphTraversal merge(dynamic values) => _step('merge', [values]);
 
   // ---- Additional steps ----
 
@@ -999,7 +977,11 @@ class GraphTraversal extends Traversal {
   /// A String [queryOrTraversal] is match(String[, Map]): [second] is the
   /// params map and a third argument is an [ArgumentError]. Otherwise every
   /// argument is a traversal and a lone List of traversals is spread.
-  GraphTraversal match_(
+  ///
+  /// Java deprecates the traversal form (`match(Anon.as('a').out())`): as of
+  /// release 4.0.0, replaced by match(String) for declarative pattern
+  /// matching.
+  GraphTraversal match(
     dynamic queryOrTraversal, [
     dynamic second = _unspecified,
     dynamic third = _unspecified,
@@ -1041,11 +1023,11 @@ class GraphTraversal extends Traversal {
   /// incoming list/set traverser and [values] (a literal list or a traversal).
   GraphTraversal disjunct(dynamic values) => _step('disjunct', [values]);
 
-  GraphTraversal format_(String template) => _step('format', [template]);
+  GraphTraversal format(String template) => _step('format', [template]);
 
-  GraphTraversal value_() => _step('value');
+  GraphTraversal value() => _step('value');
 
-  GraphTraversal key_() => _step('key');
+  GraphTraversal key() => _step('key');
 
   GraphTraversal toV(dynamic direction) => _step('toV', [direction]);
 

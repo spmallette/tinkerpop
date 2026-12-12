@@ -99,7 +99,7 @@ void main() {
 
   setUp(() {
     connection = _CountingConnection();
-    g = traversal().withRemote(connection);
+    g = traversal().with_(connection);
   });
 
   group('request fields', () {

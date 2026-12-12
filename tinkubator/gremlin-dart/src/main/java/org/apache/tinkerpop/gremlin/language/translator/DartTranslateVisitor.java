@@ -38,26 +38,13 @@ import java.util.stream.Collectors;
 public class DartTranslateVisitor extends AbstractTranslateVisitor {
 
     /**
-     * Maps Gremlin step names to their Dart equivalents. Step names that clash with Dart reserved words or core
-     * members are suffixed with '_'. Token names are mapped by {@link #dartTokenMember(String, String)}.
+     * Maps Gremlin step names to their Dart equivalents. Step names that are Dart reserved words are suffixed
+     * with '_'. Token names are mapped by {@link #dartTokenMember(String, String)}.
      */
     private static final Map<String, String> TO_DART_MAP = new HashMap<>();
     static {
-        TO_DART_MAP.put("and", "and_");
-        TO_DART_MAP.put("as", "as_");
-        TO_DART_MAP.put("filter", "filter_");
-        TO_DART_MAP.put("format", "format_");
-        TO_DART_MAP.put("from", "from_");
         TO_DART_MAP.put("in", "in_");
         TO_DART_MAP.put("is", "is_");
-        TO_DART_MAP.put("key", "key_");
-        TO_DART_MAP.put("map", "map_");
-        TO_DART_MAP.put("match", "match_");
-        TO_DART_MAP.put("math", "math_");
-        TO_DART_MAP.put("merge", "merge_");
-        TO_DART_MAP.put("not", "not_");
-        TO_DART_MAP.put("or", "or_");
-        TO_DART_MAP.put("value", "value_");
         TO_DART_MAP.put("with", "with_");
     }
 
@@ -561,7 +548,7 @@ public class DartTranslateVisitor extends AbstractTranslateVisitor {
 
     @Override
     public Void visitWithOptionsConstants_map(final GremlinParser.WithOptionsConstants_mapContext ctx) {
-        // the map step is map_ in Dart, but the WithOptions constant is map
+        // WithOptions.map is a Dart constant, not the map step
         sb.append("WithOptions.map");
         return null;
     }
