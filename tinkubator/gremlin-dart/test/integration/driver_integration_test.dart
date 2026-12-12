@@ -27,6 +27,8 @@ import 'package:gremlin_dart/driver/request_message.dart';
 import 'package:gremlin_dart/driver/response_error.dart';
 import 'package:gremlin_dart/process/anonymous_traversal.dart';
 import 'package:gremlin_dart/process/graph_traversal.dart';
+import 'package:gremlin_dart/process/gvalue.dart';
+import 'package:gremlin_dart/process/traversal.dart';
 import 'package:gremlin_dart/structure/graph.dart';
 
 // Tests in this file require a live Gremlin Server at GREMLIN_SERVER_URL
@@ -251,6 +253,23 @@ void main() {
       final row = results.first as Map;
       expect(row['name'], 'marko');
       expect(row['age'], 29);
+    });
+
+    test('g.V(GValue("x", 1)).values("name") returns marko', () async {
+      final g = traversal().withRemote(remote);
+      final names = await g.V(GValue('x', 1)).values('name').toList();
+      expect(names, ['marko']);
+    });
+
+    test('a GValue in a child traversal and a predicate is sent', () async {
+      final g = traversal().withRemote(remote);
+      final names = await g
+          .V()
+          .where(Anon.has('age', P.gt(GValue('minAge', 30))))
+          .has('name', TextP.startingWith(GValue('prefix', 'p')))
+          .values('name')
+          .toList();
+      expect(names, ['peter']);
     });
 
     test('g.inject() with varargs returns elements', () async {

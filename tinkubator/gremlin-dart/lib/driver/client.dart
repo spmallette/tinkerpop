@@ -46,7 +46,8 @@ class RequestOptions {
   /// `timeoutMillis`, `bulkResults`, `materializeProperties`, `batchSize` and
   /// `language` of its OptionsStrategy entries become request settings, a
   /// later strategy winning for a key that more than one sets; every other key
-  /// is not sent.
+  /// is not sent. The parameters of [gremlinLang] are sent as the request's
+  /// parameters.
   /// `bulkResults` defaults to `true` and `batchSize` to [defaultBatchSize].
   factory RequestOptions.fromGremlinLang(
     GremlinLang gremlinLang, {
@@ -77,6 +78,9 @@ class RequestOptions {
     }
 
     return RequestOptions(
+      parameters: gremlinLang.parameters.isEmpty
+          ? null
+          : Map.of(gremlinLang.parameters),
       language: language,
       timeoutMillis: timeoutMillis,
       bulkResults: bulkResults ?? true,

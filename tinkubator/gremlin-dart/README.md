@@ -237,7 +237,29 @@ await conn.close();
 
 ## GValue Parameterization
 
-Gremlin-Dart does not support GValue parameterization yet.
+A `GValue` passes a step argument as a named parameter: the gremlin text carries the name, and the request carries
+the value in its `parameters` field.
+
+```dart
+final conn = DriverRemoteConnection('http://localhost:8182/gremlin');
+final g = traversal().withRemote(conn);
+final names = await g.V(GValue('id', 1)).values('name').toList();
+final young = await g.V().has('age', P.lt(GValue('age', 30))).toList();
+await conn.close();
+```
+
+`gremlinLang.parameters` holds the names and values a traversal uses, including those of its child traversals, and
+cannot be modified. Each of these throws an `ArgumentError` when the step is added, and leaves the traversal
+unchanged:
+
+- a name that is not an identifier (a letter, `_` or `$`, then letters, digits, `_` or `$`);
+- a name used again with a different value. Values compare by type as well as value, so `1` and `1.0` differ, and
+  lists, maps and sets compare element by element;
+- a value that cannot be sent, or a `GValue` inside a `GValue`;
+- a `GValue` passed to `coin`, `constant`, `from` or `to(target)`, where the grammar takes no variable;
+- a `GValue` passed to a `TextP` predicate whose value is not a `String`.
+
+The server rejects a name that is a Gremlin keyword, such as `min`, with a parse error.
 
 ## Submitting Scripts
 
@@ -362,10 +384,12 @@ Gremlin-Dart follows canonical Gremlin closely, with a few changes forced by the
 * **A `Vertex` passed to `from_()` or `to()`** is sent as `__.V(id)`, as Java does.
 * **Predicates compare by value.** `P` and `TextP` implement `==` and `hashCode` on the operator and the operands,
   and an operand's type counts, as in Java: `P.gt(1) == P.gt(1)`, but `P.gt(1) != P.gt(1.0)`. A `TextP` is a `P`. The
-  `TextP` text factories (`containing()`, `startingWith()`, `endingWith()` and their negations) take a `String` or an
-  anonymous traversal, `regex()` and `notRegex()` a `String`; any other value throws an `ArgumentError`.
+  `TextP` text factories (`containing()`, `startingWith()`, `endingWith()` and their negations) take a `String`, a
+  `GValue<String>` or an anonymous traversal, `regex()` and `notRegex()` a `String` or a `GValue<String>`; any other
+  value throws an `ArgumentError`.
 * **Numeric types.** Dart has a single `int` and `double`, so use `GInt`, `GLong`, `GShort`, `GByte`, `GFloat`,
-  `GDouble`, `GDecimal` and `GChar` when the exact Gremlin type matters.
+  `GDouble`, `GDecimal` and `GChar` when the exact Gremlin type matters. These wrappers are equal when they have the
+  same class and value.
 * **BigDecimal, char and Duration values.** `GDecimal.parse('0.05')` builds a `BigDecimal` with the digits and scale
   of its string, as Java's `new BigDecimal(String)` does, and throws a `FormatException` for a malformed string.
   `GChar` holds one Java `char`, so a code point above 0xFFFF or a surrogate throws an `ArgumentError` when the step
@@ -462,10 +486,12 @@ overload of `GraphTraversal`, `GraphTraversalSource` and `__` and every public s
 `target/java-overloads.actual.tsv`. Each listed overload has either a row in `src/test/resources/render-corpus.tsv`,
 with the gremlin Dart must send and Java's gremlin for the same call, or a row in `src/test/resources/exclusions.tsv`.
 A permanent exclusion gives the evidence that no request can carry the overload; a temporary one names the change that
-removes it. `test/unit/render_corpus_test.dart` renders each corpus row's Dart call, checks the rendering, and checks
+removes it. `test/unit/render_corpus_test.dart` renders each corpus row's Dart call, checks the rendering and the
+parameters it uses, and checks
 that every overload has exactly one corpus row or exclusion. It also analyzes `test/fixtures/excluded_overloads.dart`,
 which calls the excluded shapes Dart's types reject, and expects one error per call. `DartRenderCorpusTest` parses the
-Dart and the Java gremlin of every corpus row and checks that both build the same traversal. The `__` rows and their
+Dart and the Java gremlin of every corpus row, with the row's parameters bound as gremlin-server binds them, and checks
+that both build the same traversal. The `__` rows and their
 Dart calls (`test/unit/anon_corpus_cases.dart`) are generated from the `GraphTraversal` rows by
 `dart run tool/gen_anon_corpus.dart`, which wraps each call as `g.inject(1).map(__.step(...))` (for the steps whose
 `Anon` method takes fewer arguments, it wraps the overload's `-list` row instead), and the Dart test fails

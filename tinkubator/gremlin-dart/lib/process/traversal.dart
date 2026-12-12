@@ -17,6 +17,7 @@
 
 import '../structure/graph.dart';
 import 'gremlin_lang.dart';
+import 'gvalue.dart';
 import 'traversal_strategy.dart';
 
 const Object _predicateUnspecified = Object();
@@ -200,8 +201,9 @@ class TextP extends P {
   ]);
 
   /// containing, notContaining, startingWith, notStartingWith, endingWith and
-  /// notEndingWith take a String or an anonymous traversal, as Java's TextP
-  /// does; regex and notRegex take a String. `null` is sent as `null`.
+  /// notEndingWith take a String, a `GValue<String>` or an anonymous
+  /// traversal, as Java's TextP does; regex and notRegex take a String or a
+  /// `GValue<String>`. `null` is sent as `null`.
   static TextP containing(Object? value) =>
       TextP('containing', _textOperand('containing', value, traversal: true));
   static TextP notContaining(Object? value) => TextP(
@@ -240,12 +242,14 @@ Object? _textOperand(
   required bool traversal,
 }) {
   if (value == null || value is String) return value;
+  if (value is GValue && value.value is String) return value;
   if (traversal && value is Traversal) return value;
   throw ArgumentError.value(
     value,
     'value',
-    'TextP.$predicate takes a String${traversal ? ' or an anonymous '
-              'traversal' : ''}, not ${value.runtimeType}',
+    'TextP.$predicate takes a String, a GValue<String>${traversal ? ' or an '
+              'anonymous traversal' : ''}, not ${value is GValue ? 'a GValue of '
+              '${value.value.runtimeType}' : value.runtimeType}',
   );
 }
 
@@ -280,31 +284,67 @@ class CardinalityValue {
 class GInt {
   final int value;
   const GInt(this.value);
+
+  @override
+  bool operator ==(Object other) => other is GInt && other.value == value;
+
+  @override
+  int get hashCode => Object.hash(GInt, value);
 }
 
 class GLong {
   final int value;
   const GLong(this.value);
+
+  @override
+  bool operator ==(Object other) => other is GLong && other.value == value;
+
+  @override
+  int get hashCode => Object.hash(GLong, value);
 }
 
 class GFloat {
   final double value;
   const GFloat(this.value);
+
+  @override
+  bool operator ==(Object other) => other is GFloat && other.value == value;
+
+  @override
+  int get hashCode => Object.hash(GFloat, value);
 }
 
 class GDouble {
   final double value;
   const GDouble(this.value);
+
+  @override
+  bool operator ==(Object other) => other is GDouble && other.value == value;
+
+  @override
+  int get hashCode => Object.hash(GDouble, value);
 }
 
 class GShort {
   final int value;
   const GShort(this.value);
+
+  @override
+  bool operator ==(Object other) => other is GShort && other.value == value;
+
+  @override
+  int get hashCode => Object.hash(GShort, value);
 }
 
 class GByte {
   final int value;
   const GByte(this.value);
+
+  @override
+  bool operator ==(Object other) => other is GByte && other.value == value;
+
+  @override
+  int get hashCode => Object.hash(GByte, value);
 }
 
 /// Wraps a single Unicode code point so it serialises as GraphBinary `char`
@@ -315,6 +355,13 @@ class GByte {
 class GChar {
   final int codePoint;
   const GChar(this.codePoint);
+
+  @override
+  bool operator ==(Object other) =>
+      other is GChar && other.codePoint == codePoint;
+
+  @override
+  int get hashCode => Object.hash(GChar, codePoint);
 
   String toStr() => String.fromCharCode(codePoint);
 
@@ -328,6 +375,15 @@ class GDecimal {
   final int scale;
   final BigInt unscaled;
   const GDecimal(this.scale, this.unscaled);
+
+  /// Two decimals are equal when they have the same scale and unscaled value,
+  /// as Java's `BigDecimal.equals` does, so `1.0` and `1.00` differ.
+  @override
+  bool operator ==(Object other) =>
+      other is GDecimal && other.scale == scale && other.unscaled == unscaled;
+
+  @override
+  int get hashCode => Object.hash(GDecimal, scale, unscaled);
 
   static final _decimal = RegExp(
     r'^[+-]?(?:(\d+)(?:\.(\d*))?|\.(\d+))(?:[eE]([+-]?\d+))?$',

@@ -407,6 +407,7 @@ final Map<String, Object> grammarRules = {
   'GremlinParser\ttraversalTerminalMethod_next': _t.next,
   'GremlinParser\ttraversalTerminalMethod_toList': _t.toList,
   'GremlinParser\tuuidLiteral': UuidValue,
+  'GremlinParser\tvariable': GValue,
   'GremlinParser\twithOptionKeys': WithOptions,
   'GremlinParser\twithOptionsConstants_all': WithOptions.all,
   'GremlinParser\twithOptionsConstants_ids': WithOptions.ids,

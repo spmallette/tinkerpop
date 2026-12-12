@@ -18,6 +18,7 @@
 import '../driver/transaction.dart';
 import '../structure/graph.dart';
 import 'gremlin_lang.dart';
+import 'gvalue.dart';
 import 'traversal.dart';
 import 'traversal_strategy.dart';
 
@@ -348,6 +349,15 @@ bool _isScope(dynamic arg) => arg is Scope;
 /// Whether [arg] is a Pop token, which comes before the varargs of select.
 bool _isPop(dynamic arg) => arg is Pop;
 
+/// Throws an [ArgumentError] when [arg] is a [GValue]: the grammar takes no
+/// variable in this position of [step].
+dynamic _noGValue(String step, dynamic arg) {
+  if (arg is GValue) {
+    throw ArgumentError.value(arg, 'value', '$step() does not take a GValue');
+  }
+  return arg;
+}
+
 /// A [Vertex] given to from() or to() is sent as `__.V(id)`, as Java's
 /// from(Vertex) and to(Vertex) do; the grammar takes no bare vertex there.
 dynamic _vertexTarget(dynamic target) =>
@@ -391,7 +401,8 @@ class GraphTraversal extends Traversal {
 
   GraphTraversal identity() => _step('identity');
 
-  GraphTraversal constant(dynamic value) => _step('constant', [value]);
+  GraphTraversal constant(dynamic value) =>
+      _step('constant', [_noGValue('constant', value)]);
 
   GraphTraversal V([
     dynamic first = _unspecified,
@@ -492,14 +503,14 @@ class GraphTraversal extends Traversal {
   ]) => _step(
     'to',
     _varArgs(
-      [_vertexTarget(directionOrTarget), first, second, third],
+      [_vertexTarget(_noGValue('to', directionOrTarget)), first, second, third],
       spread: true,
       at: 1,
     ),
   );
 
   GraphTraversal from_(dynamic fromStepLabelOrVertex) =>
-      _step('from', [_vertexTarget(fromStepLabelOrVertex)]);
+      _step('from', [_vertexTarget(_noGValue('from', fromStepLabelOrVertex))]);
 
   GraphTraversal out([
     dynamic first = _unspecified,
@@ -941,7 +952,8 @@ class GraphTraversal extends Traversal {
   GraphTraversal with_(String key, [dynamic value = _unspecified]) =>
       _step('with', _varArgs([key, value], spread: false));
 
-  GraphTraversal coin(dynamic probability) => _step('coin', [probability]);
+  GraphTraversal coin(dynamic probability) =>
+      _step('coin', [_noGValue('coin', probability)]);
 
   GraphTraversal element() => _step('element');
 

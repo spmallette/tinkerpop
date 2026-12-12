@@ -512,6 +512,92 @@ final Map<String, Traversal Function(GraphTraversalSource g)> corpusCases = {
       g.V().has('name', TextP.notEndingWith(Anon.constant('m'))),
   'textp-regex': (g) => g.V().has('a', TextP.regex('a')),
   'textp-notRegex': (g) => g.V().has('a', TextP.notRegex('a')),
+  'traversal-addE-gvalue': (g) => g.V().addE(GValue('x0', 'a')),
+  'traversal-addV-gvalue': (g) => g.V().addV(GValue('x0', 'a')),
+  'traversal-both-gvalues': (g) =>
+      g.V().both(GValue('x0', 'a'), GValue('x1', 'b')),
+  'traversal-bothE-gvalues': (g) =>
+      g.V().bothE(GValue('x0', 'a'), GValue('x1', 'b')),
+  'traversal-call-string-gvalue': (g) =>
+      g.V().call('a', GValue('x0', {'a': 1})),
+  'traversal-call-string-gvalue-traversal': (g) =>
+      g.V().call('a', GValue('x0', {'a': 1}), Anon.out()),
+  'traversal-has-gvalue-string-object': (g) =>
+      g.V().has(GValue('x0', 'a'), 'a', 1),
+  'traversal-has-gvalue-string-predicate': (g) =>
+      g.V().has(GValue('x0', 'a'), 'a', P.gt(1)),
+  'traversal-hasLabel-gvalues': (g) =>
+      g.V().hasLabel(GValue('x0', 'a'), GValue('x1', 'b'), GValue('x2', 'c')),
+  'traversal-in-gvalues': (g) =>
+      g.V().in_(GValue('x0', 'a'), GValue('x1', 'b')),
+  'traversal-inE-gvalues': (g) =>
+      g.V().inE(GValue('x0', 'a'), GValue('x1', 'b')),
+  'traversal-limit-gvalue': (g) => g.V().limit(GValue('x0', 1)),
+  'traversal-limit-scope-gvalue': (g) =>
+      g.V().limit(Scope.local, GValue('x0', 1)),
+  'traversal-mergeE-gvalue': (g) => g.V().mergeE(GValue('x0', {'a': 1})),
+  'traversal-mergeV-gvalue': (g) => g.V().mergeV(GValue('x0', {'a': 1})),
+  'traversal-option-m-gvalue': (g) =>
+      g.V().choose(Anon.out()).option(Merge.onCreate, GValue('x0', {'a': 1})),
+  'traversal-out-gvalues': (g) =>
+      g.V().out(GValue('x0', 'a'), GValue('x1', 'b')),
+  'traversal-outE-gvalues': (g) =>
+      g.V().outE(GValue('x0', 'a'), GValue('x1', 'b')),
+  'traversal-range-gvalues': (g) =>
+      g.V().range(GValue('x0', 1), GValue('x1', 2)),
+  'traversal-range-scope-gvalues': (g) =>
+      g.V().range(Scope.local, GValue('x0', 1), GValue('x1', 2)),
+  'traversal-skip-gvalue': (g) => g.V().skip(GValue('x0', 1)),
+  'traversal-skip-scope-gvalue': (g) =>
+      g.V().skip(Scope.local, GValue('x0', 1)),
+  'traversal-tail-gvalue': (g) => g.V().tail(GValue('x0', 1)),
+  'traversal-tail-scope-gvalue': (g) =>
+      g.V().tail(Scope.local, GValue('x0', 1)),
+  'traversal-to-direction-gvalues': (g) =>
+      g.V().to(Direction.out, GValue('x0', 'a'), GValue('x1', 'b')),
+  'traversal-toE-direction-gvalues': (g) =>
+      g.V().toE(Direction.out, GValue('x0', 'a'), GValue('x1', 'b')),
+  'source-addE-gvalue': (g) => g.addE(GValue('x0', 'a')),
+  'source-addV-gvalue': (g) => g.addV(GValue('x0', 'a')),
+  'source-call-string-gvalue': (g) => g.call('a', GValue('x0', {'a': 1})),
+  'source-call-string-gvalue-traversal': (g) =>
+      g.call('a', GValue('x0', {'a': 1}), Anon.out()),
+  'source-mergeE-gvalue': (g) => g.mergeE(GValue('x0', {'a': 1})),
+  'source-mergeV-gvalue': (g) => g.mergeV(GValue('x0', {'a': 1})),
+  'p-between-gvalues': (g) =>
+      g.V().is_(P.between(GValue('x0', 1), GValue('x1', 2))),
+  'p-eq-gvalue': (g) => g.V().is_(P.eq(GValue('x0', 1))),
+  'p-eq-gvalue-has': (g) => g.V().has('age', P.eq(GValue('x', 29))),
+  'p-gt-gvalue': (g) => g.V().is_(P.gt(GValue('x0', 1))),
+  'p-gte-gvalue': (g) => g.V().is_(P.gte(GValue('x0', 1))),
+  'p-inside-gvalues': (g) =>
+      g.V().is_(P.inside(GValue('x0', 1), GValue('x1', 2))),
+  'p-lt-gvalue': (g) => g.V().is_(P.lt(GValue('x0', 1))),
+  'p-lte-gvalue': (g) => g.V().is_(P.lte(GValue('x0', 1))),
+  'p-neq-gvalue': (g) => g.V().is_(P.neq(GValue('x0', 1))),
+  'p-outside-gvalues': (g) =>
+      g.V().is_(P.outside(GValue('x0', 1), GValue('x1', 2))),
+  'p-within-gvalues': (g) =>
+      g.V().is_(P.within(GValue('x0', 1), GValue('x1', 2))),
+  'p-without-gvalues': (g) =>
+      g.V().is_(P.without(GValue('x0', 1), GValue('x1', 2))),
+  'textp-containing-gvalue': (g) =>
+      g.V().has('a', TextP.containing(GValue('x0', 'a'))),
+  'textp-containing-gvalue-name': (g) =>
+      g.V().has('name', TextP.containing(GValue('x', 'ar'))),
+  'textp-endingWith-gvalue': (g) =>
+      g.V().has('a', TextP.endingWith(GValue('x0', 'a'))),
+  'textp-notContaining-gvalue': (g) =>
+      g.V().has('a', TextP.notContaining(GValue('x0', 'a'))),
+  'textp-notEndingWith-gvalue': (g) =>
+      g.V().has('a', TextP.notEndingWith(GValue('x0', 'a'))),
+  'textp-notRegex-gvalue': (g) =>
+      g.V().has('a', TextP.notRegex(GValue('x0', 'a'))),
+  'textp-notStartingWith-gvalue': (g) =>
+      g.V().has('a', TextP.notStartingWith(GValue('x0', 'a'))),
+  'textp-regex-gvalue': (g) => g.V().has('a', TextP.regex(GValue('x0', 'a'))),
+  'textp-startingWith-gvalue': (g) =>
+      g.V().has('a', TextP.startingWith(GValue('x0', 'a'))),
   ...anonCorpusCases,
 };
 
@@ -528,7 +614,16 @@ class CorpusRow {
   final String caseId;
   final String dart;
 
-  CorpusRow(this.javaClass, this.overload, this.caseId, this.dart);
+  /// The parameters the gremlin uses, as gremlin-dart renders them, or ''.
+  final String parameters;
+
+  CorpusRow(
+    this.javaClass,
+    this.overload,
+    this.caseId,
+    this.dart, [
+    this.parameters = '',
+  ]);
 
   String get key => '$javaClass\t$overload';
 }
@@ -548,7 +643,13 @@ class ExclusionRow {
 List<CorpusRow> parseCorpus(List<List<String>> rows) => [
   for (final cols in rows)
     if (cols.length == 5 || cols.length == 6)
-      CorpusRow(cols[0], cols[1], cols[2], cols[3])
+      CorpusRow(
+        cols[0],
+        cols[1],
+        cols[2],
+        cols[3],
+        cols.length == 6 ? cols[5] : '',
+      )
     else
       throw FormatException('corpus row needs 5 or 6 columns', cols.join('\t')),
 ];
@@ -624,7 +725,15 @@ void main() {
       test(row.caseId, () {
         final call = corpusCases[row.caseId];
         expect(call, isNotNull, reason: 'no Dart call for ${row.caseId}');
-        expect(call!(_g()).gremlinLang.getGremlin(), row.dart);
+        final gremlinLang = call!(_g()).gremlinLang;
+        expect(gremlinLang.getGremlin(), row.dart);
+        final parameters = gremlinLang.parameters;
+        expect(
+          parameters.isEmpty
+              ? ''
+              : GremlinLang.valueToGremlinLiteral(parameters),
+          row.parameters,
+        );
       });
     }
 
