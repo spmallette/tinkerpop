@@ -34,6 +34,7 @@
     },
     "./language": {
       "import": "./build/esm/language/index.js",
+      "require": "./build/cjs/language/index.cjs",
       "types": "./build/esm/language/index.d.ts"
     },
     "./io": {
