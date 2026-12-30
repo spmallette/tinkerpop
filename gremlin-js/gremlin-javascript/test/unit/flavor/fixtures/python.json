@@ -277,5 +277,58 @@
         }
       ]
     }
+  },
+  {
+    "query": "g.V().with_bulk",
+    "expect": {
+      "canonical": "g.V().identity()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 5,
+            "end": 15
+          },
+          "reason": "sugar"
+        }
+      ]
+    }
+  },
+  {
+    "query": "g.V().startingWith",
+    "expect": {
+      "canonical": "g.V().identity()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 5,
+            "end": 18
+          },
+          "reason": "sugar"
+        }
+      ]
+    }
+  },
+  {
+    "query": "g.V().io",
+    "expect": {
+      "error": "uncalled-method",
+      "offset": 6
+    }
+  },
+  {
+    "query": "g.V().ltrim()",
+    "expect": {
+      "error": "unknown-step",
+      "offset": 6
+    }
+  },
+  {
+    "query": "__.ltrim()",
+    "expect": {
+      "canonical": "__.lTrim()",
+      "status": "valid"
+    }
   }
 ]

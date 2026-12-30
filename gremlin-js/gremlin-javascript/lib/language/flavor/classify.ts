@@ -280,8 +280,12 @@ function buildNames(spec: FlavorSpec): FlavorNames {
 /** Where an argument stands, when that decides how a name in it reads. */
 type ArgumentContext = 'none' | 'strategies' | 'class-types';
 
-/** Where a chain of links is: on the source before a spawn, after `tx()`, after its part, or in a traversal. */
-type LinkState = 'source' | 'tx' | 'tx-done' | 'traversal';
+/**
+ * Where a chain of links is: on the source before a spawn, after `tx()`, after its part, on the anonymous root
+ * before its first link, or in a traversal. The GLV class a link is looked up on follows from it: the source class,
+ * the anonymous root's class (Python `__`) or the traversal class.
+ */
+type LinkState = 'source' | 'tx' | 'tx-done' | 'anonymous' | 'traversal';
 
 class Classifier {
   private readonly names: FlavorNames;
@@ -314,9 +318,9 @@ class Classifier {
     const head = body.head;
     if (head.kind === 'Literal') return; // canonical Gremlin's empty query, followed by toString() only
     if (head.kind === 'Name' && head.role === 'package') {
-      this.traversalLinks(body, 1, 'traversal');
+      this.traversalLinks(body, 1, 'anonymous');
     } else if (head.kind === 'Name' && head.role === 'anonymous-root') {
-      this.traversalLinks(body, 0, 'traversal');
+      this.traversalLinks(body, 0, 'anonymous');
     } else {
       this.traversalLinks(body, 0, 'source');
     }
@@ -354,7 +358,7 @@ class Classifier {
       this.args(link.args);
       return 'traversal';
     }
-    if (link.role === 'anonymous-root') return 'traversal';
+    if (link.role === 'anonymous-root') return 'anonymous';
 
     if (state === 'tx-done') {
       this.fail('host-code-after-terminal', `Nothing may follow a transaction part: '${name}'.`, link.span);
@@ -403,7 +407,7 @@ class Classifier {
       this.fail('unknown-spawn', `'${name}' is no spawn or source method of ${this.flavor}.`, link.name.span);
     }
 
-    const step = this.step(name);
+    const step = this.step(name, aliasOwners(state));
     if (step !== undefined) {
       this.set(link, 'step', step.keyword);
       if (step.current !== undefined) link.deprecated = { current: step.current };
@@ -437,7 +441,7 @@ class Classifier {
       return 'traversal';
     }
     if (property === 'unknown-names') {
-      if (this.isKnownMethod(name)) {
+      if (this.isKnownMethod(name, state)) {
         this.fail('uncalled-method', `'${name}' is a method and must be called.`, link.name.span);
       }
       if (state === 'source') {
@@ -452,13 +456,18 @@ class Classifier {
     });
   }
 
-  /** Whether a name is a method of the GLV's traversal classes, which Python finds before any property sugar. */
-  private isKnownMethod(name: string): boolean {
+  /**
+   * Whether a name is a method of the traversal a link follows, which Python finds before any property sugar: a
+   * step, a spawn, a terminal, or a deprecated alias that class defines. A source method or another class's alias
+   * is no such method, so the traversal reads it as a property.
+   */
+  private isKnownMethod(name: string, state: LinkState): boolean {
     const { names } = this;
-    if (names.steps.has(name) || names.spawns.has(name) || names.sourceMethods.has(name)) return true;
+    if (names.steps.has(name) || names.spawns.has(name)) return true;
     if (names.terminals.has(name) || this.spec.hostTerminals.includes(name) || name === names.toString) return true;
-    for (const owned of names.aliases.values()) if (owned.has(name)) return true;
-    return false;
+    // a traversal also has Traversal's deprecated terminal spellings (toList); the anonymous root's class has none
+    const owners = state === 'anonymous' ? ANONYMOUS_OWNERS : [...TRAVERSAL_OWNERS, 'Traversal'];
+    return owners.some((owner) => names.aliases.get(owner)?.has(name) ?? false);
   }
 
   private terminal(link: Mutable<LinkNode>): void {
@@ -489,11 +498,8 @@ class Classifier {
     link.canonical = canonical;
   }
 
-  /** A name as a step, directly or through a deprecated alias of a traversal class. */
-  private step(
-    name: string,
-    owners: readonly string[] = ['GraphTraversal', '__'],
-  ): { keyword: string; current?: string } | undefined {
+  /** A name as a step, directly or through a deprecated alias that one of `owners` defines. */
+  private step(name: string, owners: readonly string[]): { keyword: string; current?: string } | undefined {
     const keyword = this.names.steps.get(name);
     if (keyword !== undefined) return { keyword };
     for (const owner of owners) {
@@ -650,9 +656,9 @@ class Classifier {
     } else if (context !== 'none' && isStrategy) {
       b.role = 'strategy';
       b.canonical = value;
-    } else if (this.bareStatics && this.step(value, ['__']) !== undefined) {
+    } else if (this.bareStatics && this.step(value, ANONYMOUS_OWNERS) !== undefined) {
       b.role = 'bare-step';
-      b.canonical = this.step(value, ['__'])?.keyword;
+      b.canonical = this.step(value, ANONYMOUS_OWNERS)?.keyword;
     } else if (this.bareStatics && names.barePredicates.has(value)) {
       b.role = 'bare-predicate';
       b.canonical = names.barePredicates.get(value);
@@ -709,7 +715,7 @@ class Classifier {
       if (this.spec.anonymousRoots.includes(value)) {
         h.role = 'anonymous-root';
         c.role = 'nested-traversal';
-        this.traversalLinks(c, 0, 'traversal');
+        this.traversalLinks(c, 0, 'anonymous');
         return;
       }
       if (this.spec.classQualifier !== null && value === this.spec.classQualifier) {
@@ -719,7 +725,7 @@ class Classifier {
           if (this.spec.anonymousRoots.includes(qualified)) {
             (first as Mutable<LinkNode>).role = 'anonymous-root';
             c.role = 'nested-traversal';
-            this.traversalLinks(c, 1, 'traversal');
+            this.traversalLinks(c, 1, 'anonymous');
             return;
           }
           const memberClass = this.names.classes.get(first.name.value);
@@ -860,6 +866,14 @@ class Classifier {
     }
   }
 }
+
+/** The GLV classes whose deprecated aliases a link may use: the anonymous root's, or the traversal's. */
+function aliasOwners(state: LinkState): readonly string[] {
+  return state === 'anonymous' ? ANONYMOUS_OWNERS : TRAVERSAL_OWNERS;
+}
+
+const ANONYMOUS_OWNERS: readonly string[] = ['__'];
+const TRAVERSAL_OWNERS: readonly string[] = ['GraphTraversal'];
 
 function sliceText(c: ChainNode): string {
   const parts: string[] = [];
