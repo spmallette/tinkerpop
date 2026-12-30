@@ -1228,7 +1228,8 @@ class Parser {
     const open = this.advance();
     const children: Child[] = [open];
     if (close === ']' && keyed && this.isPunct(':') && this.isPunct(']', 1)) {
-      children.push(this.advance());
+      const colon = this.advance();
+      children.push(colon);
       const closeToken = this.advance();
       children.push(closeToken);
       return {
@@ -1238,6 +1239,7 @@ class Parser {
         collection: 'map',
         syntax: 'bracket',
         open,
+        colon,
         close: closeToken,
         items: [],
         separators: [],

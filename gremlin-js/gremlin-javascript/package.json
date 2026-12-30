@@ -111,7 +111,7 @@
     "build": "rm -rf build && duel --dirs",
     "prepare": "npm run generate && npm run build",
     "test": "npm run unit-test && npm run integration-test",
-    "unit-test": "cross-env TS_NODE_PROJECT='tsconfig.test.json' mocha 'test/unit/**/*.{js,ts}'",
+    "unit-test": "tsc -p tsconfig.test.json && cross-env TS_NODE_PROJECT='tsconfig.test.json' mocha 'test/unit/**/*.{js,ts}'",
     "integration-test": "npm run integration-test-graphbinary",
     "integration-test-graphbinary": "cross-env TS_NODE_PROJECT='tsconfig.test.json' CLIENT_MIMETYPE='application/vnd.graphbinary-v4.0' mocha test/integration -t 5000",
     "TODO": "# test other mime types like graphbinary stringd",

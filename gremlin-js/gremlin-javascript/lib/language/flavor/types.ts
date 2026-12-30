@@ -329,6 +329,8 @@ export interface CollectionNode extends NodeBase<'Collection'> {
   /** The Go composite's type. */
   readonly type?: TypeNode;
   readonly open: Token;
+  /** The ':' of the empty map `[:]` (Groovy and canonical); absent otherwise. */
+  readonly colon?: Token;
   readonly close: Token;
   readonly items: readonly (Expression | KeyedNode)[];
   readonly separators: readonly Token[];
