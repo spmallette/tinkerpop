@@ -78,8 +78,9 @@ export interface GremlinToken {
  */
 export interface GremlinParseResult {
     /**
-     * The parse tree, a `QueryListContext`, present even when `errors` is not empty. Its shape follows the rule and
-     * alternative names of Gremlin.g4, with no compatibility promise beyond that grammar.
+     * The parse tree, the start rule's context (a `QueryListContext` for {@link parseGremlin}), present even when
+     * `errors` is not empty. Its shape follows the rule and alternative names of Gremlin.g4, with no compatibility
+     * promise beyond that grammar.
      */
     readonly tree: ParseTree;
     /**
