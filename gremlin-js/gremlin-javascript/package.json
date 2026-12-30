@@ -37,6 +37,11 @@
       "require": "./build/cjs/language/index.cjs",
       "types": "./build/esm/language/index.d.ts"
     },
+    "./language/flavor": {
+      "import": "./build/esm/language/flavor/index.js",
+      "require": "./build/cjs/language/flavor/index.cjs",
+      "types": "./build/esm/language/flavor/index.d.ts"
+    },
     "./io": {
       "import": "./build/esm/structure/io/binary/GraphBinary.js",
       "types": "./build/esm/structure/io/binary/GraphBinary.d.ts"
@@ -46,6 +51,9 @@
     "*": {
       "language": [
         "./build/esm/language/index.d.ts"
+      ],
+      "language/flavor": [
+        "./build/esm/language/flavor/index.d.ts"
       ]
     }
   },
