@@ -1,0 +1,71 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+
+import type { FlavorSpec } from './index.js';
+
+/** Go with gremlin-go, which has no static imports: steps, predicates and enums are package members. */
+export const go: FlavorSpec = {
+  name: 'go',
+  comments: { line: '//', block: true },
+  strings: ['double', 'raw-backtick', 'char'],
+  stringPrefixLetters: '',
+  interpolation: 'none',
+  integerSuffixes: [],
+  unsignedIntegerSuffixes: [],
+  floatSuffixes: [],
+  unsuffixedDecimal: 'double',
+  sugar: { property: 'none', method: false, index: false, range: false, slice: false, traversalOperators: false },
+  closures: false,
+  lambdaHeads: [],
+  typeArguments: 'none',
+  wrappers: { await: false, semicolon: false, parentheses: false },
+  lineRule: 'go',
+  literalWords: { true: 'true', false: 'false', null: 'nil' },
+  // the second is the alias the gremlin-go documentation declares: var __ = gremlingo.T__
+  anonymousRoots: ['gremlingo.T__', '__'],
+  bareStatics: false,
+  spread: 'suffix-dots',
+  hostTerminals: ['GetResultSet'],
+  hostSourceMethods: [],
+  deprecatedAliases: [],
+  memberAliases: [],
+  shadowedBareNames: [],
+  classQualifier: 'gremlingo',
+  // gremlingo package variables named after a grammar class, which the gremlin-go documentation aliases by the
+  // same name
+  classAliases: [
+    'Barrier',
+    'Cardinality',
+    'Column',
+    'Direction',
+    'Order',
+    'Pick',
+    'Pop',
+    'Scope',
+    'T',
+    'DT',
+    'GType',
+    'Merge',
+    'Operator',
+    'P',
+    'TextP',
+    'WithOptions',
+    'IO',
+  ],
+};
