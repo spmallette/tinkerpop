@@ -22,6 +22,7 @@
 
 import TranslateVisitor from './TranslateVisitor.js';
 import { TranslatorException } from './TranslatorException.js';
+import { toFlavor } from '../flavor/spelling.js';
 
 /**
  * Converts a Gremlin traversal string into a Python source code representation.
@@ -34,7 +35,7 @@ export default class PythonTranslateVisitor extends TranslateVisitor {
     }
 
     protected override processGremlinSymbol(step: string): string {
-        return SymbolHelper.toPython(step);
+        return toFlavor('python', step);
     }
 
     protected override getCardinalityFunctionClass(): string {
@@ -299,7 +300,7 @@ export default class PythonTranslateVisitor extends TranslateVisitor {
 
     visitConfiguration(ctx: any): void {
         const keyText: string = ctx.keyword() != null ? ctx.keyword().getText() : ctx.nakedKey().getText();
-        this.sb.push(SymbolHelper.toPython(keyText));
+        this.sb.push(toFlavor('python', keyText));
         this.sb.push('=');
         this.visit(ctx.genericArgument());
     }
@@ -334,51 +335,3 @@ function formatDatetimePythonStyle(s: string): string {
     result += '+00:00';
     return result;
 }
-
-class SymbolHelper {
-    private static readonly TO_PYTHON_MAP: Record<string, string> = {
-        'global': 'global_',
-        'all': 'all_',
-        'and': 'and_',
-        'any': 'any_',
-        'as': 'as_',
-        'filter': 'filter_',
-        'format': 'format_',
-        'from': 'from_',
-        'id': 'id_',
-        'in': 'in_',
-        'is': 'is_',
-        'list': 'list_',
-        'max': 'max_',
-        'min': 'min_',
-        'or': 'or_',
-        'not': 'not_',
-        'range': 'range_',
-        'set': 'set_',
-        'sum': 'sum_',
-        'with': 'with_',
-    };
-
-    static toPython(symbol: string): string {
-        return SymbolHelper.TO_PYTHON_MAP[symbol] ?? convertCamelCaseToSnakeCase(symbol);
-    }
-}
-
-function convertCamelCaseToSnakeCase(camelCase: string): string {
-    if (!camelCase) return camelCase;
-    // skip if this is a class/enum indicated by the first letter being upper case
-    if (camelCase.charAt(0) === camelCase.charAt(0).toUpperCase() && /[A-Z]/.test(camelCase.charAt(0))) {
-        return camelCase;
-    }
-    let result = '';
-    for (const c of camelCase) {
-        if (c >= 'A' && c <= 'Z') {
-            result += '_' + c.toLowerCase();
-        } else {
-            result += c;
-        }
-    }
-    return result;
-}
-
-

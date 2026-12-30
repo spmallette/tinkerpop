@@ -23,6 +23,7 @@
 
 import TranslateVisitor from './TranslateVisitor.js';
 import { TranslatorException } from './TranslatorException.js';
+import { toFlavor } from '../flavor/spelling.js';
 
 /**
  * Converts a Gremlin traversal string into a JavaScript source code representation.
@@ -35,7 +36,7 @@ export default class JavascriptTranslateVisitor extends TranslateVisitor {
     }
 
     protected override processGremlinSymbol(step: string): string {
-        return SymbolHelper.toJavascript(step);
+        return toFlavor('javascript', step);
     }
 
     protected override getCardinalityFunctionClass(): string {
@@ -68,7 +69,7 @@ export default class JavascriptTranslateVisitor extends TranslateVisitor {
 
     visitConfiguration(ctx: any): void {
         const keyText: string = ctx.keyword() != null ? ctx.keyword().getText() : ctx.nakedKey().getText();
-        this.sb.push(SymbolHelper.toJavascript(keyText));
+        this.sb.push(toFlavor('javascript', keyText));
         this.sb.push(': ');
         this.visit(ctx.genericArgument());
     }
@@ -249,18 +250,4 @@ function formatDatetimeJavaStyle(s: string): string {
     }
     result += 'Z';
     return result;
-}
-
-class SymbolHelper {
-    private static readonly TO_JS_MAP: Record<string, string> = {
-        'from': 'from_',
-        'in': 'in_',
-        'with': 'with_',
-        'bigdecimal': 'bigDecimal',
-        'bigint': 'bigInt',
-    };
-
-    static toJavascript(symbol: string): string {
-        return SymbolHelper.TO_JS_MAP[symbol] ?? symbol;
-    }
 }
