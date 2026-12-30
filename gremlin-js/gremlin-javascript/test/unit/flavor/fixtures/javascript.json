@@ -1,0 +1,47 @@
+[
+  {
+    "query": "g.V().map(String::valueOf)",
+    "expect": {
+      "error": "unexpected-token",
+      "offset": 17
+    }
+  },
+  {
+    "query": "$g.V($ids).count()",
+    "sourceName": "$g",
+    "expect": {
+      "canonical": "g.V($ids).count()",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "g.V(...ids)",
+    "expect": {
+      "canonical": "g.V()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 4,
+            "end": 10
+          },
+          "reason": "host-spread"
+        }
+      ]
+    }
+  },
+  {
+    "query": "g.V().limit(-1)",
+    "expect": {
+      "canonical": "g.V().limit(-1)",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "g.V().range(0,-1)",
+    "expect": {
+      "canonical": "g.V().range(0, -1)",
+      "status": "valid"
+    }
+  }
+]

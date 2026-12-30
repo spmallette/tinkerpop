@@ -1,0 +1,170 @@
+[
+  {
+    "query": "",
+    "expect": {
+      "error": "empty-query",
+      "offset": 0
+    }
+  },
+  {
+    "query": "g.V().out() /* c */",
+    "expect": {
+      "error": "unexpected-character",
+      "offset": 12
+    }
+  },
+  {
+    "query": "g.V() /* */",
+    "expect": {
+      "error": "unexpected-character",
+      "offset": 6
+    }
+  },
+  {
+    "query": "g.V().has(\"a",
+    "expect": {
+      "error": "unterminated-string",
+      "offset": 10
+    }
+  },
+  {
+    "query": "g.V().out())",
+    "expect": {
+      "error": "unexpected-token",
+      "offset": 11
+    }
+  },
+  {
+    "query": "x.out()",
+    "expect": {
+      "error": "not-a-query",
+      "offset": 0
+    }
+  },
+  {
+    "query": "g.V(); g.E()",
+    "expect": {
+      "error": "second-query",
+      "offset": 5
+    }
+  },
+  {
+    "query": "g.V().oot()",
+    "expect": {
+      "error": "unknown-step",
+      "offset": 6
+    }
+  },
+  {
+    "query": "g.X()",
+    "expect": {
+      "error": "unknown-spawn",
+      "offset": 2
+    }
+  },
+  {
+    "query": "g.V().has(\"age\", P.gtt(1))",
+    "expect": {
+      "error": "unknown-member",
+      "offset": 19
+    }
+  },
+  {
+    "query": "g.V(foo())",
+    "expect": {
+      "error": "not-gremlin",
+      "offset": 4
+    }
+  },
+  {
+    "query": "g.V().limit(1 + 1)",
+    "expect": {
+      "error": "not-gremlin",
+      "offset": 12
+    }
+  },
+  {
+    "query": "g.V().out",
+    "expect": {
+      "error": "sugar-not-in-flavor",
+      "offset": 5
+    }
+  },
+  {
+    "query": "g.V()[0]",
+    "expect": {
+      "error": "sugar-not-in-flavor",
+      "offset": 5
+    }
+  },
+  {
+    "query": "\"\"",
+    "expect": {
+      "canonical": "\"\"",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "''",
+    "expect": {
+      "canonical": "''",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "\"\".toString()",
+    "expect": {
+      "canonical": "\"\".toString()",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "\"\".count()",
+    "expect": {
+      "error": "unexpected-token",
+      "offset": 2
+    }
+  },
+  {
+    "query": "__.out().in()",
+    "expect": {
+      "canonical": "__.out().in()",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "g.V().has(id, 1)",
+    "expect": {
+      "canonical": "g.V().has(id, 1)",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "g.V().has(T.id, 1)",
+    "expect": {
+      "canonical": "g.V().has(T.id, 1)",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "g.V().toV(OUT)",
+    "expect": {
+      "canonical": "g.V().toV(OUT)",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "g.V().toV(Direction.OUT)",
+    "expect": {
+      "canonical": "g.V().toV(Direction.OUT)",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "g.inject(PDT(\"x\", \"y\"))",
+    "expect": {
+      "canonical": "g.inject(PDT(\"x\", \"y\"))",
+      "status": "valid"
+    }
+  }
+]

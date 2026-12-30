@@ -1,0 +1,211 @@
+[
+  {
+    "query": "g.V(ids..., 1)",
+    "expect": {
+      "error": "unexpected-token",
+      "offset": 10
+    }
+  },
+  {
+    "query": "g.V().Out()\n.In()",
+    "expect": {
+      "error": "line-break-ends-statement",
+      "offset": 12
+    }
+  },
+  {
+    "query": "g.V() /* a\nb */.Out()",
+    "expect": {
+      "error": "line-break-ends-statement",
+      "offset": 15
+    }
+  },
+  {
+    "query": "g.V().Next(2)",
+    "expect": {
+      "error": "unknown-step",
+      "offset": 6
+    }
+  },
+  {
+    "query": "g.V() /* a */.Out()",
+    "expect": {
+      "canonical": "g.V().out()",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "gremlingo.T__.Out().In()",
+    "expect": {
+      "canonical": "__.out().in()",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "__.Out().In()",
+    "expect": {
+      "canonical": "__.out().in()",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "图.V(ïds).Count()",
+    "sourceName": "图",
+    "expect": {
+      "canonical": "g.V(ïds).count()",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "g.V().Where(__.Out()).Count()",
+    "expect": {
+      "canonical": "g.V().where(__.out()).count()",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "g.V().Has(\"age\", P.Gt(30))",
+    "expect": {
+      "canonical": "g.V().has(\"age\", P.gt(30))",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "g.V().Has(\"age\", gremlingo.P.Gt(30))",
+    "expect": {
+      "canonical": "g.V().has(\"age\", P.gt(30))",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "g.V().Has(\"name\", TextP.StartingWith(\"m\"))",
+    "expect": {
+      "canonical": "g.V().has(\"name\", TextP.startingWith(\"m\"))",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "g.V().ValueMap().With(WithOptions.Tokens)",
+    "expect": {
+      "canonical": "g.V().valueMap().with(WithOptions.tokens)",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "g.V().ValueMap().With(gremlingo.WithOptions.Tokens)",
+    "expect": {
+      "canonical": "g.V().valueMap().with(WithOptions.tokens)",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "g.Io(\"f\").With(IO.Reader, IO.Graphson).Read()",
+    "expect": {
+      "canonical": "g.io(\"f\").with(IO.reader, IO.graphson).read()",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "g.V().Has(\"age\", gt(30))",
+    "expect": {
+      "canonical": "g.V().identity()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 17,
+            "end": 23
+          },
+          "reason": "host-expression"
+        }
+      ]
+    }
+  },
+  {
+    "query": "g.V().Order().By(\"age\", order.Desc)",
+    "expect": {
+      "canonical": "g.V().order().identity()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 24,
+            "end": 34
+          },
+          "reason": "host-expression"
+        }
+      ]
+    }
+  },
+  {
+    "query": "g.V(ids...)",
+    "expect": {
+      "canonical": "g.V()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 4,
+            "end": 10
+          },
+          "reason": "host-spread"
+        }
+      ]
+    }
+  },
+  {
+    "query": "g.V().Has(\"age\", gremlingo.P.Within(vals...))",
+    "expect": {
+      "canonical": "g.V().identity()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 36,
+            "end": 43
+          },
+          "reason": "host-spread"
+        }
+      ]
+    }
+  },
+  {
+    "query": "g.V().NextN(2)",
+    "expect": {
+      "canonical": "g.V().next(2)",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "g.V().Where(Out())",
+    "expect": {
+      "canonical": "g.V().identity()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 12,
+            "end": 17
+          },
+          "reason": "host-expression"
+        }
+      ]
+    }
+  },
+  {
+    "query": "g.V().Has(\"age\", gremlingo.P.Gt(x * 2))",
+    "expect": {
+      "canonical": "g.V().identity()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 32,
+            "end": 37
+          },
+          "reason": "host-expression"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "query": "@graph.V(@ids).Count()",
+    "sourceName": "graph",
+    "expect": {
+      "canonical": "g.V(ids).count()",
+      "status": "partial"
+    }
+  },
+  {
+    "query": "g.WithoutStrategies(typeof(ReadOnlyStrategy)).V()",
+    "expect": {
+      "canonical": "g.withoutStrategies(ReadOnlyStrategy).V()",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "g.V().NextTraverser()",
+    "expect": {
+      "canonical": "g.V()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 5,
+            "end": 21
+          },
+          "reason": "host-terminal"
+        }
+      ]
+    }
+  },
+  {
+    "query": "await gtx.AddV(\"person\").Property(\"name\", \"jorge\").Promise(t => t.Iterate());",
+    "sourceName": "gtx",
+    "expect": {
+      "canonical": "g.addV(\"person\").property(\"name\", \"jorge\")",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 50,
+            "end": 76
+          },
+          "reason": "host-terminal"
+        }
+      ]
+    }
+  },
+  {
+    "query": "g.V().Has($@\"a{x}\")",
+    "expect": {
+      "canonical": "g.V().identity()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 10,
+            "end": 18
+          },
+          "reason": "interpolated-string"
+        }
+      ]
+    }
+  },
+  {
+    "query": "g.V().Has(@$\"a{x}\")",
+    "expect": {
+      "canonical": "g.V().identity()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 10,
+            "end": 18
+          },
+          "reason": "interpolated-string"
+        }
+      ]
+    }
+  },
+  {
+    "query": "g.V().Has($\"\"\"a{x}\"\"\")",
+    "expect": {
+      "canonical": "g.V().identity()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 10,
+            "end": 21
+          },
+          "reason": "interpolated-string"
+        }
+      ]
+    }
+  }
+]

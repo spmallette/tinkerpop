@@ -77,6 +77,7 @@ export type {
 } from './types.js';
 
 export { positionOf } from './position.js';
+export { readGremlin } from './read.js';
 
 /** The flavor names, in a fixed order. */
 export const FLAVOR_NAMES: readonly FlavorName[] = Object.freeze([

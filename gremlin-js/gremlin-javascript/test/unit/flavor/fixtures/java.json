@@ -1,0 +1,224 @@
+[
+  {
+    "query": "g.V(#)",
+    "expect": {
+      "error": "unexpected-character",
+      "offset": 4
+    }
+  },
+  {
+    "query": "g.V().has(\"a",
+    "expect": {
+      "error": "unterminated-string",
+      "offset": 10
+    }
+  },
+  {
+    "query": "g.V() /* x",
+    "expect": {
+      "error": "unterminated-comment",
+      "offset": 6
+    }
+  },
+  {
+    "query": "x = g.V()",
+    "expect": {
+      "error": "unexpected-token",
+      "offset": 0
+    }
+  },
+  {
+    "query": "g.V().out())",
+    "expect": {
+      "error": "unexpected-token",
+      "offset": 11
+    }
+  },
+  {
+    "query": "g.V().has(\"a\" \"b\")",
+    "expect": {
+      "error": "unexpected-token",
+      "offset": 14
+    }
+  },
+  {
+    "query": "g.V().has(\"a\", 1",
+    "expect": {
+      "error": "unexpected-token",
+      "offset": 16
+    }
+  },
+  {
+    "query": "g.V(); g.E()",
+    "expect": {
+      "error": "second-query",
+      "offset": 7
+    }
+  },
+  {
+    "query": "g.V().promise(t -> t.toList()).join()",
+    "expect": {
+      "error": "host-code-after-terminal",
+      "offset": 30
+    }
+  },
+  {
+    "query": "g.V().out",
+    "expect": {
+      "error": "sugar-not-in-flavor",
+      "offset": 5
+    }
+  },
+  {
+    "query": "g.V()[0]",
+    "expect": {
+      "error": "sugar-not-in-flavor",
+      "offset": 5
+    }
+  },
+  {
+    "query": "g.V(*ids)",
+    "expect": {
+      "error": "unexpected-token",
+      "offset": 4
+    }
+  },
+  {
+    "query": "\"\"",
+    "expect": {
+      "error": "not-a-query",
+      "offset": 0
+    }
+  },
+  {
+    "query": "__.out().in()",
+    "expect": {
+      "canonical": "__.out().in()",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "x.V()",
+    "sourceName": "x",
+    "expect": {
+      "canonical": "g.V()",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "x.V(x).out()",
+    "sourceName": "x",
+    "expect": {
+      "canonical": "g.V(x).out()",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "g.V()",
+    "sourceName": "x",
+    "expect": {
+      "error": "not-a-query",
+      "offset": 0
+    }
+  },
+  {
+    "query": "$g.V($ids).count()",
+    "sourceName": "$g",
+    "expect": {
+      "canonical": "g.V($ids).count()",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "g.V().map(String::valueOf)",
+    "expect": {
+      "canonical": "g.V().identity()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 10,
+            "end": 25
+          },
+          "reason": "opaque"
+        }
+      ]
+    }
+  },
+  {
+    "query": "g.withoutStrategies(ReadOnlyStrategy.class).V()",
+    "expect": {
+      "canonical": "g.withoutStrategies(ReadOnlyStrategy).V()",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "g.V().has(\"a\", P.typeOf(Integer.class))",
+    "expect": {
+      "canonical": "g.V().identity()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 24,
+            "end": 37
+          },
+          "reason": "host-expression"
+        }
+      ]
+    }
+  },
+  {
+    "query": "g.V().promise(t -> t.toList())",
+    "expect": {
+      "canonical": "g.V()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 5,
+            "end": 30
+          },
+          "reason": "host-terminal"
+        }
+      ]
+    }
+  },
+  {
+    "query": "g.V().where(out())",
+    "expect": {
+      "canonical": "g.V().where(out())",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "g.V().has(id, 1)",
+    "expect": {
+      "canonical": "g.V().has(id, 1)",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "g.V().toV(OUT)",
+    "expect": {
+      "canonical": "g.V().toV(OUT)",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "g.V().has(\"a\", x + \"b\")",
+    "expect": {
+      "canonical": "g.V().identity()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 15,
+            "end": 22
+          },
+          "reason": "host-expression"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,265 @@
+[
+  {
+    "query": "g.V().map{ it ",
+    "expect": {
+      "error": "unbalanced-bracket",
+      "offset": 9
+    }
+  },
+  {
+    "query": "g.V()::foo",
+    "expect": {
+      "error": "unexpected-token",
+      "offset": 5
+    }
+  },
+  {
+    "query": "g.V().foo(1)",
+    "expect": {
+      "error": "unknown-step",
+      "offset": 6
+    }
+  },
+  {
+    "query": "$g.V($ids).count()",
+    "sourceName": "$g",
+    "expect": {
+      "canonical": "g.V($ids).count()",
+      "status": "valid"
+    }
+  },
+  {
+    "query": "g.V().hasLabel('person').sideEffect(System.out.&println)",
+    "expect": {
+      "canonical": "g.V().hasLabel(\"person\").identity()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 36,
+            "end": 55
+          },
+          "reason": "opaque"
+        }
+      ]
+    }
+  },
+  {
+    "query": "g.V().map(String::valueOf)",
+    "expect": {
+      "canonical": "g.V().identity()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 10,
+            "end": 25
+          },
+          "reason": "opaque"
+        }
+      ]
+    }
+  },
+  {
+    "query": "g.V(*ids)",
+    "expect": {
+      "canonical": "g.V()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 4,
+            "end": 8
+          },
+          "reason": "host-spread"
+        }
+      ]
+    }
+  },
+  {
+    "query": "g.V",
+    "expect": {
+      "canonical": "g.V()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 1,
+            "end": 3
+          },
+          "reason": "sugar"
+        }
+      ]
+    }
+  },
+  {
+    "query": "g.V.name",
+    "expect": {
+      "canonical": "g.V().identity()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 1,
+            "end": 3
+          },
+          "reason": "sugar"
+        },
+        {
+          "span": {
+            "start": 3,
+            "end": 8
+          },
+          "reason": "sugar"
+        }
+      ]
+    }
+  },
+  {
+    "query": "g.V.outE.weight",
+    "expect": {
+      "canonical": "g.V().identity().identity()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 1,
+            "end": 3
+          },
+          "reason": "sugar"
+        },
+        {
+          "span": {
+            "start": 3,
+            "end": 8
+          },
+          "reason": "sugar"
+        },
+        {
+          "span": {
+            "start": 8,
+            "end": 15
+          },
+          "reason": "sugar"
+        }
+      ]
+    }
+  },
+  {
+    "query": "g.V().age()",
+    "expect": {
+      "canonical": "g.V().identity()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 5,
+            "end": 11
+          },
+          "reason": "sugar"
+        }
+      ]
+    }
+  },
+  {
+    "query": "g.V[0..2]",
+    "expect": {
+      "canonical": "g.V().identity()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 1,
+            "end": 3
+          },
+          "reason": "sugar"
+        },
+        {
+          "span": {
+            "start": 3,
+            "end": 9
+          },
+          "reason": "sugar"
+        }
+      ]
+    }
+  },
+  {
+    "query": "g.V[0..<2]",
+    "expect": {
+      "canonical": "g.V().identity()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 1,
+            "end": 3
+          },
+          "reason": "sugar"
+        },
+        {
+          "span": {
+            "start": 3,
+            "end": 10
+          },
+          "reason": "sugar"
+        }
+      ]
+    }
+  },
+  {
+    "query": "g.V[2]",
+    "expect": {
+      "canonical": "g.V().identity()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 1,
+            "end": 3
+          },
+          "reason": "sugar"
+        },
+        {
+          "span": {
+            "start": 3,
+            "end": 6
+          },
+          "reason": "sugar"
+        }
+      ]
+    }
+  },
+  {
+    "query": "g.V().where(outE('knows') & outE('created'))",
+    "expect": {
+      "canonical": "g.V().identity()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 12,
+            "end": 43
+          },
+          "reason": "sugar"
+        }
+      ]
+    }
+  },
+  {
+    "query": "g.V().has('a', x ? 1 : 2)",
+    "expect": {
+      "canonical": "g.V().identity()",
+      "status": "partial",
+      "unchecked": [
+        {
+          "span": {
+            "start": 15,
+            "end": 24
+          },
+          "reason": "host-expression"
+        }
+      ]
+    }
+  }
+]
