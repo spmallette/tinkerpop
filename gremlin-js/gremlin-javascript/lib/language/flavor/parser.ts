@@ -66,7 +66,7 @@ import type {
 import type { FlavorSpec } from './spec/index.js';
 import type { Lexeme } from './lexer.js';
 import { positionOf } from './position.js';
-import { toFlavor } from './spelling.js';
+import { spellsTerminalsByArgumentCount, toFlavor, toStringName } from './spelling.js';
 import { vocabulary } from './generated/vocabulary.js';
 
 export interface ParseOptions {
@@ -116,51 +116,6 @@ const KEYED_STOPS: ReadonlySet<string> = new Set([':', '=']);
 const SLICE_STOPS: ReadonlySet<string> = new Set([':']);
 const RANGE_STOPS: ReadonlySet<string> = new Set(['..', '..<']);
 
-/** The binary and ternary host operators of every flavor but Python (and of canonical, where they are errors). */
-const HOST_OPERATORS = new Set([
-  '+',
-  '-',
-  '*',
-  '/',
-  '%',
-  '^',
-  '==',
-  '!=',
-  '===',
-  '!==',
-  '<',
-  '>',
-  '<=',
-  '>=',
-  '&&',
-  '||',
-  '<<',
-  '**',
-  '??',
-  '?',
-  '?:',
-  '&^',
-]);
-const PYTHON_OPERATORS = new Set([
-  '+',
-  '-',
-  '*',
-  '/',
-  '//',
-  '%',
-  '**',
-  '@',
-  '^',
-  '==',
-  '!=',
-  '<',
-  '>',
-  '<=',
-  '>=',
-  '<<',
-]);
-const PYTHON_OPERATOR_WORDS = new Set(['and', 'or', 'not', 'in', 'is', 'if', 'else']);
-
 /** Cast types after which a sign starts the operand, as in `(sbyte) -1`. */
 const PRIMITIVE_TYPES = new Set([
   'byte',
@@ -193,10 +148,12 @@ function spanOf(children: readonly Child[]): SourceSpan {
   return { start: firstToken(children[0]).span.start, end: lastToken(children[children.length - 1]).span.end };
 }
 
-function hasLineBreak(t: Token, go: boolean, side: 'leading' | 'trailing'): boolean {
+/** Whether a token's trivia on one side holds a line break; `blockComments` counts a block comment holding one. */
+function hasLineBreak(t: Token, blockComments: boolean, side: 'leading' | 'trailing'): boolean {
   return t[side].some(
     (tr) =>
-      tr.kind === 'newline' || (go && tr.kind === 'comment' && tr.text.startsWith('/*') && /[\r\n]/.test(tr.text)),
+      tr.kind === 'newline' ||
+      (blockComments && tr.kind === 'comment' && tr.text.startsWith('/*') && /[\r\n]/.test(tr.text)),
   );
 }
 
@@ -207,12 +164,10 @@ class Parser {
   private bodyStart = 0;
   anonymous = false;
   private readonly operators: ReadonlySet<string>;
+  private readonly operatorWords: ReadonlySet<string>;
   private readonly terminalNames: ReadonlySet<string>;
   private readonly hostTerminals: ReadonlySet<string>;
   private readonly toStringName: string;
-  private readonly hasNew: boolean;
-  private readonly hasCasts: boolean;
-  private readonly hasTypeArgumentScan: boolean;
 
   constructor(
     private readonly lexemes: readonly Lexeme[],
@@ -220,7 +175,8 @@ class Parser {
     private readonly sourceName: string,
   ) {
     const flavor = spec.name;
-    this.operators = flavor === 'python' ? PYTHON_OPERATORS : HOST_OPERATORS;
+    this.operators = new Set(spec.operators);
+    this.operatorWords = new Set(spec.operatorWords);
     const terminals = new Set<string>();
     for (const { keyword } of vocabulary.terminals) {
       for (let n = 0; n <= 1; n++) terminals.add(toFlavor(flavor, keyword, 'terminal', n));
@@ -230,13 +186,7 @@ class Parser {
     }
     this.terminalNames = terminals;
     this.hostTerminals = new Set(spec.hostTerminals);
-    // spelled here rather than through toFlavor, whose spelling tables would look the name up on Object.prototype
-    this.toStringName =
-      flavor === 'python' ? 'to_string' : flavor === 'dotnet' || flavor === 'go' ? 'ToString' : 'toString';
-    this.hasNew = flavor !== 'python' && flavor !== 'go';
-    this.hasCasts = flavor === 'java' || flavor === 'groovy' || flavor === 'dotnet';
-    this.hasTypeArgumentScan =
-      flavor === 'java' || flavor === 'groovy' || flavor === 'javascript' || flavor === 'dotnet';
+    this.toStringName = toStringName(flavor);
   }
 
   // ---------------------------------------------------------------------------------------------------------------
@@ -295,12 +245,14 @@ class Parser {
     const cur = this.at(i);
     if (cur.type === 'eof') return;
     const prev = this.at(i - 1);
-    const go = rule === 'go';
-    if (!hasLineBreak(prev.token, go, 'trailing') && !hasLineBreak(cur.token, go, 'leading')) return;
+    const blockComments = rule === 'after-operand';
+    if (!hasLineBreak(prev.token, blockComments, 'trailing') && !hasLineBreak(cur.token, blockComments, 'leading')) {
+      return;
+    }
     let breaks = false;
-    if (rule === 'python') {
+    if (rule === 'outside-brackets') {
       breaks = this.depth === 0;
-    } else if (rule === 'go') {
+    } else if (rule === 'after-operand') {
       breaks =
         prev.type === 'name' ||
         prev.type === 'number' ||
@@ -427,7 +379,7 @@ class Parser {
     if (lx.type === 'eof') this.unexpected(lx);
     const t = lx.type === 'punct' ? lx.token.text : undefined;
     if (t === '&' || t === '|') {
-      if (this.spec.name !== 'groovy') {
+      if (!this.spec.sugar.traversalOperators) {
         this.fail('unsupported-expression', `'${t}' between traversals is not ${this.spec.name}.`, {
           start: this.bodyStart,
           end: lx.token.span.end,
@@ -456,7 +408,6 @@ class Parser {
   private body(): ChainNode | NameNode | LiteralNode {
     this.bodyStart = this.peek().token.span.start;
     const head = this.primary();
-    const flavor = this.spec.name;
     let emptyQuery = false;
     if (head.kind === 'Name' && head.token.value === this.sourceName) {
       (head as Mutable<NameNode>).role = 'source';
@@ -475,7 +426,7 @@ class Parser {
       (head as Mutable<NameNode>).role = 'package';
       this.anonymous = true;
     } else if (
-      flavor === 'canonical' &&
+      this.spec.emptyQuery &&
       head.kind === 'Literal' &&
       head.sign === undefined &&
       (head.token.text === '""' || head.token.text === "''")
@@ -524,11 +475,12 @@ class Parser {
     });
   }
 
-  /** Whether a link named like a terminal is that terminal: in Go the spelling depends on the argument count. */
+  /** Whether a link named like a terminal is that terminal, where the spelling depends on the argument count (Go). */
   private isTerminalCall(link: LinkNode): boolean {
-    if (this.spec.name !== 'go') return true;
+    const flavor = this.spec.name;
+    if (!spellsTerminalsByArgumentCount(flavor)) return true;
     const count = link.args?.items.length ?? 0;
-    return vocabulary.terminals.some(({ keyword }) => toFlavor('go', keyword, 'terminal', count) === link.name.value);
+    return vocabulary.terminals.some(({ keyword }) => toFlavor(flavor, keyword, 'terminal', count) === link.name.value);
   }
 
   // ---------------------------------------------------------------------------------------------------------------
@@ -563,7 +515,7 @@ class Parser {
 
   /** Whether the `<` at i opens type arguments: after `.` in Java, or after a name when a call or braces follow. */
   private typeArgumentsAt(i: number): number {
-    if (!this.hasTypeArgumentScan || this.punctAt(i) !== '<') return -1;
+    if (!this.spec.typeArgumentScan || this.punctAt(i) !== '<') return -1;
     const end = this.angleEnd(i);
     if (end < 0) return -1;
     if (this.spec.typeArguments === 'witness' && this.punctAt(i - 1) === '.') return end;
@@ -589,12 +541,12 @@ class Parser {
 
   /** The index of the `)` of a cast starting with the `(` at i, or -1. */
   private castAt(i: number): number {
-    if (!this.hasCasts || this.punctAt(i) !== '(') return -1;
+    if (!this.spec.casts || this.punctAt(i) !== '(') return -1;
     const end = this.typeEnd(i + 1);
     if (end < 0 || this.punctAt(end) !== ')') return -1;
     const next = this.at(end + 1);
     if (next.type === 'name') {
-      return this.spec.name === 'groovy' && next.token.value === 'as' ? -1 : end;
+      return this.spec.coercion && next.token.value === 'as' ? -1 : end;
     }
     if (next.type === 'number' || next.type === 'string' || next.type === 'char') return end;
     const t = next.type === 'punct' ? next.token.text : undefined;
@@ -623,13 +575,12 @@ class Parser {
    * bracket or one of `stops`. A `-` or `+` in prefix position is a sign, not an operator.
    */
   private operatorInElement(i: number, stops: ReadonlySet<string>): boolean {
-    const python = this.spec.name === 'python';
     let operand = false;
     for (let j = i; ; j++) {
       const lx = this.at(j);
       if (lx.type === 'eof') return false;
       if (lx.type === 'name') {
-        if (python && PYTHON_OPERATOR_WORDS.has(lx.token.value) && this.punctAt(j - 1) !== '.') return true;
+        if (this.operatorWords.has(lx.token.value) && this.punctAt(j - 1) !== '.') return true;
         operand = true;
         continue;
       }
@@ -757,7 +708,7 @@ class Parser {
 
   /** An element whose top level holds a host operator: one opaque node; in canonical, an error. */
   private operatorExpression(stops: ReadonlySet<string>): OpaqueNode {
-    if (this.spec.name === 'canonical') {
+    if (!this.spec.hostCode) {
       const t = this.peek().token;
       this.fail('not-gremlin', `Gremlin has no operators: '${t.text}' starts a host expression.`, t.span);
     }
@@ -807,7 +758,7 @@ class Parser {
         left = this.opaque('method-reference', start);
       }
       for (;;) {
-        if (this.spec.name === 'groovy' && this.isName('as')) {
+        if (this.spec.coercion && this.isName('as')) {
           const as = this.advance();
           const type = this.type();
           const children: Child[] = [left, as, type];
@@ -864,7 +815,7 @@ class Parser {
       }
       return this.unaryNode(sign);
     }
-    if (t === '!' && this.spec.name !== 'python') return this.unaryNode(this.advance());
+    if (t === '!' && this.spec.notOperator) return this.unaryNode(this.advance());
     return this.chain();
   }
 
@@ -887,7 +838,7 @@ class Parser {
   private links<H extends Expression>(head: H): H | ChainNode {
     const links: (LinkNode | IndexNode)[] = [];
     for (;;) {
-      if (this.isPunct('.') || (this.isPunct('?.') && this.allowsSafeNavigation())) {
+      if (this.isPunct('.') || (this.isPunct('?.') && this.spec.safeNavigation)) {
         links.push(this.link());
       } else if (this.isPunct('[')) {
         links.push(this.index());
@@ -898,11 +849,6 @@ class Parser {
     if (links.length === 0) return head;
     const children: Child[] = [head, ...links];
     return { kind: 'Chain', span: spanOf(children), children, role: 'host-expression', head, links };
-  }
-
-  private allowsSafeNavigation(): boolean {
-    const flavor = this.spec.name;
-    return flavor === 'groovy' || flavor === 'javascript' || flavor === 'dotnet';
   }
 
   private link(): LinkNode {
@@ -1088,7 +1034,7 @@ class Parser {
 
   private primary(): Expression {
     const lx = this.peek();
-    const flavor = this.spec.name;
+    const { spec } = this;
     switch (lx.type) {
       case 'string':
       case 'char':
@@ -1110,16 +1056,12 @@ class Parser {
       return cast >= 0 ? this.cast() : this.paren();
     }
     if (t === '[') {
-      if (flavor === 'go') return this.goComposite();
-      if (flavor === 'groovy' || flavor === 'canonical' || flavor === 'python' || flavor === 'javascript') {
-        return this.collection(']', flavor === 'groovy' || flavor === 'canonical');
-      }
+      if (spec.compositeLiterals) return this.goComposite();
+      if (spec.bracketCollections !== 'none') return this.collection(']', spec.bracketCollections === 'list-or-map');
     }
     if (t === '{') {
-      if (this.spec.closures) return this.closure();
-      if (flavor === 'canonical' || flavor === 'python' || flavor === 'javascript') {
-        return this.collection('}', flavor !== 'canonical');
-      }
+      if (spec.closures) return this.closure();
+      if (spec.braceCollections !== 'none') return this.collection('}', spec.braceCollections !== 'set');
     }
     return this.unexpected(lx);
   }
@@ -1136,7 +1078,7 @@ class Parser {
       token,
       interpolated: lx.interpolated ?? false,
     };
-    if (this.spec.name === 'python' && lx.type === 'string' && this.peek().type === 'string') {
+    if (this.spec.adjacentStrings && lx.type === 'string' && this.peek().type === 'string') {
       const continued: Token[] = [];
       while (this.peek().type === 'string') {
         const next = this.advance();
@@ -1154,7 +1096,7 @@ class Parser {
     const { spec } = this;
     const lx = this.peek();
     const value = lx.token.value;
-    if (spec.name === 'go' && (this.goCompositeAhead() || (value === 'map' && this.isPunct('[', 1)))) {
+    if (spec.compositeLiterals && (this.goCompositeAhead() || (value === 'map' && this.isPunct('[', 1)))) {
       return this.goComposite();
     }
     const words = spec.literalWords;
@@ -1163,7 +1105,7 @@ class Parser {
       const literal = value === words.null ? 'null' : 'boolean';
       return { kind: 'Literal', span: token.span, children: [token], literal, token, interpolated: false };
     }
-    if (value === 'new' && this.hasNew && this.peek(1).type === 'name') return this.newExpression();
+    if (value === 'new' && spec.newKeyword && this.peek(1).type === 'name') return this.newExpression();
     const name = this.advance();
     if (this.isPunct('(') || (spec.closures && this.isPunct('{'))) {
       const children: Child[] = [name];
@@ -1224,7 +1166,7 @@ class Parser {
 
   /** A list, map or set in brackets or braces, or a JavaScript object. */
   private collection(close: ']' | '}', keyed: boolean): CollectionNode {
-    const flavor = this.spec.name;
+    const braces = this.spec.braceCollections;
     const open = this.advance();
     const children: Child[] = [open];
     if (close === ']' && keyed && this.isPunct(':') && this.isPunct(']', 1)) {
@@ -1249,8 +1191,8 @@ class Parser {
     const hasKeys = items.some((i) => i.kind === 'Keyed');
     let collection: CollectionType;
     if (close === ']') collection = hasKeys ? 'map' : 'list';
-    else if (flavor === 'javascript') collection = 'object';
-    else if (flavor === 'python') collection = hasKeys || items.length === 0 ? 'map' : 'set';
+    else if (braces === 'object') collection = 'object';
+    else if (braces === 'set-or-dict') collection = hasKeys || items.length === 0 ? 'map' : 'set';
     else collection = 'set';
     const node: Mutable<CollectionNode> = {
       kind: 'Collection',
@@ -1331,8 +1273,8 @@ class Parser {
     }
     let initializer: BracesNode | InitializerNode | OpaqueNode | undefined;
     if (this.isPunct('{')) {
-      if (this.spec.name === 'dotnet') initializer = this.braces();
-      else if (this.spec.name === 'java') initializer = this.javaInitializer();
+      if (this.spec.initializer === 'braces') initializer = this.braces();
+      else if (this.spec.initializer === 'double-brace') initializer = this.javaInitializer();
       if (initializer) children.push(initializer);
     }
     const node: Mutable<NewNode> = {

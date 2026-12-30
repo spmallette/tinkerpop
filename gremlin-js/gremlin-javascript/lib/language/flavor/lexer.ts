@@ -159,10 +159,7 @@ function punctuationOf(spec: FlavorSpec): Map<string, readonly string[]> {
   if (spec.lambdaHeads.includes('method-pointer')) all.push('.&');
   if (spec.spread === 'prefix-dots' || spec.spread === 'suffix-dots') all.push('...');
   if (spec.sugar.range) all.push('..', '..<');
-  if (spec.name === 'canonical') all.push('..');
-  if (spec.name === 'groovy') all.push('?:');
-  if (spec.name === 'go') all.push('&^');
-  if (spec.comments.line === '#') all.push('//', '@');
+  all.push(...spec.extraPunctuation);
   byFirst = new Map();
   for (const p of all) {
     const list = (byFirst.get(p[0]) as string[] | undefined) ?? [];
@@ -203,6 +200,18 @@ function isIdentifierPart(cp: number): boolean {
   return cp < 0xd800 || cp > 0xdfff ? IDENTIFIER_PART.test(String.fromCodePoint(cp)) : false;
 }
 
+/** Whether a text is one identifier by the rule every flavor shares. */
+export function isIdentifier(text: string): boolean {
+  if (text.length === 0) return false;
+  let i = 0;
+  while (i < text.length) {
+    const cp = text.codePointAt(i) as number;
+    if (!(i === 0 ? isIdentifierStart(cp) : isIdentifierPart(cp))) return false;
+    i += codePointLength(cp);
+  }
+  return true;
+}
+
 function codePointLength(cp: number): number {
   return cp > 0xffff ? 2 : 1;
 }
@@ -241,7 +250,7 @@ class Lexer {
         this.trivia('whitespace', start, end);
       } else if (c === CODE_LF || c === CODE_CR) {
         this.trivia('newline', start, this.lineBreakEnd(start));
-      } else if (c === CODE_BACKSLASH && this.spec.name === 'python' && this.isLineBreak(start + 1)) {
+      } else if (c === CODE_BACKSLASH && this.spec.lineContinuation && this.isLineBreak(start + 1)) {
         this.trivia('line-continuation', start, this.lineBreakEnd(start + 1));
       } else if (this.startsLineComment(start)) {
         let end = start;
@@ -291,7 +300,7 @@ class Lexer {
       this.emit(str.type, start, str.end, str.form, str.interpolated);
       return;
     }
-    if (this.spec.name === 'dotnet' && cp === 0x40) {
+    if (this.spec.verbatimIdentifiers && cp === 0x40) {
       // A C# verbatim identifier, @name, whose value drops the '@'.
       const next = text.codePointAt(start + 1);
       if (next !== undefined && isIdentifierStart(next)) {
@@ -307,7 +316,9 @@ class Lexer {
       this.emit('number', start, this.numberEnd(start));
       return;
     }
-    if (!(this.spec.name === 'canonical' && text.startsWith('/*', start))) {
+    // without block comments, a '/*' in a flavor whose comments start with '//' is a comment it lacks, not an operator
+    const { comments } = this.spec;
+    if (comments.block || comments.line !== '//' || !text.startsWith('/*', start)) {
       for (const p of this.punctuation.get(text[start]) ?? []) {
         if (!text.startsWith(p, start)) continue;
         if (p === '?.' && isDigit(text.charCodeAt(start + 2))) continue;
@@ -477,9 +488,9 @@ class Lexer {
     return { escapes: true, multiline, doubledQuote: false, holes };
   }
 
-  /** A quoted string with `\` escapes; canonical strings may span lines, as Gremlin.g4's do. */
+  /** A quoted string with `\` escapes; it may span lines where the flavor's strings do, as Gremlin.g4's do. */
   private plainRules(): QuotedRules {
-    return { escapes: true, multiline: this.spec.name === 'canonical', doubledQuote: false, holes: 'none' };
+    return { escapes: true, multiline: this.spec.multilineStrings, doubledQuote: false, holes: 'none' };
   }
 
   /** Canonical Gremlin's `"a"c` char and `"a"s` string suffixes (Gremlin.g4 CharacterLiteral, StringSuffixLiteral). */
@@ -707,8 +718,8 @@ class Lexer {
     const text = this.text.slice(start, end);
     let value = text;
     if (type === 'name') {
-      if (this.spec.name === 'dotnet' && text[0] === '@') value = text.slice(1);
-      else if (this.spec.name === 'python') value = text.normalize('NFKC');
+      if (this.spec.verbatimIdentifiers && text[0] === '@') value = text.slice(1);
+      else if (this.spec.nameNormalization === 'nfkc') value = text.normalize('NFKC');
     }
     const token: MutableToken = {
       text,

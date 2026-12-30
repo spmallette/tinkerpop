@@ -48,7 +48,13 @@ import type {
 } from './types.js';
 import type { FlavorSpec } from './spec/index.js';
 import type { FlavorName } from './spelling.js';
-import { toFlavor } from './spelling.js';
+import {
+  cardinalityValueClass,
+  spellsTerminalsByArgumentCount,
+  toFlavor,
+  toFlavorMember,
+  toStringName,
+} from './spelling.js';
 import { positionOf } from './position.js';
 import { vocabulary } from './generated/vocabulary.js';
 
@@ -91,44 +97,8 @@ const STRING_CONSTANTS: Readonly<Record<string, readonly string[]>> = {
   IO: ['reader', 'writer', 'gryo', 'graphson', 'graphml'],
 };
 
-/** The class the GLVs other than Java and Groovy write a cardinality call with, `CardinalityValue.single(x)`. */
-const CARDINALITY_VALUE = 'CardinalityValue';
-
 /** The transaction parts that may follow `tx()`. */
 const TX_PARTS = ['begin', 'commit', 'rollback'];
-
-/** Host calls written bare that the flavor's literal table maps to a Gremlin literal. */
-const BARE_LITERAL_CALLS: Readonly<Record<FlavorName, readonly string[]>> = {
-  canonical: [],
-  groovy: [],
-  java: [],
-  python: ['long', 'bigint', 'bigdecimal', 'short', 'SingleByte', 'SingleChar', 'float', 'set', 'timedelta'],
-  javascript: [],
-  dotnet: [],
-  go: ['int8', 'int16', 'int32', 'int64', 'int', 'uint8', 'float32', 'float64'],
-};
-
-/** Types whose `new` the flavor's literal table maps to a Gremlin collection. */
-const NEW_COLLECTIONS: Readonly<Record<FlavorName, readonly string[]>> = {
-  canonical: [],
-  groovy: [],
-  java: ['ArrayList', 'HashSet', 'LinkedHashSet', 'HashMap', 'LinkedHashMap'],
-  python: [],
-  javascript: ['Map', 'Set'],
-  dotnet: ['List', 'HashSet', 'Dictionary'],
-  go: [],
-};
-
-/** Types whose `new` the flavor's literal table maps to a Gremlin literal value. */
-const NEW_VALUES: Readonly<Record<FlavorName, readonly string[]>> = {
-  canonical: [],
-  groovy: ['BigDecimal'],
-  java: ['Byte', 'Short', 'Integer', 'Long', 'Float', 'Double', 'BigInteger', 'BigDecimal'],
-  python: [],
-  javascript: ['Date'],
-  dotnet: [],
-  go: [],
-};
 
 interface EnumMember {
   readonly keyword: string;
@@ -205,16 +175,6 @@ function buildNames(spec: FlavorSpec): FlavorNames {
     owned.set(alias.name, alias.current);
   }
 
-  const memberSpelling = (classKeyword: string, keyword: string): string => {
-    if (classKeyword === 'GType') {
-      if (flavor === 'python') return spell(keyword.toUpperCase());
-      if (flavor === 'javascript') return spell(keyword.toLowerCase());
-      if (flavor === 'dotnet' || flavor === 'go') return spell(keyword, 'gtype');
-      return keyword;
-    }
-    return flavor === 'dotnet' ? spell(keyword, 'enum-member') : spell(keyword);
-  };
-
   const classMembers = new Map<string, Map<string, EnumMember>>();
   const bareEnums = new Map<string, string>();
   const bareEnumCalls = new Map<string, string>();
@@ -222,7 +182,7 @@ function buildNames(spec: FlavorSpec): FlavorNames {
     let members = classMembers.get(root.classKeyword);
     if (members === undefined) classMembers.set(root.classKeyword, (members = new Map()));
     for (const member of root.members) {
-      const spelling = memberSpelling(root.classKeyword, member.keyword);
+      const spelling = toFlavorMember(flavor, root.classKeyword, member.keyword);
       const known = members.get(spelling);
       // GType has an upper-case and a camel-case keyword for each member; the upper-case one is canonical
       if (known === undefined || member.keyword === member.keyword.toUpperCase()) {
@@ -241,9 +201,10 @@ function buildNames(spec: FlavorSpec): FlavorNames {
     classes.set(classKeyword, { classKeyword, kind: 'enum', members, deprecated: noDeprecated, callsOnly: false });
   }
   const cardinality = classMembers.get('Cardinality');
-  if (cardinality !== undefined && flavor !== 'canonical' && flavor !== 'java' && flavor !== 'groovy') {
+  const cardinalityValue = cardinalityValueClass(flavor);
+  if (cardinality !== undefined && cardinalityValue !== null) {
     const calls = new Map([...cardinality].filter(([, m]) => m.call));
-    classes.set(CARDINALITY_VALUE, {
+    classes.set(cardinalityValue, {
       classKeyword: 'Cardinality',
       kind: 'enum',
       members: calls,
@@ -291,8 +252,8 @@ function buildNames(spec: FlavorSpec): FlavorNames {
     classes.set(classKeyword, { classKeyword, kind: 'constant', members, deprecated: noDeprecated, callsOnly: false });
   }
 
-  const literalCalls = new Set<string>(BARE_LITERAL_CALLS[flavor]);
-  if (flavor === 'canonical' || flavor === 'groovy') {
+  const literalCalls = new Set<string>(spec.bareLiteralCalls);
+  if (spec.bareLiteralConstructors) {
     for (const { keyword } of vocabulary.literalConstructors) literalCalls.add(keyword);
   }
 
@@ -312,8 +273,7 @@ function buildNames(spec: FlavorSpec): FlavorNames {
     literalCalls,
     tx: spell('tx'),
     txParts,
-    // spelled here rather than through toFlavor, whose spelling tables would look the name up on Object.prototype
-    toString: flavor === 'python' ? 'to_string' : flavor === 'dotnet' || flavor === 'go' ? 'ToString' : 'toString',
+    toString: toStringName(flavor),
   };
 }
 
@@ -343,7 +303,7 @@ class Classifier {
 
   /** In canonical Gremlin a host construct is an error; elsewhere it is kept. */
   private host(span: SourceSpan, text: string): void {
-    if (this.flavor === 'canonical') {
+    if (!this.spec.hostCode) {
       this.fail('not-gremlin', `Gremlin has no form for the host expression '${text}'.`, span);
     }
   }
@@ -472,11 +432,11 @@ class Classifier {
   private uncalledLink(link: Mutable<LinkNode>, state: LinkState): LinkState {
     const name = link.name.value;
     const property = this.spec.sugar.property;
-    if (property === 'groovy') {
+    if (property === 'any-link') {
       link.role = 'sugar';
       return 'traversal';
     }
-    if (property === 'python') {
+    if (property === 'unknown-names') {
       if (this.isKnownMethod(name)) {
         this.fail('uncalled-method', `'${name}' is a method and must be called.`, link.name.span);
       }
@@ -511,11 +471,12 @@ class Classifier {
     this.args(link.args);
   }
 
-  /** Go spells a terminal by its argument count, so `Next` takes none and `NextN` one. */
+  /** Where a flavor spells a terminal by its argument count, Go's `Next` takes none and `NextN` one. */
   private terminalArity(name: string, args: ArgsNode | undefined): boolean {
-    if (this.flavor !== 'go') return true;
+    const { flavor } = this;
+    if (!spellsTerminalsByArgumentCount(flavor)) return true;
     const count = args?.items.length ?? 0;
-    return vocabulary.terminals.some(({ keyword }) => toFlavor('go', keyword, 'terminal', count) === name);
+    return vocabulary.terminals.some(({ keyword }) => toFlavor(flavor, keyword, 'terminal', count) === name);
   }
 
   private deprecation(link: Mutable<LinkNode>, owner: string): void {
@@ -637,7 +598,8 @@ class Classifier {
 
   private collection(c: CollectionNode): void {
     const expressionKeys =
-      (this.flavor === 'python' && c.syntax === 'brace') || (c.syntax === 'go-composite' && c.collection === 'map');
+      (c.syntax === 'brace' && this.spec.braceCollections === 'set-or-dict') ||
+      (c.syntax === 'go-composite' && c.collection === 'map');
     for (const item of c.items) {
       if (item.kind === 'Keyed') this.keyed(item, expressionKeys);
       else this.expression(item);
@@ -672,10 +634,10 @@ class Classifier {
   }
 
   private bareCall(b: Mutable<BareCallNode>, context: ArgumentContext): void {
-    const { names, flavor } = this;
+    const { names, spec } = this;
     const value = b.name.value;
-    const isStrategy = value.endsWith('Strategy') && (flavor === 'python' || flavor === 'canonical');
-    if (context === 'class-types' && flavor === 'dotnet' && value === 'typeof') {
+    const isStrategy = value.endsWith('Strategy') && spec.bareStrategies;
+    if (context === 'class-types' && spec.classLiteral === 'typeof' && value === 'typeof') {
       b.role = 'strategy';
       for (const item of b.args?.items ?? []) {
         if (item.kind === 'Name') this.name(item as Mutable<NameNode>, context);
@@ -683,7 +645,7 @@ class Classifier {
       }
       return;
     }
-    if (flavor === 'python' && this.spec.shadowedBareNames.includes(value)) {
+    if (spec.shadowedBareNames.includes(value)) {
       b.role = 'shadowed-step';
     } else if (context !== 'none' && isStrategy) {
       b.role = 'strategy';
@@ -711,12 +673,12 @@ class Classifier {
   }
 
   private newExpression(n: Mutable<NewNode>, context: ArgumentContext): void {
-    const flavor = this.flavor;
+    const { spec } = this;
     const typeName = n.type.text.replace(/<.*$/s, '');
     const simpleName = typeName.slice(typeName.lastIndexOf('.') + 1);
     if (context !== 'none' || simpleName.endsWith('Strategy')) n.role = 'strategy';
-    else if (NEW_COLLECTIONS[flavor].includes(simpleName)) n.role = 'collection';
-    else if (NEW_VALUES[flavor].includes(simpleName)) n.role = 'value';
+    else if (spec.newCollections.includes(simpleName)) n.role = 'collection';
+    else if (spec.newValues.includes(simpleName)) n.role = 'value';
     else {
       this.host(n.span, `new ${n.type.text}`);
       n.role = 'host-expression';
@@ -779,7 +741,7 @@ class Classifier {
       }
       if (
         context === 'class-types' &&
-        (this.flavor === 'java' || this.flavor === 'groovy') &&
+        this.spec.classLiteral === 'dot-class' &&
         c.links.length === 1 &&
         first.kind === 'Link' &&
         first.args === undefined &&

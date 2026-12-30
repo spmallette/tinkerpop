@@ -18,12 +18,22 @@
  */
 
 import type { FlavorSpec } from './index.js';
+import { C_FAMILY_OPERATORS } from './operators.js';
 
 /** Canonical Gremlin, as Gremlin.g4 reads it. */
 export const canonical: FlavorSpec = {
   name: 'canonical',
   comments: { line: '//', block: false },
+  lineContinuation: false,
+  extraPunctuation: ['..'],
+  operators: C_FAMILY_OPERATORS,
+  operatorWords: [],
+  notOperator: true,
+  verbatimIdentifiers: false,
+  nameNormalization: 'as-written',
   strings: ['single', 'double', 'char-suffix'],
+  multilineStrings: true,
+  adjacentStrings: false,
   stringPrefixLetters: '',
   interpolation: 'none',
   integerSuffixes: ['b', 'B', 's', 'S', 'n', 'N', 'i', 'I', 'l', 'L'],
@@ -34,6 +44,17 @@ export const canonical: FlavorSpec = {
   closures: false,
   lambdaHeads: [],
   typeArguments: 'none',
+  typeArgumentScan: false,
+  newKeyword: true,
+  initializer: 'none',
+  casts: false,
+  coercion: false,
+  safeNavigation: false,
+  bracketCollections: 'list-or-map',
+  braceCollections: 'set',
+  compositeLiterals: false,
+  emptyQuery: true,
+  hostCode: false,
   wrappers: { await: false, semicolon: false, parentheses: false },
   lineRule: 'none',
   literalWords: { true: 'true', false: 'false', null: 'null' },
@@ -44,6 +65,12 @@ export const canonical: FlavorSpec = {
   hostSourceMethods: [],
   deprecatedAliases: [],
   memberAliases: [],
+  bareLiteralConstructors: true,
+  bareLiteralCalls: [],
+  newCollections: [],
+  newValues: [],
+  bareStrategies: true,
+  classLiteral: 'none',
   shadowedBareNames: [],
   classQualifier: null,
   classAliases: [],

@@ -20,14 +20,11 @@
 import type { FlavorName, GremlinTree, ReadOptions, ReadResult } from './types.js';
 import { flavorSpec } from './spec/index.js';
 import type { FlavorSpec } from './spec/index.js';
-import { lex } from './lexer.js';
+import { isIdentifier, lex } from './lexer.js';
 import { parse } from './parser.js';
 import { classify } from './classify.js';
 
 const FLAVORS = 'canonical, groovy, java, python, javascript, dotnet, go';
-
-/** One identifier by the reader's rule for every flavor. */
-const IDENTIFIER = /^[\p{L}\p{Nl}_$][\p{L}\p{Nl}_$\p{Mn}\p{Mc}\p{Nd}\p{Pc}\u200c\u200d]*$/u;
 
 /**
  * Reads one Gremlin query written in a flavor into a lossless, classified tree. Returns the first error the lexer,
@@ -62,13 +59,15 @@ export function readGremlin(text: string, flavor: FlavorName, options?: ReadOpti
 }
 
 function checkSourceName(sourceName: unknown, spec: FlavorSpec): void {
-  if (typeof sourceName !== 'string' || !IDENTIFIER.test(sourceName)) {
+  if (typeof sourceName !== 'string' || !isIdentifier(sourceName)) {
     throw new RangeError(
       `The source name must be one identifier: a letter, '_' or '$', then letters, digits, '_' or '$'; got ${JSON.stringify(sourceName)}`,
     );
   }
-  if (spec.name === 'python' && sourceName.normalize('NFKC') !== sourceName) {
-    throw new RangeError(`The python source name must be written in NFKC form, as Python reads it: ${sourceName}`);
+  if (spec.nameNormalization === 'nfkc' && sourceName.normalize('NFKC') !== sourceName) {
+    throw new RangeError(
+      `The ${spec.name} source name must be written in NFKC form, as ${spec.name} reads it: ${sourceName}`,
+    );
   }
   const words = spec.literalWords;
   const reserved = [words.true, words.false, words.null, ...spec.anonymousRoots];

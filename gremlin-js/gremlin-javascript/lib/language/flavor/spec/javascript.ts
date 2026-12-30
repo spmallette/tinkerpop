@@ -18,12 +18,22 @@
  */
 
 import type { FlavorSpec } from './index.js';
+import { C_FAMILY_OPERATORS } from './operators.js';
 
 /** JavaScript and TypeScript with the anonymous steps, predicates and enums destructured. */
 export const javascript: FlavorSpec = {
   name: 'javascript',
   comments: { line: '//', block: true },
+  lineContinuation: false,
+  extraPunctuation: [],
+  operators: C_FAMILY_OPERATORS,
+  operatorWords: [],
+  notOperator: true,
+  verbatimIdentifiers: false,
+  nameNormalization: 'as-written',
   strings: ['single', 'double', 'template'],
+  multilineStrings: false,
+  adjacentStrings: false,
   stringPrefixLetters: '',
   interpolation: 'template-placeholder',
   integerSuffixes: ['n'],
@@ -34,6 +44,17 @@ export const javascript: FlavorSpec = {
   closures: false,
   lambdaHeads: ['fat-arrow'],
   typeArguments: 'after-name',
+  typeArgumentScan: true,
+  newKeyword: true,
+  initializer: 'none',
+  casts: false,
+  coercion: false,
+  safeNavigation: true,
+  bracketCollections: 'list',
+  braceCollections: 'object',
+  compositeLiterals: false,
+  emptyQuery: false,
+  hostCode: true,
   wrappers: { await: true, semicolon: true, parentheses: false },
   lineRule: 'none',
   literalWords: { true: 'true', false: 'false', null: 'null' },
@@ -44,6 +65,12 @@ export const javascript: FlavorSpec = {
   hostSourceMethods: [],
   deprecatedAliases: [],
   memberAliases: [],
+  bareLiteralConstructors: false,
+  bareLiteralCalls: [],
+  newCollections: ['Map', 'Set'],
+  newValues: ['Date'],
+  bareStrategies: false,
+  classLiteral: 'none',
   shadowedBareNames: [],
   classQualifier: null,
   classAliases: [],

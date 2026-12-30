@@ -18,12 +18,22 @@
  */
 
 import type { FlavorSpec } from './index.js';
+import { C_FAMILY_OPERATORS } from './operators.js';
 
 /** Go with gremlin-go, which has no static imports: steps, predicates and enums are package members. */
 export const go: FlavorSpec = {
   name: 'go',
   comments: { line: '//', block: true },
+  lineContinuation: false,
+  extraPunctuation: ['&^'],
+  operators: C_FAMILY_OPERATORS,
+  operatorWords: [],
+  notOperator: true,
+  verbatimIdentifiers: false,
+  nameNormalization: 'as-written',
   strings: ['double', 'raw-backtick', 'char'],
+  multilineStrings: false,
+  adjacentStrings: false,
   stringPrefixLetters: '',
   interpolation: 'none',
   integerSuffixes: [],
@@ -34,8 +44,19 @@ export const go: FlavorSpec = {
   closures: false,
   lambdaHeads: [],
   typeArguments: 'none',
+  typeArgumentScan: false,
+  newKeyword: false,
+  initializer: 'none',
+  casts: false,
+  coercion: false,
+  safeNavigation: false,
+  bracketCollections: 'none',
+  braceCollections: 'none',
+  compositeLiterals: true,
+  emptyQuery: false,
+  hostCode: true,
   wrappers: { await: false, semicolon: false, parentheses: false },
-  lineRule: 'go',
+  lineRule: 'after-operand',
   literalWords: { true: 'true', false: 'false', null: 'nil' },
   // the second is the alias the gremlin-go documentation declares: var __ = gremlingo.T__
   anonymousRoots: ['gremlingo.T__', '__'],
@@ -45,6 +66,12 @@ export const go: FlavorSpec = {
   hostSourceMethods: [],
   deprecatedAliases: [],
   memberAliases: [],
+  bareLiteralConstructors: false,
+  bareLiteralCalls: ['int8', 'int16', 'int32', 'int64', 'int', 'uint8', 'float32', 'float64'],
+  newCollections: [],
+  newValues: [],
+  bareStrategies: false,
+  classLiteral: 'none',
   shadowedBareNames: [],
   classQualifier: 'gremlingo',
   // gremlingo package variables named after a grammar class, which the gremlin-go documentation aliases by the

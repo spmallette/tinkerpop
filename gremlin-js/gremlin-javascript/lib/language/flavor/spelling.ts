@@ -185,3 +185,76 @@ export function toFlavor(flavor: FlavorName, canonicalSymbol: string, rule?: Spe
     }
     return speller(canonicalSymbol, rule, argumentCount);
 }
+
+/**
+ * Spells a member of a Gremlin enum class (`T.id`, `Direction.OUT`, `GType.INT`) as the flavor's GLV declares it.
+ * GType members are written in one case per GLV, and .NET spells the other enum members in Pascal case.
+ *
+ * @param flavor the flavor to spell for
+ * @param classKeyword the class as Gremlin.g4 writes it
+ * @param keyword the member as Gremlin.g4 writes it
+ */
+export function toFlavorMember(flavor: FlavorName, classKeyword: string, keyword: string): string {
+    if (classKeyword === 'GType') return GTYPE_MEMBER_SPELLERS[flavor](keyword);
+    return flavor === 'dotnet' ? toDotNet(keyword, 'enum-member') : toFlavor(flavor, keyword);
+}
+
+const GTYPE_MEMBER_SPELLERS: Record<FlavorName, (keyword: string) => string> = {
+    canonical: (keyword) => keyword,
+    groovy: (keyword) => keyword,
+    java: (keyword) => keyword,
+    python: (keyword) => toPython(keyword.toUpperCase()),
+    javascript: (keyword) => toJavascript(keyword.toLowerCase()),
+    go: (keyword) => toGo(keyword, 'gtype'),
+    dotnet: (keyword) => toDotNet(keyword, 'gtype'),
+};
+
+// spelled here rather than through toFlavor, whose spelling tables would look the name up on Object.prototype
+const TO_STRING: Record<FlavorName, string> = {
+    canonical: 'toString',
+    groovy: 'toString',
+    java: 'toString',
+    python: 'to_string',
+    javascript: 'toString',
+    go: 'ToString',
+    dotnet: 'ToString',
+};
+
+/** The flavor's spelling of the `toString()` that may end a query. */
+export function toStringName(flavor: FlavorName): string {
+    return TO_STRING[flavor];
+}
+
+const TERMINALS_BY_ARGUMENT_COUNT: Record<FlavorName, boolean> = {
+    canonical: false,
+    groovy: false,
+    java: false,
+    python: false,
+    javascript: false,
+    go: true,
+    dotnet: false,
+};
+
+/**
+ * Whether the flavor spells a terminal by its argument count (Go's `Next()` and `NextN(n)`), so that a terminal's
+ * name is only known together with its arguments.
+ */
+export function spellsTerminalsByArgumentCount(flavor: FlavorName): boolean {
+    return TERMINALS_BY_ARGUMENT_COUNT[flavor];
+}
+
+// the GLVs other than Java and Groovy write a cardinality call on a class of its own, CardinalityValue.single(x)
+const CARDINALITY_VALUE_CLASS: Record<FlavorName, string | null> = {
+    canonical: null,
+    groovy: null,
+    java: null,
+    python: 'CardinalityValue',
+    javascript: 'CardinalityValue',
+    go: 'CardinalityValue',
+    dotnet: 'CardinalityValue',
+};
+
+/** The class a flavor writes a cardinality call on, beside `Cardinality`, or null when it writes it on `Cardinality`. */
+export function cardinalityValueClass(flavor: FlavorName): string | null {
+    return CARDINALITY_VALUE_CLASS[flavor];
+}

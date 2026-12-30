@@ -18,12 +18,22 @@
  */
 
 import type { FlavorSpec } from './index.js';
+import { C_FAMILY_OPERATORS } from './operators.js';
 
 /** Java with the static imports of the Gremlin classes. */
 export const java: FlavorSpec = {
   name: 'java',
   comments: { line: '//', block: true },
+  lineContinuation: false,
+  extraPunctuation: [],
+  operators: C_FAMILY_OPERATORS,
+  operatorWords: [],
+  notOperator: true,
+  verbatimIdentifiers: false,
+  nameNormalization: 'as-written',
   strings: ['double', 'char', 'text-block'],
+  multilineStrings: false,
+  adjacentStrings: false,
   stringPrefixLetters: '',
   interpolation: 'none',
   integerSuffixes: ['l', 'L'],
@@ -34,6 +44,17 @@ export const java: FlavorSpec = {
   closures: false,
   lambdaHeads: ['arrow', 'method-reference'],
   typeArguments: 'witness',
+  typeArgumentScan: true,
+  newKeyword: true,
+  initializer: 'double-brace',
+  casts: true,
+  coercion: false,
+  safeNavigation: false,
+  bracketCollections: 'none',
+  braceCollections: 'none',
+  compositeLiterals: false,
+  emptyQuery: false,
+  hostCode: true,
   wrappers: { await: false, semicolon: true, parentheses: false },
   lineRule: 'none',
   literalWords: { true: 'true', false: 'false', null: 'null' },
@@ -44,6 +65,12 @@ export const java: FlavorSpec = {
   hostSourceMethods: ['withComputer', 'withRemote'],
   deprecatedAliases: [],
   memberAliases: [],
+  bareLiteralConstructors: false,
+  bareLiteralCalls: [],
+  newCollections: ['ArrayList', 'HashSet', 'LinkedHashSet', 'HashMap', 'LinkedHashMap'],
+  newValues: ['Byte', 'Short', 'Integer', 'Long', 'Float', 'Double', 'BigInteger', 'BigDecimal'],
+  bareStrategies: false,
+  classLiteral: 'dot-class',
   shadowedBareNames: [],
   classQualifier: null,
   classAliases: [],

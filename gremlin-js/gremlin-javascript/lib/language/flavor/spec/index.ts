@@ -75,11 +75,12 @@ export type InterpolationRule = 'none' | 'dollar' | 'f-prefix' | 'template-place
 /**
  * Where the host ends a statement at a line break, which the reader then rejects:
  * - `none`;
- * - `python` a break at bracket depth 0 that does not follow a `\`;
- * - `go` a break after an identifier, literal, `)`, `]` or `}` (a `/* *\/` comment holding a break counts as one);
- * - `groovy` a break between a name and `(` or `{`.
+ * - `outside-brackets` (Python) a break at bracket depth 0 that does not follow a `\`;
+ * - `after-operand` (Go) a break after an identifier, literal, `)`, `]` or `}` (a `/* *\/` comment holding a break
+ *   counts as one);
+ * - `before-call` (Groovy) a break between a name and `(` or `{`.
  */
-export type LineRule = 'none' | 'python' | 'go' | 'groovy';
+export type LineRule = 'none' | 'outside-brackets' | 'after-operand' | 'before-call';
 
 /**
  * A lambda or method-reference head:
@@ -103,10 +104,11 @@ export type SpreadForm = 'none' | 'star' | 'prefix-dots' | 'suffix-dots';
 /**
  * Property sugar, an uncalled link read as a property access:
  * - `none`;
- * - `groovy` any uncalled link after a source, spawn, step, sugar or `__`;
- * - `python` an uncalled link after a step, an index, sugar or `__` whose name is no step, spawn or alias.
+ * - `any-link` (Groovy) any uncalled link after a source, spawn, step, sugar or `__`;
+ * - `unknown-names` (Python) an uncalled link after a step, an index, sugar or `__` whose name is no method of the
+ *   traversal it follows (no step, spawn, terminal or alias).
  */
-export type PropertySugar = 'none' | 'groovy' | 'python';
+export type PropertySugar = 'none' | 'any-link' | 'unknown-names';
 
 export interface SugarSwitches {
   readonly property: PropertySugar;
@@ -163,10 +165,58 @@ export interface MemberAlias {
   readonly keyword: string;
 }
 
+/**
+ * What a bracket collection `[..]` reads as: `none`, the bracket is no collection; `list` a list; `list-or-map` a
+ * list, or a map when its elements are keyed (`[a: 1]`, and `[:]` empty).
+ */
+export type BracketCollection = 'none' | 'list' | 'list-or-map';
+
+/**
+ * What a brace collection `{..}` reads as: `none`; `set` a set of unkeyed elements; `set-or-dict` a set, or a dict
+ * with expression keys when its elements are keyed or it is empty (Python); `object` an object with name keys
+ * (JavaScript).
+ */
+export type BraceCollection = 'none' | 'set' | 'set-or-dict' | 'object';
+
+/**
+ * The initializer a `new` may take: `none`; `braces` a C# collection initializer `{ a, b }` or `{ {k, v} }`;
+ * `double-brace` a Java `{{ add(x); put(k, v); }}`, any other class body kept opaque.
+ */
+export type InitializerForm = 'none' | 'braces' | 'double-brace';
+
+/**
+ * How a class is named as an argument of `withoutStrategies`: `none`; `dot-class` `X.class`; `typeof` `typeof(X)`.
+ */
+export type ClassLiteralForm = 'none' | 'dot-class' | 'typeof';
+
 export interface FlavorSpec {
   readonly name: FlavorName;
   readonly comments: CommentSyntax;
+  /** Python's `\` before a line break, which joins the lines and is trivia. */
+  readonly lineContinuation: boolean;
+  /**
+   * Operators the lexer reads beyond the shared ones and the ones the other switches imply (lambda heads, spreads,
+   * ranges): canonical `..`, Groovy `?:`, Go `&^`, Python `//` and `@`.
+   */
+  readonly extraPunctuation: readonly string[];
+  /** The host binary and ternary operators that make an argument an operator expression. */
+  readonly operators: readonly string[];
+  /** Words that are operators where a name stands (Python `and`, `not`, `in`, ...). */
+  readonly operatorWords: readonly string[];
+  /** A prefix `!`. */
+  readonly notOperator: boolean;
+  /** C#'s `@name`, whose value drops the `@`. */
+  readonly verbatimIdentifiers: boolean;
+  /**
+   * How a name's value is found from its text, since classification compares values: `as-written`, or `nfkc`, the
+   * NFKC normalization Python applies to identifiers.
+   */
+  readonly nameNormalization: 'as-written' | 'nfkc';
   readonly strings: readonly StringForm[];
+  /** Whether a `'..'` or `".."` string may hold a line break, as Gremlin.g4's strings may. */
+  readonly multilineStrings: boolean;
+  /** Python's adjacent strings, which the host joins into one. */
+  readonly adjacentStrings: boolean;
   /** Python's string prefix letters, matched without case and in any combination; empty elsewhere. */
   readonly stringPrefixLetters: string;
   readonly interpolation: InterpolationRule;
@@ -181,6 +231,31 @@ export interface FlavorSpec {
   readonly closures: boolean;
   readonly lambdaHeads: readonly LambdaHead[];
   readonly typeArguments: TypeArgumentForm;
+  /**
+   * Whether a `<` may open type arguments, which the parser balances as one operand rather than read as a
+   * comparison: after a name when a call, braces or brackets follow, or as a Java witness.
+   */
+  readonly typeArgumentScan: boolean;
+  /** `new Type(..)`. */
+  readonly newKeyword: boolean;
+  readonly initializer: InitializerForm;
+  /** Casts `(Type) x`. */
+  readonly casts: boolean;
+  /** Groovy's coercion `x as Type`. */
+  readonly coercion: boolean;
+  /** Safe navigation `?.` between links. */
+  readonly safeNavigation: boolean;
+  readonly bracketCollections: BracketCollection;
+  readonly braceCollections: BraceCollection;
+  /** Go composite literals: `[]T{..}`, `map[K]V{..}` and `T{..}`. */
+  readonly compositeLiterals: boolean;
+  /** Canonical Gremlin's empty query, a `""` or `''` string followed by `toString()` only. */
+  readonly emptyQuery: boolean;
+  /**
+   * Whether host code (host calls, constructors, operator expressions) is kept unchecked; when false, as in
+   * canonical Gremlin, which has no functions, it is the error `not-gremlin`.
+   */
+  readonly hostCode: boolean;
   readonly wrappers: Wrappers;
   readonly lineRule: LineRule;
   readonly literalWords: LiteralWords;
@@ -195,6 +270,17 @@ export interface FlavorSpec {
   readonly hostSourceMethods: readonly string[];
   readonly deprecatedAliases: readonly DeprecatedAlias[];
   readonly memberAliases: readonly MemberAlias[];
+  /** Whether the grammar's literal constructors (`datetime(..)`, `UUID(..)`, ...) are written bare, as in Gremlin.g4. */
+  readonly bareLiteralConstructors: boolean;
+  /** Host calls written bare that the flavor's literal table maps to a Gremlin literal (Python `long(1)`). */
+  readonly bareLiteralCalls: readonly string[];
+  /** Types whose `new` the flavor's literal table maps to a Gremlin collection. */
+  readonly newCollections: readonly string[];
+  /** Types whose `new` the flavor's literal table maps to a Gremlin literal value. */
+  readonly newValues: readonly string[];
+  /** Whether a strategy may be written as a bare call of its class name (`ReadOnlyStrategy()`). */
+  readonly bareStrategies: boolean;
+  readonly classLiteral: ClassLiteralForm;
   /** Bare names the host binds to an enum member rather than to the step of the same name. */
   readonly shadowedBareNames: readonly string[];
   /** The package that qualifies the grammar's classes (Go `gremlingo`), or null. */

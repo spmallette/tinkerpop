@@ -18,12 +18,22 @@
  */
 
 import type { FlavorSpec } from './index.js';
+import { C_FAMILY_OPERATORS } from './operators.js';
 
 /** C# with `using static` of the Gremlin classes. */
 export const dotnet: FlavorSpec = {
   name: 'dotnet',
   comments: { line: '//', block: true },
+  lineContinuation: false,
+  extraPunctuation: [],
+  operators: C_FAMILY_OPERATORS,
+  operatorWords: [],
+  notOperator: true,
+  verbatimIdentifiers: true,
+  nameNormalization: 'as-written',
   strings: ['double', 'verbatim', 'interpolated', 'interpolated-verbatim', 'raw', 'interpolated-raw', 'char'],
+  multilineStrings: false,
+  adjacentStrings: false,
   stringPrefixLetters: '',
   interpolation: 'dollar-prefix',
   integerSuffixes: ['l', 'L'],
@@ -34,6 +44,17 @@ export const dotnet: FlavorSpec = {
   closures: false,
   lambdaHeads: ['fat-arrow'],
   typeArguments: 'after-name',
+  typeArgumentScan: true,
+  newKeyword: true,
+  initializer: 'braces',
+  casts: true,
+  coercion: false,
+  safeNavigation: true,
+  bracketCollections: 'none',
+  braceCollections: 'none',
+  compositeLiterals: false,
+  emptyQuery: false,
+  hostCode: true,
   wrappers: { await: true, semicolon: true, parentheses: false },
   lineRule: 'none',
   literalWords: { true: 'true', false: 'false', null: 'null' },
@@ -44,6 +65,12 @@ export const dotnet: FlavorSpec = {
   hostSourceMethods: [],
   deprecatedAliases: [],
   memberAliases: [],
+  bareLiteralConstructors: false,
+  bareLiteralCalls: [],
+  newCollections: ['List', 'HashSet', 'Dictionary'],
+  newValues: [],
+  bareStrategies: false,
+  classLiteral: 'typeof',
   shadowedBareNames: [],
   classQualifier: null,
   classAliases: [],
