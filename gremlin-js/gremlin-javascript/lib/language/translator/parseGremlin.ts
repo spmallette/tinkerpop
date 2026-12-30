@@ -226,7 +226,7 @@ interface ParseAttempt {
     tokens: GremlinToken[];
 }
 
-function attempt(query: string, predictionMode: number): ParseAttempt {
+function attempt(query: string, predictionMode: number, startRule: 'queryList' | 'nestedTraversal'): ParseAttempt {
     const lexer = new GremlinLexer(CharStream.fromString(query));
     const lexerListener = new CollectingErrorListener('lexer');
     lexer.removeErrorListeners();
@@ -239,7 +239,27 @@ function attempt(query: string, predictionMode: number): ParseAttempt {
     parser.addErrorListener(parserListener);
     parser.interpreter.predictionMode = predictionMode;
 
-    const tree = parser.queryList();
+    let tree: ParseTree;
+    if (startRule === 'nestedTraversal') {
+        tree = parser.nestedTraversal();
+        // nestedTraversal does not end in EOF, so require the end of the input here.
+        const next = tokenStream.LT(1);
+        if (next != null && next.type !== Token.EOF) {
+            const text = tokenText(next);
+            parserListener.errors.push({
+                source: 'parser',
+                line: next.line,
+                column: next.column,
+                offset: next.start,
+                text,
+                message: `extraneous input '${text}' expecting <EOF>`,
+                expected: ['<EOF>'],
+                reported: true,
+            });
+        }
+    } else {
+        tree = parser.queryList();
+    }
     const errors = collectSyntaxErrors(
         lexerListener.errors,
         parserListener.errors,
@@ -288,9 +308,23 @@ const ruleNames: readonly string[] = Object.freeze([...GremlinParser.ruleNames])
  * @returns The tree, the errors sorted by offset, the default-channel tokens, the token types and the rule names.
  */
 export function parseGremlin(query: string): GremlinParseResult {
-    let result = attempt(query, PredictionMode.SLL);
+    return parseGremlinRule(query, 'queryList');
+}
+
+/**
+ * Parses a Gremlin string like {@link parseGremlin}, starting from the given grammar rule. With `nestedTraversal`
+ * the input is one anonymous traversal such as `__.out()`, and any input left after it is reported as one parser
+ * error at the next token. Not exported from the `gremlin/language` entry point.
+ *
+ * @param query The Gremlin string to parse.
+ * @param startRule The Gremlin.g4 rule the parse starts from.
+ * @returns The tree of that rule, the errors sorted by offset, the default-channel tokens, the token types and the
+ * rule names.
+ */
+export function parseGremlinRule(query: string, startRule: 'queryList' | 'nestedTraversal'): GremlinParseResult {
+    let result = attempt(query, PredictionMode.SLL, startRule);
     if (result.errors.length > 0) {
-        result = attempt(query, PredictionMode.LL);
+        result = attempt(query, PredictionMode.LL, startRule);
     }
     return { tree: result.tree, errors: result.errors, tokens: result.tokens, tokenTypes, ruleNames };
 }

@@ -23,7 +23,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { CharStream, CommonToken, CommonTokenStream, ErrorNode } from 'antlr4ng';
 import { parseGremlin } from '../../../lib/language/index.js';
-import { collectSyntaxErrors } from '../../../lib/language/translator/parseGremlin.js';
+import { collectSyntaxErrors, parseGremlinRule } from '../../../lib/language/translator/parseGremlin.js';
 import { GremlinLexer } from '../../../lib/language/grammar/GremlinLexer.js';
 import { GremlinParser } from '../../../lib/language/grammar/GremlinParser.js';
 
@@ -235,5 +235,48 @@ describe('parseGremlin', function () {
         });
       });
     });
+  });
+});
+
+describe('parseGremlinRule', function () {
+  it('counts offsets in code points', function () {
+    const { errors } = parseGremlin('g.V().has("😀", 1).is()');
+    assert.strictEqual(errors.length, 1);
+    assert.strictEqual(errors[0].offset, 21);
+    assert.strictEqual(errors[0].text, ')');
+  });
+
+  it('parses an anonymous traversal from the nestedTraversal rule', function () {
+    assert.deepStrictEqual(parseGremlinRule('__.out()', 'nestedTraversal').errors, []);
+  });
+
+  it('reports input after an anonymous traversal as one error expecting the end of the input', function () {
+    const { errors } = parseGremlinRule('__.out() x', 'nestedTraversal');
+    assert.strictEqual(errors.length, 1);
+    assert.strictEqual(errors[0].source, 'parser');
+    assert.strictEqual(errors[0].text, 'x');
+    assert.strictEqual(errors[0].offset, 9);
+    assert.deepStrictEqual(errors[0].expected, ['<EOF>']);
+    assert.strictEqual(errors[0].reported, true);
+  });
+
+  it('gives the same result as parseGremlin for the queryList rule', function () {
+    const query = "g.V().out('x' 'y')";
+    const fromRule = parseGremlinRule(query, 'queryList');
+    const fromParse = parseGremlin(query);
+    assert.deepStrictEqual(fromRule.errors, fromParse.errors);
+    assert.deepStrictEqual(fromRule.tokens, fromParse.tokens);
+    assert.strictEqual(fromRule.tree.toStringTree(fromRule.ruleNames), fromParse.tree.toStringTree(fromParse.ruleNames));
+  });
+
+  it('leaves an anonymous traversal an error for parseGremlin', function () {
+    assert.ok(parseGremlin('__.out()').errors.length > 0);
+  });
+
+  it('is not exported from gremlin/language', async function () {
+    this.timeout(30000);
+    const language = await import('gremlin/language');
+    assert.ok(Object.keys(language).includes('parseGremlin'));
+    assert.ok(!Object.keys(language).includes('parseGremlinRule'));
   });
 });
