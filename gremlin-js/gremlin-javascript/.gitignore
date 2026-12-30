@@ -6,6 +6,7 @@ node/
 doc/
 build/
 lib/language/grammar/
+lib/language/flavor/generated/
 **/.duel-cache/
 test/browser/.generated/
 test-results/
