@@ -23,6 +23,7 @@
 import TranslateVisitor from './TranslateVisitor.js';
 import { TranslatorException } from './TranslatorException.js';
 import { Buffer } from 'buffer';
+import { toFlavor } from '../flavor/spelling.js';
 
 const GO_PACKAGE_NAME = 'gremlingo.';
 
@@ -48,7 +49,7 @@ export default class GoTranslateVisitor extends TranslateVisitor {
     }
 
     protected override processGremlinSymbol(step: string): string {
-        return SymbolHelper.toGo(step);
+        return toFlavor('go', step);
     }
 
     protected override getCardinalityFunctionClass(): string {
@@ -78,7 +79,7 @@ export default class GoTranslateVisitor extends TranslateVisitor {
         this.sb.push(GO_PACKAGE_NAME);
         this.sb.push(this.processGremlinSymbol(parts[0]));
         this.sb.push('.');
-        this.sb.push(this.processGremlinSymbol(parts[1].toLowerCase()));
+        this.sb.push(toFlavor('go', parts[1], 'gtype'));
     }
 
     visitNanLiteral(_ctx: any): void {
@@ -328,11 +329,13 @@ export default class GoTranslateVisitor extends TranslateVisitor {
     visitTraversalTerminalMethod_next(ctx: any): void {
         // Go has no method overloading: next() maps to Next(), next(n) maps to NextN(n)
         if (ctx.getChildCount() === 4) {
-            this.sb.push('NextN(');
+            this.sb.push(toFlavor('go', 'next', 'terminal', 1));
+            this.sb.push('(');
             this.visit(ctx.getChild(2));
             this.sb.push(')');
         } else {
-            this.sb.push('Next()');
+            this.sb.push(toFlavor('go', 'next', 'terminal', 0));
+            this.sb.push('()');
         }
     }
 
@@ -387,7 +390,7 @@ export default class GoTranslateVisitor extends TranslateVisitor {
         }
 
         const key: string = ctx.getChild(0).getText();
-        this.sb.push(SymbolHelper.toGo(key));
+        this.sb.push(toFlavor('go', key));
         this.sb.push(': ');
 
         const startIdx = this.sb.length;
@@ -478,29 +481,4 @@ function base64ToBytes(base64: string): number[] {
         bytes[i] = buf[i];
     }
     return bytes;
-}
-
-class SymbolHelper {
-    private static readonly TO_GO_MAP: Record<string, string> = {
-        'OUT': 'Out',
-        'IN': 'In',
-        'BOTH': 'Both',
-        'bigdecimal': 'BigDecimal',
-        'bigint': 'BigInt',
-        'datetime': 'DateTime',
-        'uuid': 'UUID',
-        'vproperty': 'VProperty',
-        'WithOptions': GO_PACKAGE_NAME + 'WithOptions',
-        'IO': GO_PACKAGE_NAME + 'IO',
-        '__': GO_PACKAGE_NAME + 'T__',
-    };
-
-    static toGo(symbol: string): string {
-        if (symbol in SymbolHelper.TO_GO_MAP) {
-            return SymbolHelper.TO_GO_MAP[symbol];
-        }
-        // Capitalize first letter (mirrors Java StringUtils.capitalize)
-        if (!symbol) return symbol;
-        return symbol.charAt(0).toUpperCase() + symbol.slice(1);
-    }
 }

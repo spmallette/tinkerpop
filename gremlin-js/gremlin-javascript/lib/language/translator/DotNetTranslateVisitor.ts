@@ -22,6 +22,7 @@
 
 import TranslateVisitor from './TranslateVisitor.js';
 import { TranslatorException } from './TranslatorException.js';
+import { toFlavor } from '../flavor/spelling.js';
 
 // Steps whose return type needs <object, object>
 const DOUBLE_GENERIC_STEPS = new Set(['group', 'valueMap']);
@@ -37,7 +38,7 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
     }
 
     protected override processGremlinSymbol(step: string): string {
-        return SymbolHelper.toCSharp(step);
+        return toFlavor('dotnet', step);
     }
 
     protected override getCardinalityFunctionClass(): string {
@@ -46,18 +47,18 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
 
     /**
      * .NET enum values are capitalized but do NOT go through processGremlinSymbol,
-     * since the SymbolHelper mappings (bigdecimal→BigDecimal etc.) don't apply to enums.
+     * since the symbol mappings (bigdecimal→BigDecimal etc.) don't apply to enums.
      */
     protected override appendExplicitNaming(txt: string, prefix: string): void {
         if (!txt.startsWith(prefix + '.')) {
             this.sb.push(prefix);
             this.sb.push('.');
-            this.sb.push(capitalize(txt));
+            this.sb.push(toFlavor('dotnet', txt, 'enum-member'));
         } else {
             const parts = txt.split('.');
             this.sb.push(parts[0]);
             this.sb.push('.');
-            this.sb.push(capitalize(parts[1]));
+            this.sb.push(toFlavor('dotnet', parts[1], 'enum-member'));
         }
     }
 
@@ -69,17 +70,13 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
         const parts: string[] = ctx.getText().split('.');
         this.sb.push(this.processGremlinSymbol(parts[0]));
         this.sb.push('.');
-        this.sb.push(this.processGremlinSymbol(parts[1].toLowerCase()));
+        this.sb.push(toFlavor('dotnet', parts[1], 'gtype'));
     }
 
     visitTraversalDirection(ctx: any): void {
-        const direction = ctx.getText().toLowerCase();
+        const parts: string[] = ctx.getText().split('.');
         this.sb.push('Direction.');
-        if (direction.includes('out')) this.sb.push('Out');
-        else if (direction.includes('in')) this.sb.push('In');
-        else if (direction.includes('from')) this.sb.push('From');
-        else if (direction.includes('to')) this.sb.push('To');
-        else this.sb.push('Both');
+        this.sb.push(toFlavor('dotnet', parts[parts.length - 1], 'enum-member'));
     }
 
     visitTraversalDirectionShort(ctx: any): void {
@@ -357,7 +354,7 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
 
     private handleGenerics(ctx: any): void {
         const step: string = ctx.getChild(0).getText();
-        this.sb.push(capitalize(step));
+        this.sb.push(toFlavor('dotnet', step, 'step'));
         this.sb.push(DOUBLE_GENERIC_STEPS.has(step) ? '<object, object>' : '<object>');
         for (let ix = 1; ix < ctx.getChildCount(); ix++) {
             this.visit(ctx.getChild(ix));
@@ -366,7 +363,7 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
 
     private handleLongArguments(ctx: any): void {
         const step: string = ctx.getChild(0).getText();
-        this.sb.push(capitalize(step));
+        this.sb.push(toFlavor('dotnet', step, 'step'));
         this.sb.push('<object>');
         for (let ix = 1; ix < ctx.getChildCount(); ix++) {
             const child = ctx.getChild(ix);
@@ -442,14 +439,14 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
     visitTraversalSourceSpawnMethod_call_empty(ctx: any): void { this.handleGenerics(ctx); }
 
     visitTraversalSourceSpawnMethod_match_string(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         this.sb.push('(');
         this.visit(ctx.stringLiteral());
         this.sb.push(')');
     }
 
     visitTraversalSourceSpawnMethod_match_string_map(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         this.sb.push('(');
         this.visit(ctx.stringLiteral());
         this.sb.push(', (IDictionary<object, object>) ');
@@ -458,7 +455,7 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
     }
 
     visitTraversalSourceSpawnMethod_addV_String(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         for (let ix = 1; ix < ctx.getChildCount(); ix++) {
             const child = ctx.getChild(ix);
             if (child.constructor?.name === 'StringArgumentContext') this.tryAppendCastToString_StringArg(child);
@@ -468,7 +465,7 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
     }
 
     visitTraversalSourceSpawnMethod_addE(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         for (let ix = 1; ix < ctx.getChildCount(); ix++) {
             const child = ctx.getChild(ix);
             if (child.constructor?.name === 'StringArgumentContext') this.tryAppendCastToString_StringArg(child);
@@ -477,7 +474,7 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
     }
 
     visitTraversalSourceSpawnMethod_call_string(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         this.sb.push('<object>');
         this.sb.push('((string) ');
         this.visit(ctx.stringLiteral());
@@ -485,7 +482,7 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
     }
 
     visitTraversalSourceSpawnMethod_call_string_map(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         this.sb.push('<object>(');
         this.visit(ctx.stringLiteral());
         this.sb.push(', (IDictionary<object, object>) ');
@@ -494,7 +491,7 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
     }
 
     visitTraversalSourceSpawnMethod_call_string_traversal(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         this.sb.push('<object>(');
         this.visit(ctx.stringLiteral());
         this.sb.push(', (ITraversal) ');
@@ -503,7 +500,7 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
     }
 
     visitTraversalSourceSpawnMethod_call_string_map_traversal(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         this.sb.push('<object>(');
         this.visit(ctx.stringLiteral());
         this.sb.push(', (IDictionary<object, object>) ');
@@ -576,14 +573,14 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
     visitTraversalMethod_match_traversal(ctx: any): void { this.handleGenerics(ctx); }
 
     visitTraversalMethod_match_string(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         this.sb.push('(');
         this.visit(ctx.stringLiteral());
         this.sb.push(')');
     }
 
     visitTraversalMethod_match_string_map(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         this.sb.push('(');
         this.visit(ctx.stringLiteral());
         this.sb.push(', (IDictionary<object, object>) ');
@@ -643,7 +640,7 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
     // ─── addV / addE (string cast) ───────────────────────────────────────────
 
     visitTraversalMethod_addV_String(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         for (let ix = 1; ix < ctx.getChildCount(); ix++) {
             const child = ctx.getChild(ix);
             if (child.constructor?.name === 'StringArgumentContext') this.tryAppendCastToString_StringArg(child);
@@ -653,7 +650,7 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
     }
 
     visitTraversalMethod_addE_String(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         for (let ix = 1; ix < ctx.getChildCount(); ix++) {
             const child = ctx.getChild(ix);
             if (child.constructor?.name === 'StringArgumentContext') this.tryAppendCastToString_StringArg(child);
@@ -665,14 +662,14 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
     // ─── call variants ───────────────────────────────────────────────────────
 
     visitTraversalMethod_call_string(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         this.sb.push('<object>((string) ');
         this.visit(ctx.stringLiteral());
         this.sb.push(')');
     }
 
     visitTraversalMethod_call_string_map(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         this.sb.push('<object>(');
         this.visit(ctx.stringLiteral());
         this.sb.push(', (IDictionary<object, object>) ');
@@ -681,7 +678,7 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
     }
 
     visitTraversalMethod_call_string_traversal(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         this.sb.push('<object>(');
         this.visit(ctx.stringLiteral());
         this.sb.push(', (ITraversal) ');
@@ -690,7 +687,7 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
     }
 
     visitTraversalMethod_call_string_map_traversal(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         this.sb.push('<object>(');
         this.visit(ctx.stringLiteral());
         this.sb.push(', (IDictionary<object, object>) ');
@@ -703,7 +700,7 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
     // ─── has family ──────────────────────────────────────────────────────────
 
     visitTraversalMethod_has_String_Object(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         this.sb.push('(');
         this.tryAppendCastToString_StringNullableLit(ctx.stringNullableLiteral());
         this.visit(ctx.stringNullableLiteral());
@@ -714,7 +711,7 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
     }
 
     visitTraversalMethod_has_String_P(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         this.sb.push('(');
         this.tryAppendCastToString_StringNullableLit(ctx.stringNullableLiteral());
         this.visit(ctx.stringNullableLiteral());
@@ -724,7 +721,7 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
     }
 
     visitTraversalMethod_has_String_String_Object(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         this.sb.push('(');
         this.tryAppendCastToString_StringNullableArg(ctx.stringNullableArgument());
         this.visit(ctx.stringNullableArgument());
@@ -738,7 +735,7 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
     }
 
     visitTraversalMethod_has_String_String_P(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         this.sb.push('(');
         this.tryAppendCastToString_StringNullableArg(ctx.stringNullableArgument());
         this.visit(ctx.stringNullableArgument());
@@ -751,7 +748,7 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
     }
 
     visitTraversalMethod_has_T_Object(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         this.sb.push('(');
         this.visit(ctx.traversalT());
         this.sb.push(', ');
@@ -761,7 +758,7 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
     }
 
     visitTraversalMethod_has_T_P(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         this.sb.push('(');
         this.visit(ctx.traversalT());
         this.sb.push(', ');
@@ -770,7 +767,7 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
     }
 
     visitTraversalMethod_hasKey_P(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         this.sb.push('(');
         this.visit(ctx.traversalPredicate());
         this.sb.push(')');
@@ -779,7 +776,7 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
     visitTraversalMethod_hasKey_String_String(ctx: any): void {
         // single arg: add (string) cast; multiple args: no cast
         if (ctx.stringNullableLiteralVarargs() == null || ctx.stringNullableLiteralVarargs().getChildCount() === 0) {
-            this.sb.push(capitalize(ctx.getChild(0).getText()));
+            this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
             this.sb.push('(');
             this.tryAppendCastToString_StringNullableLit(ctx.stringNullableLiteral());
             this.visit(ctx.stringNullableLiteral());
@@ -792,7 +789,7 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
     visitTraversalMethod_hasValue_Object_Object(ctx: any): void {
         // single arg: add (object) cast; multiple args: no cast
         if (ctx.genericArgumentVarargs() == null || ctx.genericArgumentVarargs().getChildCount() === 0) {
-            this.sb.push(capitalize(ctx.getChild(0).getText()));
+            this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
             this.sb.push('(');
             this.tryAppendCastToObject_GenericArg(ctx.genericArgument());
             this.visit(ctx.genericArgument());
@@ -803,21 +800,21 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
     }
 
     visitTraversalMethod_hasValue_P(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         this.sb.push('(');
         this.visit(ctx.traversalPredicate());
         this.sb.push(')');
     }
 
     visitTraversalMethod_hasLabel_P(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         this.sb.push('(');
         this.visit(ctx.traversalPredicate());
         this.sb.push(')');
     }
 
     visitTraversalMethod_hasLabel_String_String(ctx: any): void {
-        const step = capitalize(ctx.getChild(0).getText());
+        const step = toFlavor('dotnet', ctx.getChild(0).getText(), 'step');
         if (ctx.stringNullableArgumentVarargs() == null || ctx.stringNullableArgumentVarargs().getChildCount() === 0) {
             // single arg: add (string) cast if variable or null
             this.sb.push(step);
@@ -946,7 +943,7 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
 
     visitTraversalMethod_property_Cardinality_Object_Object_Object(ctx: any): void {
         if (ctx.genericArgumentVarargs() == null || ctx.genericArgumentVarargs().getChildCount() === 0) {
-            this.sb.push(capitalize(ctx.getChild(0).getText()));
+            this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
             this.sb.push('(');
             this.visit(ctx.traversalCardinality());
             this.sb.push(', ');
@@ -964,7 +961,7 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
     // ─── conjoin ─────────────────────────────────────────────────────────────
 
     visitTraversalMethod_conjoin_String(ctx: any): void {
-        this.sb.push(capitalize(ctx.getChild(0).getText()));
+        this.sb.push(toFlavor('dotnet', ctx.getChild(0).getText(), 'step'));
         this.sb.push('(');
         this.tryAppendCastToString_StringLit(ctx.stringLiteral());
         this.visit(ctx.stringLiteral());
@@ -977,11 +974,6 @@ export default class DotNetTranslateVisitor extends TranslateVisitor {
 }
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
-
-function capitalize(s: string): string {
-    if (!s) return s;
-    return s.charAt(0).toUpperCase() + s.slice(1);
-}
 
 /**
  * Formats a datetime string the same way Java's OffsetDateTime.toString() does:
@@ -1010,20 +1002,4 @@ function formatDatetimeJavaStyle(s: string): string {
     }
     result += 'Z';
     return result;
-}
-
-class SymbolHelper {
-    private static readonly TO_CS_MAP: Record<string, string> = {
-        'graphml': 'GraphML',
-        'graphson': 'GraphSON',
-        'bigdecimal': 'BigDecimal',
-        'bigint': 'BigInt',
-        'datetime': 'DateTime',
-        'uuid': 'UUID',
-        'vproperty': 'VProperty',
-    };
-
-    static toCSharp(symbol: string): string {
-        return SymbolHelper.TO_CS_MAP[symbol] ?? capitalize(symbol);
-    }
 }

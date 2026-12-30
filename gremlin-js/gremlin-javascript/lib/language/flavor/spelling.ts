@@ -26,9 +26,9 @@
 export type FlavorName = 'canonical' | 'groovy' | 'java' | 'python' | 'javascript' | 'dotnet' | 'go';
 
 /** The grammar context of a symbol, for flavors that spell a name differently by context. */
-export type SpellingRule = 'step' | 'enum-member' | 'predicate' | 'gtype';
+export type SpellingRule = 'step' | 'enum-member' | 'predicate' | 'gtype' | 'terminal';
 
-type Speller = (symbol: string, rule?: SpellingRule) => string;
+type Speller = (symbol: string, rule?: SpellingRule, argumentCount?: number) => string;
 
 const identity: Speller = (symbol) => symbol;
 
@@ -88,12 +88,85 @@ function toJavascript(symbol: string): string {
     return TO_JS_MAP[symbol] ?? symbol;
 }
 
-const SPELLERS: Partial<Record<FlavorName, Speller>> = {
+const GO_PACKAGE_NAME = 'gremlingo.';
+
+const TO_GO_MAP: Record<string, string> = {
+    'OUT': 'Out',
+    'IN': 'In',
+    'BOTH': 'Both',
+    'bigdecimal': 'BigDecimal',
+    'bigint': 'BigInt',
+    'datetime': 'DateTime',
+    'uuid': 'UUID',
+    'vproperty': 'VProperty',
+    'WithOptions': GO_PACKAGE_NAME + 'WithOptions',
+    'IO': GO_PACKAGE_NAME + 'IO',
+    '__': GO_PACKAGE_NAME + 'T__',
+};
+
+/**
+ * Go has no method overloading, so a terminal is spelled by its argument count: the spelling at index n is
+ * the one taking n arguments.
+ */
+const GO_TERMINALS_BY_ARGUMENT_COUNT: Record<string, readonly string[]> = {
+    'next': ['Next', 'NextN'],
+};
+
+function toGo(symbol: string, rule?: SpellingRule, argumentCount?: number): string {
+    if (rule === 'gtype') {
+        return toGo(symbol.toLowerCase());
+    }
+    if (rule === 'terminal' && Object.prototype.hasOwnProperty.call(GO_TERMINALS_BY_ARGUMENT_COUNT, symbol)) {
+        const spelling = GO_TERMINALS_BY_ARGUMENT_COUNT[symbol][argumentCount ?? 0];
+        if (spelling !== undefined) return spelling;
+    }
+    if (symbol in TO_GO_MAP) {
+        return TO_GO_MAP[symbol];
+    }
+    // Capitalize first letter (mirrors Java StringUtils.capitalize)
+    return capitalize(symbol);
+}
+
+const TO_CS_MAP: Record<string, string> = {
+    'graphml': 'GraphML',
+    'graphson': 'GraphSON',
+    'bigdecimal': 'BigDecimal',
+    'bigint': 'BigInt',
+    'datetime': 'DateTime',
+    'uuid': 'UUID',
+    'vproperty': 'VProperty',
+};
+
+// .NET enum members are capitalized without TO_CS_MAP; Direction's upper-case members are spelled in Pascal case.
+const TO_CS_ENUM_MEMBER_MAP: Record<string, string> = {
+    'OUT': 'Out',
+    'IN': 'In',
+    'BOTH': 'Both',
+};
+
+function toDotNet(symbol: string, rule?: SpellingRule): string {
+    if (rule === 'enum-member') {
+        return TO_CS_ENUM_MEMBER_MAP[symbol] ?? capitalize(symbol);
+    }
+    if (rule === 'gtype') {
+        return toDotNet(symbol.toLowerCase());
+    }
+    return TO_CS_MAP[symbol] ?? capitalize(symbol);
+}
+
+function capitalize(s: string): string {
+    if (!s) return s;
+    return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+const SPELLERS: Record<FlavorName, Speller> = {
     canonical: identity,
     groovy: identity,
     java: identity,
     python: toPython,
     javascript: toJavascript,
+    go: toGo,
+    dotnet: toDotNet,
 };
 
 /**
@@ -102,11 +175,13 @@ const SPELLERS: Partial<Record<FlavorName, Speller>> = {
  * @param flavor the flavor to spell for
  * @param canonicalSymbol the name as Gremlin.g4 writes it
  * @param rule the grammar context of the name, for flavors that spell by context
+ * @param argumentCount the number of arguments of a `terminal`, for flavors that spell a terminal by it
  */
-export function toFlavor(flavor: FlavorName, canonicalSymbol: string, rule?: SpellingRule): string {
+export function toFlavor(flavor: FlavorName, canonicalSymbol: string, rule?: SpellingRule,
+                         argumentCount?: number): string {
     const speller = SPELLERS[flavor];
     if (speller === undefined) {
         throw new Error(`No spelling is defined for flavor '${flavor}'`);
     }
-    return speller(canonicalSymbol, rule);
+    return speller(canonicalSymbol, rule, argumentCount);
 }
