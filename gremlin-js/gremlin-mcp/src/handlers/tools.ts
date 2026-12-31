@@ -36,7 +36,11 @@ import {
   createSuccessResponse,
   createErrorResponse,
 } from './tool-patterns.js';
-import { formatQuery } from 'gremlint';
+import {
+  FORMAT_TOOL_DESCRIPTION,
+  formatGremlinQuery,
+  formatQueryInputSchema,
+} from './format-query.js';
 import { GremlinTranslator } from 'gremlin/language';
 import { normalizeAndTranslate } from '../translator/index.js';
 import type { AppConfigType } from '../config.js';
@@ -70,17 +74,6 @@ const runQueryInputSchema = z.object({
     .describe('The Gremlin query to execute'),
 });
 
-// Format Gremlin Query input - allow any string and expose gremlint options as top-level optional fields
-const formatQueryInputSchema = z
-  .object({
-    query: z.string().describe('The Gremlin query (or any string) to format'),
-    // Expose gremlint options as optional top-level fields
-    indentation: z.number().int().nonnegative().optional(),
-    maxLineLength: z.number().int().positive().optional(),
-    shouldPlaceDotsAfterLineBreaks: z.boolean().optional(),
-  })
-  .strict();
-
 // Translate Gremlin Query input
 const TRANSLATE_TARGETS = [
   'canonical',
@@ -93,9 +86,6 @@ const TRANSLATE_TARGETS = [
   'anonymized',
 ] as const;
 type TranslateTarget = (typeof TRANSLATE_TARGETS)[number];
-
-const toUnknownRecord = (value: unknown): Record<string, unknown> | null =>
-  typeof value === 'object' && value !== null ? (value as Record<string, unknown>) : null;
 
 const TARGET_TO_TRANSLATOR_KEY: Record<TranslateTarget, string> = {
   canonical: 'CANONICAL',
@@ -445,7 +435,7 @@ function registerGraphTools(
 }
 
 /**
- * Registers the utility tools (translate, format) that are in `registered`; they do not require a Gremlin server.
+ * Registers the utility tools (translate, format, lint) that are in `registered`; they do not require a Gremlin server.
  */
 function registerUtilityTools(
   server: McpServer,
@@ -534,52 +524,32 @@ function registerUtilityTools(
       TOOL_NAMES.FORMAT_GREMLIN_QUERY,
       {
         title: 'Format Gremlin Query',
-        description: 'Format a Gremlin query using Gremlint and return a structured result',
+        description: FORMAT_TOOL_DESCRIPTION,
         inputSchema: formatQueryInputSchema.shape,
       },
       (args: unknown) => {
         const parsed = formatQueryInputSchema.parse(args);
-        const { query, indentation, maxLineLength, shouldPlaceDotsAfterLineBreaks } = parsed;
-
-        // Build options only with fields provided (undefineds will be ignored by gremlint defaults)
-        const options =
-          indentation !== undefined ||
-          maxLineLength !== undefined ||
-          shouldPlaceDotsAfterLineBreaks !== undefined
-            ? { indentation, maxLineLength, shouldPlaceDotsAfterLineBreaks }
-            : undefined;
-
-        const effect = Effect.try(() => formatQuery(query, options));
-
-        // Map success to structured JSON and errors to structured error object (still returned as success response)
-        const responseEffect = pipe(
-          effect,
-          Effect.map(formatted =>
-            createSuccessResponse({ success: true, formattedQuery: formatted })
-          ),
-          Effect.catchAll(error =>
-            Effect.succeed(
-              createSuccessResponse({
-                success: false,
-                error: {
-                  message: String(error),
-                  // include common error fields when present to make it structured
-                  name:
-                    toUnknownRecord(error) && typeof toUnknownRecord(error)?.['name'] === 'string'
-                      ? (toUnknownRecord(error)?.['name'] as string)
-                      : undefined,
-                  stack:
-                    toUnknownRecord(error) && typeof toUnknownRecord(error)?.['stack'] === 'string'
-                      ? (toUnknownRecord(error)?.['stack'] as string)
-                      : undefined,
-                  details: toUnknownRecord(error)?.['details'],
-                },
-              })
-            )
+        return Effect.runPromise(
+          pipe(
+            Effect.try({ try: () => formatGremlinQuery(parsed), catch: error => error }),
+            Effect.map(createSuccessResponse),
+            Effect.catchAll(error =>
+              pipe(
+                Effect.logError('Query formatting failed', {
+                  queryLength: parsed.query.length,
+                  error: error instanceof Error ? (error.stack ?? error.message) : String(error),
+                }),
+                Effect.as(
+                  createSuccessResponse({
+                    success: false,
+                    error: { message: `Internal error formatting the query: ${String(error)}` },
+                  })
+                )
+              )
+            ),
+            Effect.provide(runtime)
           )
         );
-
-        return Effect.runPromise(pipe(responseEffect, Effect.provide(runtime)));
       }
     );
   }

@@ -85,7 +85,7 @@ const expectedSteps = (registered: ReadonlySet<string>): number[] => {
 const GROUPS = Object.keys(TOOL_GROUPS) as ToolGroup[];
 const ALL_TOOL_NAMES: ReadonlySet<string> = new Set(Object.values(TOOL_NAMES));
 const MAX_TEXT_LENGTH = 2048;
-const SURFACE_BUDGET_BYTES = 9216;
+const SURFACE_BUDGET_BYTES = 10752;
 const GATE_RESULT = 'result "no_problems_found"';
 const GATE_READ_ONLY = 'read_only "yes"';
 
