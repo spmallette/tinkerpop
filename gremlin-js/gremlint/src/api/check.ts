@@ -19,15 +19,59 @@
 
 // The only module of gremlint that imports gremlin/language, which loads the ANTLR parser.
 import type { FlavorName, GremlinTree } from 'gremlin/language/flavor';
-import { validateGremlin } from 'gremlin/language';
+import { GremlinCheckError, validateGremlin } from 'gremlin/language';
 import { runFormat } from './format.js';
 import { runLint } from './lint.js';
-import { buildFormatResult, buildLintResult } from './result.js';
-import type { CheckStatus, FormatOptions, FormatResult, LintOptions, LintResult } from './types.js';
+import { buildFormatResult, buildLintResult, diagnosticAt } from './result.js';
+import type { CheckStatus, FormatOptions, FormatResult, GremlintDiagnostic, LintOptions, LintResult } from './types.js';
+import { uncheckedDiagnostics } from './unchecked.js';
 
-/** The grammar status of a read query; a query that could not be read keeps the status the run gave it. */
-const statusOf = (run: { readonly status: CheckStatus; readonly tree: GremlinTree | null }): CheckStatus =>
-  run.tree === null ? run.status : validateGremlin(run.tree).status;
+const START = { start: 0, end: 0 };
+
+interface Run {
+  readonly status: CheckStatus;
+  readonly diagnostics: readonly GremlintDiagnostic[];
+  readonly tree: GremlinTree | null;
+}
+
+const isUnchecked = (d: GremlintDiagnostic): boolean => d.source === 'check' && d.code === 'unchecked';
+
+/**
+ * The status and diagnostics of a run after the Gremlin grammar check of its read tree. A `partial` or `invalid`
+ * query lists the check's unchecked spans, which can include host variables the grammar could not take; an
+ * `invalid` one adds its `gremlin-syntax` errors. When the check itself fails, the status is `not-run` with one
+ * `check-failed` error. A query that could not be read keeps the status and diagnostics the run gave it.
+ */
+const checkRun = (run: Run): { status: CheckStatus; diagnostics: GremlintDiagnostic[] } => {
+  const { tree } = run;
+  if (tree === null) return { status: run.status, diagnostics: [...run.diagnostics] };
+  let result;
+  try {
+    result = validateGremlin(tree);
+  } catch (e) {
+    if (!(e instanceof GremlinCheckError)) throw e;
+    const message = `The Gremlin grammar check failed: ${e.message}. This is a bug; please report it.`;
+    const failed = diagnosticAt(tree.text, {
+      source: 'check',
+      code: 'check-failed',
+      severity: 'error',
+      message,
+      span: START,
+    });
+    return { status: 'not-run', diagnostics: [...run.diagnostics, failed] };
+  }
+  const errors = result.errors.map(({ code, message, span }) =>
+    diagnosticAt(tree.text, { source: 'check', code, severity: 'error', message, span }),
+  );
+  return {
+    status: result.status,
+    diagnostics: [
+      ...run.diagnostics.filter((d) => !isUnchecked(d)),
+      ...uncheckedDiagnostics(tree.text, tree, result),
+      ...errors,
+    ],
+  };
+};
 
 /**
  * Formats one Gremlin query written in `flavor`, as the main entry's `format` does, and checks the read query
@@ -37,7 +81,8 @@ const statusOf = (run: { readonly status: CheckStatus; readonly tree: GremlinTre
  */
 export function format(text: string, flavor: FlavorName, options?: FormatOptions): FormatResult {
   const run = runFormat(text, flavor, options);
-  return buildFormatResult(run.output, statusOf(run), run.diagnostics);
+  const { status, diagnostics } = checkRun(run);
+  return buildFormatResult(run.output, status, diagnostics);
 }
 
 /**
@@ -49,5 +94,6 @@ export function format(text: string, flavor: FlavorName, options?: FormatOptions
  */
 export function lint(text: string, flavor: FlavorName, options?: LintOptions): LintResult {
   const run = runLint(text, flavor, options);
-  return buildLintResult(run.fixed, statusOf(run), run.diagnostics);
+  const { status, diagnostics } = checkRun(run);
+  return buildLintResult(run.fixed, status, diagnostics);
 }

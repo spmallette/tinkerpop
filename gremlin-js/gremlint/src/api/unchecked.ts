@@ -68,7 +68,7 @@ const terminalCallbacks = (tree: GremlinTree): Map<string, SourceSpan[]> => {
 export const uncheckedDiagnostics = (
   text: string,
   tree: GremlinTree,
-  canonical: CanonicalResult,
+  canonical: Pick<CanonicalResult, 'unchecked'>,
 ): GremlintDiagnostic[] => {
   const callbacks = terminalCallbacks(tree);
   return canonical.unchecked
