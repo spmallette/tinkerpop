@@ -21,6 +21,7 @@ import type { LintRule } from '../rule.js';
 import { deprecatedAlias } from './deprecated-alias.js';
 import { deprecatedStep } from './deprecated-step.js';
 import { pythonShadowedBareStep } from './python-shadowed-bare-step.js';
+import { stringQuotes } from './string-quotes.js';
 
 /** Every lint rule, in the order they run. */
-export const RULES: readonly LintRule<any>[] = [deprecatedStep, deprecatedAlias, pythonShadowedBareStep];
+export const RULES: readonly LintRule<any>[] = [deprecatedStep, deprecatedAlias, pythonShadowedBareStep, stringQuotes];
