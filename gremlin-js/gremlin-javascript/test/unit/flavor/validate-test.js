@@ -97,6 +97,19 @@ describe('validateGremlin', () => {
       });
     }
 
+    for (const [query, reason, start, end] of [
+      ["g.V().local(values('name'))", 'host-expression', 12, 26],
+      ['g.inject(uuid.uuid4())', 'host-expression', 9, 21],
+      ['g.V(*ids).out()', 'host-spread', 4, 8],
+    ]) {
+      it(`is partial for python ${query} with one ${reason} item`, () => {
+        const result = validate(query, 'python');
+        assert.strictEqual(result.status, 'partial');
+        assert.deepStrictEqual(result.errors, []);
+        assert.deepStrictEqual(result.unchecked, [{ span: { start, end }, reason }]);
+      });
+    }
+
     it('keeps keywords the grammar accepts as short forms valid', () => {
       assert.strictEqual(validate('g.V().select(values).by("x", desc).sack(sum)', 'groovy').status, 'valid');
     });
