@@ -114,6 +114,7 @@ by its id, with a setting (`'error'`, `'warning'`, `'info'` or `'off'`) or a `[s
 
 | Rule | Flavors | Default | Fix | Description |
 |---|---|---|---|---|
+| `deprecated-step` | all | warning | none | Reports a step form that the Gremlin grammar marks deprecated, such as `match()` with traversal arguments. |
 
 ### Just looking for an online Gremlin query formatter?
 
