@@ -17,13 +17,22 @@
  * under the License.
  */
 
-const initialState = {
+import { State } from './types';
+
+const initialState: State = {
   queryInput: '',
+  flavor: 'canonical',
   queryOutput: '',
   shouldShowAdvancedOptions: false,
   indentation: 0,
   maxLineLength: 72,
   shouldPlaceDotsAfterLineBreaks: false,
+  status: 'not-run',
+  diagnostics: [],
+  lintDiagnostics: [],
+  formatError: null,
+  revision: 0,
+  checkModule: 'loading',
 };
 
 export default initialState;

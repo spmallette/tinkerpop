@@ -17,11 +17,20 @@
  * under the License.
  */
 
+import type { CheckStatus, FlavorName, GremlintDiagnostic } from 'gremlint';
+
 export type State = {
   queryInput: string;
+  flavor: FlavorName;
   queryOutput: string;
   shouldShowAdvancedOptions: boolean;
   indentation: number;
   maxLineLength: number;
   shouldPlaceDotsAfterLineBreaks: boolean;
+  status: CheckStatus;
+  diagnostics: readonly GremlintDiagnostic[];
+  lintDiagnostics: readonly GremlintDiagnostic[];
+  formatError: string | null;
+  revision: number;
+  checkModule: 'loading' | 'ready' | 'failed';
 };

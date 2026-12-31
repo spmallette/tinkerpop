@@ -17,9 +17,11 @@
  * under the License.
  */
 
-import { format } from 'gremlint';
+import { format, lint } from 'gremlint';
+import type { FlavorName, GremlintDiagnostic } from 'gremlint';
 import {
   FORMAT_QUERY,
+  SET_FLAVOR,
   SET_INDENTATION,
   SET_MAX_LINE_LENGTH,
   SET_QUERY_INPUT,
@@ -28,20 +30,70 @@ import {
 } from './actions';
 import { State } from './types';
 
+// The largest indentation gremlint accepts.
+const MAX_INDENTATION = 1000;
+
+const SOURCE_ORDER: Readonly<Record<GremlintDiagnostic['source'], number>> = {
+  reader: 0,
+  check: 1,
+  lint: 2,
+  format: 3,
+};
+
+// The order gremlint sorts its diagnostics in: span start, then source, then code.
+const compareDiagnostics = (a: GremlintDiagnostic, b: GremlintDiagnostic): number =>
+  a.span.start - b.span.start ||
+  SOURCE_ORDER[a.source] - SOURCE_ORDER[b.source] ||
+  (a.code < b.code ? -1 : a.code > b.code ? 1 : 0);
+
+const sortDiagnostics = (diagnostics: readonly GremlintDiagnostic[]): GremlintDiagnostic[] =>
+  [...diagnostics].sort(compareDiagnostics);
+
+const isEmptyQuery = (queryInput: string): boolean => queryInput.trim() === '';
+
+const formatOptionsOf = (state: State) => ({
+  indentation: state.indentation,
+  maxLineLength: state.maxLineLength,
+  shouldPlaceDotsAfterLineBreaks: state.shouldPlaceDotsAfterLineBreaks,
+});
+
 const handleSetQueryInput = (state: State, queryInput: string) => ({
   ...state,
   queryInput,
 });
 
-const handleFormatQuery = (state: State) => ({
+const handleSetFlavor = (state: State, flavor: FlavorName) => ({
   ...state,
-  queryOutput:
-    format(state.queryInput, 'canonical', {
-      indentation: state.indentation,
-      maxLineLength: state.maxLineLength,
-      shouldPlaceDotsAfterLineBreaks: state.shouldPlaceDotsAfterLineBreaks,
-    }).formatted ?? '',
+  flavor,
 });
+
+const handleFormatQuery = (state: State): State => {
+  const cleared = {
+    ...state,
+    queryOutput: '',
+    status: 'not-run' as const,
+    diagnostics: [],
+    lintDiagnostics: [],
+    formatError: null,
+    revision: state.revision + 1,
+  };
+  if (isEmptyQuery(state.queryInput)) return cleared;
+  try {
+    const formatResult = format(state.queryInput, state.flavor, formatOptionsOf(state));
+    const lintDiagnostics = lint(state.queryInput, state.flavor).diagnostics.filter(({ source }) => source === 'lint');
+    return {
+      ...cleared,
+      queryOutput: formatResult.formatted ?? '',
+      lintDiagnostics,
+      diagnostics: sortDiagnostics([...formatResult.diagnostics, ...lintDiagnostics]),
+    };
+  } catch (error) {
+    if (error instanceof TypeError || error instanceof RangeError) {
+      return { ...cleared, formatError: error.message };
+    }
+    throw error;
+  }
+};
 
 const handleToggleShouldShowAdvancedOptions = (state: State) => ({
   ...state,
@@ -52,9 +104,9 @@ const handleSetIndentation = (state: State, unparsedIndentation: string) => {
   const indentation = parseInt(unparsedIndentation);
   if (isNaN(indentation)) return { ...state };
   if (indentation < 0) return { ...state, indentation: 0 };
-  const { maxLineLength } = state;
-  if (indentation > maxLineLength) {
-    return { ...state, indentation: maxLineLength };
+  const maxIndentation = Math.min(state.maxLineLength, MAX_INDENTATION);
+  if (indentation > maxIndentation) {
+    return { ...state, indentation: maxIndentation };
   }
   return { ...state, indentation };
 };
@@ -76,6 +128,7 @@ const handleSetShouldPlaceDotsAfterLineBreaks = (state: State, shouldPlaceDotsAf
 
 const reducers = {
   [SET_QUERY_INPUT]: handleSetQueryInput,
+  [SET_FLAVOR]: handleSetFlavor,
   [FORMAT_QUERY]: handleFormatQuery,
   [TOGGLE_SHOULD_SHOW_ADVANCED_OPTIONS]: handleToggleShouldShowAdvancedOptions,
   [SET_INDENTATION]: handleSetIndentation,

@@ -23,11 +23,13 @@ import store from '../../store';
 import QueryInput from '../../components/QueryInput';
 import TextButton from '../../components/TextButton';
 import CodePreview from '../../components/CodePreview';
+import FlavorSelector from '../../components/FlavorSelector';
+import Diagnostics from '../../components/Diagnostics';
 import AdvancedOptions from './AdvancedOptions';
 import { State } from '../../store/types';
 import { dispatch } from '../../libs/reduced-state';
 import { useReducedState } from '../../libs/reduced-state/useReducedState';
-import { SET_QUERY_INPUT, TOGGLE_SHOULD_SHOW_ADVANCED_OPTIONS } from '../../store/actions';
+import { SET_FLAVOR, SET_QUERY_INPUT, TOGGLE_SHOULD_SHOW_ADVANCED_OPTIONS } from '../../store/actions';
 
 const ExpandableAdvancedOptionsWrapper = styled.div<{ $isExpanded: boolean }>`
   max-height: ${({ $isExpanded }) => ($isExpanded ? '240px' : '0')};
@@ -40,6 +42,7 @@ const QueryFormatter = () => {
   const state = useReducedState<State>(store);
   return (
     <div>
+      <FlavorSelector value={state.flavor} onChange={(flavor) => dispatch(SET_FLAVOR, flavor)} />
       <QueryInput value={state.queryInput} onChange={({ target }) => dispatch(SET_QUERY_INPUT, target.value)} />
       <TextButton
         label={state.shouldShowAdvancedOptions ? 'Hide advanced options' : 'Show advanced options'}
@@ -49,6 +52,14 @@ const QueryFormatter = () => {
         <AdvancedOptions />
       </ExpandableAdvancedOptionsWrapper>
       {state.queryOutput ? <CodePreview maxLineLength={state.maxLineLength}>{state.queryOutput}</CodePreview> : null}
+      {state.queryInput.trim() !== '' ? (
+        <Diagnostics
+          status={state.status}
+          checkModule={state.checkModule}
+          formatError={state.formatError}
+          diagnostics={state.diagnostics}
+        />
+      ) : null}
     </div>
   );
 };
