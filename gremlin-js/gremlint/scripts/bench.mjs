@@ -22,8 +22,9 @@
  * meaning. Takes the 300 longest translations.json texts over every flavor (chosen as `longest` in
  * src/__tests__/corpus.ts chooses them), runs warm-up passes and then timed passes over them, and takes each input's
  * median time. Prints the median and p95, over the inputs, of one readGremlin call, of one format call and of the web
- * app's keystroke path (format, then lint with the default rules), and the ratio of the readGremlin and format
- * medians. Exits 1 when the ratio, a format bound or a keystroke bound below is exceeded. Not part of npm test or CI;
+ * app's keystroke path (format, then lint with the default rules), of one format call from gremlint/check, which
+ * adds the grammar check, and the ratio of the readGremlin and format medians. Exits 1 when the ratio, a format
+ * bound, a keystroke bound or the check bound below is exceeded. Not part of npm test or CI;
  * run it with the Node of the root pom on the machine that changes the formatter. Needs the built package (npm run
  * build).
  */
@@ -33,6 +34,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { FLAVOR_NAMES, readGremlin } from 'gremlin/language/flavor';
 import { format, lint } from '../lib/esm/index.js';
+import { format as checkedFormat } from '../lib/esm/check.js';
 
 const COUNT = 300;
 const WARM_UP_PASSES = 20;
@@ -42,6 +44,7 @@ const MAX_FORMAT_MEDIAN_MS = 5;
 const MAX_FORMAT_P95_MS = 16;
 const MAX_KEYSTROKE_MEDIAN_MS = 8;
 const MAX_KEYSTROKE_P95_MS = 24;
+const MAX_CHECK_P95_MS = 100;
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const TRANSLATIONS =
@@ -99,6 +102,7 @@ if (inputs.length < COUNT) throw new Error(`Only ${inputs.length} translations.j
 const readTimes = inputs.map(() => []);
 const formatTimes = inputs.map(() => []);
 const keystrokeTimes = inputs.map(() => []);
+const checkTimes = inputs.map(() => []);
 for (let pass = 0; pass < WARM_UP_PASSES + TIMED_PASSES; pass++) {
   const timed = pass >= WARM_UP_PASSES;
   inputs.forEach(({ text, flavor }, i) => {
@@ -112,10 +116,14 @@ for (let pass = 0; pass < WARM_UP_PASSES + TIMED_PASSES; pass++) {
     format(text, flavor);
     lint(text, flavor);
     const keystroke = performance.now() - start;
+    start = performance.now();
+    checkedFormat(text, flavor);
+    const checked = performance.now() - start;
     if (timed) {
       readTimes[i].push(read);
       formatTimes[i].push(formatted);
       keystrokeTimes[i].push(keystroke);
+      checkTimes[i].push(checked);
     }
   });
 }
@@ -126,6 +134,8 @@ const read = { median: median(readMedians), p95: p95(readMedians) };
 const formatted = { median: median(formatMedians), p95: p95(formatMedians) };
 const keystrokeMedians = keystrokeTimes.map(median);
 const keystroke = { median: median(keystrokeMedians), p95: p95(keystrokeMedians) };
+const checkMedians = checkTimes.map(median);
+const checked = { median: median(checkMedians), p95: p95(checkMedians) };
 const ratio = formatted.median / read.median;
 
 const ms = (value) => `${value.toFixed(3)} ms`;
@@ -135,6 +145,7 @@ console.log(
 console.log(`readGremlin: median ${ms(read.median)}, p95 ${ms(read.p95)}`);
 console.log(`format:      median ${ms(formatted.median)}, p95 ${ms(formatted.p95)}`);
 console.log(`format+lint: median ${ms(keystroke.median)}, p95 ${ms(keystroke.p95)}`);
+console.log(`check format: median ${ms(checked.median)}, p95 ${ms(checked.p95)}`);
 console.log(`ratio of medians (format / readGremlin): ${ratio.toFixed(2)}`);
 
 const problems = [];
@@ -150,6 +161,9 @@ if (keystroke.median > MAX_KEYSTROKE_MEDIAN_MS) {
 }
 if (keystroke.p95 > MAX_KEYSTROKE_P95_MS) {
   problems.push(`the format and lint p95 ${ms(keystroke.p95)} is above ${MAX_KEYSTROKE_P95_MS} ms`);
+}
+if (checked.p95 > MAX_CHECK_P95_MS) {
+  problems.push(`the gremlint/check format p95 ${ms(checked.p95)} is above ${MAX_CHECK_P95_MS} ms`);
 }
 for (const problem of problems) console.error(problem);
 if (problems.length > 0) process.exit(1);
