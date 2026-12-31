@@ -87,6 +87,16 @@ limitations under the License.
                         </goals>
                     </execution>
                     <execution>
+                        <id>npm build</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>npm</goal>
+                        </goals>
+                        <configuration>
+                            <arguments>run build</arguments>
+                        </configuration>
+                    </execution>
+                    <execution>
                         <id>npm test</id>
                         <phase>test</phase>
                         <goals>
@@ -95,6 +105,17 @@ limitations under the License.
                         <configuration>
                             <skip>${skipTests}</skip>
                             <arguments>test --exit</arguments>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>npm lint</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>npm</goal>
+                        </goals>
+                        <configuration>
+                            <skip>${skipTests}</skip>
+                            <arguments>run lint</arguments>
                         </configuration>
                     </execution>
                 </executions>

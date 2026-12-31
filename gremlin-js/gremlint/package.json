@@ -17,7 +17,7 @@
     "format": "prettier --write \"src/**/*.ts\"",
     "lint": "eslint src",
     "test": "jest --config jestconfig.json",
-    "prepare": "npm run build",
+    "prepack": "npm run build",
     "prepublishOnly": "npm test && npm run lint",
     "preversion": "npm run lint",
     "version": "npm run format && git add -A src",
