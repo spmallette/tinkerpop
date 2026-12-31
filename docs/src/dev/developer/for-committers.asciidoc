@@ -1590,7 +1590,8 @@ locally by running `npx serve target/site/home`. PMC members can officially publ
 "Publishing" does not publish documentation (e.g. reference docs, javadocs, etc) and only publishes what is generated
 from the content in `/docs/site`. Publishing the site can be performed out of band with the release cycle and is no
 way tied to a version. The `master` branch should always be considered the "current" web site and publishing should
-only happen from that branch.
+only happen from that branch. The gremlint app under `docs/gremlint` is built from the workspace copy of gremlint in
+`gremlin-js/gremlint`, so a published site shows gremlint as it is on `master` at publishing time.
 
 [[logging]]
 == Logging

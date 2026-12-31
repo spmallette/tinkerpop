@@ -319,8 +319,10 @@ A plain `npm ci` in `gremlin-js` installs the workspace dependencies but no long
 files of `gremlint`. The Maven build of the `gremlint` module runs this build itself.
 
 To run the development and build scripts of the web app in `docs/gremlint`, Node.js and npm have to be installed on the
-local system at this time. When generating or publishing the TinkerPop website, the `docs/gremlint` web page has to be
-built. Consequently, the scripts `bin/generate-home.sh` and `bin/publish-home.sh` require that Node.js and npm are
+local system at this time. The web app builds against the workspace copy of `gremlint` in `gremlin-js/gremlint`, so
+`npx -y npm@10.9.4 ci --no-audit --no-fund && npx -y npm@10.9.4 run build -w gremlint` has to run in `gremlin-js`
+before the app's own `npm install` in `docs/gremlint`. When generating or publishing the TinkerPop website, the
+`docs/gremlint` web page has to be built. Consequently, the scripts `bin/generate-home.sh` and `bin/publish-home.sh` require that Node.js and npm are
 installed. Check the root `pom.xml` for the `runtime.node.version` property for the minimum version required. This is
 covered in more detail in the <<site,Site>> section.
 
