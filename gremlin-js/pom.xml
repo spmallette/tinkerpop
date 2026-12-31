@@ -74,7 +74,7 @@ limitations under the License.
                                     // valid semver pre-release tag for use by the "npm version" execution below.
                                     def versionForJs = "${project.version}".replace("-SNAPSHOT", "-alpha1")
                                     project.properties.setProperty("versionForJs", versionForJs)
-                                    // gremlin-mcp depends on its sibling workspace packages at an exact version.
+                                    // gremlin-mcp and gremlint depend on their sibling workspace packages at an exact version.
                                     // "npm version" won't rewrite those references, so keep them in lockstep here
                                     // before it regenerates the lockfile (otherwise npm fails with ETARGET).
                                     def mcpPackageJson = new File(project.basedir.getAbsolutePath().replace("\\", "/") + "/gremlin-mcp/package.json")
@@ -82,6 +82,10 @@ limitations under the License.
                                     content = content.replaceFirst(/"gremlin": "[^"]+"/, "\"gremlin\": \"" + versionForJs + "\"")
                                     content = content.replaceFirst(/"gremlint": "[^"]+"/, "\"gremlint\": \"" + versionForJs + "\"")
                                     mcpPackageJson.write(content, "UTF-8")
+                                    def gremlintPackageJson = new File(project.basedir.getAbsolutePath().replace("\\", "/") + "/gremlint/package.json")
+                                    def gremlintContent = gremlintPackageJson.getText("UTF-8")
+                                    gremlintContent = gremlintContent.replaceFirst(/"gremlin": "[^"]+"/, "\"gremlin\": \"" + versionForJs + "\"")
+                                    gremlintPackageJson.write(gremlintContent, "UTF-8")
                                 </script>
                             </scripts>
                         </configuration>
