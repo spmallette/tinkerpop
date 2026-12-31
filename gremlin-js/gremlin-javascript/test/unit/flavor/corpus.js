@@ -48,8 +48,9 @@ function findUp(relative) {
 let translations;
 
 /**
- * The translations.json entries, as `{ scenario, flavor, query }`, one per flavor string of each traversal, in file
- * order. A flavor whose translator cannot write the traversal has no string and no entry.
+ * The translations.json entries, as `{ scenario, index, flavor, query, canonical }`, one per flavor string of each
+ * traversal, in file order: `index` is the traversal's position in its scenario and `canonical` its canonical text. A
+ * flavor whose translator cannot write the traversal has no string and no entry.
  */
 export function translationEntries() {
   if (translations === undefined) {
@@ -57,12 +58,14 @@ export function translationEntries() {
     if (scenarios.length === 0) throw new Error('translations.json is empty');
     translations = [];
     for (const { scenario, traversals } of scenarios) {
-      for (const traversal of traversals) {
+      traversals.forEach((traversal, index) => {
         for (const flavor of FLAVOR_NAMES) {
           const query = traversal[flavor];
-          if (typeof query === 'string') translations.push({ scenario, flavor, query });
+          if (typeof query === 'string') {
+            translations.push({ scenario, index, flavor, query, canonical: traversal.canonical });
+          }
         }
-      }
+      });
     }
   }
   return translations;

@@ -1,0 +1,2294 @@
+[
+  {
+    "scenario": "g_V_valuesXfloatX_isXtypeOfXGType_FLOATXX",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.addV(\"data\").property(\"float\", 2.5m)"
+  },
+  {
+    "scenario": "g_V_valuesXfloatX_isXtypeOfXGType_FLOATXX_mathXmulX2XX",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.addV(\"data\").property(\"float\", 3.0m)"
+  },
+  {
+    "scenario": "g_V_valuesXfloatX_isXtypeOfXGType_FLOATXX_isXeqX1_5XX",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.addV(\"data\").property(\"float\", 1.5m)"
+  },
+  {
+    "scenario": "g_V_valuesXfloatX_isXtypeOfXGType_FLOATXX_isXeqX1_5XX",
+    "index": 1,
+    "flavor": "groovy",
+    "observed": "g.V().values(\"float\").asNumber(GType.FLOAT).is(P.typeOf(GType.FLOAT)).is(P.eq(1.5m))"
+  },
+  {
+    "scenario": "g_V_valuesXfloatX_isXtypeOfXGType_FLOATXX_sumX",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.addV(\"data\").property(\"float\", 1.5m).addV(\"data\").property(\"float\", 2.5m).addV(\"data\").property(\"float\", 3.0m)"
+  },
+  {
+    "scenario": "g_V_valuesXfloatX_isXtypeOfXGType_FLOATXX_project_byXidentityX_byXmathXmulX10XXX",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.addV(\"data\").property(\"float\", 4.5m)"
+  },
+  {
+    "scenario": "g_V_valuesXfloatX_isXtypeOfXGType_FLOATXX_whereXisXgtX1_0XXX",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.addV(\"data\").property(\"float\", 0.5m).addV(\"data\").property(\"float\", 1.5m)"
+  },
+  {
+    "scenario": "g_V_valuesXfloatX_isXtypeOfXGType_FLOATXX_whereXisXgtX1_0XXX",
+    "index": 1,
+    "flavor": "groovy",
+    "observed": "g.V().values(\"float\").asNumber(GType.FLOAT).is(P.typeOf(GType.FLOAT)).where(__.is(P.gt(1.0m)))"
+  },
+  {
+    "scenario": "g_V_valuesXfloatX_isXtypeOfXGType_FLOATXX_chooseXisXeqX3_0XX_constantXthreeX_constantXotherXX",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.addV(\"data\").property(\"float\", 3.0m)"
+  },
+  {
+    "scenario": "g_V_valuesXfloatX_isXtypeOfXGType_FLOATXX_chooseXisXeqX3_0XX_constantXthreeX_constantXotherXX",
+    "index": 1,
+    "flavor": "groovy",
+    "observed": "g.V().values(\"float\").asNumber(GType.FLOAT).is(P.typeOf(GType.FLOAT)).choose(__.is(P.eq(3.0m)), __.constant(\"three\"), __.constant(\"other\"))"
+  },
+  {
+    "scenario": "g_injectX2_0fX_isXtypeOfXGType_FLOATXX_groupCount",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.inject(2.0m).asNumber(GType.FLOAT).is(P.typeOf(GType.FLOAT)).groupCount()"
+  },
+  {
+    "scenario": "g_V_coinX1_0X",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.V().coin(1.0m)"
+  },
+  {
+    "scenario": "g_V_coinX0X",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.V().coin(0.0m)"
+  },
+  {
+    "scenario": "g_withStrategiesXSeedStrategyX_V_order_byXnameX_coinX50X",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SeedStrategy(seed: 999999)).V().order().by(\"name\").coin(0.5m)"
+  },
+  {
+    "scenario": "g_VX1X_outE_hasXweight_inside_0_06X_inV",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.V(vid1).outE().has(\"weight\", P.inside(0.0m, 0.6m)).inV()"
+  },
+  {
+    "scenario": "g_V_hasXname_markoX_outEXknowsX_hasXweight_gteXconstantX05XXX",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.V().has(\"name\", \"marko\").outE(\"knows\").has(\"weight\", P.gte(__.constant(0.5m)))"
+  },
+  {
+    "scenario": "g_V_bothE_properties_dedup_hasKeyXweightX_hasValueXltX0d3XX_value",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.V().bothE().properties().dedup().hasKey(\"weight\").hasValue(P.lt(0.3m)).value()"
+  },
+  {
+    "scenario": "g_V_bothE_properties_dedup_hasKeyXweightX_hasValueXltX0d3XX_value",
+    "index": 1,
+    "flavor": "groovy",
+    "observed": "g.V().bothE().properties().dedup().hasKey(\"weight\").hasValue(P.lt(0.3m)).value()"
+  },
+  {
+    "scenario": "g_V_hasLabelXpersonX_whereXoutEXcreatedXX_whereXoutEXcreatedX_valuesXweightX_fold_noneXltX0_3XXX_name",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.V().hasLabel(\"person\").where(__.outE(\"created\")).where(__.outE(\"created\").values(\"weight\").fold().none(P.lt(0.3m))).values(\"name\")"
+  },
+  {
+    "scenario": "g_withSideEffectXb_bX_VXaX_addEXknowsX_toXbX_propertyXweight_0_5X",
+    "index": 6,
+    "flavor": "groovy",
+    "observed": "g.V(vid1).bothE(\"knows\").has(\"weight\", 0.5m)"
+  },
+  {
+    "scenario": "g_withSideEffectXb_bX_VXaX_addEXknowsX_toXbX_propertyXweight_0_5X",
+    "index": 10,
+    "flavor": "groovy",
+    "observed": "g.V(vid6).bothE(\"knows\").has(\"weight\", 0.5m)"
+  },
+  {
+    "scenario": "g_addEXedgeX_fromXV_hasXname_markoXX_toXV_hasXname_vadasXX_propertyXweight_0_5X_withXkey_valueX_valuesXweight_keyX",
+    "index": 1,
+    "flavor": "groovy",
+    "observed": "g.addE(\"edge\").from(__.V().has(\"name\", \"marko\")).to(__.V().has(\"name\", \"vadas\")).property(\"weight\", 0.5m).with(\"key\", \"value\").values(\"weight\", \"key\")"
+  },
+  {
+    "scenario": "g_addEXknowsX_fromXV_hasXname_markoXX_toXV_hasXname_vadasXX_propertyXweight_0_5X_addEXknowsX_fromXV_hasXname_markoXX",
+    "index": 1,
+    "flavor": "groovy",
+    "observed": "g.addE(\"knows\").from(__.V().has(\"name\", \"marko\")).to(__.V().has(\"name\", \"vadas\")).property(\"weight\", 0.5m).addE(\"knows\").from(__.V().has(\"name\", \"marko\"))"
+  },
+  {
+    "scenario": "g_V_hasXname_markoX_propertyXfriendWeight_outEXknowsX_weight_sum__acl_privateX",
+    "index": 2,
+    "flavor": "groovy",
+    "observed": "g.V().has(\"person\", \"name\", \"marko\").has(\"friendWeight\", 1.5m)"
+  },
+  {
+    "scenario": "g_injectX3_14X_asBool",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.inject(3.14m).asBool()"
+  },
+  {
+    "scenario": "g_injectXneg_0X_asBool",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.inject(-0.0m).asBool()"
+  },
+  {
+    "scenario": "g_injectX5_0X_asNumber",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.inject(5.0m).asNumber()"
+  },
+  {
+    "scenario": "g_injectX5_43X_asNumberXGType_INTX",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.inject(5.43m).asNumber(GType.INT)"
+  },
+  {
+    "scenario": "g_injectX5_67X_asNumberXGType_INTX",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.inject(5.67m).asNumber(GType.INT)"
+  },
+  {
+    "scenario": "g_injectX1_2_3_4_0x5X_asNumber_sum_asNumberXGType_BYTEX",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.inject(1.0m, 2, 3, \"4\", \"0x5\").asNumber().sum().asNumber(GType.BYTE)"
+  },
+  {
+    "scenario": "g_V_outE_hasXweight_1X_outV",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.V().outE().has(\"weight\", 1.0m).outV()"
+  },
+  {
+    "scenario": "g_VX4X_bothE_hasXweight_lt_1X_otherV",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.V(vid4).bothE().has(\"weight\", P.lt(1.0m)).otherV()"
+  },
+  {
+    "scenario": "g_E_elementMap_multi_label_default",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.addV(\"person\").property(\"name\", \"marko\").as(\"a\").addV(\"person\").property(\"name\", \"josh\").as(\"b\").addE(\"knows\").from(\"a\").to(\"b\").property(\"weight\", 0.5m)"
+  },
+  {
+    "scenario": "g_E_elementMap_single_label_default",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.addV(\"person\").property(\"name\", \"marko\").as(\"a\").addV(\"person\").property(\"name\", \"josh\").as(\"b\").addE(\"knows\").from(\"a\").to(\"b\").property(\"weight\", 0.5m)"
+  },
+  {
+    "scenario": "g_withXsinglelabelX_E_elementMap",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.addV(\"person\").property(\"name\", \"marko\").as(\"a\").addV(\"person\").property(\"name\", \"josh\").as(\"b\").addE(\"knows\").from(\"a\").to(\"b\").property(\"weight\", 0.5m)"
+  },
+  {
+    "scenario": "g_mergeEXlabel_knows_out_marko_in_vadas_weight_05X_exists",
+    "index": 2,
+    "flavor": "groovy",
+    "observed": "g.V().has(\"person\", \"name\", \"marko\").outE(\"knows\").has(\"weight\", 0.5m).inV().has(\"person\", \"name\", \"vadas\")"
+  },
+  {
+    "scenario": "g_V_hasLabelXsoftwareX_hasXname_rippleX_pageRankX1X_withXedges_inEXcreatedX_withXtimes_1X_withXpropertyName_priorsX_inXcreatedX_unionXboth__identityX_valueMapXname_priorsX",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.V().hasLabel(\"software\").has(\"name\", \"ripple\").pageRank(1.0m).with(\"~tinkerpop.pageRank.edges\", __.inE(\"created\")).with(\"~tinkerpop.pageRank.times\", 1).with(\"~tinkerpop.pageRank.propertyName\", \"priors\").in(\"created\").union(__.both(), __.identity()).valueMap(\"name\", \"priors\")"
+  },
+  {
+    "scenario": "g_V_outXcreatedX_groupXmX_byXlabelX_pageRankX1X_withXpropertyName_pageRankX_withXedges_inEX_withXtimes_1X_inXcreatedX_groupXmX_byXpageRankX_capXmX",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.V().out(\"created\").group(\"m\").by(T.label).pageRank(1.0m).with(\"~tinkerpop.pageRank.propertyName\", \"pageRank\").with(\"~tinkerpop.pageRank.edges\", __.inE()).with(\"~tinkerpop.pageRank.times\", 1).in(\"created\").group(\"m\").by(\"pageRank\").cap(\"m\")"
+  },
+  {
+    "scenario": "g_V_peerPressure_withXpropertyName_clusterX_withXedges_outEXknowsXX_pageRankX1X_byXrankX_withXedges_outEXknowsX_withXtimes_2X_group_byXclusterX_byXrank_sumX_limitX100X",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.V().peerPressure().with(\"~tinkerpop.peerPressure.propertyName\", \"cluster\").with(\"~tinkerpop.peerPressure.edges\", __.outE(\"knows\")).pageRank(1.0m).with(\"~tinkerpop.pageRank.propertyName\", \"rank\").with(\"~tinkerpop.pageRank.edges\", __.outE(\"knows\")).with(\"~tinkerpop.pageRank.times\", 1).group().by(\"cluster\").by(__.values(\"rank\").sum()).limit(100)"
+  },
+  {
+    "scenario": "g_VX1X_outEXknowsX_hasXweight_1X_asXhereX_inV_hasXname_joshX_selectXhereX",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.V(vid1).outE(\"knows\").has(\"weight\", 1.0m).as(\"here\").inV().has(\"name\", \"josh\").select(\"here\")"
+  },
+  {
+    "scenario": "g_VX1X_outEXknowsX_asXhereX_hasXweight_1X_asXfakeX_inV_hasXname_joshX_selectXhereX",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.V(vid1).outE(\"knows\").as(\"here\").has(\"weight\", 1.0m).as(\"fake\").inV().has(\"name\", \"josh\").select(\"here\")"
+  },
+  {
+    "scenario": "g_VX1X_outEXknowsX_asXhereX_hasXweight_1X_inV_hasXname_joshX_selectXhereX",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.V(vid1).outE(\"knows\").as(\"here\").has(\"weight\", 1.0m).inV().has(\"name\", \"josh\").select(\"here\")"
+  },
+  {
+    "scenario": "g_V_hasXname_vadasX_shortestPath_distanceXweightX_maxDistanceX1_3X",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.V().has(\"name\", \"vadas\").shortestPath().with(\"~tinkerpop.shortestPath.distance\", \"weight\").with(\"~tinkerpop.shortestPath.maxDistance\", 1.3m)"
+  },
+  {
+    "scenario": "g_V_hasXsoftware_name_rippleX_inE_hasXweight_gteX0_5XX_outV_valueMap_byXunfoldX",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.V().has(\"software\", \"name\", \"ripple\").inE().has(\"weight\", P.gte(0.5m)).outV().valueMap().by(__.unfold())"
+  },
+  {
+    "scenario": "g_airportsNearThePrimeMeridian",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.V().hasLabel(\"airport\").has(\"lon\", P.between(-0.1m, 0.1m)).valueMap(\"code\", \"lon\").by(__.unfold())"
+  },
+  {
+    "scenario": "g_weightedShortestPathsBetweenAllPairs",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withSack(0.0m).V().as(\"from\").repeat(__.bothE().sack(Operator.sum).by(\"weight\").otherV().where(P.neq(\"from\")).as(\"to\").group(\"m\").by(__.select(\"from\", \"to\")).by(__.sack().min()).filter(__.project(\"s\", \"x\").by(__.sack()).by(__.select(\"m\").select(__.select(\"from\", \"to\"))).where(\"s\", P.eq(\"x\"))).group(\"p\").by(__.select(\"from\", \"to\")).by(__.map(__.union(__.path().by(\"name\").by(\"weight\"), __.sack()).fold())).barrier()).cap(\"p\").unfold().order().by(__.select(Column.keys).select(\"from\").id()).by(__.select(Column.keys).select(\"to\").id()).barrier().dedup().by(__.select(Column.keys).select(Column.values).order(Scope.local).by(T.id)).project(\"from\", \"to\", \"path\", \"weight\").by(__.select(Column.keys).select(\"from\").values(\"name\")).by(__.select(Column.keys).select(\"to\").values(\"name\")).by(__.select(Column.values).unfold().limit(1).unfold().fold()).by(__.select(Column.values).unfold().tail(1))"
+  },
+  {
+    "scenario": "g_V_localXaggregateXaXX_outE_hasXweight_lgtX0_5XX_inV_localXaggregateXaXX_capXaX_unfold_path",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.V().local(__.aggregate(\"a\")).outE().has(\"weight\", P.gt(0.5m)).inV().local(__.aggregate(\"a\")).cap(\"a\").unfold().path()"
+  },
+  {
+    "scenario": "g_V_hasXname_joshX_localXaggregateXaXX_outE_hasXweight_ltX1_0XX_inV_localXaggregateXaXX_outE_inV_localXaggregateXaXX_capXaX",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.V().has(\"name\", \"josh\").local(__.aggregate(\"a\")).outE().has(\"weight\", P.lt(1.0m)).inV().local(__.aggregate(\"a\")).outE().inV().local(__.aggregate(\"a\")).cap(\"a\")"
+  },
+  {
+    "scenario": "g_injectXpoint5X",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.inject(.5m)"
+  },
+  {
+    "scenario": "g_E_hasXweight_0_5X_subgraphXaX_selectXaX",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.E().has(\"weight\", 0.4m).subgraph(\"a\").select(\"a\")"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphBXX_V",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(edges: __.or(__.has(\"weight\", 1.0m).hasLabel(\"knows\"), __.has(\"weight\", 0.4m).hasLabel(\"created\").outV().has(\"name\", \"marko\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).V()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphBXX_E",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(edges: __.or(__.has(\"weight\", 1.0m).hasLabel(\"knows\"), __.has(\"weight\", 0.4m).hasLabel(\"created\").outV().has(\"name\", \"marko\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).E()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphBXX_VX1X_outE",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(edges: __.or(__.has(\"weight\", 1.0m).hasLabel(\"knows\"), __.has(\"weight\", 0.4m).hasLabel(\"created\").outV().has(\"name\", \"marko\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).V(vid1).outE()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphBXX_VX1X_out",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(edges: __.or(__.has(\"weight\", 1.0m).hasLabel(\"knows\"), __.has(\"weight\", 0.4m).hasLabel(\"created\").outV().has(\"name\", \"marko\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).V(vid1).out()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphBXX_VX1X_outXcreatedX",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(edges: __.or(__.has(\"weight\", 1.0m).hasLabel(\"knows\"), __.has(\"weight\", 0.4m).hasLabel(\"created\").outV().has(\"name\", \"marko\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).V(vid1).out(\"knows\")"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphBXX_VX4X_outXcreatedX",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(edges: __.or(__.has(\"weight\", 1.0m).hasLabel(\"knows\"), __.has(\"weight\", 0.4m).hasLabel(\"created\").outV().has(\"name\", \"marko\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).V(vid4).out(\"created\")"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphBXX_VX4X_outE",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(edges: __.or(__.has(\"weight\", 1.0m).hasLabel(\"knows\"), __.has(\"weight\", 0.4m).hasLabel(\"created\").outV().has(\"name\", \"marko\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).V(vid4).outE()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphBXX_VX4X_out",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(edges: __.or(__.has(\"weight\", 1.0m).hasLabel(\"knows\"), __.has(\"weight\", 0.4m).hasLabel(\"created\").outV().has(\"name\", \"marko\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).V(vid4).out()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphBXX_VX4X_bothE",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(edges: __.or(__.has(\"weight\", 1.0m).hasLabel(\"knows\"), __.has(\"weight\", 0.4m).hasLabel(\"created\").outV().has(\"name\", \"marko\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).V(vid4).bothE()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphBXX_VX4X_both",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(edges: __.or(__.has(\"weight\", 1.0m).hasLabel(\"knows\"), __.has(\"weight\", 0.4m).hasLabel(\"created\").outV().has(\"name\", \"marko\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).V(vid4).both()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphBXX_VX4X_outV_outE",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(edges: __.or(__.has(\"weight\", 1.0m).hasLabel(\"knows\"), __.has(\"weight\", 0.4m).hasLabel(\"created\").outV().has(\"name\", \"marko\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).E(eid8).outV().outE()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphCXX_V",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).V()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphCXX_E",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).E()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphCXX_VX4X_outE",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).V(vid4).outE()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphCXX_VX4X_inE",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).V(vid4).inE()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphCXX_VX4X_out",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).V(vid4).out()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphCXX_VX4X_in",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).V(vid4).in()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphCXX_VX4X_both",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).V(vid4).both()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphCXX_VX4X_bothE",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).V(vid4).bothE()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphCXX_VX4X_localXbothE_limitX1XX",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).V(vid4).local(__.bothE().limit(1))"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphCXX_EX11X_bothV",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).E(eid11).bothV()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphCXX_EX12X_bothV",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).E(eid12).bothV()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphCXX_EX9X_bothV",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).E(eid9).bothV()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphDXX_V",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(checkAdjacentVertices: false, vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).V()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphDXX_E",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(checkAdjacentVertices: false, vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).E()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXcheckAdjacentVertices_subgraphDXX_E",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(checkAdjacentVertices: true, vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).E()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphDXX_VX4X_outE",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(checkAdjacentVertices: false, vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).V(vid4).outE()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphDXX_VX4X_inE",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(checkAdjacentVertices: false, vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).V(vid4).inE()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphDXX_VX4X_out",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(checkAdjacentVertices: false, vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).V(vid4).out()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphDXX_VX4X_in",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(checkAdjacentVertices: false, vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).V(vid4).in()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphDXX_VX4X_both",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(checkAdjacentVertices: false, vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).V(vid4).both()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphDXX_VX4X_bothE",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(checkAdjacentVertices: false, vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).V(vid4).bothE()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphDXX_VX4X_localXbothE_limitX1XX",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(checkAdjacentVertices: false, vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).V(vid4).local(__.bothE().limit(1))"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphDXX_EX11X_bothV",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(checkAdjacentVertices: false, vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).E(eid11).bothV()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphDXX_EX12X_bothV",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(checkAdjacentVertices: false, vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).E(eid12).bothV()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXsubgraphDXX_EX9X_bothV",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(checkAdjacentVertices: false, vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).E(eid9).bothV()"
+  },
+  {
+    "scenario": "g_withStrategiesXSubgraphStrategyXcheckAdjacentVertices_subgraphDXX_EX9X_bothV",
+    "index": 0,
+    "flavor": "groovy",
+    "observed": "g.withStrategies(new SubgraphStrategy(checkAdjacentVertices: true, vertices: __.has(\"name\", P.within(\"josh\", \"lop\", \"ripple\")), edges: __.or(__.has(\"weight\", 0.4m).hasLabel(\"created\"), __.has(\"weight\", 1.0m).hasLabel(\"created\")))).E(eid9).bothV()"
+  },
+  {
+    "scenario": "g_V_whereXinXcreatedX_valuesXageX_mean_isXinsideX30_35XXX_name",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.V().where(__.in(\"created\").values(\"age\").mean().is(P.inside(30, 35))).values(\"name\")"
+  },
+  {
+    "scenario": "g_injectX5bX_asNumber",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(5).asNumber()"
+  },
+  {
+    "scenario": "g_injectX5sX_asNumber",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(5).asNumber()"
+  },
+  {
+    "scenario": "g_injectX5_75fX_asNumber",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(5.75).asNumber()"
+  },
+  {
+    "scenario": "g_V_injectX127b_1bX_sumXX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(127, 1).sum()"
+  },
+  {
+    "scenario": "g_V_injectX_128b__1bX_sumXX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(-128, -1).sum()"
+  },
+  {
+    "scenario": "g_V_injectX32767s_1sX_sumXX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(32767, 1).sum()"
+  },
+  {
+    "scenario": "g_V_injectX_32768s__1sX_sumXX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(-32768, -1).sum()"
+  },
+  {
+    "scenario": "g_injectX1b_2b_3bX_sum",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1, 2, 3).sum()"
+  },
+  {
+    "scenario": "g_injectX1b_2b_3sX_sum",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1, 2, 3).sum()"
+  },
+  {
+    "scenario": "g_injectX1b_26b_3iX_sum",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1, 2, 3).sum()"
+  },
+  {
+    "scenario": "g_injectX1f_26f_3fX_sum",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1, 2, 3).sum()"
+  },
+  {
+    "scenario": "g_injectX1b_2b_3bX_fold_sumXlocalX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1, 2, 3).fold().sum(Scope.local)"
+  },
+  {
+    "scenario": "g_injectX1b_2b_3sX_fold_sumXlocalX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1, 2, 3).fold().sum(Scope.local)"
+  },
+  {
+    "scenario": "g_injectX1b_26b_3iX_fold_sumXlocalX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1, 2, 3).fold().sum(Scope.local)"
+  },
+  {
+    "scenario": "g_injectX1f_26f_3fX_fold_sumXlocalX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1, 2, 3).fold().sum(Scope.local)"
+  },
+  {
+    "scenario": "g_averageTemperaturePerSite",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.addV(\"site\").property(\"name\", \"North Plant\").as(\"n\").addV(\"site\").property(\"name\", \"South Plant\").as(\"s\").addV(\"device\").property(\"model\", \"TH-200\").as(\"d1\").addV(\"device\").property(\"model\", \"TH-201\").as(\"d2\").addV(\"device\").property(\"model\", \"TH-300\").as(\"d3\").addV(\"sensor\").property(\"kind\", \"temperature\").property(\"unit\", \"C\").as(\"t1\").addV(\"sensor\").property(\"kind\", \"humidity\").property(\"unit\", \"%\").as(\"h1\").addV(\"sensor\").property(\"kind\", \"temperature\").property(\"unit\", \"C\").as(\"t2\").addV(\"sensor\").property(\"kind\", \"temperature\").property(\"unit\", \"C\").as(\"t3\").addV(\"reading\").property(\"value\", 20.5).as(\"r1\").addV(\"reading\").property(\"value\", 21.75).as(\"r2\").addV(\"reading\").property(\"value\", 55.0).as(\"r3\").addV(\"reading\").property(\"value\", 19.25).as(\"r4\").addV(\"reading\").property(\"value\", 24.0).as(\"r5\").addV(\"reading\").property(\"value\", 23.5).as(\"r6\").addE(\"hosts\").from(\"n\").to(\"d1\").addE(\"hosts\").from(\"n\").to(\"d2\").addE(\"hosts\").from(\"s\").to(\"d3\").addE(\"has\").from(\"d1\").to(\"t1\").addE(\"has\").from(\"d1\").to(\"h1\").addE(\"has\").from(\"d2\").to(\"t2\").addE(\"has\").from(\"d3\").to(\"t3\").addE(\"recorded\").from(\"t1\").to(\"r1\").addE(\"recorded\").from(\"t1\").to(\"r2\").addE(\"recorded\").from(\"h1\").to(\"r3\").addE(\"recorded\").from(\"t2\").to(\"r4\").addE(\"recorded\").from(\"t3\").to(\"r5\").addE(\"recorded\").from(\"t3\").to(\"r6\")"
+  },
+  {
+    "scenario": "g_sensorsReportingFaults",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.addV(\"device\").property(\"model\", \"TH-200\").as(\"d1\").addV(\"device\").property(\"model\", \"PR-5\").as(\"d2\").addV(\"sensor\").property(\"kind\", \"temperature\").property(\"status\", 0).as(\"s1\").addV(\"sensor\").property(\"kind\", \"humidity\").property(\"status\", 3).as(\"s2\").addV(\"sensor\").property(\"kind\", \"pressure\").property(\"status\", 0).as(\"s3\").addV(\"sensor\").property(\"kind\", \"vibration\").property(\"status\", 7).as(\"s4\").addE(\"has\").from(\"d1\").to(\"s1\").addE(\"has\").from(\"d1\").to(\"s2\").addE(\"has\").from(\"d2\").to(\"s3\").addE(\"has\").from(\"d2\").to(\"s4\")"
+  },
+  {
+    "scenario": "g_latestReadingOfEachTemperatureSensor",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.addV(\"device\").property(\"model\", \"TH-200\").as(\"d1\").addV(\"device\").property(\"model\", \"TH-300\").as(\"d2\").addV(\"sensor\").property(\"kind\", \"temperature\").as(\"t1\").addV(\"sensor\").property(\"kind\", \"temperature\").as(\"t2\").addV(\"sensor\").property(\"kind\", \"humidity\").as(\"h1\").addV(\"reading\").property(\"value\", 20.5).property(\"at\", datetime(\"2024-05-01T08:00+00:00\")).as(\"r1\").addV(\"reading\").property(\"value\", 22.0).property(\"at\", datetime(\"2024-05-01T12:00+00:00\")).as(\"r2\").addV(\"reading\").property(\"value\", 21.25).property(\"at\", datetime(\"2024-05-01T10:00+00:00\")).as(\"r3\").addV(\"reading\").property(\"value\", 18.5).property(\"at\", datetime(\"2024-05-02T07:30+00:00\")).as(\"r4\").addV(\"reading\").property(\"value\", 17.75).property(\"at\", datetime(\"2024-04-30T23:00+00:00\")).as(\"r5\").addV(\"reading\").property(\"value\", 61.0).property(\"at\", datetime(\"2024-05-03T00:00+00:00\")).as(\"r6\").addE(\"has\").from(\"d1\").to(\"t1\").addE(\"has\").from(\"d2\").to(\"t2\").addE(\"has\").from(\"d2\").to(\"h1\").addE(\"recorded\").from(\"t1\").to(\"r1\").addE(\"recorded\").from(\"t1\").to(\"r2\").addE(\"recorded\").from(\"t1\").to(\"r3\").addE(\"recorded\").from(\"t2\").to(\"r4\").addE(\"recorded\").from(\"t2\").to(\"r5\").addE(\"recorded\").from(\"h1\").to(\"r6\")"
+  },
+  {
+    "scenario": "g_mostSensorErrorsPerSite",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.addV(\"site\").property(\"name\", \"North Plant\").as(\"n\").addV(\"site\").property(\"name\", \"South Plant\").as(\"s\").addV(\"device\").property(\"model\", \"TH-200\").as(\"d1\").addV(\"device\").property(\"model\", \"PR-5\").as(\"d2\").addV(\"device\").property(\"model\", \"TH-300\").as(\"d3\").addV(\"sensor\").property(\"kind\", \"temperature\").property(\"errors\", 12).as(\"s1\").addV(\"sensor\").property(\"kind\", \"pressure\").property(\"errors\", 340).as(\"s2\").addV(\"sensor\").property(\"kind\", \"humidity\").property(\"errors\", 0).as(\"s3\").addV(\"sensor\").property(\"kind\", \"temperature\").property(\"errors\", 57).as(\"s4\").addE(\"hosts\").from(\"n\").to(\"d1\").addE(\"hosts\").from(\"n\").to(\"d2\").addE(\"hosts\").from(\"s\").to(\"d3\").addE(\"has\").from(\"d1\").to(\"s1\").addE(\"has\").from(\"d2\").to(\"s2\").addE(\"has\").from(\"d3\").to(\"s3\").addE(\"has\").from(\"d3\").to(\"s4\")"
+  },
+  {
+    "scenario": "InjectX1dX_andXtrue_trueX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).and(__.is(P.eq(1)), __.is(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXtrue_trueX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).is(P.eq(1).and(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_andXtrue_falseX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).and(__.is(P.eq(1)), __.is(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXtrue_falseX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).is(P.eq(1).and(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_andXtrue_errorX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).and(__.is(P.eq(1)), __.is(P.lt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXtrue_errorX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).is(P.eq(1).and(P.lt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_andXfalse_trueX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).and(__.is(P.neq(1)), __.is(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXfalse_trueX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).is(P.neq(1).and(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_andXfalse_falseX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).and(__.is(P.neq(1)), __.is(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXfalse_falseX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).is(P.neq(1).and(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_andXfalse_errorX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).and(__.is(P.neq(1)), __.is(P.lt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXfalse_errorX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).is(P.neq(1).and(P.lt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_andXerror_trueX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).and(__.is(P.lt(NaN)), __.is(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXerror_trueX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).is(P.lt(NaN).and(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_andXerror_falseX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).and(__.is(P.lt(NaN)), __.is(P.gt(2)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXerror_falseX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).is(P.lt(NaN).and(P.gt(2)))"
+  },
+  {
+    "scenario": "InjectX1dX_andXerror_errorX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).and(__.is(P.lt(NaN)), __.is(P.gt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXerror_errorX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).is(P.lt(NaN).and(P.gt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXtrue_trueX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).or(__.is(P.eq(1)), __.is(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXtrue_or_trueX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).is(P.eq(1).or(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXtrue_falseX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).or(__.is(P.eq(1)), __.is(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXtrue_or_falseX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).is(P.eq(1).or(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXtrue_errorX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).or(__.is(P.eq(1)), __.is(P.lt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXtrue_or_errorX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).is(P.eq(1).or(P.lt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXfalse_trueX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).or(__.is(P.neq(1)), __.is(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXfalse_or_trueX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).is(P.neq(1).or(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXfalse_falseX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).or(__.is(P.neq(1)), __.is(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXfalse_or_falseX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).is(P.neq(1).or(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXfalse_errorX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).or(__.is(P.neq(1)), __.is(P.lt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXfalse_or_errorX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).is(P.neq(1).or(P.lt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXerror_trueX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).or(__.is(P.lt(NaN)), __.is(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXerror_or_trueX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).is(P.lt(NaN).or(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXerror_falseX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).or(__.is(P.lt(NaN)), __.is(P.gt(2)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXerror_or_falseX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).is(P.lt(NaN).or(P.gt(2)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXerror_errorX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).or(__.is(P.lt(NaN)), __.is(P.gt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXerror_or_errorX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).is(P.lt(NaN).or(P.gt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_notXtrueX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).not(__.is(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_notXfalseX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).not(__.is(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_notXNaNX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).not(__.is(P.gt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_notXisXeqXNaNXXX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).not(__.is(P.eq(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_notXnotXisXeqXNaNXXXX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).not(__.not(__.is(P.eq(NaN))))"
+  },
+  {
+    "scenario": "InjectX1dX_whereXnotXisXltXNaNXXXX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(1).where(__.inject(1).not(__.is(P.lt(NaN))))"
+  },
+  {
+    "scenario": "Primitives_Number_eqXbyteX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject([1, 1, 1, 1l, 1, 1, 1000, 1m, 1n]).unfold().where(__.is(xx1))"
+  },
+  {
+    "scenario": "Primitives_Number_eqXshortX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject([1, 1, 1, 1l, 1, 1, 1000, 1m, 1n]).unfold().where(__.is(xx1))"
+  },
+  {
+    "scenario": "Primitives_Number_eqXintX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject([1, 1, 1, 1l, 1, 1, 1000, 1m, 1n]).unfold().where(__.is(xx1))"
+  },
+  {
+    "scenario": "Primitives_Number_eqXlongX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject([1, 1, 1, 1l, 1, 1, 1000, 1m, 1n]).unfold().where(__.is(xx1))"
+  },
+  {
+    "scenario": "Primitives_Number_eqXbigintX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject([1, 1, 1, 1l, 1, 1, 1000, 1m, 1n]).unfold().where(__.is(xx1))"
+  },
+  {
+    "scenario": "Primitives_Number_eqXfloatX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject([1, 1, 1, 1l, 1, 1, 1000, 1m, 1n]).unfold().where(__.is(xx1))"
+  },
+  {
+    "scenario": "Primitives_Number_eqXdoubleX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject([1, 1, 1, 1l, 1, 1, 1000, 1m, 1n]).unfold().where(__.is(xx1))"
+  },
+  {
+    "scenario": "Primitives_Number_eqXbigdecimalX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject([1, 1, 1, 1l, 1, 1, 1000, 1m, 1n]).unfold().where(__.is(xx1))"
+  },
+  {
+    "scenario": "g_injectXpoint5fX",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.inject(.5)"
+  },
+  {
+    "scenario": "g_withSackX127bX_injectX1bX_sackXsumX_sack",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.withSack(127).inject(1).sack(Operator.sum).sack()"
+  },
+  {
+    "scenario": "g_withSackX32767sX_injectX1sX_sackXsumX_sack",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.withSack(32767).inject(1).sack(Operator.sum).sack()"
+  },
+  {
+    "scenario": "g_withSackX_128bX_injectX1bX_sackXminusX_sack",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.withSack(-128).inject(1).sack(Operator.minus).sack()"
+  },
+  {
+    "scenario": "g_withSackX_32768sX_injectX1sX_sackXminusX_sack",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.withSack(-32768).inject(1).sack(Operator.minus).sack()"
+  },
+  {
+    "scenario": "g_withSackX127bX_injectX2bX_sackXmultX_sack",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.withSack(127).inject(2).sack(Operator.mult).sack()"
+  },
+  {
+    "scenario": "g_withSackX32767sX_injectX2sX_sackXmultX_sack",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.withSack(32767).inject(2).sack(Operator.mult).sack()"
+  },
+  {
+    "scenario": "g_withSackX1_7976931348623157E_308dX_injectX2dX_sackXmultX_sack",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.withSack(1.7976931348623157e+308).inject(2).sack(Operator.mult).sack()"
+  },
+  {
+    "scenario": "g_withSackX127bX_injectX0_5fX_sackXdivX_sack",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.withSack(127).inject(0.5).sack(Operator.div).sack()"
+  },
+  {
+    "scenario": "g_withSackX32767sX_injectX0_5fX_sackXdivX_sack",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.withSack(32767).inject(0.5).sack(Operator.div).sack()"
+  },
+  {
+    "scenario": "g_withSackX2147483647iX_injectX0_5fX_sackXdivX_sack",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.withSack(2147483647).inject(0.5).sack(Operator.div).sack()"
+  },
+  {
+    "scenario": "g_withSackX_128bX_injectX_1bX_sackXdivX_sack",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.withSack(-128).inject(-1).sack(Operator.div).sack()"
+  },
+  {
+    "scenario": "g_withSackX_32768sX_injectX_1sX_sackXdivX_sack",
+    "index": 0,
+    "flavor": "python",
+    "observed": "g.withSack(-32768).inject(-1).sack(Operator.div).sack()"
+  },
+  {
+    "scenario": "g_withSackX0LX_V_in_barrier_localXsackXsumX_byXageXX_sack",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.withSack(0).V().in().barrier().local(__.sack(Operator.sum).by(\"age\")).sack()"
+  },
+  {
+    "scenario": "g_withSackX0X_V_repeatXsackXsumX_byXageX_whereXsack_isXltX59XXXX_timesX2X",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.withSack(0).V().repeat(__.sack(Operator.sum).by(\"age\").where(__.sack().is(P.lt(59)))).times(2)"
+  },
+  {
+    "scenario": "g_V_valuesXlongX_isXtypeOfXGType_LONGXX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.addV(\"data\").property(\"long\", 1)"
+  },
+  {
+    "scenario": "g_V_hasXlong_typeOfXGType_LONGXX_valuesXnameX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.addV(\"data\").property(\"name\", \"test\").property(\"long\", 1)"
+  },
+  {
+    "scenario": "g_V_valuesXlongX_isXtypeOfXGType_LONGXX_mathXmulX2XX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.addV(\"data\").property(\"long\", 5)"
+  },
+  {
+    "scenario": "g_V_valuesXlongX_isXtypeOfXGType_LONGXX_isXgtX5XX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.addV(\"data\").property(\"long\", 10)"
+  },
+  {
+    "scenario": "g_V_valuesXlongX_isXtypeOfXGType_LONGXX_isXgtX5XX",
+    "index": 1,
+    "flavor": "javascript",
+    "observed": "g.V().values(\"long\").is(P.typeOf(GType.LONG)).is(P.gt(5))"
+  },
+  {
+    "scenario": "g_V_valuesXlongX_isXtypeOfXGType_LONGXX_sumX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.addV(\"data\").property(\"long\", 1).addV(\"data\").property(\"long\", 2).addV(\"data\").property(\"long\", 3)"
+  },
+  {
+    "scenario": "g_V_valuesXlongX_isXtypeOfXGType_LONGXX_localXaggregateXaXX_capXaX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.addV(\"data\").property(\"long\", 100)"
+  },
+  {
+    "scenario": "g_V_whereXinXcreatedX_valuesXageX_mean_isXinsideX30_35XXX_name",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.V().where(__.in(\"created\").values(\"age\").mean().is(P.inside(30, 35))).values(\"name\")"
+  },
+  {
+    "scenario": "g_recordPaymentFromAnaToFreshMart",
+    "index": 1,
+    "flavor": "javascript",
+    "observed": "g.V().has(\"account\", \"holder\", \"Ana Ruiz\").addE(\"payment\").to(__.V().has(\"merchant\", \"name\", \"FreshMart\")).property(\"amount\", 23.45).property(\"at\", datetime(\"2024-04-02T09:15Z\"))"
+  },
+  {
+    "scenario": "g_recordPaymentFromAnaToFreshMart",
+    "index": 3,
+    "flavor": "javascript",
+    "observed": "g.V().has(\"account\", \"holder\", \"Ana Ruiz\").outE(\"payment\").has(\"amount\", P.typeOf(GType.BIGDECIMAL)).has(\"amount\", 23.45).has(\"at\", datetime(\"2024-04-02T09:15Z\")).inV().has(\"merchant\", \"name\", \"FreshMart\")"
+  },
+  {
+    "scenario": "g_injectX5bX_asNumber",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(5).asNumber()"
+  },
+  {
+    "scenario": "g_injectX5sX_asNumber",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(5).asNumber()"
+  },
+  {
+    "scenario": "g_injectX5lX_asNumber",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(5).asNumber()"
+  },
+  {
+    "scenario": "g_injectX5nX_asNumber",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(5).asNumber()"
+  },
+  {
+    "scenario": "g_injectX5_75fX_asNumber",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(5.75).asNumber()"
+  },
+  {
+    "scenario": "g_V_injectX127b_1bX_sumXX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(127, 1).sum()"
+  },
+  {
+    "scenario": "g_V_injectX_128b__1bX_sumXX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(-128, -1).sum()"
+  },
+  {
+    "scenario": "g_V_injectX32767s_1sX_sumXX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(32767, 1).sum()"
+  },
+  {
+    "scenario": "g_V_injectX_32768s__1sX_sumXX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(-32768, -1).sum()"
+  },
+  {
+    "scenario": "g_V_age_injectX1000nX_sum",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.V().values(\"age\").inject(1000).sum()"
+  },
+  {
+    "scenario": "g_injectX1b_2b_3bX_sum",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1, 2, 3).sum()"
+  },
+  {
+    "scenario": "g_injectX1b_2b_3sX_sum",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1, 2, 3).sum()"
+  },
+  {
+    "scenario": "g_injectX1b_26b_3iX_sum",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1, 2, 3).sum()"
+  },
+  {
+    "scenario": "g_injectX1f_26f_3fX_sum",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1, 2, 3).sum()"
+  },
+  {
+    "scenario": "g_V_age_injectX1000nX_fold_sumXlocalX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.V().values(\"age\").inject(1000).fold().sum(Scope.local)"
+  },
+  {
+    "scenario": "g_injectX1b_2b_3bX_fold_sumXlocalX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1, 2, 3).fold().sum(Scope.local)"
+  },
+  {
+    "scenario": "g_injectX1b_2b_3sX_fold_sumXlocalX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1, 2, 3).fold().sum(Scope.local)"
+  },
+  {
+    "scenario": "g_injectX1b_26b_3iX_fold_sumXlocalX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1, 2, 3).fold().sum(Scope.local)"
+  },
+  {
+    "scenario": "g_injectX1f_26f_3fX_fold_sumXlocalX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1, 2, 3).fold().sum(Scope.local)"
+  },
+  {
+    "scenario": "g_totalPaidToGroceryMerchants",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.addV(\"account\").property(\"holder\", \"Ana Ruiz\").as(\"a\").addV(\"account\").property(\"holder\", \"Ben Okafor\").as(\"b\").addV(\"merchant\").property(\"name\", \"FreshMart\").property(\"category\", \"grocery\").as(\"m1\").addV(\"merchant\").property(\"name\", \"Green Basket\").property(\"category\", \"grocery\").as(\"m2\").addV(\"merchant\").property(\"name\", \"FuelUp\").property(\"category\", \"fuel\").as(\"m3\").addE(\"payment\").from(\"a\").to(\"m1\").property(\"amount\", 12.1).addE(\"payment\").from(\"b\").to(\"m1\").property(\"amount\", 0.2).addE(\"payment\").from(\"b\").to(\"m2\").property(\"amount\", 7.75).addE(\"payment\").from(\"a\").to(\"m3\").property(\"amount\", 40)"
+  },
+  {
+    "scenario": "g_netTransferFlowPerAccount",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.addV(\"account\").property(\"holder\", \"Ana Ruiz\").as(\"a\").addV(\"account\").property(\"holder\", \"Ben Okafor\").as(\"b\").addV(\"account\").property(\"holder\", \"Chen Wei\").as(\"c\").addE(\"transfer\").from(\"a\").to(\"b\").property(\"amount\", 100.1).addE(\"transfer\").from(\"b\").to(\"c\").property(\"amount\", 30.2).addE(\"transfer\").from(\"c\").to(\"a\").property(\"amount\", 0.3).addE(\"transfer\").from(\"b\").to(\"a\").property(\"amount\", 0.1)"
+  },
+  {
+    "scenario": "g_netTransferFlowPerAccount",
+    "index": 1,
+    "flavor": "javascript",
+    "observed": "g.withSack(0).V().hasLabel(\"account\").sack(Operator.assign).by(__.inE(\"transfer\").values(\"amount\").sum()).sack(Operator.minus).by(__.outE(\"transfer\").values(\"amount\").sum()).project(\"holder\", \"net\").by(\"holder\").by(__.sack())"
+  },
+  {
+    "scenario": "g_averageTemperaturePerSite",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.addV(\"site\").property(\"name\", \"North Plant\").as(\"n\").addV(\"site\").property(\"name\", \"South Plant\").as(\"s\").addV(\"device\").property(\"model\", \"TH-200\").as(\"d1\").addV(\"device\").property(\"model\", \"TH-201\").as(\"d2\").addV(\"device\").property(\"model\", \"TH-300\").as(\"d3\").addV(\"sensor\").property(\"kind\", \"temperature\").property(\"unit\", \"C\").as(\"t1\").addV(\"sensor\").property(\"kind\", \"humidity\").property(\"unit\", \"%\").as(\"h1\").addV(\"sensor\").property(\"kind\", \"temperature\").property(\"unit\", \"C\").as(\"t2\").addV(\"sensor\").property(\"kind\", \"temperature\").property(\"unit\", \"C\").as(\"t3\").addV(\"reading\").property(\"value\", 20.5).as(\"r1\").addV(\"reading\").property(\"value\", 21.75).as(\"r2\").addV(\"reading\").property(\"value\", 55.0).as(\"r3\").addV(\"reading\").property(\"value\", 19.25).as(\"r4\").addV(\"reading\").property(\"value\", 24.0).as(\"r5\").addV(\"reading\").property(\"value\", 23.5).as(\"r6\").addE(\"hosts\").from(\"n\").to(\"d1\").addE(\"hosts\").from(\"n\").to(\"d2\").addE(\"hosts\").from(\"s\").to(\"d3\").addE(\"has\").from(\"d1\").to(\"t1\").addE(\"has\").from(\"d1\").to(\"h1\").addE(\"has\").from(\"d2\").to(\"t2\").addE(\"has\").from(\"d3\").to(\"t3\").addE(\"recorded\").from(\"t1\").to(\"r1\").addE(\"recorded\").from(\"t1\").to(\"r2\").addE(\"recorded\").from(\"h1\").to(\"r3\").addE(\"recorded\").from(\"t2\").to(\"r4\").addE(\"recorded\").from(\"t3\").to(\"r5\").addE(\"recorded\").from(\"t3\").to(\"r6\")"
+  },
+  {
+    "scenario": "g_frozenAccountsCreditedSinceMarch2024",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.addV(\"account\").property(\"holder\", \"Ana Ruiz\").property(\"frozen\", true).as(\"a\").addV(\"account\").property(\"holder\", \"Ben Okafor\").property(\"frozen\", true).as(\"b\").addV(\"account\").property(\"holder\", \"Chen Wei\").property(\"frozen\", false).as(\"c\").addV(\"account\").property(\"holder\", \"Dara Novak\").property(\"frozen\", true).as(\"d\").addE(\"transfer\").from(\"c\").to(\"a\").property(\"amount\", 75).property(\"at\", datetime(\"2024-03-05T14:20Z\")).addE(\"transfer\").from(\"c\").to(\"b\").property(\"amount\", 40).property(\"at\", datetime(\"2024-02-10T08:00Z\")).addE(\"transfer\").from(\"a\").to(\"c\").property(\"amount\", 12.5).property(\"at\", datetime(\"2024-03-20T11:45Z\")).addE(\"transfer\").from(\"c\").to(\"d\").property(\"amount\", 300).property(\"at\", datetime(\"2024-03-01T00:00Z\"))"
+  },
+  {
+    "scenario": "g_accountsOpenedIn2023WithoutPayments",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.addV(\"account\").property(\"holder\", \"Ana Ruiz\").property(\"opened\", datetime(\"2023-02-14T09:00Z\")).as(\"a\").addV(\"account\").property(\"holder\", \"Ben Okafor\").property(\"opened\", datetime(\"2023-11-30T16:30Z\")).addV(\"account\").property(\"holder\", \"Chen Wei\").property(\"opened\", datetime(\"2022-12-31T23:30Z\")).addV(\"account\").property(\"holder\", \"Dara Novak\").property(\"opened\", datetime(\"2024-01-01T00:00Z\")).addV(\"merchant\").property(\"name\", \"FreshMart\").property(\"category\", \"grocery\").as(\"m\").addE(\"payment\").from(\"a\").to(\"m\").property(\"amount\", 18.4)"
+  },
+  {
+    "scenario": "g_transfersWithMemos",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.addV(\"account\").property(\"holder\", \"Ana Ruiz\").as(\"a\").addV(\"account\").property(\"holder\", \"Ben Okafor\").as(\"b\").addV(\"account\").property(\"holder\", \"Chen Wei\").as(\"c\").addE(\"transfer\").from(\"a\").to(\"b\").property(\"amount\", 950).property(\"memo\", \"rent\").addE(\"transfer\").from(\"b\").to(\"c\").property(\"amount\", 42.8).addE(\"transfer\").from(\"c\").to(\"a\").property(\"amount\", 61.25).property(\"memo\", \"dinner\")"
+  },
+  {
+    "scenario": "g_sensorsReportingFaults",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.addV(\"device\").property(\"model\", \"TH-200\").as(\"d1\").addV(\"device\").property(\"model\", \"PR-5\").as(\"d2\").addV(\"sensor\").property(\"kind\", \"temperature\").property(\"status\", 0).as(\"s1\").addV(\"sensor\").property(\"kind\", \"humidity\").property(\"status\", 3).as(\"s2\").addV(\"sensor\").property(\"kind\", \"pressure\").property(\"status\", 0).as(\"s3\").addV(\"sensor\").property(\"kind\", \"vibration\").property(\"status\", 7).as(\"s4\").addE(\"has\").from(\"d1\").to(\"s1\").addE(\"has\").from(\"d1\").to(\"s2\").addE(\"has\").from(\"d2\").to(\"s3\").addE(\"has\").from(\"d2\").to(\"s4\")"
+  },
+  {
+    "scenario": "g_accountsInTransferRings",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.addV(\"account\").property(\"holder\", \"Ana Ruiz\").as(\"a\").addV(\"account\").property(\"holder\", \"Ben Okafor\").as(\"b\").addV(\"account\").property(\"holder\", \"Chen Wei\").as(\"c\").addV(\"account\").property(\"holder\", \"Dara Novak\").as(\"d\").addV(\"account\").property(\"holder\", \"Eli Haddad\").as(\"e\").addV(\"account\").property(\"holder\", \"Farah Kaur\").as(\"f\").addE(\"transfer\").from(\"a\").to(\"b\").property(\"amount\", 500).addE(\"transfer\").from(\"b\").to(\"c\").property(\"amount\", 480).addE(\"transfer\").from(\"c\").to(\"a\").property(\"amount\", 470).addE(\"transfer\").from(\"d\").to(\"e\").property(\"amount\", 90).addE(\"transfer\").from(\"e\").to(\"d\").property(\"amount\", 85).addE(\"transfer\").from(\"f\").to(\"a\").property(\"amount\", 60).addE(\"transfer\").from(\"b\").to(\"d\").property(\"amount\", 15)"
+  },
+  {
+    "scenario": "g_largestTransfer",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.addV(\"account\").property(\"holder\", \"Ana Ruiz\").as(\"a\").addV(\"account\").property(\"holder\", \"Ben Okafor\").as(\"b\").addV(\"account\").property(\"holder\", \"Chen Wei\").as(\"c\").addE(\"transfer\").from(\"a\").to(\"b\").property(\"amount\", 250).addE(\"transfer\").from(\"b\").to(\"c\").property(\"amount\", 1250.5).addE(\"transfer\").from(\"c\").to(\"a\").property(\"amount\", 980).addE(\"transfer\").from(\"a\").to(\"c\").property(\"amount\", 1250.49)"
+  },
+  {
+    "scenario": "g_latestReadingOfEachTemperatureSensor",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.addV(\"device\").property(\"model\", \"TH-200\").as(\"d1\").addV(\"device\").property(\"model\", \"TH-300\").as(\"d2\").addV(\"sensor\").property(\"kind\", \"temperature\").as(\"t1\").addV(\"sensor\").property(\"kind\", \"temperature\").as(\"t2\").addV(\"sensor\").property(\"kind\", \"humidity\").as(\"h1\").addV(\"reading\").property(\"value\", 20.5).property(\"at\", datetime(\"2024-05-01T08:00Z\")).as(\"r1\").addV(\"reading\").property(\"value\", 22.0).property(\"at\", datetime(\"2024-05-01T12:00Z\")).as(\"r2\").addV(\"reading\").property(\"value\", 21.25).property(\"at\", datetime(\"2024-05-01T10:00Z\")).as(\"r3\").addV(\"reading\").property(\"value\", 18.5).property(\"at\", datetime(\"2024-05-02T07:30Z\")).as(\"r4\").addV(\"reading\").property(\"value\", 17.75).property(\"at\", datetime(\"2024-04-30T23:00Z\")).as(\"r5\").addV(\"reading\").property(\"value\", 61.0).property(\"at\", datetime(\"2024-05-03T00:00Z\")).as(\"r6\").addE(\"has\").from(\"d1\").to(\"t1\").addE(\"has\").from(\"d2\").to(\"t2\").addE(\"has\").from(\"d2\").to(\"h1\").addE(\"recorded\").from(\"t1\").to(\"r1\").addE(\"recorded\").from(\"t1\").to(\"r2\").addE(\"recorded\").from(\"t1\").to(\"r3\").addE(\"recorded\").from(\"t2\").to(\"r4\").addE(\"recorded\").from(\"t2\").to(\"r5\").addE(\"recorded\").from(\"h1\").to(\"r6\")"
+  },
+  {
+    "scenario": "g_mostSensorErrorsPerSite",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.addV(\"site\").property(\"name\", \"North Plant\").as(\"n\").addV(\"site\").property(\"name\", \"South Plant\").as(\"s\").addV(\"device\").property(\"model\", \"TH-200\").as(\"d1\").addV(\"device\").property(\"model\", \"PR-5\").as(\"d2\").addV(\"device\").property(\"model\", \"TH-300\").as(\"d3\").addV(\"sensor\").property(\"kind\", \"temperature\").property(\"errors\", 12).as(\"s1\").addV(\"sensor\").property(\"kind\", \"pressure\").property(\"errors\", 340).as(\"s2\").addV(\"sensor\").property(\"kind\", \"humidity\").property(\"errors\", 0).as(\"s3\").addV(\"sensor\").property(\"kind\", \"temperature\").property(\"errors\", 57).as(\"s4\").addE(\"hosts\").from(\"n\").to(\"d1\").addE(\"hosts\").from(\"n\").to(\"d2\").addE(\"hosts\").from(\"s\").to(\"d3\").addE(\"has\").from(\"d1\").to(\"s1\").addE(\"has\").from(\"d2\").to(\"s2\").addE(\"has\").from(\"d3\").to(\"s3\").addE(\"has\").from(\"d3\").to(\"s4\")"
+  },
+  {
+    "scenario": "g_accountsReachedByMoneyFromFarah",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.addV(\"account\").property(\"holder\", \"Ana Ruiz\").as(\"a\").addV(\"account\").property(\"holder\", \"Ben Okafor\").as(\"b\").addV(\"account\").property(\"holder\", \"Chen Wei\").as(\"c\").addV(\"account\").property(\"holder\", \"Dara Novak\").as(\"d\").addV(\"account\").property(\"holder\", \"Eli Haddad\").as(\"e\").addV(\"account\").property(\"holder\", \"Farah Kaur\").as(\"f\").addE(\"transfer\").from(\"f\").to(\"a\").property(\"amount\", 60).addE(\"transfer\").from(\"a\").to(\"b\").property(\"amount\", 500).addE(\"transfer\").from(\"b\").to(\"c\").property(\"amount\", 480).addE(\"transfer\").from(\"c\").to(\"a\").property(\"amount\", 470).addE(\"transfer\").from(\"d\").to(\"e\").property(\"amount\", 90).addE(\"transfer\").from(\"d\").to(\"f\").property(\"amount\", 20)"
+  },
+  {
+    "scenario": "InjectX1dX_andXtrue_trueX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).and(__.is(P.eq(1)), __.is(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXtrue_trueX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).is(P.eq(1).and(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_andXtrue_falseX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).and(__.is(P.eq(1)), __.is(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXtrue_falseX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).is(P.eq(1).and(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_andXtrue_errorX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).and(__.is(P.eq(1)), __.is(P.lt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXtrue_errorX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).is(P.eq(1).and(P.lt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_andXfalse_trueX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).and(__.is(P.neq(1)), __.is(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXfalse_trueX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).is(P.neq(1).and(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_andXfalse_falseX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).and(__.is(P.neq(1)), __.is(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXfalse_falseX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).is(P.neq(1).and(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_andXfalse_errorX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).and(__.is(P.neq(1)), __.is(P.lt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXfalse_errorX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).is(P.neq(1).and(P.lt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_andXerror_trueX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).and(__.is(P.lt(NaN)), __.is(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXerror_trueX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).is(P.lt(NaN).and(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_andXerror_falseX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).and(__.is(P.lt(NaN)), __.is(P.gt(2)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXerror_falseX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).is(P.lt(NaN).and(P.gt(2)))"
+  },
+  {
+    "scenario": "InjectX1dX_andXerror_errorX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).and(__.is(P.lt(NaN)), __.is(P.gt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXerror_errorX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).is(P.lt(NaN).and(P.gt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXtrue_trueX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).or(__.is(P.eq(1)), __.is(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXtrue_or_trueX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).is(P.eq(1).or(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXtrue_falseX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).or(__.is(P.eq(1)), __.is(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXtrue_or_falseX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).is(P.eq(1).or(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXtrue_errorX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).or(__.is(P.eq(1)), __.is(P.lt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXtrue_or_errorX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).is(P.eq(1).or(P.lt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXfalse_trueX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).or(__.is(P.neq(1)), __.is(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXfalse_or_trueX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).is(P.neq(1).or(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXfalse_falseX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).or(__.is(P.neq(1)), __.is(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXfalse_or_falseX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).is(P.neq(1).or(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXfalse_errorX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).or(__.is(P.neq(1)), __.is(P.lt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXfalse_or_errorX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).is(P.neq(1).or(P.lt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXerror_trueX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).or(__.is(P.lt(NaN)), __.is(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXerror_or_trueX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).is(P.lt(NaN).or(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXerror_falseX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).or(__.is(P.lt(NaN)), __.is(P.gt(2)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXerror_or_falseX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).is(P.lt(NaN).or(P.gt(2)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXerror_errorX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).or(__.is(P.lt(NaN)), __.is(P.gt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXerror_or_errorX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).is(P.lt(NaN).or(P.gt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_notXtrueX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).not(__.is(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_notXfalseX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).not(__.is(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_notXNaNX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).not(__.is(P.gt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_notXisXeqXNaNXXX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).not(__.is(P.eq(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_notXnotXisXeqXNaNXXXX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).not(__.not(__.is(P.eq(NaN))))"
+  },
+  {
+    "scenario": "InjectX1dX_whereXnotXisXltXNaNXXXX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(1).where(__.inject(1).not(__.is(P.lt(NaN))))"
+  },
+  {
+    "scenario": "Primitives_Number_eqXbyteX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject([1, 1, 1, 1, 1, 1, 1000, 1, 1]).unfold().where(__.is(xx1))"
+  },
+  {
+    "scenario": "Primitives_Number_eqXshortX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject([1, 1, 1, 1, 1, 1, 1000, 1, 1]).unfold().where(__.is(xx1))"
+  },
+  {
+    "scenario": "Primitives_Number_eqXintX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject([1, 1, 1, 1, 1, 1, 1000, 1, 1]).unfold().where(__.is(xx1))"
+  },
+  {
+    "scenario": "Primitives_Number_eqXlongX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject([1, 1, 1, 1, 1, 1, 1000, 1, 1]).unfold().where(__.is(xx1))"
+  },
+  {
+    "scenario": "Primitives_Number_eqXbigintX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject([1, 1, 1, 1, 1, 1, 1000, 1, 1]).unfold().where(__.is(xx1))"
+  },
+  {
+    "scenario": "Primitives_Number_eqXfloatX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject([1, 1, 1, 1, 1, 1, 1000, 1, 1]).unfold().where(__.is(xx1))"
+  },
+  {
+    "scenario": "Primitives_Number_eqXdoubleX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject([1, 1, 1, 1, 1, 1, 1000, 1, 1]).unfold().where(__.is(xx1))"
+  },
+  {
+    "scenario": "Primitives_Number_eqXbigdecimalX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject([1, 1, 1, 1, 1, 1, 1000, 1, 1]).unfold().where(__.is(xx1))"
+  },
+  {
+    "scenario": "g_injectXbigintBoundaryValuesX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(0, -129, -32769)"
+  },
+  {
+    "scenario": "g_injectXpoint5fX",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.inject(.5)"
+  },
+  {
+    "scenario": "g_VXvid1X_propertyXcreatorCount_VXvid1X_inXcreatedX_countX",
+    "index": 2,
+    "flavor": "javascript",
+    "observed": "g.V().has(\"creatorCount\", 3)"
+  },
+  {
+    "scenario": "g_VXvid1X_propertyXknownCount_outXknowsX_countX",
+    "index": 2,
+    "flavor": "javascript",
+    "observed": "g.V().has(\"knownCount\", 2)"
+  },
+  {
+    "scenario": "g_VXvid2X_propertyXVXvid1X_projectXfriendCount_softwareCreatedXX",
+    "index": 2,
+    "flavor": "javascript",
+    "observed": "g.V().has(\"friendCount\", 2)"
+  },
+  {
+    "scenario": "g_withSackX127bX_injectX1bX_sackXsumX_sack",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.withSack(127).inject(1).sack(Operator.sum).sack()"
+  },
+  {
+    "scenario": "g_withSackX32767sX_injectX1sX_sackXsumX_sack",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.withSack(32767).inject(1).sack(Operator.sum).sack()"
+  },
+  {
+    "scenario": "g_withSackX_128bX_injectX1bX_sackXminusX_sack",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.withSack(-128).inject(1).sack(Operator.minus).sack()"
+  },
+  {
+    "scenario": "g_withSackX_32768sX_injectX1sX_sackXminusX_sack",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.withSack(-32768).inject(1).sack(Operator.minus).sack()"
+  },
+  {
+    "scenario": "g_withSackX127bX_injectX2bX_sackXmultX_sack",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.withSack(127).inject(2).sack(Operator.mult).sack()"
+  },
+  {
+    "scenario": "g_withSackX32767sX_injectX2sX_sackXmultX_sack",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.withSack(32767).inject(2).sack(Operator.mult).sack()"
+  },
+  {
+    "scenario": "g_withSackX1_7976931348623157E_308dX_injectX2dX_sackXmultX_sack",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.withSack(1.7976931348623157e+308).inject(2).sack(Operator.mult).sack()"
+  },
+  {
+    "scenario": "g_withSackX127bX_injectX0_5fX_sackXdivX_sack",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.withSack(127).inject(0.5).sack(Operator.div).sack()"
+  },
+  {
+    "scenario": "g_withSackX32767sX_injectX0_5fX_sackXdivX_sack",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.withSack(32767).inject(0.5).sack(Operator.div).sack()"
+  },
+  {
+    "scenario": "g_withSackX2147483647iX_injectX0_5fX_sackXdivX_sack",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.withSack(2147483647).inject(0.5).sack(Operator.div).sack()"
+  },
+  {
+    "scenario": "g_withSackX_128bX_injectX_1bX_sackXdivX_sack",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.withSack(-128).inject(-1).sack(Operator.div).sack()"
+  },
+  {
+    "scenario": "g_withSackX_32768sX_injectX_1sX_sackXdivX_sack",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.withSack(-32768).inject(-1).sack(Operator.div).sack()"
+  },
+  {
+    "scenario": "g_withStrategiesXCountStrategyX_V_filterXoutE_count_isXgtX1X_andXltXconstantX3XXXXX_name",
+    "index": 0,
+    "flavor": "javascript",
+    "observed": "g.withStrategies(CountStrategy).V().filter(__.outE().count().is(P.gt(1).and(P.lt(__.constant(3))))).values(\"name\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_V_name",
+    "index": 1,
+    "flavor": "dotnet",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).V().values(\"name\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_a_bXX_V_name",
+    "index": 1,
+    "flavor": "dotnet",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\", \"b\"})).V().values(\"name\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_cXX_V_name",
+    "index": 1,
+    "flavor": "dotnet",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"c\"})).V().values(\"name\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_V_bothE_weight",
+    "index": 1,
+    "flavor": "dotnet",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).V().bothE().values(\"weight\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_bXX_V_bothE_weight",
+    "index": 1,
+    "flavor": "dotnet",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"b\"})).V().bothE().values(\"weight\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_a_bXX_V_bothE_dedup_weight",
+    "index": 1,
+    "flavor": "dotnet",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\", \"b\"})).V().bothE().dedup().values(\"weight\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_cXX_V_bothE_weight",
+    "index": 1,
+    "flavor": "dotnet",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"c\"})).V().bothE().values(\"weight\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_V_both_name",
+    "index": 1,
+    "flavor": "dotnet",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).V().both().values(\"name\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_bXX_V_both_name",
+    "index": 1,
+    "flavor": "dotnet",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"b\"})).V().both().values(\"name\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_a_bXX_V_both_dedup_name",
+    "index": 1,
+    "flavor": "dotnet",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\", \"b\"})).V().both().dedup().values(\"name\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_cXX_V_both_name",
+    "index": 1,
+    "flavor": "dotnet",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"c\"})).V().both().values(\"name\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_V_out_name",
+    "index": 1,
+    "flavor": "dotnet",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).V().out().values(\"name\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_bXX_V_in_name",
+    "index": 1,
+    "flavor": "dotnet",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"b\"})).V().in().values(\"name\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_a_bXX_V_out_name",
+    "index": 1,
+    "flavor": "dotnet",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\", \"b\"})).V().out().values(\"name\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_cXX_V_out_name",
+    "index": 1,
+    "flavor": "dotnet",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"c\"})).V().out().values(\"name\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_addVXpersonX_propertyXname_aliceX_addXselfX",
+    "index": 0,
+    "flavor": "dotnet",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).addV(\"person\").property(\"name\", \"alice\").addE(\"self\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_injectXzeroX_addVXpersonX_propertyXname_aliceX_addXselfX",
+    "index": 0,
+    "flavor": "dotnet",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).inject(0).addV(\"person\").property(\"name\", \"alice\").addE(\"self\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_mergeV",
+    "index": 0,
+    "flavor": "dotnet",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).mergeV(xx1)"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_injectX0X_mergeV",
+    "index": 0,
+    "flavor": "dotnet",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).inject(0).mergeV(xx1)"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_mergeE",
+    "index": 1,
+    "flavor": "dotnet",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).mergeE(xx1)"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_injectX0XmergeE",
+    "index": 1,
+    "flavor": "dotnet",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).inject(0).mergeE(xx1)"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_mergeVXlabel_person_name_aliceX_optionXonMatch_name_bobX",
+    "index": 1,
+    "flavor": "dotnet",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).mergeV(xx1).option(Merge.onMatch, xx2)"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_mergeV_optionXonCreateX",
+    "index": 1,
+    "flavor": "dotnet",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).mergeV(xx1).option(Merge.onCreate, xx2)"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_injectX0X__mergeV_optionXonCreateX",
+    "index": 1,
+    "flavor": "dotnet",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).inject(0).mergeV(xx1).option(Merge.onCreate, xx2)"
+  },
+  {
+    "scenario": "g_V_whereXinXcreatedX_valuesXageX_mean_isXinsideX30_35XXX_name",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.V().where(__.in(\"created\").values(\"age\").mean().is(P.inside(30, 35))).values(\"name\")"
+  },
+  {
+    "scenario": "InjectX1dX_andXtrue_trueX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).and(__.is(P.eq(1)), __.is(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXtrue_trueX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).is(P.eq(1).and(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_andXtrue_falseX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).and(__.is(P.eq(1)), __.is(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXtrue_falseX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).is(P.eq(1).and(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_andXtrue_errorX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).and(__.is(P.eq(1)), __.is(P.lt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXtrue_errorX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).is(P.eq(1).and(P.lt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_andXfalse_trueX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).and(__.is(P.neq(1)), __.is(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXfalse_trueX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).is(P.neq(1).and(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_andXfalse_falseX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).and(__.is(P.neq(1)), __.is(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXfalse_falseX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).is(P.neq(1).and(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_andXfalse_errorX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).and(__.is(P.neq(1)), __.is(P.lt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXfalse_errorX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).is(P.neq(1).and(P.lt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_andXerror_trueX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).and(__.is(P.lt(NaN)), __.is(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXerror_trueX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).is(P.lt(NaN).and(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_andXerror_falseX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).and(__.is(P.lt(NaN)), __.is(P.gt(2)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXerror_falseX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).is(P.lt(NaN).and(P.gt(2)))"
+  },
+  {
+    "scenario": "InjectX1dX_andXerror_errorX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).and(__.is(P.lt(NaN)), __.is(P.gt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXerror_errorX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).is(P.lt(NaN).and(P.gt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXtrue_trueX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).or(__.is(P.eq(1)), __.is(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXtrue_or_trueX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).is(P.eq(1).or(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXtrue_falseX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).or(__.is(P.eq(1)), __.is(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXtrue_or_falseX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).is(P.eq(1).or(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXtrue_errorX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).or(__.is(P.eq(1)), __.is(P.lt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXtrue_or_errorX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).is(P.eq(1).or(P.lt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXfalse_trueX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).or(__.is(P.neq(1)), __.is(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXfalse_or_trueX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).is(P.neq(1).or(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXfalse_falseX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).or(__.is(P.neq(1)), __.is(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXfalse_or_falseX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).is(P.neq(1).or(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXfalse_errorX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).or(__.is(P.neq(1)), __.is(P.lt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXfalse_or_errorX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).is(P.neq(1).or(P.lt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXerror_trueX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).or(__.is(P.lt(NaN)), __.is(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXerror_or_trueX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).is(P.lt(NaN).or(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXerror_falseX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).or(__.is(P.lt(NaN)), __.is(P.gt(2)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXerror_or_falseX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).is(P.lt(NaN).or(P.gt(2)))"
+  },
+  {
+    "scenario": "InjectX1dX_orXerror_errorX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).or(__.is(P.lt(NaN)), __.is(P.gt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_isXerror_or_errorX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).is(P.lt(NaN).or(P.gt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_notXtrueX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).not(__.is(P.gt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_notXfalseX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).not(__.is(P.lt(0)))"
+  },
+  {
+    "scenario": "InjectX1dX_notXNaNX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).not(__.is(P.gt(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_notXisXeqXNaNXXX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).not(__.is(P.eq(NaN)))"
+  },
+  {
+    "scenario": "InjectX1dX_notXnotXisXeqXNaNXXXX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).not(__.not(__.is(P.eq(NaN))))"
+  },
+  {
+    "scenario": "InjectX1dX_whereXnotXisXltXNaNXXXX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject(1).where(__.inject(1).not(__.is(P.lt(NaN))))"
+  },
+  {
+    "scenario": "Primitives_Number_eqXbyteX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject([1b, 1s, 1, 1l, 1f, 1, 1000, 1m, 1n]).unfold().where(__.is(xx1))"
+  },
+  {
+    "scenario": "Primitives_Number_eqXshortX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject([1b, 1s, 1, 1l, 1f, 1, 1000, 1m, 1n]).unfold().where(__.is(xx1))"
+  },
+  {
+    "scenario": "Primitives_Number_eqXintX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject([1b, 1s, 1, 1l, 1f, 1, 1000, 1m, 1n]).unfold().where(__.is(xx1))"
+  },
+  {
+    "scenario": "Primitives_Number_eqXlongX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject([1b, 1s, 1, 1l, 1f, 1, 1000, 1m, 1n]).unfold().where(__.is(xx1))"
+  },
+  {
+    "scenario": "Primitives_Number_eqXbigintX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject([1b, 1s, 1, 1l, 1f, 1, 1000, 1m, 1n]).unfold().where(__.is(xx1))"
+  },
+  {
+    "scenario": "Primitives_Number_eqXfloatX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject([1b, 1s, 1, 1l, 1f, 1, 1000, 1m, 1n]).unfold().where(__.is(xx1))"
+  },
+  {
+    "scenario": "Primitives_Number_eqXdoubleX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject([1b, 1s, 1, 1l, 1f, 1, 1000, 1m, 1n]).unfold().where(__.is(xx1))"
+  },
+  {
+    "scenario": "Primitives_Number_eqXbigdecimalX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.inject([1b, 1s, 1, 1l, 1f, 1, 1000, 1m, 1n]).unfold().where(__.is(xx1))"
+  },
+  {
+    "scenario": "g_withSackX1_7976931348623157E_308dX_injectX2dX_sackXmultX_sack",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.withSack(1.7976931348623157e+308).inject(2).sack(Operator.mult).sack()"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_V_name",
+    "index": 1,
+    "flavor": "go",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).V().values(\"name\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_a_bXX_V_name",
+    "index": 1,
+    "flavor": "go",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\", \"b\"})).V().values(\"name\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_cXX_V_name",
+    "index": 1,
+    "flavor": "go",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"c\"})).V().values(\"name\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_V_bothE_weight",
+    "index": 1,
+    "flavor": "go",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).V().bothE().values(\"weight\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_bXX_V_bothE_weight",
+    "index": 1,
+    "flavor": "go",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"b\"})).V().bothE().values(\"weight\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_a_bXX_V_bothE_dedup_weight",
+    "index": 1,
+    "flavor": "go",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\", \"b\"})).V().bothE().dedup().values(\"weight\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_cXX_V_bothE_weight",
+    "index": 1,
+    "flavor": "go",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"c\"})).V().bothE().values(\"weight\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_V_both_name",
+    "index": 1,
+    "flavor": "go",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).V().both().values(\"name\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_bXX_V_both_name",
+    "index": 1,
+    "flavor": "go",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"b\"})).V().both().values(\"name\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_a_bXX_V_both_dedup_name",
+    "index": 1,
+    "flavor": "go",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\", \"b\"})).V().both().dedup().values(\"name\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_cXX_V_both_name",
+    "index": 1,
+    "flavor": "go",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"c\"})).V().both().values(\"name\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_V_out_name",
+    "index": 1,
+    "flavor": "go",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).V().out().values(\"name\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_bXX_V_in_name",
+    "index": 1,
+    "flavor": "go",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"b\"})).V().in().values(\"name\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_a_bXX_V_out_name",
+    "index": 1,
+    "flavor": "go",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\", \"b\"})).V().out().values(\"name\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_cXX_V_out_name",
+    "index": 1,
+    "flavor": "go",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"c\"})).V().out().values(\"name\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_addVXpersonX_propertyXname_aliceX_addXselfX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).addV(\"person\").property(\"name\", \"alice\").addE(\"self\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_injectXzeroX_addVXpersonX_propertyXname_aliceX_addXselfX",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).inject(0).addV(\"person\").property(\"name\", \"alice\").addE(\"self\")"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_mergeV",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).mergeV(xx1)"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_injectX0X_mergeV",
+    "index": 0,
+    "flavor": "go",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).inject(0).mergeV(xx1)"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_mergeE",
+    "index": 1,
+    "flavor": "go",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).mergeE(xx1)"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_injectX0XmergeE",
+    "index": 1,
+    "flavor": "go",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).inject(0).mergeE(xx1)"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_mergeVXlabel_person_name_aliceX_optionXonMatch_name_bobX",
+    "index": 1,
+    "flavor": "go",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).mergeV(xx1).option(Merge.onMatch, xx2)"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_mergeV_optionXonCreateX",
+    "index": 1,
+    "flavor": "go",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).mergeV(xx1).option(Merge.onCreate, xx2)"
+  },
+  {
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_injectX0X__mergeV_optionXonCreateX",
+    "index": 1,
+    "flavor": "go",
+    "observed": "g.withStrategies(new PartitionStrategy(partitionKey: \"_partition\", writePartition: \"a\", readPartitions: {\"a\"})).inject(0).mergeV(xx1).option(Merge.onCreate, xx2)"
+  }
+]
