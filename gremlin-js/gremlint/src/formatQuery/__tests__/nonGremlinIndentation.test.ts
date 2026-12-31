@@ -17,7 +17,7 @@
  * under the License.
  */
 
-import { formatQuery } from '..';
+import { formatQuery } from '../index.js';
 
 // TODO: These tests seem related to those in closureIndentation.test.ts, so it might be worth checking if they can be merged.
 test('Both top-level and inlined non-Gremlin code should be indented together with the Gremlin query', () => {

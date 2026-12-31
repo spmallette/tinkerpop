@@ -17,8 +17,8 @@
  * under the License.
  */
 
-import { FormattedSyntaxTree, GremlintInternalConfig, TokenType } from './types';
-import { eq, spaces } from './utils';
+import { FormattedSyntaxTree, GremlintInternalConfig, TokenType } from './types.js';
+import { eq, spaces } from './utils.js';
 
 const recreateQueryStringFromFormattedSyntaxTree = (syntaxTree: FormattedSyntaxTree): string => {
   if (syntaxTree.type === TokenType.NonGremlinCode) {

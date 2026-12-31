@@ -17,7 +17,7 @@
  * under the License.
  */
 
-import { formatQuery } from '..';
+import { formatQuery } from '../index.js';
 
 test('It should be possible ot use formatQuery with a config, with a partial config and no config', () => {
   // Test using formatQuery with a default config

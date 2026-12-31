@@ -23,10 +23,10 @@ import {
   GremlintInternalConfig,
   TokenType,
   UnformattedSyntaxTree,
-} from '../../../types';
-import { STEP_MODULATORS } from '../../../consts';
-import { willFitOnLine } from '../../../layoutUtils';
-import recreateQueryOnelinerFromSyntaxTree from '../../../recreateQueryOnelinerFromSyntaxTree';
+} from '../../../types.js';
+import { STEP_MODULATORS } from '../../../consts.js';
+import { willFitOnLine } from '../../../layoutUtils.js';
+import recreateQueryOnelinerFromSyntaxTree from '../../../recreateQueryOnelinerFromSyntaxTree.js';
 
 export const isTraversalSource = (step: UnformattedSyntaxTree | FormattedSyntaxTree): boolean => {
   return step.type === TokenType.Word && step.word === 'g';

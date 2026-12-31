@@ -26,8 +26,8 @@ import {
   UnformattedTraversalSyntaxTree,
   UnformattedWordSyntaxTree,
   GremlintInternalConfig,
-} from './types';
-import { last, spaces } from './utils';
+} from './types.js';
+import { last, spaces } from './utils.js';
 
 type GremlinOnelinerSyntaxTree =
   | UnformattedNonGremlinSyntaxTree

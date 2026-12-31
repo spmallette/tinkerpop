@@ -17,7 +17,7 @@
  * under the License.
  */
 
-import { formatQuery } from '..';
+import { formatQuery } from '../index.js';
 
 test('When determining if multiline curly bracket closures should cause wrapping, look only at the longest line of the code block', () => {
   // Test that when moving multiline code blocks, we move all the lines of the code block, not just the first

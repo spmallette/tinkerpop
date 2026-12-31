@@ -23,10 +23,10 @@ import {
   GremlinSyntaxTreeFormatter,
   GremlintInternalConfig,
   UnformattedSyntaxTree,
-} from '../../../types';
-import { pipe } from '../../../utils';
-import { withDotInfo, withHorizontalPosition, withIndentation } from '../../utils';
-import { isModulator, isTraversalSource } from './utils';
+} from '../../../types.js';
+import { pipe } from '../../../utils.js';
+import { withDotInfo, withHorizontalPosition, withIndentation } from '../../utils.js';
+import { isModulator, isTraversalSource } from './utils.js';
 
 // If it should be the last step in a line
 // We don't want to newline after words which are not methods. For

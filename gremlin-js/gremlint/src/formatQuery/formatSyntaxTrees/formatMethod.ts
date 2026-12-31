@@ -17,7 +17,7 @@
  * under the License.
  */
 
-import recreateQueryOnelinerFromSyntaxTree from '../recreateQueryOnelinerFromSyntaxTree';
+import recreateQueryOnelinerFromSyntaxTree from '../recreateQueryOnelinerFromSyntaxTree.js';
 import {
   FormattedMethodSyntaxTree,
   FormattedSyntaxTree,
@@ -25,9 +25,9 @@ import {
   GremlintInternalConfig,
   TokenType,
   UnformattedMethodSyntaxTree,
-} from '../types';
-import { last, pipe, sum } from '../utils';
-import { willFitOnLine } from '../layoutUtils';
+} from '../types.js';
+import { last, pipe, sum } from '../utils.js';
+import { willFitOnLine } from '../layoutUtils.js';
 import {
   withHorizontalPosition,
   withIncreasedHorizontalPosition,
@@ -36,7 +36,7 @@ import {
   withNoEndDotInfo,
   withZeroDotInfo,
   withZeroIndentation,
-} from './utils';
+} from './utils.js';
 
 // Groups arguments into argument groups an adds a localIndentation property
 export const formatMethod = (formatSyntaxTree: GremlinSyntaxTreeFormatter) => (config: GremlintInternalConfig) => (

@@ -2,10 +2,18 @@
   "name": "gremlint",
   "version": "4.0.0-alpha1",
   "description": "Linter/code formatter for Gremlin",
-  "main": "lib/index.js",
-  "types": "lib/index.d.ts",
+  "type": "module",
+  "main": "./lib/cjs/index.cjs",
+  "types": "./lib/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/esm/index.d.ts",
+      "import": "./lib/esm/index.js",
+      "require": "./lib/cjs/index.cjs"
+    }
+  },
   "scripts": {
-    "build": "tsc",
+    "build": "rm -rf lib && duel --dirs",
     "format": "prettier --write \"src/**/*.ts\"",
     "lint": "eslint src",
     "test": "jest --config jestconfig.json",
@@ -35,6 +43,7 @@
   },
   "homepage": "https://tinkerpop.apache.org/",
   "devDependencies": {
+    "@knighted/duel": "^4.1.1",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.1.2",
     "eslint": "^10.17.0",

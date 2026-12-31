@@ -17,8 +17,8 @@
  * under the License.
  */
 
-import { FormattedNonGremlinSyntaxTree, GremlintInternalConfig, UnformattedNonGremlinSyntaxTree } from '../types';
-import { count, last } from '../utils';
+import { FormattedNonGremlinSyntaxTree, GremlintInternalConfig, UnformattedNonGremlinSyntaxTree } from '../types.js';
+import { count, last } from '../utils.js';
 
 export const formatNonGremlin = (_config: GremlintInternalConfig) => (
   syntaxTree: UnformattedNonGremlinSyntaxTree,

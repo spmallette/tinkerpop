@@ -22,8 +22,8 @@ import { describe, it, expect, beforeAll } from '@jest/globals';
 let formatQuery: (q: string, opts?: any) => string;
 
 beforeAll(async () => {
-  // Import the compiled gremlint artifact directly from the repository (lib/index.js)
-  const mod = await import('../../gremlint/lib/index.js');
+  // Import the built gremlint package through its exports map
+  const mod = await import('gremlint');
   // Resolve across possible interop shapes
   formatQuery =
     (mod && (mod.formatQuery as any)) ||

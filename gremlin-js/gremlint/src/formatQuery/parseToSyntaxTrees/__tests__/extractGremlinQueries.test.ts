@@ -17,7 +17,7 @@
  * under the License.
  */
 
-import { extractGremlinQueries } from '../extractGremlinQueries';
+import { extractGremlinQueries } from '../extractGremlinQueries.js';
 
 test('Extract the parts of the code that can be parsed as Gremlin', () => {
   expect(

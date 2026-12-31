@@ -23,9 +23,9 @@ import {
   GremlinSyntaxTreeFormatter,
   GremlintInternalConfig,
   UnformattedSyntaxTree,
-} from '../../../types';
-import { pipe, sum } from '../../../utils';
-import { withDotInfo, withIncreasedHorizontalPosition, withZeroIndentation } from '../../utils';
+} from '../../../types.js';
+import { pipe, sum } from '../../../utils.js';
+import { withDotInfo, withIncreasedHorizontalPosition, withZeroIndentation } from '../../utils.js';
 
 // If it should be the last step in a line
 // We don't want to newline after words which are not methods. For

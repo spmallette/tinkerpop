@@ -17,7 +17,7 @@
  * under the License.
  */
 
-import { FormattedWordSyntaxTree, GremlintInternalConfig, TokenType, UnformattedWordSyntaxTree } from '../types';
+import { FormattedWordSyntaxTree, GremlintInternalConfig, TokenType, UnformattedWordSyntaxTree } from '../types.js';
 
 export const formatWord = (config: GremlintInternalConfig) => (
   syntaxTree: UnformattedWordSyntaxTree,

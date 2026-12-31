@@ -17,7 +17,7 @@
  * under the License.
  */
 
-import { formatQuery } from '..';
+import { formatQuery } from '../index.js';
 
 test('Non-methods in a traversal should be indented correctly, even if this might never occur in a valid query', () => {
   expect(

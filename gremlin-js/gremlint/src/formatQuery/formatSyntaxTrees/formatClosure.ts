@@ -17,7 +17,7 @@
  * under the License.
  */
 
-import recreateQueryOnelinerFromSyntaxTree from '../recreateQueryOnelinerFromSyntaxTree';
+import recreateQueryOnelinerFromSyntaxTree from '../recreateQueryOnelinerFromSyntaxTree.js';
 import {
   FormattedClosureSyntaxTree,
   GremlinSyntaxTreeFormatter,
@@ -26,9 +26,9 @@ import {
   UnformattedClosureCodeBlock,
   UnformattedClosureLineOfCode,
   UnformattedClosureSyntaxTree,
-} from '../types';
-import { withNoEndDotInfo } from './utils';
-import { getOneLinerWidth, willFitOnLine } from '../layoutUtils';
+} from '../types.js';
+import { withNoEndDotInfo } from './utils.js';
+import { getOneLinerWidth, willFitOnLine } from '../layoutUtils.js';
 
 const getClosureLineOfCodeIndentation = (
   relativeIndentation: number,

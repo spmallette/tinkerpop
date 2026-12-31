@@ -17,7 +17,7 @@
  * under the License.
  */
 
-import { formatQuery } from '..';
+import { formatQuery } from '../index.js';
 
 test('Each of multiple queries formatted at once should be formatted as if they were formatted individually', () => {
   // Test that linebreaks don't happen too soon because the formatter fails to distinguish between lines from the end

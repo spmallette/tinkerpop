@@ -17,7 +17,7 @@
  * under the License.
  */
 
-import { formatQuery } from '..';
+import { formatQuery } from '../index.js';
 
 test('It should be possible to call curly bracket closures which are not wrapped in parentheses', () => {
   // Test calling closure whose curly brackets are wrapped in parentheses

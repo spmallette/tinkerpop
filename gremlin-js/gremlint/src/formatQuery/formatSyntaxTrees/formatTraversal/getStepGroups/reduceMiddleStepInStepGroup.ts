@@ -23,9 +23,9 @@ import {
   GremlinSyntaxTreeFormatter,
   GremlintInternalConfig,
   UnformattedSyntaxTree,
-} from '../../../types';
-import { pipe, sum } from '../../../utils';
-import { withDotInfo, withHorizontalPosition, withZeroIndentation } from '../../utils';
+} from '../../../types.js';
+import { pipe, sum } from '../../../utils.js';
+import { withDotInfo, withHorizontalPosition, withZeroIndentation } from '../../utils.js';
 
 const reduceMiddleStepInStepGroup = (formatSyntaxTree: GremlinSyntaxTreeFormatter, config: GremlintInternalConfig) => (
   {

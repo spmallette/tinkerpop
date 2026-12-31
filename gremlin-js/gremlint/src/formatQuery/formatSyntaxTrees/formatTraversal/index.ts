@@ -17,7 +17,7 @@
  * under the License.
  */
 
-import recreateQueryOnelinerFromSyntaxTree from '../../recreateQueryOnelinerFromSyntaxTree';
+import recreateQueryOnelinerFromSyntaxTree from '../../recreateQueryOnelinerFromSyntaxTree.js';
 import {
   FormattedSyntaxTree,
   FormattedTraversalSyntaxTree,
@@ -25,12 +25,12 @@ import {
   GremlintInternalConfig,
   TokenType,
   UnformattedTraversalSyntaxTree,
-} from '../../types';
-import { last, pipe, sum } from '../../utils';
-import { willFitOnLine } from '../../layoutUtils';
-import { withIncreasedHorizontalPosition, withZeroIndentation } from '../utils';
-import { getStepGroups } from './getStepGroups';
-import { isTraversalSource } from './getStepGroups/utils';
+} from '../../types.js';
+import { last, pipe, sum } from '../../utils.js';
+import { willFitOnLine } from '../../layoutUtils.js';
+import { withIncreasedHorizontalPosition, withZeroIndentation } from '../utils.js';
+import { getStepGroups } from './getStepGroups/index.js';
+import { isTraversalSource } from './getStepGroups/utils.js';
 
 // Groups steps into step groups and adds a localIndentation property
 export const formatTraversal = (formatSyntaxTree: GremlinSyntaxTreeFormatter) => (config: GremlintInternalConfig) => (

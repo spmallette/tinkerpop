@@ -17,7 +17,7 @@
  * under the License.
  */
 
-import { GremlintInternalConfig } from '../types';
+import { GremlintInternalConfig } from '../types.js';
 
 export const withIndentation = (localIndentation: number) => (
   config: GremlintInternalConfig,

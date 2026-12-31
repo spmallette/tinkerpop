@@ -23,10 +23,10 @@ import {
   GremlinSyntaxTreeFormatter,
   GremlintInternalConfig,
   UnformattedSyntaxTree,
-} from '../../../types';
-import { pipe } from '../../../utils';
-import { withDotInfo, withHorizontalPosition, withIndentation } from '../../utils';
-import { isTraversalSource } from './utils';
+} from '../../../types.js';
+import { pipe } from '../../../utils.js';
+import { withDotInfo, withHorizontalPosition, withIndentation } from '../../utils.js';
+import { isTraversalSource } from './utils.js';
 
 // If it is the first step in a group and also not the last one, format it
 // with indentation, otherwise, remove the indentation

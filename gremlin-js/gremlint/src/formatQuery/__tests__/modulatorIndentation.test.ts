@@ -17,7 +17,7 @@
  * under the License.
  */
 
-import { formatQuery } from '..';
+import { formatQuery } from '../index.js';
 
 // If modulators have to be wrapped, they should be indented with two additional spaces, but consecutive steps should
 // not be indented with two additional spaces. Check that as-steps are indented as modulators.

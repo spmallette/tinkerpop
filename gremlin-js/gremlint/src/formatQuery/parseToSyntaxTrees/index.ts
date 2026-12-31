@@ -22,9 +22,9 @@ import {
   TokenType,
   UnformattedSyntaxTree,
   UnformattedNonGremlinSyntaxTree,
-} from '../types';
-import { last, neq, pipe } from '../utils';
-import { extractGremlinQueries } from './extractGremlinQueries';
+} from '../types.js';
+import { last, neq, pipe } from '../utils.js';
+import { extractGremlinQueries } from './extractGremlinQueries.js';
 
 const tokenizeOnTopLevelPunctuation = (query: string): string[] => {
   let word = '';

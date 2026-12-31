@@ -17,7 +17,7 @@
  * under the License.
  */
 
-import { formatQuery } from '..';
+import { formatQuery } from '../index.js';
 
 test('The formatter should not crash when indentation is equal to maxLineLength', () => {
   expect(

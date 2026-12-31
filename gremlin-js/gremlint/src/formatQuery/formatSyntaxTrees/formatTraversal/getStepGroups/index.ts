@@ -17,19 +17,19 @@
  * under the License.
  */
 
-import reduceSingleStepInStepGroup from './reduceSingleStepInStepGroup';
-import reduceLastStepInStepGroup from './reduceLastStepInStepGroup';
-import reduceFirstStepInStepGroup from './reduceFirstStepInStepGroup';
-import reduceMiddleStepInStepGroup from './reduceMiddleStepInStepGroup';
-import { isStepFirstStepInStepGroup, shouldStepBeLastStepInStepGroup } from './utils';
-import { choose } from '../../../utils';
+import reduceSingleStepInStepGroup from './reduceSingleStepInStepGroup.js';
+import reduceLastStepInStepGroup from './reduceLastStepInStepGroup.js';
+import reduceFirstStepInStepGroup from './reduceFirstStepInStepGroup.js';
+import reduceMiddleStepInStepGroup from './reduceMiddleStepInStepGroup.js';
+import { isStepFirstStepInStepGroup, shouldStepBeLastStepInStepGroup } from './utils.js';
+import { choose } from '../../../utils.js';
 import {
   GremlinStepGroup,
   FormattedSyntaxTree,
   GremlinSyntaxTreeFormatter,
   GremlintInternalConfig,
   UnformattedSyntaxTree,
-} from '../../../types';
+} from '../../../types.js';
 
 export const getStepGroups = (
   formatSyntaxTree: GremlinSyntaxTreeFormatter,

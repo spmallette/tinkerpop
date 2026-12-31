@@ -17,8 +17,8 @@
  * under the License.
  */
 
-import recreateQueryOnelinerFromSyntaxTree from './recreateQueryOnelinerFromSyntaxTree';
-import { GremlintInternalConfig, UnformattedSyntaxTree } from './types';
+import recreateQueryOnelinerFromSyntaxTree from './recreateQueryOnelinerFromSyntaxTree.js';
+import { GremlintInternalConfig, UnformattedSyntaxTree } from './types.js';
 
 /**
  * Checks if a syntax tree or a set of syntax trees can fit on a single line

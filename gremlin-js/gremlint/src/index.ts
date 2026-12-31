@@ -17,4 +17,4 @@
  * under the License.
  */
 
-export { formatQuery } from './formatQuery';
+export { formatQuery } from './formatQuery/index.js';

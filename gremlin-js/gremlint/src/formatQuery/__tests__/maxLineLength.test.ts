@@ -17,7 +17,7 @@
  * under the License.
  */
 
-import { formatQuery } from '..';
+import { formatQuery } from '../index.js';
 
 test('No line in the query should exceed the maximum line length', () => {
   // When the maximum line length is equal to the length of the query, no line wrapping should occur

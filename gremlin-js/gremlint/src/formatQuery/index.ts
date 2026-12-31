@@ -17,11 +17,11 @@
  * under the License.
  */
 
-import { formatSyntaxTrees } from './formatSyntaxTrees';
-import { parseToSyntaxTrees } from './parseToSyntaxTrees';
-import { recreateQueryStringFromFormattedSyntaxTrees } from './recreateQueryStringFromFormattedSyntaxTrees';
-import { GremlintInternalConfig, GremlintUserConfig } from './types';
-import { pipe } from './utils';
+import { formatSyntaxTrees } from './formatSyntaxTrees/index.js';
+import { parseToSyntaxTrees } from './parseToSyntaxTrees/index.js';
+import { recreateQueryStringFromFormattedSyntaxTrees } from './recreateQueryStringFromFormattedSyntaxTrees.js';
+import { GremlintInternalConfig, GremlintUserConfig } from './types.js';
+import { pipe } from './utils.js';
 
 const withDefaults = (config: Partial<GremlintUserConfig>): GremlintUserConfig => ({
   indentation: 0,

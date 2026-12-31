@@ -17,13 +17,13 @@
  * under the License.
  */
 
-import { FormattedSyntaxTree, GremlintInternalConfig, TokenType, UnformattedSyntaxTree } from '../types';
-import { formatClosure } from './formatClosure';
-import { formatMethod } from './formatMethod';
-import { formatNonGremlin } from './formatNonGremlin';
-import { formatString } from './formatString';
-import { formatTraversal } from './formatTraversal';
-import { formatWord } from './formatWord';
+import { FormattedSyntaxTree, GremlintInternalConfig, TokenType, UnformattedSyntaxTree } from '../types.js';
+import { formatClosure } from './formatClosure.js';
+import { formatMethod } from './formatMethod.js';
+import { formatNonGremlin } from './formatNonGremlin.js';
+import { formatString } from './formatString.js';
+import { formatTraversal } from './formatTraversal/index.js';
+import { formatWord } from './formatWord.js';
 
 const formatSyntaxTree = (config: GremlintInternalConfig) => (
   syntaxTree: UnformattedSyntaxTree,

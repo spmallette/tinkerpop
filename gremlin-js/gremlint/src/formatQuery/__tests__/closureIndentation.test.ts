@@ -17,7 +17,7 @@
  * under the License.
  */
 
-import { formatQuery } from '..';
+import { formatQuery } from '../index.js';
 
 test('When specifying indentation for a query, the relative indentation within closures should be preserved', () => {
   // Test that relative indentation is preserved between all the lines within a closure when indentation is 0

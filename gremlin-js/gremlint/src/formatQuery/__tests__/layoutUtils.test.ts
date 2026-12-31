@@ -17,8 +17,8 @@
  * under the License.
  */
 
-import { willFitOnLine, getOneLinerWidth } from '../layoutUtils';
-import { TokenType, UnformattedSyntaxTree } from '../types';
+import { willFitOnLine, getOneLinerWidth } from '../layoutUtils.js';
+import { TokenType, UnformattedSyntaxTree } from '../types.js';
 
 describe('layoutUtils', () => {
   const config = {

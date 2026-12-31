@@ -17,7 +17,7 @@
  * under the License.
  */
 
-import { formatQuery } from '..';
+import { formatQuery } from '../index.js';
 
 test("Modulators should not be line-wrapped if they can fit on the line of the step they're modulating", () => {
   // Test as()-modulator wrapping
