@@ -45,6 +45,7 @@ export const TOOL_NAMES = {
   RUN_GREMLIN_QUERY: 'run_gremlin_query',
   REFRESH_SCHEMA_CACHE: 'refresh_schema_cache',
   FORMAT_GREMLIN_QUERY: 'format_gremlin_query',
+  LINT_GREMLIN_QUERY: 'lint_gremlin_query',
   TRANSLATE_GREMLIN_QUERY: 'translate_gremlin_query',
   SEARCH_GREMLIN_DOCS: 'search_gremlin_docs',
   GET_GREMLIN_DOC_PAGE: 'get_gremlin_doc_page',
@@ -56,7 +57,11 @@ export const TOOL_GROUPS = {
   query: [TOOL_NAMES.RUN_GREMLIN_QUERY, TOOL_NAMES.GET_GRAPH_STATUS],
   schema: [TOOL_NAMES.GET_GRAPH_SCHEMA, TOOL_NAMES.REFRESH_SCHEMA_CACHE],
   docs: [TOOL_NAMES.SEARCH_GREMLIN_DOCS, TOOL_NAMES.GET_GREMLIN_DOC_PAGE],
-  translate: [TOOL_NAMES.FORMAT_GREMLIN_QUERY, TOOL_NAMES.TRANSLATE_GREMLIN_QUERY],
+  translate: [
+    TOOL_NAMES.FORMAT_GREMLIN_QUERY,
+    TOOL_NAMES.LINT_GREMLIN_QUERY,
+    TOOL_NAMES.TRANSLATE_GREMLIN_QUERY,
+  ],
   validate: [TOOL_NAMES.VALIDATE_GREMLIN_QUERY],
 } as const;
 export type ToolGroup = keyof typeof TOOL_GROUPS;

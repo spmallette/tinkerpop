@@ -37,6 +37,7 @@ const ALL_TOOLS = [
   'get_graph_schema',
   'get_graph_status',
   'get_gremlin_doc_page',
+  'lint_gremlin_query',
   'refresh_schema_cache',
   'run_gremlin_query',
   'search_gremlin_docs',
@@ -56,7 +57,7 @@ describe('createMcpServer', () => {
     await cleanup();
   });
 
-  it('registers all nine tools with an endpoint and docs', async () => {
+  it('registers all ten tools with an endpoint and docs', async () => {
     const { server, registered } = createMcpServer(
       testConfig({ endpoint: true }),
       stubRuntime(),
@@ -84,6 +85,7 @@ describe('createMcpServer', () => {
       const { tools } = await client.listTools();
       const expected = [
         'format_gremlin_query',
+        'lint_gremlin_query',
         'translate_gremlin_query',
         'validate_gremlin_query',
       ];

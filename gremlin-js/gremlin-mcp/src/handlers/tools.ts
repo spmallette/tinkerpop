@@ -41,6 +41,7 @@ import {
   formatGremlinQuery,
   formatQueryInputSchema,
 } from './format-query.js';
+import { LINT_TOOL_DESCRIPTION, lintGremlinQuery, lintQueryInputSchema } from './lint-query.js';
 import { GremlinTranslator } from 'gremlin/language';
 import { normalizeAndTranslate } from '../translator/index.js';
 import type { AppConfigType } from '../config.js';
@@ -543,6 +544,42 @@ function registerUtilityTools(
                   createSuccessResponse({
                     success: false,
                     error: { message: `Internal error formatting the query: ${String(error)}` },
+                  })
+                )
+              )
+            ),
+            Effect.provide(runtime)
+          )
+        );
+      }
+    );
+  }
+
+  // Lint Gremlin Query (uses local gremlint)
+  if (registered.has(TOOL_NAMES.LINT_GREMLIN_QUERY)) {
+    server.registerTool(
+      TOOL_NAMES.LINT_GREMLIN_QUERY,
+      {
+        title: 'Lint Gremlin Query',
+        description: LINT_TOOL_DESCRIPTION,
+        inputSchema: lintQueryInputSchema.shape,
+      },
+      (args: unknown) => {
+        const parsed = lintQueryInputSchema.parse(args);
+        return Effect.runPromise(
+          pipe(
+            Effect.try({ try: () => lintGremlinQuery(parsed), catch: error => error }),
+            Effect.map(createSuccessResponse),
+            Effect.catchAll(error =>
+              pipe(
+                Effect.logError('Query linting failed', {
+                  queryLength: parsed.query.length,
+                  error: error instanceof Error ? (error.stack ?? error.message) : String(error),
+                }),
+                Effect.as(
+                  createSuccessResponse({
+                    success: false,
+                    error: { message: `Internal error linting the query: ${String(error)}` },
                   })
                 )
               )
