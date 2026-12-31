@@ -189,6 +189,105 @@ export type InitializerForm = 'none' | 'braces' | 'double-brace';
  */
 export type ClassLiteralForm = 'none' | 'dot-class' | 'typeof';
 
+/**
+ * A host form that canonicalization reads back as a Gremlin literal. The host form is found by the literal table
+ * entry that names it; this says what it holds and what it becomes:
+ * - `number` one number argument, written with the Gremlin suffix (`''` for none; the integer suffixes take an
+ *   integer); `number-string` one string argument holding a number, written with the suffix;
+ * - `constant` the Gremlin word `NaN`, `Infinity` or `-Infinity`; `infinity-sign` one integer argument, whose sign
+ *   picks `Infinity` or `-Infinity` (Go `math.Inf(1)`); `float-word` one string argument naming `nan` or `inf`
+ *   (Python `float('nan')`);
+ * - `datetime`, `uuid`, `binary` one string argument, as `datetime("s")`, `UUID("s")` or `Binary("s")`; `via`
+ *   names the call the string is wrapped in (Java `ByteBuffer.wrap(Base64.getDecoder().decode("s"))`), and `extra`
+ *   the further string arguments the form must have (JavaScript `Buffer.from('s', 'base64')`);
+ * - `char` one string, char or code-point argument, as the char `"a"c`;
+ * - `duration-seconds` seconds and nanoseconds (Java `Duration.ofSeconds(s, n)`), `duration-ticks` 100 ns ticks
+ *   (C# `TimeSpan.FromTicks(t)`), `duration-nanoseconds` nanoseconds (Go `time.Duration(n)`), `timedelta` Python's
+ *   `seconds=` and `microseconds=` keywords; each as `Duration(s, n)`, or `Duration(s, n, false)` when negative;
+ * - `go-date` Go's `time.Date(y, mo, d, h, mi, s, ns, zone)` with `zone` a `time.FixedZone("name", offset)` call or
+ *   the `utc` value, as `datetime("..")`;
+ * - `go-bytes` a Go composite whose `field` holds a byte list, as `Binary("<base64>")`;
+ * - `list`, `set`, `map` the elements of a collection initializer (Java `{{ add(x); }}`, C# `{ x }`), or none;
+ *   `elements-set` the arguments are the set's elements (Go `NewSimpleSet(a, b)`); `empty-set` no arguments, as
+ *   `{}` (Python `set()`); `set-of-list` one list argument or none, as a set (JavaScript `new Set([a])`, Groovy
+ *   `[a] as Set`); `map-of-pairs` one list of two-element lists or none, as a map (JavaScript `new Map([[k, v]])`);
+ * - `null` the operand is `null`, and stays `null` (Groovy `null as Map`).
+ */
+export type LiteralForm =
+  | { readonly form: 'number' | 'number-string'; readonly suffix: string }
+  | { readonly form: 'constant'; readonly text: 'NaN' | 'Infinity' | '-Infinity' }
+  | { readonly form: 'infinity-sign' | 'float-word' | 'char' | 'null' }
+  | {
+      readonly form: 'datetime' | 'uuid' | 'binary';
+      readonly via?: string;
+      readonly extra?: readonly string[];
+    }
+  | { readonly form: 'duration-seconds' | 'duration-ticks' | 'duration-nanoseconds' | 'timedelta' }
+  | { readonly form: 'go-date'; readonly zone: string; readonly utc: string }
+  | { readonly form: 'go-bytes'; readonly field: string }
+  | {
+      readonly form: 'list' | 'set' | 'map' | 'elements-set' | 'empty-set' | 'set-of-list' | 'map-of-pairs';
+    };
+
+/**
+ * How a host escape in an ordinary string reads, beside the simple escapes, which every flavor copies:
+ * - `multipleU` whether `\uu0041` (two or more `u`) is the same escape as `\u0041`, as in Java;
+ * - `octal` which octal escapes mean what Gremlin.g4 reads them as: `all`, as Java does; `python` all but a digit 4
+ *   to 7 followed by two more octal digits, which Python reads as one character; `zero` only `\0` not followed by
+ *   a digit (C#); `three` only three digits, the first 0 to 3 (Go);
+ * - `joinLine` whether a `\` before a line break is Gremlin.g4's line-joining escape.
+ * Any other escape is not copied, and the string is unchecked.
+ */
+export interface EscapeRules {
+  readonly multipleU: boolean;
+  readonly octal: 'all' | 'python' | 'zero' | 'three';
+  readonly joinLine: boolean;
+}
+
+/**
+ * A strategy form beside `S`, `new S(..)` and `S(..)`: `builder` Java's `S.instance()` and
+ * `S.build().key(v).create()`; `package-call` Go's `gremlingo.S()`, with a `gremlingo.SConfig{..}` or with
+ * `map[string]interface{}{..}` options.
+ */
+export type StrategyForm = 'builder' | 'package-call';
+
+/**
+ * The flavor's literal table: the host forms its translator writes for a Gremlin literal, which canonicalization
+ * reads back. It is the inverse of the literal-emitting methods of the flavor's translator, plus the host spellings
+ * the reader accepts beside them. A host form it does not name is a host expression, kept unchecked.
+ */
+export interface LiteralTable {
+  /** Canonical Gremlin: literals and strings are Gremlin's own and are copied as written. */
+  readonly asWritten: boolean;
+  /** A host integer suffix and the Gremlin suffix it stands for, where that is not its lower case (Groovy `g`). */
+  readonly integerSuffixRenames: Readonly<Record<string, string>>;
+  /** The same for float suffixes. */
+  readonly floatSuffixRenames: Readonly<Record<string, string>>;
+  /** What an integer with a leading zero is: octal, as in Gremlin.g4, or decimal (C#, Python). */
+  readonly leadingZero: 'octal' | 'decimal';
+  readonly escapes: EscapeRules;
+  /** A char literal is a Gremlin char, or its code point as an integer (a Go rune is an int32). */
+  readonly charLiteral: 'char' | 'code-point';
+  /** Host names and member paths that are a Gremlin literal (`Double.NaN`, Groovy `NaN`). */
+  readonly values: Readonly<Record<string, LiteralForm>>;
+  /**
+   * Host calls by their callee: a bare name (`long`) or a dotted path (`OffsetDateTime.parse`), a call with no
+   * arguments inside the path written with its parentheses (`Base64.getDecoder().decode`).
+   */
+  readonly calls: Readonly<Record<string, LiteralForm>>;
+  /** `new T(..)` by T without its package and type arguments. */
+  readonly news: Readonly<Record<string, LiteralForm>>;
+  /** A cast `(T) n` of a number and the Gremlin suffix it gives; any other cast selects an overload and is dropped. */
+  readonly numberCasts: Readonly<Record<string, string>>;
+  /** Groovy `x as T` by T. */
+  readonly coercions: Readonly<Record<string, LiteralForm>>;
+  /** Go composite literals `T{..}` by T. */
+  readonly composites: Readonly<Record<string, LiteralForm>>;
+  /** The method that negates a duration (`negated`, `Negate`), or null. */
+  readonly durationNegation: string | null;
+  readonly strategies: readonly StrategyForm[];
+}
+
 export interface FlavorSpec {
   readonly name: FlavorName;
   readonly comments: CommentSyntax;
@@ -281,6 +380,8 @@ export interface FlavorSpec {
   /** Whether a strategy may be written as a bare call of its class name (`ReadOnlyStrategy()`). */
   readonly bareStrategies: boolean;
   readonly classLiteral: ClassLiteralForm;
+  /** The host forms of Gremlin literals and how they read back. */
+  readonly literals: LiteralTable;
   /** Bare names the host binds to an enum member rather than to the step of the same name. */
   readonly shadowedBareNames: readonly string[];
   /** The package that qualifies the grammar's classes (Go `gremlingo`), or null. */

@@ -76,6 +76,7 @@ export type {
   CanonicalizeOptions,
 } from './types.js';
 
+export { canonicalize } from './canonicalize.js';
 export { positionOf } from './position.js';
 export { readGremlin } from './read.js';
 

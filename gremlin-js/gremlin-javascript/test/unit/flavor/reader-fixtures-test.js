@@ -21,15 +21,15 @@ import assert from 'assert';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { FLAVOR_NAMES, readGremlin } from '../../../lib/language/flavor/index.js';
+import { FLAVOR_NAMES, canonicalize, readGremlin } from '../../../lib/language/flavor/index.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /**
  * The reader cases of each flavor. A case is `{ query, sourceName?, expect }`, where `expect` is either
  * `{ error, offset }`, the code and start offset of the first error, or `{ canonical, status, unchecked? }`, what
- * the query reads to. The canonical text, status and unchecked spans are checked once canonicalization exists;
- * until then such a case only has to read.
+ * the query reads to: its canonical text, its check status and, where given, its unchecked spans. The canonical
+ * text and the unchecked spans are compared here; the status needs the grammar check.
  */
 function fixtures(flavor) {
   const file = path.join(__dirname, 'fixtures', `${flavor}.json`);
@@ -53,12 +53,19 @@ describe('readGremlin', function () {
             assert.strictEqual(result.error.span.start, c.expect.offset);
           });
         } else {
-          it(`reads ${label(c)}`, function () {
+          it(`reads ${label(c)} as ${c.expect.canonical}`, function () {
             const result = readGremlin(c.query, flavor, options);
             assert.ok(result.ok, result.ok ? '' : `${result.error.code}: ${result.error.message}`);
             assert.strictEqual(result.tree.flavor, flavor);
             assert.strictEqual(result.tree.text, c.query);
             assert.strictEqual(result.tree.sourceName, c.sourceName ?? 'g');
+            const canonical = canonicalize(result.tree);
+            assert.strictEqual(canonical.text, c.expect.canonical);
+            if (c.expect.unchecked !== undefined) {
+              assert.deepStrictEqual(canonical.unchecked, c.expect.unchecked);
+            } else if (c.expect.status === 'valid') {
+              assert.deepStrictEqual(canonical.unchecked, []);
+            }
           });
         }
       });
