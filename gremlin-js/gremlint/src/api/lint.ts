@@ -18,6 +18,8 @@
  */
 
 import { canonicalize, FlavorName, readGremlin } from 'gremlin/language/flavor';
+import type { CheckedText } from '../format/meaningCheck.js';
+import { applySafeFixes } from '../lint/fix.js';
 import { resolveRules, runRules } from '../lint/run.js';
 import { buildLintResult, diagnosticAt } from './result.js';
 import type { LintOptions, LintResult } from './types.js';
@@ -27,7 +29,9 @@ import { LINT_OPTIONS, validateInputs } from './validate.js';
 /**
  * Lints one Gremlin query written in `flavor` with gremlint's rules, configured by `options.rules`. The result lists
  * the rule findings with the reader's error, when the query cannot be read, and the spans the Gremlin grammar check
- * cannot cover. A rule that throws gives a `rule-failed` error diagnostic and the other rules still run.
+ * cannot cover. A rule that throws gives a `rule-failed` error diagnostic and the other rules still run. With
+ * `options.fix`, the safe fixes that keep the query's canonical Gremlin are applied and `fixed` is the fixed text; a
+ * fix that would change it is not applied and gives a `fix-changed-meaning` error diagnostic.
  *
  * @throws TypeError or RangeError when an argument or option has the wrong type or is out of range, or names an
  *   unknown rule or options a rule rejects
@@ -44,10 +48,13 @@ export function lint(text: string, flavor: FlavorName, options?: LintOptions): L
     ]);
   }
   const { tree } = read;
-  const canonical = canonicalize(tree);
-  const diagnostics = [
-    ...uncheckedDiagnostics(text, tree, canonical),
-    ...runRules(text, tree, canonical, flavor, enabled),
+  const lintRead = (source: string, checked: CheckedText) => [
+    ...uncheckedDiagnostics(source, checked.tree, checked.canonical),
+    ...runRules(source, checked.tree, checked.canonical, flavor, enabled),
   ];
-  return buildLintResult(text, 'not-run', diagnostics);
+  const input = { tree, canonical: canonicalize(tree) };
+  const diagnostics = lintRead(text, input);
+  if (!options?.fix) return buildLintResult(text, 'not-run', diagnostics);
+  const outcome = applySafeFixes(text, input, diagnostics, lintRead);
+  return buildLintResult(outcome.fixed, 'not-run', outcome.diagnostics);
 }

@@ -26,6 +26,7 @@ jest.mock('gremlin/language/flavor', () => {
 
 import { canonicalize, readGremlin } from 'gremlin/language/flavor';
 import { format } from '../format.js';
+import { lint } from '../lint.js';
 
 describe('the work of one format call', () => {
   beforeEach(() => jest.clearAllMocks());
@@ -39,5 +40,43 @@ describe('the work of one format call', () => {
     expect(format(text, flavor, { maxLineLength }).formatted).not.toBeNull();
     expect(readGremlin).toHaveBeenCalledTimes(2);
     expect(canonicalize).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('the work of one fixing lint call', () => {
+  beforeEach(() => jest.clearAllMocks());
+
+  test('with no safe fix makes one read and one canonicalize call', () => {
+    const text = "g.V().has_label('person').to_list()";
+    expect(lint(text, 'python', { fix: true }).fixed).toBe(text);
+    expect(readGremlin).toHaveBeenCalledTimes(1);
+    expect(canonicalize).toHaveBeenCalledTimes(1);
+  });
+
+  test('with two safe fixes makes four reads and four canonicalize calls', () => {
+    const result = lint("g.V().hasLabel('person').toList()", 'python', { fix: true });
+    expect(result.fixed).toBe("g.V().has_label('person').to_list()");
+    expect(readGremlin).toHaveBeenCalledTimes(4);
+    expect(canonicalize).toHaveBeenCalledTimes(4);
+  });
+
+  test('with a failing combined check makes four reads and four canonicalize calls and applies no fix', () => {
+    const actual = jest.requireActual('gremlin/language/flavor').canonicalize;
+    jest
+      .mocked(canonicalize)
+      .mockImplementationOnce(actual)
+      .mockImplementationOnce(actual)
+      .mockImplementationOnce(actual)
+      .mockImplementationOnce((tree) => ({ ...actual(tree), text: 'g.E()' }));
+    const text = "g.V().hasLabel('person').toList()";
+    const result = lint(text, 'python', { fix: true });
+    expect(result.fixed).toBe(text);
+    expect(result.diagnostics.filter((d) => d.code === 'fix-changed-meaning')).toHaveLength(1);
+    expect(result.diagnostics.filter((d) => d.code === 'deprecated-alias').map((d) => d.fix)).toEqual([
+      undefined,
+      undefined,
+    ]);
+    expect(readGremlin).toHaveBeenCalledTimes(4);
+    expect(canonicalize).toHaveBeenCalledTimes(4);
   });
 });
