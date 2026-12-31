@@ -388,6 +388,8 @@ export interface FlavorSpec {
   readonly classQualifier: string | null;
   /** Grammar class names the host also declares unqualified, as its documentation recommends. */
   readonly classAliases: readonly string[];
+  /** The host's reserved words, which cannot name the traversal source as written. */
+  readonly sourceKeywords: readonly string[];
 }
 
 export const FLAVOR_SPECS: Readonly<Record<FlavorName, FlavorSpec>> = Object.freeze({

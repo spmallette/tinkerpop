@@ -410,6 +410,13 @@ class Parser {
     const head = this.primary();
     let emptyQuery = false;
     if (head.kind === 'Name' && head.token.value === this.sourceName) {
+      if (this.spec.sourceKeywords.includes(head.token.text)) {
+        this.fail(
+          'not-a-query',
+          `The query cannot start at '${head.token.text}', which ${this.spec.name} reserves as a keyword.`,
+          head.span,
+        );
+      }
       (head as Mutable<NameNode>).role = 'source';
     } else if (head.kind === 'Name' && this.spec.anonymousRoots.includes(head.token.value)) {
       (head as Mutable<NameNode>).role = 'anonymous-root';

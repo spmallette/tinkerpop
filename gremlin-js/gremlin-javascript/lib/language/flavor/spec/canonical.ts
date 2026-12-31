@@ -93,4 +93,5 @@ export const canonical: FlavorSpec = {
   shadowedBareNames: [],
   classQualifier: null,
   classAliases: [],
+  sourceKeywords: [],
 };

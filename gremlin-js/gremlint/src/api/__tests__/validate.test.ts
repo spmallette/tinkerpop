@@ -18,6 +18,8 @@
  */
 
 import { format } from '../format.js';
+import { lint } from '../lint.js';
+import * as checked from '../check.js';
 
 const query = 'g.V().out()';
 
@@ -165,6 +167,41 @@ describe('format input validation', () => {
     ])('%s rejects %j with a RangeError naming the rule', (flavor, sourceName) => {
       expect(call(`${sourceName}.V()`, flavor, { sourceName })).toThrow(RangeError);
       expect(call(`${sourceName}.V()`, flavor, { sourceName })).toThrow(/^The source name (must|cannot)/);
+    });
+
+    test.each<[string, string]>([
+      ['python', 'def'],
+      ['python', 'lambda'],
+      ['java', 'class'],
+      ['javascript', 'await'],
+      ['go', 'func'],
+      ['dotnet', 'new'],
+    ])('%s returns a positioned reader error for the keyword %j as the source name', (flavor, sourceName) => {
+      const text = `${sourceName}.V()`;
+      const expected = {
+        source: 'reader',
+        code: 'not-a-query',
+        severity: 'error',
+        span: { start: 0, end: sourceName.length },
+        line: 1,
+        column: 1,
+      };
+      const results = [
+        format(text, flavor as never, { sourceName }),
+        checked.format(text, flavor as never, { sourceName }),
+        lint(text, flavor as never, { sourceName }),
+        checked.lint(text, flavor as never, { sourceName }),
+      ];
+      for (const result of results) {
+        expect(result.status).toBe('invalid');
+        expect(result.diagnostics).toHaveLength(1);
+        expect(result.diagnostics[0]).toMatchObject(expected);
+        expect(result.diagnostics[0].message).toContain(`reserves as a keyword`);
+      }
+      expect(results[0]).toHaveProperty('formatted', null);
+      expect(results[1]).toHaveProperty('formatted', null);
+      expect(results[2]).toHaveProperty('fixed', null);
+      expect(results[3]).toHaveProperty('fixed', null);
     });
 
     test('a valid name is the source the query starts from', () => {
