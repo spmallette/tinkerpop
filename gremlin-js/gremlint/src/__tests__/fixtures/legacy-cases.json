@@ -1,0 +1,1400 @@
+[
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/closureIndentation.test.ts",
+    "line": 24,
+    "input": "g.V().\nhas('sell_price').\nhas('buy_price').\nproject('product', 'profit').\nby('name').\nby{ it.get().value('sell_price') -\n    it.get().value('buy_price') };",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 70,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().has('sell_price').\n  has('buy_price').\n  project('product', 'profit').\n    by('name').\n    by{ it.get().value('sell_price') -\n    it.get().value('buy_price') };"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/closureIndentation.test.ts",
+    "line": 48,
+    "input": "g.V().\nhas('sell_price').\nhas('buy_price').\nproject('product', 'profit').\nby('name').\nby{ it.get().value('sell_price') -\n    it.get().value('buy_price') };",
+    "options": {
+      "indentation": 20,
+      "maxLineLength": 70,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "                    g.V().has('sell_price').\n                      has('buy_price').\n                      project('product', 'profit').\n                        by('name').\n                        by{ it.get().value('sell_price') -\n                        it.get().value('buy_price') };"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/closureIndentation.test.ts",
+    "line": 72,
+    "input": "g.V().filter(out('Sells').\n             map{ it.get('sell_price') -\n                  it.get('buy_price') }.\n             where(gt(50)))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 45,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().filter(out('Sells').\n             map{ it.get('sell_price') -\n                  it.get('buy_price') }.\n             where(gt(50)))"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/closureIndentation.test.ts",
+    "line": 88,
+    "input": "g.V().filter(map{ one   = 1\n                  two   = 2\n                  three = 3 }))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 35,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unexpected-token",
+      "line": 3,
+      "column": 31
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/closureIndentation.test.ts",
+    "line": 98,
+    "input": "g.V().filter(map{ one   = 1\n                  two   = 2\n                  three = 3 }))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 28,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unexpected-token",
+      "line": 3,
+      "column": 31
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/closureIndentation.test.ts",
+    "line": 109,
+    "input": "g.V().filter(map{ one   = 1\n                  two   = 2\n                  three = 3 }))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 22,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unexpected-token",
+      "line": 3,
+      "column": 31
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/closureIndentation.test.ts",
+    "line": 121,
+    "input": "g.V().where(map{ buyPrice  = it.get().value('buy_price');\n                 sellPrice = it.get().value('sell_price');\n                 sellPrice - buyPrice; }.is(gt(50)))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 60,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().where(map{ buyPrice  = it.get().value('buy_price');\n                 sellPrice = it.get().value('sell_price');\n                 sellPrice - buyPrice; }.\n            is(gt(50)))"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/closureIndentation.test.ts",
+    "line": 131,
+    "input": "g.V().where(map{ buyPrice  = it.get().value('buy_price');\n                 sellPrice = it.get().value('sell_price');\n                 sellPrice - buyPrice; }.is(gt(50)))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 50,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().where(map{ buyPrice  = it.get().value('buy_price');\n                 sellPrice = it.get().value('sell_price');\n                 sellPrice - buyPrice; }.\n            is(gt(50)))"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/closureIndentation.test.ts",
+    "line": 142,
+    "input": "g.V().where(map{ buyPrice  = it.get().value('buy_price');\n                 sellPrice = it.get().value('sell_price');\n                 sellPrice - buyPrice; }.is(gt(50)))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 45,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().where(map{ buyPrice  = it.get().value('buy_price');\n                 sellPrice = it.get().value('sell_price');\n                 sellPrice - buyPrice; }.\n            is(gt(50)))"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/closureIndentation.test.ts",
+    "line": 155,
+    "input": "g.V().where(out().map{ buyPrice  = it.get().value('buy_price');\n                       sellPrice = it.get().value('sell_price');\n                       sellPrice - buyPrice; }.is(gt(50)))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 60,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().where(out().\n            map{ buyPrice  = it.get().value('buy_price');\n                       sellPrice = it.get().value('sell_price');\n                       sellPrice - buyPrice; }.\n            is(gt(50)))"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/closureIndentation.test.ts",
+    "line": 165,
+    "input": "g.V().where(out().map{ buyPrice  = it.get().value('buy_price');\n                       sellPrice = it.get().value('sell_price');\n                       sellPrice - buyPrice; }.is(gt(50)))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 55,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().where(out().\n            map{ buyPrice  = it.get().value('buy_price');\n                       sellPrice = it.get().value('sell_price');\n                       sellPrice - buyPrice; }.\n            is(gt(50)))"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/closureIndentation.test.ts",
+    "line": 176,
+    "input": "g.V().where(out().map{ buyPrice  = it.get().value('buy_price');\n                       sellPrice = it.get().value('sell_price');\n                       sellPrice - buyPrice; }.is(gt(50)))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 50,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().where(out().\n            map{ buyPrice  = it.get().value('buy_price');\n                       sellPrice = it.get().value('sell_price');\n                       sellPrice - buyPrice; }.\n            is(gt(50)))"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/closureIndentation.test.ts",
+    "line": 189,
+    "input": "g.V().where(out().map{ buyPrice  = it.get().value('buy_price');\n                       sellPrice = it.get().value('sell_price');\n                       sellPrice - buyPrice; }.is(gt(50)))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 45,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().where(out().\n            map{ buyPrice  = it.get().value('buy_price');\n                       sellPrice = it.get().value('sell_price');\n                       sellPrice - buyPrice; }.\n            is(gt(50)))"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/closureIndentation.test.ts",
+    "line": 204,
+    "input": "g.V().map({ it.get('sell_price') -\n            it.get('buy_price') }))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 35,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unexpected-token",
+      "line": 2,
+      "column": 35
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/closureIndentation.test.ts",
+    "line": 218,
+    "input": "profit = g.V().map({ it.get('sell_price') -\n                     it.get('buy_price') }))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 45,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unexpected-token",
+      "line": 1,
+      "column": 1
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/closureIndentation.test.ts",
+    "line": 232,
+    "input": "g.V(ids).\n  has('factor_a').\n  has('factor_b').\n  project('Factor A', 'Factor B', 'Product').\n    by(values('factor_a')).\n    by(values('factor_b')).\n    by(map{ it.get().value('factor_a') *\n            it.get().value('factor_b') })",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 40,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V(ids).has('factor_a').\n  has('factor_b').\n  project('Factor A',\n          'Factor B',\n          'Product').\n    by(values('factor_a')).\n    by(values('factor_b')).\n    by(map{ it.get().value('factor_a') *\n            it.get().value('factor_b') })"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/closureIndentation.test.ts",
+    "line": 256,
+    "input": "g.V(ids).\n  has('factor_a').\n  has('factor_b').\n  project('Factor A', 'Factor B', 'Product').\n    by(values('factor_a')).\n    by(values('factor_b')).\n    by(map{ it.get().value('factor_a') *\n            it.get().value('factor_b') })",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 45,
+      "shouldPlaceDotsAfterLineBreaks": true
+    },
+    "expected": "g.V(ids).has('factor_a')\n  .has('factor_b')\n  .project('Factor A', 'Factor B', 'Product')\n    .by(values('factor_a'))\n    .by(values('factor_b'))\n    .by(map{ it.get().value('factor_a') *\n            it.get().value('factor_b') })"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/closureIndentation.test.ts",
+    "line": 278,
+    "input": "g.V().where(out().map{ buyPrice  = it.get().value('buy_price');\n                       sellPrice = it.get().value('sell_price');\n                       sellPrice - buyPrice; })",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 50,
+      "shouldPlaceDotsAfterLineBreaks": true
+    },
+    "expected": "g.V().where(out()\n            .map{ buyPrice  = it.get().value('buy_price');\n                       sellPrice = it.get().value('sell_price');\n                       sellPrice - buyPrice; })"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/closureIndentation.test.ts",
+    "line": 290,
+    "input": "g.V().where(out().map{ buyPrice  = it.get().value('buy_price');\n                       sellPrice = it.get().value('sell_price');\n                       sellPrice - buyPrice; }.is(gt(50)))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 45,
+      "shouldPlaceDotsAfterLineBreaks": true
+    },
+    "expected": "g.V().where(out()\n            .map{ buyPrice  = it.get().value('buy_price');\n                       sellPrice = it.get().value('sell_price');\n                       sellPrice - buyPrice; }\n            .is(gt(50)))"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/closureIndentation.test.ts",
+    "line": 305,
+    "input": "g.V(ids).\n  has('factor_a').\n  has('factor_b').\n  project('Factor A', 'Factor B', 'Product').\n    by(values('factor_a')).\n    by(values('factor_b')).\n    by(map{ it.get().value('factor_a') *\n            it.get().value('factor_b') })",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 40,
+      "shouldPlaceDotsAfterLineBreaks": true
+    },
+    "expected": "g.V(ids).has('factor_a')\n  .has('factor_b')\n  .project('Factor A',\n           'Factor B',\n           'Product')\n    .by(values('factor_a'))\n    .by(values('factor_b'))\n    .by(map{ it.get().value('factor_a') *\n            it.get().value('factor_b') })"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/closureIndentation.test.ts",
+    "line": 328,
+    "input": "g.V().map({ it.get('sell_price') -\n            it.get('buy_price') }))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 35,
+      "shouldPlaceDotsAfterLineBreaks": true
+    },
+    "error": {
+      "code": "unexpected-token",
+      "line": 2,
+      "column": 35
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/curlyBracketMultilineWrapping.test.ts",
+    "line": 24,
+    "input": "g.V(1).out().map{ it.get()\n                    .value('name') }",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 25,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V(1).out().\n  map{ it.get()\n                    .value('name') }"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/curlyBracketMultilineWrapping.test.ts",
+    "line": 39,
+    "input": "g.V().filter{ it.get()\n                .label() == 'person' }",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 35,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().filter{ it.get()\n                .label() == 'person' }"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/curlyBracketMultilineWrapping.test.ts",
+    "line": 53,
+    "input": "g.V().\nbranch{ it.get()\n          .value('name') }.\noption('marko', values('age')).\noption(none, values('name'))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 35,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().\n  branch{ it.get()\n          .value('name') }.\n    option('marko', values('age')).\n    option(none, values('name'))"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/curlyBracketMultilineWrapping.test.ts",
+    "line": 72,
+    "input": "g.V(4).\nout().\nvalues('name').\ninject('daniel').\nmap{ it.get()\n       .length() }.\npath()",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 25,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V(4).out().\n  values('name').\n  inject('daniel').\n  map{ it.get()\n       .length() }.\n  path()"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/curlyBracketMultilineWrapping.test.ts",
+    "line": 95,
+    "input": "g.V().\nfilter{ it.get()\n          .value('name') == 'marko' }.\nflatMap{ it.get()\n           .vertices(OUT,'created') }.\nmap{ it.get()\n       .value('name') }",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 40,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().filter{ it.get()\n          .value('name') == 'marko' }.\n  flatMap{ it.get()\n           .vertices(OUT,'created') }.\n  map{ it.get()\n       .value('name') }"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/curlyBracketMultilineWrapping.test.ts",
+    "line": 118,
+    "input": "g.V().\nout().\nout().\npath().\nby{ it.value('name') }.\nby{ it.value('name') }.\nby{ g.V(it).\n      in('created').\n      values('name').\n      fold().next() }",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 30,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().out().\n  out().\n  path().\n    by{ it.value('name') }.\n    by{ it.value('name') }.\n    by{ g.V(it).\n      in('created').\n      values('name').\n      fold().next() }"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/curlyBracketMultilineWrapping.test.ts",
+    "line": 147,
+    "input": "g.V(ids).\nhas('factor_a').\nhas('factor_b').\nproject('Factor A', 'Factor B', 'Product').\nby(values('factor_a')).\nby(values('factor_b')).\nby(map{ it.get().value('factor_a') * \n        it.get().value('factor_b') })",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 45,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V(ids).has('factor_a').\n  has('factor_b').\n  project('Factor A', 'Factor B', 'Product').\n    by(values('factor_a')).\n    by(values('factor_b')).\n    by(map{ it.get().value('factor_a') * \n        it.get().value('factor_b') })"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/curlyBracketWrapping.test.ts",
+    "line": 24,
+    "input": "g.V().branch({ it.get().value('name') }).option('marko', values('age')).option(none, values('name'))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 40,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().\n  branch({ it.get().value('name') }).\n    option('marko', values('age')).\n    option(none, values('name'))"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/curlyBracketWrapping.test.ts",
+    "line": 39,
+    "input": "g.V().branch{ it.get().value('name') }.option('marko', values('age')).option(none, values('name'))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 35,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().\n  branch{ it.get().value('name') }.\n    option('marko', values('age')).\n    option(none, values('name'))"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/curlyBracketWrapping.test.ts",
+    "line": 49,
+    "input": "g.V().hasLabel('person').outE('created').count().map{ it.get() * 10 }.path()",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 25,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().hasLabel('person').\n  outE('created').\n  count().\n  map{ it.get() * 10 }.\n  path()"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/curlyBracketWrapping.test.ts",
+    "line": 63,
+    "input": "g.V(4).out().values('name').inject('daniel').map{ it.get().length() }",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 30,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V(4).out().\n  values('name').\n  inject('daniel').\n  map{ it.get().length() }"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/curlyBracketWrapping.test.ts",
+    "line": 76,
+    "input": "g.V(4).out().values('name').inject('daniel').map{ it.get().length() }.path()",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 80,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V(4).out().values('name').inject('daniel').map{ it.get().length() }.path()"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/curlyBracketWrapping.test.ts",
+    "line": 85,
+    "input": "g.V().filter{ it.get().value('name') == 'marko' }.flatMap{ it.get().vertices(OUT, 'created') }.map{ it.get().value('name') }",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 50,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().filter{ it.get().value('name') == 'marko' }.\n  flatMap{ it.get().vertices(OUT, 'created') }.\n  map{ it.get().value('name') }"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/curlyBracketWrapping.test.ts",
+    "line": 100,
+    "input": "g.V().group().by{ it.value('name')[1] }.by('name').next()",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 30,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().\n  group().\n    by{ it.value('name')[1] }.\n    by('name').\n  next()"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/defaultConfig.test.ts",
+    "line": 24,
+    "input": "g.V().has('person', 'name', 'marko').shortestPath().with(ShortestPath.target, __.has('name', 'josh')).with(ShortestPath.distance, 'weight')",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 80,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().has('person', 'name', 'marko').\n  shortestPath().\n    with(ShortestPath.target, __.has('name', 'josh')).\n    with(ShortestPath.distance, 'weight')"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/defaultConfig.test.ts",
+    "line": 40,
+    "input": "g.V().has('person', 'name', 'marko').shortestPath().with(ShortestPath.target, __.has('name', 'josh')).with(ShortestPath.distance, 'weight')",
+    "options": {
+      "indentation": 8,
+      "maxLineLength": 50,
+      "shouldPlaceDotsAfterLineBreaks": true
+    },
+    "expected": "        g.V().has('person', 'name', 'marko')\n          .shortestPath()\n            .with(ShortestPath.target,\n                  __.has('name', 'josh'))\n            .with(ShortestPath.distance, 'weight')"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/defaultConfig.test.ts",
+    "line": 57,
+    "input": "g.V().has('person', 'name', 'marko').shortestPath().with(ShortestPath.target, __.has('name', 'josh')).with(ShortestPath.distance, 'weight')",
+    "options": {},
+    "expected": "g.V().has('person', 'name', 'marko').\n  shortestPath().\n    with(ShortestPath.target, __.has('name', 'josh')).\n    with(ShortestPath.distance, 'weight')"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/defaultConfig.test.ts",
+    "line": 69,
+    "input": "g.V().has('person', 'name', 'marko').shortestPath().with(ShortestPath.target, __.has('name', 'josh')).with(ShortestPath.distance, 'weight')",
+    "expected": "g.V().has('person', 'name', 'marko').\n  shortestPath().\n    with(ShortestPath.target, __.has('name', 'josh')).\n    with(ShortestPath.distance, 'weight')"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/determineWhatPartsOfCodeAreGremlin.test.ts",
+    "line": 23,
+    "input": "contains = {\n  value -> it.get().contains(value)\n}\n\ng.V().filter(values('name').filter(contains('Gremlint')))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 35,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unexpected-token",
+      "line": 1,
+      "column": 1
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/determineWhatPartsOfCodeAreGremlin.test.ts",
+    "line": 44,
+    "input": "      g.V(ids).\n     has('factor_a').\n    has('factor_b').\n   project('Factor A', 'Factor B', 'Product').\n  by(values('factor_a')).\n by(values('factor_b')).\nby(map({ it.get().value('factor_a') *\n         it.get().value('factor_b') }))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 72,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V(ids).has('factor_a').\n  has('factor_b').\n  project('Factor A', 'Factor B', 'Product').\n    by(values('factor_a')).\n    by(values('factor_b')).\n    by(map({ it.get().value('factor_a') *\n   it.get().value('factor_b') }))"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/determineWhatPartsOfCodeAreGremlin.test.ts",
+    "line": 69,
+    "input": "a = 4.5;\nb = 4.5;\n\ng.V(ids).\nhas('factor_a').\nhas('factor_b').\nproject('Factor A', 'Factor B', 'Product').\nby(values('factor_a')).\nby(values('factor_b')).\nby(map{ it.get().value('factor_a') *\n        it.get().value('factor_b') })",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 45,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unexpected-token",
+      "line": 1,
+      "column": 1
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/determineWhatPartsOfCodeAreGremlin.test.ts",
+    "line": 100,
+    "input": "g.V(ids).\nhas('factor_a').\nhas('factor_b').\nproject('Factor A', 'Factor B', 'Product').\nby(values('factor_a')).\nby(values('factor_b')).\nby(map{ it.get().value('factor_a') *\n        it.get().value('factor_b') });",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 45,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V(ids).has('factor_a').\n  has('factor_b').\n  project('Factor A', 'Factor B', 'Product').\n    by(values('factor_a')).\n    by(values('factor_b')).\n    by(map{ it.get().value('factor_a') *\n        it.get().value('factor_b') });"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/dotsAfterLineBreaks.test.ts",
+    "line": 23,
+    "input": "g.V().hasLabel('person').group().by(values('name', 'age').fold()).unfold().filter(select(values).count(local).is(gt(1)))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 40,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().hasLabel('person').\n  group().\n    by(values('name', 'age').fold()).\n  unfold().\n  filter(select(values).\n         count(local).\n         is(gt(1)))"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/dotsAfterLineBreaks.test.ts",
+    "line": 41,
+    "input": "g.V().hasLabel('person').group().by(values('name', 'age').fold()).unfold().filter(select(values).count(local).is(gt(1)))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 35,
+      "shouldPlaceDotsAfterLineBreaks": true
+    },
+    "expected": "g.V().hasLabel('person')\n  .group()\n    .by(values('name', 'age')\n        .fold())\n  .unfold()\n  .filter(select(values)\n          .count(local)\n          .is(gt(1)))"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/invalidIndentationAndMaxLineLength.test.ts",
+    "line": 23,
+    "input": "g.V()",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 0,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V()"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/maxLineLength.test.ts",
+    "line": 24,
+    "input": "g.V().hasLabel('person').where(outE('created').count().is(P.gte(2))).count()",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 76,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().hasLabel('person').where(outE('created').count().is(P.gte(2))).count()"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/maxLineLength.test.ts",
+    "line": 33,
+    "input": "g.V().hasLabel('person').where(outE('created').count().is(P.gte(2))).count()",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 75,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().hasLabel('person').\n  where(outE('created').count().is(P.gte(2))).\n  count()"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/maxLineLength.test.ts",
+    "line": 61,
+    "input": "List<Vertex> people = g.V().hasLabel('person').toList();",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 40,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unexpected-token",
+      "line": 1,
+      "column": 1
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 26,
+    "input": "g.V().has('name', within('marko', 'vadas', 'josh')).as('person').V().has('name', within('lop', 'ripple')).addE('uses').from('person')",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 50,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().\n  has('name', within('marko', 'vadas', 'josh')).\n    as('person').\n  V().\n  has('name', within('lop', 'ripple')).\n  addE('uses').from('person')"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 43,
+    "input": "g.V().has('name', within('marko', 'vadas', 'josh')).as_('person').V().has('name', within('lop', 'ripple')).addE('uses').from('person')",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 50,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unknown-step",
+      "line": 1,
+      "column": 53
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 60,
+    "input": "g.V().hasLabel('person').group().by(values('name', 'age').fold()).unfold().filter(select(values).count(local).is(gt(1)))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 40,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().hasLabel('person').\n  group().\n    by(values('name', 'age').fold()).\n  unfold().\n  filter(select(values).\n         count(local).\n         is(gt(1)))"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 77,
+    "input": "g.V().hasLabel('person').groupCount().by(values('age').choose(is(lt(28)),constant('young'),choose(is(lt(30)), constant('old'), constant('very old'))))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 80,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().hasLabel('person').\n  groupCount().\n    by(values('age').\n       choose(is(lt(28)),\n              constant('young'),\n              choose(is(lt(30)), constant('old'), constant('very old'))))"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 94,
+    "input": "g.V(1).repeat(bothE('created').dedup().otherV()).emit().path()",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 45,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V(1).\n  repeat(bothE('created').dedup().otherV()).\n    emit().\n  path()"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 106,
+    "input": "g.V().repeat(both()).times(1000000).emit().range(6,10)",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 35,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().\n  repeat(both()).\n    times(1000000).\n    emit().\n  range(6, 10)"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 119,
+    "input": "g.V(1).repeat(out()).times(2).emit().path().by('name')",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 30,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V(1).\n  repeat(out()).\n    times(2).\n    emit().\n  path().by('name')"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 132,
+    "input": "g.withSack(1).V(1).repeat(sack(sum).by(constant(1))).times(10).emit().sack().math('sin _')",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 40,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.withSack(1).V(1).\n  repeat(sack(sum).by(constant(1))).\n    times(10).\n    emit().\n  sack().\n  math('sin _')"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 149,
+    "input": "g.V().has('person','name','vadas').as('e').in('knows').as('m').out('knows').where(neq('e')).path().from('m').by('name')",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 20,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().\n  has('person',\n      'name',\n      'vadas').\n    as('e').\n  in('knows').\n    as('m').\n  out('knows').\n  where(neq('e')).\n  path().\n    from('m').\n    by('name')"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 174,
+    "input": "g.V().has('person','name','vadas').as_('e').in('knows').as_('m').out('knows').where(neq('e')).path().from_('m').by('name')",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 20,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unknown-step",
+      "line": 1,
+      "column": 36
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 199,
+    "input": "g.V().hasLabel('person').choose(values('name')).option('marko', values('age')).option('josh', values('name')).option('vadas', elementMap()).option('peter', label())",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 80,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().hasLabel('person').\n  choose(values('name')).\n    option('marko', values('age')).\n    option('josh', values('name')).\n    option('vadas', elementMap()).\n    option('peter', label())"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 219,
+    "input": "g.io(someInputFile).read().iterate()",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 20,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.io(someInputFile).\n    read().\n  iterate()"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 232,
+    "input": "g.V().repeat(both()).times(3).values('age').max()",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 20,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().\n  repeat(both()).\n    times(3).\n  values('age').\n  max()"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 247,
+    "input": "g.V(v1).addE('knows').to(v2).property('weight',0.75).iterate()",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 20,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V(v1).\n  addE('knows').\n    to(v2).\n  property('weight',\n           0.75).\n  iterate()"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 263,
+    "input": "g.V(6).repeat('a', both('created').simplePath()).emit(repeat('b', both('knows')).until(loops('b').as('b').where(loops('a').as('b'))).hasId(2)).dedup()",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 45,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V(6).\n  repeat('a', both('created').simplePath()).\n    emit(repeat('b', both('knows')).\n           until(loops('b').as('b').\n                 where(loops('a').as('b'))).\n         hasId(2)).\n  dedup()"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 283,
+    "input": "g.V().connectedComponent().with(ConnectedComponent.propertyName, 'component').project('name','component').by('name').by('component')",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 55,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().\n  connectedComponent().\n    with(ConnectedComponent.propertyName, 'component').\n  project('name', 'component').\n    by('name').\n    by('component')"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 300,
+    "input": "g.V().hasLabel('person').connectedComponent().with(ConnectedComponent.propertyName, 'component').with(ConnectedComponent.edges, outE('knows')).project('name','component').by('name').by('component')",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 55,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().hasLabel('person').\n  connectedComponent().\n    with(ConnectedComponent.propertyName, 'component').\n    with(ConnectedComponent.edges, outE('knows')).\n  project('name', 'component').\n    by('name').\n    by('component')"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 319,
+    "input": "g.V().hasLabel('software').values('name').fold().order(Scope.local).index().with(WithOptions.indexer, WithOptions.list).unfold().order().by(__.tail(Scope.local, 1))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 50,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().hasLabel('software').\n  values('name').\n  fold().\n  order(Scope.local).\n  index().\n    with(WithOptions.indexer, WithOptions.list).\n  unfold().\n  order().by(__.tail(Scope.local, 1))"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 339,
+    "input": "g.V().hasLabel('person').values('name').fold().order(Scope.local).index().with(WithOptions.indexer, WithOptions.map)",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 50,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().hasLabel('person').\n  values('name').\n  fold().\n  order(Scope.local).\n  index().\n    with(WithOptions.indexer, WithOptions.map)"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 357,
+    "input": "g.io(someInputFile).with(IO.reader, IO.graphson).read().iterate()",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 35,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.io(someInputFile).\n    with(IO.reader, IO.graphson).\n    read().\n  iterate()"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 369,
+    "input": "g.io(someOutputFile).with(IO.writer,IO.graphml).write().iterate()",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 35,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.io(someOutputFile).\n    with(IO.writer, IO.graphml).\n    write().\n  iterate()"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 381,
+    "input": "g.V().hasLabel('person').pageRank().with(PageRank.edges, __.outE('knows')).with(PageRank.propertyName, 'friendRank').order().by('friendRank',desc).elementMap('name','friendRank')",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 50,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().hasLabel('person').\n  pageRank().\n    with(PageRank.edges, __.outE('knows')).\n    with(PageRank.propertyName, 'friendRank').\n  order().by('friendRank', desc).\n  elementMap('name', 'friendRank')"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 399,
+    "input": "g.V().hasLabel('person').peerPressure().with(PeerPressure.propertyName, 'cluster').group().by('cluster').by('name')",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 50,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().hasLabel('person').\n  peerPressure().\n    with(PeerPressure.propertyName, 'cluster').\n  group().by('cluster').by('name')"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 415,
+    "input": "g.V().shortestPath().with(ShortestPath.target, __.has('name','peter'))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 55,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().\n  shortestPath().\n    with(ShortestPath.target, __.has('name', 'peter'))"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 426,
+    "input": "g.V().shortestPath().with(ShortestPath.edges, Direction.IN).with(ShortestPath.target, __.has('name','josh'))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 55,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().\n  shortestPath().\n    with(ShortestPath.edges, Direction.IN).\n    with(ShortestPath.target, __.has('name', 'josh'))"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 441,
+    "input": "g.V().has('person','name','marko').shortestPath().with(ShortestPath.target,__.has('name','josh'))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 55,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().has('person', 'name', 'marko').\n  shortestPath().\n    with(ShortestPath.target, __.has('name', 'josh'))"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 453,
+    "input": "g.V().has('person','name','marko').shortestPath().with(ShortestPath.target, __.has('name','josh')).with(ShortestPath.distance, 'weight')",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 55,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().has('person', 'name', 'marko').\n  shortestPath().\n    with(ShortestPath.target, __.has('name', 'josh')).\n    with(ShortestPath.distance, 'weight')"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 469,
+    "input": "g.V().has('person','name','marko').shortestPath().with(ShortestPath.target, __.has('name','josh')).with(ShortestPath.includeEdges, true)",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 55,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().has('person', 'name', 'marko').\n  shortestPath().\n    with(ShortestPath.target, __.has('name', 'josh')).\n    with(ShortestPath.includeEdges, true)"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 485,
+    "input": "g.inject(g.withComputer().V().shortestPath().with(ShortestPath.distance, 'weight').with(ShortestPath.includeEdges, true).with(ShortestPath.maxDistance, 1).toList().toArray()).map(unfold().values('name','weight').fold())",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 50,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.inject(g.withComputer().V().\n           shortestPath().\n             with(ShortestPath.distance,\n                  'weight').\n             with(ShortestPath.includeEdges,\n                  true).\n             with(ShortestPath.maxDistance, 1).\n           toList().\n           toArray()).map(unfold().\n                          values('name',\n                                 'weight').\n                          fold())"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 505,
+    "input": "g.V().hasLabel('person').valueMap().with(WithOptions.tokens)",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 35,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().hasLabel('person').\n  valueMap().\n    with(WithOptions.tokens)"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 517,
+    "input": "g.V().hasLabel('person').valueMap('name').with(WithOptions.tokens,WithOptions.labels)",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 35,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().hasLabel('person').\n  valueMap('name').\n    with(WithOptions.tokens,\n         WithOptions.labels)"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 530,
+    "input": "g.V().hasLabel('person').properties('location').valueMap().with(WithOptions.tokens, WithOptions.values)",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 35,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().hasLabel('person').\n  properties('location').\n  valueMap().\n    with(WithOptions.tokens,\n         WithOptions.values)"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 549,
+    "input": "g.V().connectedComponent().with_(ConnectedComponent.propertyName, 'component').project('name','component').by('name').by('component')",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 55,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unknown-step",
+      "line": 1,
+      "column": 28
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 566,
+    "input": "g.V().hasLabel('person').connectedComponent().with_(ConnectedComponent.propertyName, 'component').with_(ConnectedComponent.edges, outE('knows')).project('name','component').by('name').by('component')",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 55,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unknown-step",
+      "line": 1,
+      "column": 47
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 585,
+    "input": "g.V().hasLabel('software').values('name').fold().order(Scope.local).index().with_(WithOptions.indexer, WithOptions.list).unfold().order().by(__.tail(Scope.local, 1))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 50,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unknown-step",
+      "line": 1,
+      "column": 77
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 605,
+    "input": "g.V().hasLabel('person').values('name').fold().order(Scope.local).index().with_(WithOptions.indexer, WithOptions.map)",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 50,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unknown-step",
+      "line": 1,
+      "column": 75
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 623,
+    "input": "g.io(someInputFile).with_(IO.reader, IO.graphson).read().iterate()",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 35,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unknown-step",
+      "line": 1,
+      "column": 21
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 635,
+    "input": "g.io(someOutputFile).with_(IO.writer,IO.graphml).write().iterate()",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 35,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unknown-step",
+      "line": 1,
+      "column": 22
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 647,
+    "input": "g.V().hasLabel('person').pageRank().with_(PageRank.edges, __.outE('knows')).with_(PageRank.propertyName, 'friendRank').order().by('friendRank',desc).elementMap('name','friendRank')",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 50,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unknown-step",
+      "line": 1,
+      "column": 37
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 665,
+    "input": "g.V().hasLabel('person').peerPressure().with_(PeerPressure.propertyName, 'cluster').group().by('cluster').by('name')",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 50,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unknown-step",
+      "line": 1,
+      "column": 41
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 681,
+    "input": "g.V().shortestPath().with_(ShortestPath.target, __.has('name','peter'))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 55,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unknown-step",
+      "line": 1,
+      "column": 22
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 692,
+    "input": "g.V().shortestPath().with_(ShortestPath.edges, Direction.IN).with_(ShortestPath.target, __.has('name','josh'))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 55,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unknown-step",
+      "line": 1,
+      "column": 22
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 707,
+    "input": "g.V().has('person','name','marko').shortestPath().with_(ShortestPath.target,__.has('name','josh'))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 55,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unknown-step",
+      "line": 1,
+      "column": 51
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 719,
+    "input": "g.V().has('person','name','marko').shortestPath().with_(ShortestPath.target, __.has('name','josh')).with_(ShortestPath.distance, 'weight')",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 55,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unknown-step",
+      "line": 1,
+      "column": 51
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 735,
+    "input": "g.V().has('person','name','marko').shortestPath().with_(ShortestPath.target, __.has('name','josh')).with_(ShortestPath.includeEdges, true)",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 55,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unknown-step",
+      "line": 1,
+      "column": 51
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 751,
+    "input": "g.inject(g.withComputer().V().shortestPath().with_(ShortestPath.distance, 'weight').with_(ShortestPath.includeEdges, true).with_(ShortestPath.maxDistance, 1).toList().toArray()).map(unfold().values('name','weight').fold())",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 52,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unknown-step",
+      "line": 1,
+      "column": 46
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 771,
+    "input": "g.inject(g.withComputer().V().shortestPath().with_(ShortestPath.distance, 'weight').with_(ShortestPath.includeEdges, true).with_(ShortestPath.maxDistance, 1).toList().toArray()).map(unfold().values('name','weight').fold())",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 50,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unknown-step",
+      "line": 1,
+      "column": 46
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 792,
+    "input": "g.V().hasLabel('person').valueMap().with_(WithOptions.tokens)",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 35,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unknown-step",
+      "line": 1,
+      "column": 37
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 804,
+    "input": "g.V().hasLabel('person').valueMap('name').with_(WithOptions.tokens,WithOptions.labels)",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 35,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unknown-step",
+      "line": 1,
+      "column": 43
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 817,
+    "input": "g.V().hasLabel('person').properties('location').valueMap().with_(WithOptions.tokens, WithOptions.values)",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 35,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unknown-step",
+      "line": 1,
+      "column": 60
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 836,
+    "input": "g.io(someOutputFile).write().iterate()",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 25,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.io(someOutputFile).\n    write().\n  iterate()"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorIndentation.test.ts",
+    "line": 849,
+    "input": "g.V(ids).\n  has('factor_a').\n  has('factor_b').\n  project('Factor A', 'Factor B', 'Product').\n    by(values('factor_a')).\n    by(values('factor_b')).\n    by(__.out('knows').in('created').has('product','code','xXz-343-94985AD'))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 79,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V(ids).has('factor_a').\n  has('factor_b').\n  project('Factor A', 'Factor B', 'Product').\n    by(values('factor_a')).\n    by(values('factor_b')).\n    by(__.out('knows').in('created').has('product', 'code', 'xXz-343-94985AD'))"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorWrapping.test.ts",
+    "line": 24,
+    "input": "g.V().hasLabel('person').as('person').properties('location').as('location').select('person','location').by('name').by(valueMap())",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 80,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().\n  hasLabel('person').as('person').\n  properties('location').as('location').\n  select('person', 'location').by('name').by(valueMap())"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorWrapping.test.ts",
+    "line": 37,
+    "input": "g.V().hasLabel('person').as('person').properties('location').as('location').select('person','location').by('name').by(valueMap())",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 40,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().\n  hasLabel('person').as('person').\n  properties('location').as('location').\n  select('person', 'location').\n    by('name').\n    by(valueMap())"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorWrapping.test.ts",
+    "line": 52,
+    "input": "g.V().hasLabel('person').as('person').properties('location').as('location').select('person','location').by('name').by(valueMap())",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 35,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().\n  hasLabel('person').as('person').\n  properties('location').\n    as('location').\n  select('person', 'location').\n    by('name').\n    by(valueMap())"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorWrapping.test.ts",
+    "line": 70,
+    "input": "g.V().group().by().by(bothE().count())",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 40,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().group().by().by(bothE().count())"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorWrapping.test.ts",
+    "line": 77,
+    "input": "g.V().group().by().by(bothE().count())",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 35,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().\n  group().by().by(bothE().count())"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorWrapping.test.ts",
+    "line": 85,
+    "input": "g.V().group().by().by(bothE().count())",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 30,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().\n  group().\n    by().\n    by(bothE().count())"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorWrapping.test.ts",
+    "line": 95,
+    "input": "g.V().hasLabel('person').group().by(values('name', 'age').fold()).unfold().filter(select(values).count(local).is(gt(1)))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 45,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().hasLabel('person').\n  group().by(values('name', 'age').fold()).\n  unfold().\n  filter(select(values).\n         count(local).\n         is(gt(1)))"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/modulatorWrapping.test.ts",
+    "line": 111,
+    "input": "g.V().hasLabel('person').group().by(values('name', 'age').fold()).unfold().filter(select(values).count(local).is(gt(1)))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 40,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().hasLabel('person').\n  group().\n    by(values('name', 'age').fold()).\n  unfold().\n  filter(select(values).\n         count(local).\n         is(gt(1)))"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/multipleQueriesAtOnce.test.ts",
+    "line": 25,
+    "input": "g.V(1).out().values('name')\n\ng.V(1).out().map{ it.get().value('name') }\n\ng.V(1).out().map(values('name'))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 45,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "second-query",
+      "line": 3,
+      "column": 1
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/multipleQueriesAtOnce.test.ts",
+    "line": 44,
+    "input": "g.V().branch{ it.get().value('name') }.option('marko', values('age')).option(none, values('name'))\n\ng.V().branch(values('name')).option('marko', values('age')).option(none, values('name'))\n\ng.V().choose(has('name','marko'),values('age'), values('name'))",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 70,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "second-query",
+      "line": 3,
+      "column": 1
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/nonGremlinIndentation.test.ts",
+    "line": 25,
+    "input": "hasField = { field -> __.has(field) }\n\nprofitQuery = g.V().\nfilter(hasField('sell_price')).\nfilter(hasField('buy_price')).\nproject('product', 'profit').\nby('name').\nby{ it.get().value('sell_price') -\n    it.get().value('buy_price') };",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 70,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unexpected-token",
+      "line": 1,
+      "column": 1
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/nonGremlinIndentation.test.ts",
+    "line": 53,
+    "input": "hasField = { field -> __.has(field) }\n      \nprofitQuery = g.V().\nfilter(hasField('sell_price')).\nfilter(hasField('buy_price')).\nproject('product', 'profit').\nby('name').\nby{ it.get().value('sell_price') -\n    it.get().value('buy_price') };",
+    "options": {
+      "indentation": 20,
+      "maxLineLength": 70,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "error": {
+      "code": "unexpected-token",
+      "line": 1,
+      "column": 1
+    }
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/nonMethodIndentation.test.ts",
+    "line": 23,
+    "input": "g.V().stepWhichIsNotAMethod.stepWhichIsAMethod()",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 45,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().stepWhichIsNotAMethod.\n  stepWhichIsAMethod()"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/__tests__/nonMethodIndentation.test.ts",
+    "line": 32,
+    "input": "g.V().stepWhichIsNotAMethod",
+    "options": {
+      "indentation": 0,
+      "maxLineLength": 25,
+      "shouldPlaceDotsAfterLineBreaks": false
+    },
+    "expected": "g.V().stepWhichIsNotAMethod"
+  },
+  {
+    "file": "gremlin-js/gremlint/src/formatQuery/parseToSyntaxTrees/__tests__/extractGremlinQueries.test.ts",
+    "line": 31,
+    "input": "g.V().has('name','marko').next()\ng.V(marko).out('knows')\ng.V(marko).out('knows').values('name')",
+    "error": {
+      "code": "second-query",
+      "line": 2,
+      "column": 1
+    }
+  }
+]
