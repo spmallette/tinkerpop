@@ -180,6 +180,8 @@ describe('validateGremlin', () => {
       ['at the end of the input', 'canonical', 'g.tx()', 6, 6],
       ['after a stand-in', 'groovy', 'g.V().map{ it }.is()', 19, 20],
       ['after non-BMP input', 'java', 'g.V().has("name", "😀").is()', 27, 28],
+      ['after a respelled step', 'python', 'g.V().out_e().is_()', 18, 19],
+      ['after a respelled step with arguments', 'python', 'g.V().out_e("knows").is_()', 25, 26],
       ['on respelled tokens', 'dotnet', 'g.V().Has("name", "x").Is().Count()', 26, 27],
       ['inside a respelled predicate', 'go', 'g.V().Has("age", gremlingo.P.Gt()).Count()', 32, 33],
     ]) {
