@@ -18,12 +18,24 @@
  */
 
 /// <reference types="vitest" />
+import { execFileSync } from 'child_process';
 import path from 'path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+const commit = (() => {
+  try {
+    return execFileSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim();
+  } catch {
+    return 'unknown';
+  }
+})();
+
 export default defineConfig({
   plugins: [react()],
+  define: {
+    __GREMLINT_COMMIT__: JSON.stringify(commit),
+  },
   base: '/gremlint',
   resolve: {
     dedupe: ['react', 'react-dom'],

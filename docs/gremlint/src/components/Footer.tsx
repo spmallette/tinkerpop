@@ -20,9 +20,14 @@
 import styled from 'styled-components';
 import CenteredContainer from './CenteredContainer';
 import { textColor } from '../styleVariables';
-import lockFile from '../../package-lock.json';
+import gremlintPackage from 'gremlint/package.json';
 
-const gremlintVersion = lockFile.packages['node_modules/gremlint'].version;
+const gremlintVersion = gremlintPackage.version;
+
+// A version with a pre-release part, such as 4.0.0-alpha1, is a build of unreleased code.
+const gremlintBuild = gremlintVersion.includes('-')
+  ? `development build, commit ${__GREMLINT_COMMIT__}`
+  : `commit ${__GREMLINT_COMMIT__}`;
 
 const FooterContent = styled.div`
   padding: 10px;
@@ -35,7 +40,9 @@ const FooterContent = styled.div`
 const Footer = () => (
   <CenteredContainer>
     <FooterContent>
-      <p>Gremlint version: {gremlintVersion}</p>
+      <p>
+        Gremlint version: {gremlintVersion} ({gremlintBuild})
+      </p>
       <p>Copyright © 2015-2026 The Apache Software Foundation.</p>
       <p>
         <a href="https://tinkerpop.apache.org" target="_blank" rel="noreferrer">

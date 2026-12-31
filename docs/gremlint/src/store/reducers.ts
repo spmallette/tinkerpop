@@ -17,7 +17,7 @@
  * under the License.
  */
 
-import { formatQuery } from 'gremlint';
+import { format } from 'gremlint';
 import {
   FORMAT_QUERY,
   SET_INDENTATION,
@@ -35,11 +35,12 @@ const handleSetQueryInput = (state: State, queryInput: string) => ({
 
 const handleFormatQuery = (state: State) => ({
   ...state,
-  queryOutput: formatQuery(state.queryInput, {
-    indentation: state.indentation,
-    maxLineLength: state.maxLineLength,
-    shouldPlaceDotsAfterLineBreaks: state.shouldPlaceDotsAfterLineBreaks,
-  }),
+  queryOutput:
+    format(state.queryInput, 'canonical', {
+      indentation: state.indentation,
+      maxLineLength: state.maxLineLength,
+      shouldPlaceDotsAfterLineBreaks: state.shouldPlaceDotsAfterLineBreaks,
+    }).formatted ?? '',
 });
 
 const handleToggleShouldShowAdvancedOptions = (state: State) => ({

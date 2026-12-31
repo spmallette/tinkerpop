@@ -18,3 +18,6 @@
  */
 
 /// <reference types="vite/client" />
+
+/** The short commit of the checkout the app was built from, or `unknown` outside a git checkout. */
+declare const __GREMLINT_COMMIT__: string;
