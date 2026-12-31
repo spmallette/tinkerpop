@@ -2654,7 +2654,8 @@ The Gremlin MCP server exposes these tools:
 * `run_gremlin_query` — Executes an arbitrary Gremlin traversal and returns JSON results.
 * `refresh_schema_cache` — Forces schema discovery to run again when the graph has changed.
 * `translate_gremlin_query` — Translates a Gremlin query to a target language variant with optional normalization.
-* `format_gremlin_query` — Formats a Gremlin query using gremlint.
+* `format_gremlin_query` — Formats a Gremlin query written in a named flavor using gremlint and reports its check status and diagnostics.
+* `lint_gremlin_query` — Lints a Gremlin query written in a named flavor using gremlint without running it.
 * `validate_gremlin_query` — Checks a traversal's syntax and its labels and property keys against the schema without running it, and lists what it could not check.
 * `search_gremlin_docs` — Searches the reference documentation and Gremlin Semantics for a given TinkerPop version.
 * `get_gremlin_doc_page` — Returns one page of that documentation as Markdown.
@@ -2682,36 +2683,120 @@ Schema discovery uses Gremlin traversals and sampling to uncover the following i
 === Formatting traversals
 
 Gremlin is much easier to understand when it is properly formatted with appropriate line breaks and indents. An AI
-assistant can format Gremlin using Gremlint via the `format_gremlin_query` MCP tool, which accepts any string input. On
-success the response has `success` set to `true` and the formatted string in `formattedQuery`. Gremlint does not
-validate its input as Gremlin, so input that is not valid Gremlin still returns `success` set to `true` rather than an
-error. If Gremlint itself fails, the response has `success` set to `false` and an `error` object in place of
-`formattedQuery`.
+assistant can format Gremlin using Gremlint via the `format_gremlin_query` MCP tool. The tool takes one query in the
+`query` input and requires the `flavor` the query is written in, because the same text means different things in
+different languages:
 
-The formatter exposes three optional options (defaults shown):
+* `canonical` — the gremlin-language ANTLR grammar
+* `groovy` — Groovy
+* `java` — Java
+* `python` — gremlin-python
+* `javascript` — gremlin-javascript, including TypeScript
+* `dotnet` — Gremlin.Net in C#
+* `go` — gremlin-go
 
-* `indentation` — number of spaces used for indentation (default: 0)
+The optional `traversalSource` input names the variable the query starts from (default: `g`). The formatter also
+accepts three optional options (defaults shown):
+
+* `indentation` — number of spaces at the start of every output line, from 0 to 1000 (default: 0)
 * `maxLineLength` — soft wrap column for lines (default: 80)
 * `shouldPlaceDotsAfterLineBreaks` — when true, places method dots at the start of wrapped lines (default: false)
+
+Gremlint checks that the formatted query has the same meaning as the input and then checks it against the Gremlin
+grammar. On success the response has `success` set to `true`, the formatted query in `formattedQuery`, the check result
+in `status` and a list of `diagnostics`. Each diagnostic has a `severity`, a `source`, a `code`, a `message`, the
+`line` and `column` where it starts and its `span` of character offsets. The `status` is one of:
+
+* `valid` — the whole query was checked against the Gremlin grammar and passed
+* `partial` — the query passed the check, but some parts of it could not be checked, such as a lambda or closure body
+  or other host language code, and each of those parts has an `info` diagnostic with the code `unchecked`
+* `invalid` — the query is not valid Gremlin, and its `error` diagnostics say where
+* `not-run` — the grammar check could not run, as reported by a `check-failed` diagnostic
+
+Only `valid` means the whole query was checked. A query that Gremlint can read but that fails the grammar check is
+still formatted, so its response has `success` set to `true` and `status` set to `invalid`. A query that Gremlint
+cannot read in the named flavor, such as `x = g.V()`, which puts a statement before the query, is not formatted. Its
+response has `success` set to `false`, `status` set to `invalid`, the reader's `diagnostics` and an `error` whose
+`message` is that of the first error with its position:
+
+[source,json]
+----
+{
+  "success": false,
+  "status": "invalid",
+  "diagnostics": [
+    {
+      "severity": "error",
+      "source": "reader",
+      "code": "unexpected-token",
+      "message": "A statement before the query is not read: 'x'.",
+      "line": 1,
+      "column": 1,
+      "span": { "start": 0, "end": 1 }
+    }
+  ],
+  "error": { "message": "A statement before the query is not read: 'x'. (line 1, column 1)" }
+}
+----
+
+A `traversalSource` that the flavor cannot use as the name of a traversal source, such as `__`, also gives `success`
+set to `false`, with an `error` message that names the rule.
 
 For example, a user could supply this prompt to the assistant:
 
 [source,text]
 ----
-Format this Gremlin query:
+Format this Groovy Gremlin query:
 ```
 g.V().union(limit(3).fold(),tail(3).fold()).local(
   unfold().order().by(bothE().count(),desc).limit(1).fold())
 ```
 ----
 
-And get back:
+The assistant would call `format_gremlin_query` with `flavor: "groovy"` and receive `status` set to `valid`, no
+diagnostics and this `formattedQuery` value:
 
 [source,groovy]
 ----
-g.V().
-  union(limit(3).fold(), tail(3).fold()).
+g.V().union(limit(3).fold(), tail(3).fold()).
   local(unfold().order().by(bothE().count(), desc).limit(1).fold())
+----
+
+==== Linting traversals
+
+The `lint_gremlin_query` tool lints a Gremlin query without running it. It takes the same `query`, `flavor` and
+`traversalSource` inputs as `format_gremlin_query` and runs Gremlint's lint rules with their default settings. It
+applies no fixes. The response has `success` set to `true`, the `status` of the grammar check as described above and
+the `diagnostics`, which include the rule findings, such as a deprecated step or a deprecated gremlin-python alias.
+A finding that Gremlint can correct carries a `fix` with the edits that correct it, so the assistant can apply them.
+The `kind` of a fix is `safe` when its edits keep the query's meaning and `suggestion` when they change it, so that
+the fix is only offered. As with `format_gremlin_query`, a query that Gremlint cannot read gives `success` set to
+`false` with the reader's diagnostics and an `error`.
+
+For example, linting `g.V().hasLabel('person')` with `flavor: "python"` returns this response:
+
+[source,json]
+----
+{
+  "success": true,
+  "status": "valid",
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "source": "lint",
+      "code": "deprecated-alias",
+      "message": "`hasLabel` is deprecated in gremlin-python; use `has_label`",
+      "line": 1,
+      "column": 7,
+      "span": { "start": 6, "end": 14 },
+      "fix": {
+        "kind": "safe",
+        "description": "Replace `hasLabel` with `has_label`",
+        "edits": [ { "span": { "start": 6, "end": 14 }, "text": "has_label" } ]
+      }
+    }
+  ]
+}
 ----
 
 ==== Translating traversals
@@ -2836,12 +2921,12 @@ in <<gremlin-mcp-docs>>.
 
 Basic connection settings:
 
-* `GREMLIN_MCP_ENDPOINT` — `host:port` or `host:port/traversal_source` for the target Gremlin Server or compatible endpoint (default traversal source: `g`). Optional — when not set, graph tools are not registered but `translate_gremlin_query`, `format_gremlin_query`, `validate_gremlin_query` and the documentation tools remain available.
+* `GREMLIN_MCP_ENDPOINT` — `host:port` or `host:port/traversal_source` for the target Gremlin Server or compatible endpoint (default traversal source: `g`). Optional — when not set, graph tools are not registered but `translate_gremlin_query`, `format_gremlin_query`, `lint_gremlin_query`, `validate_gremlin_query` and the documentation tools remain available.
 * `GREMLIN_MCP_USE_SSL` — set to `true` when TLS is required by the endpoint (default: `false`)
 * `GREMLIN_MCP_USERNAME` / `GREMLIN_MCP_PASSWORD` — credentials when authentication is enabled (optional)
 * `GREMLIN_MCP_IDLE_TIMEOUT` — idle connection timeout in seconds (default: `300`)
 * `GREMLIN_MCP_LOG_LEVEL` — logging verbosity for troubleshooting: `error`, `warn`, `info`, or `debug` (default: `info`)
-* `GREMLIN_MCP_TOOLS` — comma-separated tool groups to register: `query` (`run_gremlin_query`, `get_graph_status`), `schema` (`get_graph_schema`, `refresh_schema_cache`), `docs` (`search_gremlin_docs`, `get_gremlin_doc_page`), `translate` (`format_gremlin_query`, `translate_gremlin_query`) and `validate` (`validate_gremlin_query`). Default: all groups. An unknown group stops the server at startup.
+* `GREMLIN_MCP_TOOLS` — comma-separated tool groups to register: `query` (`run_gremlin_query`, `get_graph_status`), `schema` (`get_graph_schema`, `refresh_schema_cache`), `docs` (`search_gremlin_docs`, `get_gremlin_doc_page`), `translate` (`format_gremlin_query`, `lint_gremlin_query`, `translate_gremlin_query`) and `validate` (`validate_gremlin_query`). Default: all groups. An unknown group stops the server at startup.
 
 Advanced schema discovery and performance tuning:
 

@@ -49,7 +49,8 @@ Your AI assistant gets access to these powerful tools:
 | ⚡ **run_gremlin_query**       | Query Execution  | Execute any Gremlin traversal query with full syntax support        |
 | 🔄 **refresh_schema_cache**    | Cache Management | Force immediate refresh of cached schema information                |
 | 🔄 **translate_gremlin_query** | Translation      | Translate a Gremlin query to a target language variant              |
-| 👌 **format_gremlin_query**    | Query Formatting | Format a Gremlin query string using gremlint                        |
+| 👌 **format_gremlin_query**    | Query Formatting | Format a Gremlin query in a named flavor using gremlint             |
+| 🧹 **lint_gremlin_query**      | Query Linting    | Lint a Gremlin query in a named flavor using gremlint               |
 | ✅ **validate_gremlin_query**  | Query Validation | Check a query's syntax, labels and property keys without running it |
 | 📚 **search_gremlin_docs**     | Documentation    | Search the TinkerPop docs for a given TinkerPop version             |
 | 📄 **get_gremlin_doc_page**    | Documentation    | Read one page of those docs as Markdown                             |
@@ -128,7 +129,8 @@ version is offered to the assistant. For a host without internet access, install
 
 `GREMLIN_MCP_ENDPOINT` is optional. When not set, graph tools (`get_graph_status`, `get_graph_schema`,
 `run_gremlin_query`, `refresh_schema_cache`) are not registered, but `translate_gremlin_query`,
-`format_gremlin_query`, `validate_gremlin_query` and the documentation tools remain fully available.
+`format_gremlin_query`, `lint_gremlin_query`, `validate_gremlin_query` and the documentation tools remain fully
+available.
 `validate_gremlin_query` then checks syntax only.
 
 ### How agents are guided
@@ -268,9 +270,80 @@ One of the most powerful features of this MCP server is **Automatic Enum Discove
 
 ### Query Formatting
 
-**You ask:** _"Format this Gremlin query \`g.V().out('both').project('name','age').by('name').by('age')\`."_
+**You ask:** _"Format this Groovy Gremlin query to 40 columns: \`g.V().out('both').project('name','age').by('name').by('age')\`."_
 
-**AI response:** The AI calls the `format_gremlin_query` tool and returns the formatted Gremlin string in `formattedQuery`. Gremlint does not validate the input as Gremlin, so a structured `error` is returned only if Gremlint itself fails. Optional formatting options include `indentation`, `maxLineLength`, and `shouldPlaceDotsAfterLineBreaks`.
+**AI response:** The AI calls the `format_gremlin_query` tool with the query, its `flavor` (one of `canonical`,
+`groovy`, `java`, `python`, `javascript`, `dotnet` and `go`; here `groovy`) and `maxLineLength: 40`, and gets back:
+
+```json
+{
+  "success": true,
+  "formattedQuery": "g.V().out('both').\n  project('name', 'age').\n    by('name').\n    by('age')",
+  "status": "valid",
+  "diagnostics": []
+}
+```
+
+`status` is `valid` when the whole query passed the Gremlin grammar check, `partial` when parts of it, such as a
+closure body, could not be checked (each has an `info` diagnostic with code `unchecked`), and `invalid` when it is not
+valid Gremlin. Each diagnostic gives its `severity`, `source`, `code`, `message`, `line`, `column` and `span`. A query
+Gremlint cannot read in the named flavor returns `success: false` with the reader's diagnostics and an `error`, for
+example for `x = g.V()`:
+
+```json
+{
+  "success": false,
+  "status": "invalid",
+  "diagnostics": [
+    {
+      "severity": "error",
+      "source": "reader",
+      "code": "unexpected-token",
+      "message": "A statement before the query is not read: 'x'.",
+      "line": 1,
+      "column": 1,
+      "span": { "start": 0, "end": 1 }
+    }
+  ],
+  "error": { "message": "A statement before the query is not read: 'x'. (line 1, column 1)" }
+}
+```
+
+Optional inputs are `traversalSource` (default `g`), `indentation` (0 to 1000), `maxLineLength` and
+`shouldPlaceDotsAfterLineBreaks`.
+
+### Query Linting
+
+**You ask:** _"Lint this gremlin-python query \`g.V().hasLabel('person')\`."_
+
+**AI response:** The AI calls the `lint_gremlin_query` tool with `flavor: "python"`. The tool takes the same `query`,
+`flavor` and `traversalSource` inputs as `format_gremlin_query`, applies no fixes, and returns the check status and
+the findings, each with any fix an assistant can apply:
+
+```json
+{
+  "success": true,
+  "status": "valid",
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "source": "lint",
+      "code": "deprecated-alias",
+      "message": "`hasLabel` is deprecated in gremlin-python; use `has_label`",
+      "line": 1,
+      "column": 7,
+      "span": { "start": 6, "end": 14 },
+      "fix": {
+        "kind": "safe",
+        "description": "Replace `hasLabel` with `has_label`",
+        "edits": [{ "span": { "start": 6, "end": 14 }, "text": "has_label" }]
+      }
+    }
+  ]
+}
+```
+
+`success` is `false` only for a query Gremlint cannot read, as with `format_gremlin_query`.
 
 ### 🤔 The Problem It Solves
 
@@ -441,9 +514,9 @@ GREMLIN_MCP_TOOLS="query,schema,docs,translate,validate"   # Tool groups to regi
 
 `GREMLIN_MCP_TOOLS` is a comma-separated list of the tool groups to register: `query` (`run_gremlin_query`,
 `get_graph_status`), `schema` (`get_graph_schema`, `refresh_schema_cache`), `docs` (`search_gremlin_docs`,
-`get_gremlin_doc_page`), `translate` (`format_gremlin_query`, `translate_gremlin_query`) and `validate`
-(`validate_gremlin_query`). When it is not set, all groups are registered. An unknown group name stops the server at
-startup. The `query` and `schema` tools still need `GREMLIN_MCP_ENDPOINT`.
+`get_gremlin_doc_page`), `translate` (`format_gremlin_query`, `lint_gremlin_query`, `translate_gremlin_query`) and
+`validate` (`validate_gremlin_query`). When it is not set, all groups are registered. An unknown group name stops the
+server at startup. The `query` and `schema` tools still need `GREMLIN_MCP_ENDPOINT`.
 
 ### Advanced Configuration
 
