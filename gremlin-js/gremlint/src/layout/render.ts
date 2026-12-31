@@ -40,32 +40,35 @@ type Command = { ind: number; mode: Mode; doc: Doc };
 
 const forcedCache = new WeakMap<object, boolean>();
 
-/** Whether `doc` holds a `hard`, a `suffix` or a `raw` with a newline, which breaks every group around it. */
+/**
+ * Whether `doc` holds a `hard`, a `suffix` or a `raw` with a newline, which breaks every group around it. The answer
+ * is kept per group, so each part of a document is looked at once however often the renderer asks.
+ */
 const isForced = (doc: Doc): boolean => {
   if (typeof doc === 'string') return false;
-  const cached = forcedCache.get(doc);
-  if (cached !== undefined) return cached;
-  let forced: boolean;
   if (Array.isArray(doc)) {
-    forced = doc.some(isForced);
-  } else {
-    switch (doc.kind) {
-      case 'hard':
-      case 'suffix':
-        forced = true;
-        break;
-      case 'raw':
-        forced = doc.text.includes('\n');
-        break;
-      case 'line':
-        forced = false;
-        break;
-      default:
-        forced = isForced(doc.doc);
-    }
+    for (const part of doc) if (isForced(part)) return true;
+    return false;
   }
-  forcedCache.set(doc, forced);
-  return forced;
+  switch (doc.kind) {
+    case 'hard':
+    case 'suffix':
+      return true;
+    case 'raw':
+      return doc.text.includes('\n');
+    case 'line':
+      return false;
+    case 'group': {
+      let forced = forcedCache.get(doc);
+      if (forced === undefined) {
+        forced = isForced(doc.doc);
+        forcedCache.set(doc, forced);
+      }
+      return forced;
+    }
+    default:
+      return isForced(doc.doc);
+  }
 };
 
 /**
@@ -134,7 +137,9 @@ export const render = (doc: Doc, options: RenderOptions): string => {
     if (text.length === 0) return;
     out.push(text);
     column += text.length;
-    const trailing = text.length - text.replace(/[ \t]+$/, '').length;
+    let end = text.length;
+    while (end > 0 && (text[end - 1] === ' ' || text[end - 1] === '\t')) end--;
+    const trailing = text.length - end;
     trimmable = trailing === text.length ? trimmable + trailing : trailing;
   };
 
