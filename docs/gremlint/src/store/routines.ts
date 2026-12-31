@@ -22,13 +22,31 @@ import {
   SET_QUERY_INPUT,
   SET_FLAVOR,
   FORMAT_QUERY,
+  CHECK_MODULE_READY,
+  CHECK_QUERY,
   SET_INDENTATION,
   SET_MAX_LINE_LENGTH,
   SET_SHOULD_PLACE_DOTS_AFTER_LINE_BREAKS,
 } from './actions';
+import { State } from './types';
+
+// How long typing must pause before the grammar check runs.
+export const CHECK_DELAY_MS = 250;
+
+let pendingCheck: ReturnType<typeof setTimeout> | undefined;
+
+const scheduleCheck = (state: State) => {
+  clearTimeout(pendingCheck);
+  const { revision } = state;
+  pendingCheck = setTimeout(() => dispatch(CHECK_QUERY, revision), CHECK_DELAY_MS);
+};
 
 const handleSetQueryInput = () => dispatch(FORMAT_QUERY);
 const handleSetFlavor = () => dispatch(FORMAT_QUERY);
+const handleFormatQuery = (state: State) => {
+  if (state.checkModule === 'ready') scheduleCheck(state);
+};
+const handleCheckModuleReady = (state: State) => scheduleCheck(state);
 const handleSetIndentation = () => dispatch(FORMAT_QUERY);
 const handleSetMaxLineLength = () => dispatch(FORMAT_QUERY);
 const handleSetShouldPlaceDotsAfterLineBreaks = () => dispatch(FORMAT_QUERY);
@@ -36,6 +54,8 @@ const handleSetShouldPlaceDotsAfterLineBreaks = () => dispatch(FORMAT_QUERY);
 const routines = {
   [SET_QUERY_INPUT]: handleSetQueryInput,
   [SET_FLAVOR]: handleSetFlavor,
+  [FORMAT_QUERY]: handleFormatQuery,
+  [CHECK_MODULE_READY]: handleCheckModuleReady,
   [SET_INDENTATION]: handleSetIndentation,
   [SET_MAX_LINE_LENGTH]: handleSetMaxLineLength,
   [SET_SHOULD_PLACE_DOTS_AFTER_LINE_BREAKS]: handleSetShouldPlaceDotsAfterLineBreaks,

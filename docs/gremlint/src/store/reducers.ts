@@ -20,6 +20,9 @@
 import { format, lint } from 'gremlint';
 import type { FlavorName, GremlintDiagnostic } from 'gremlint';
 import {
+  CHECK_MODULE_FAILED,
+  CHECK_MODULE_READY,
+  CHECK_QUERY,
   FORMAT_QUERY,
   SET_FLAVOR,
   SET_INDENTATION,
@@ -28,6 +31,7 @@ import {
   SET_SHOULD_PLACE_DOTS_AFTER_LINE_BREAKS,
   TOGGLE_SHOULD_SHOW_ADVANCED_OPTIONS,
 } from './actions';
+import { getCheckModule } from './checkModule';
 import { State } from './types';
 
 // The largest indentation gremlint accepts.
@@ -95,6 +99,44 @@ const handleFormatQuery = (state: State): State => {
   }
 };
 
+const handleCheckModuleReady = (state: State): State => ({
+  ...state,
+  checkModule: 'ready',
+});
+
+const handleCheckModuleFailed = (state: State): State => ({
+  ...state,
+  checkModule: 'failed',
+});
+
+const handleCheckQuery = (state: State, revision: number): State => {
+  // A check for an older revision would show the result for text that is no longer there.
+  if (revision !== state.revision || isEmptyQuery(state.queryInput)) return state;
+  const checkModule = getCheckModule();
+  if (checkModule === null) return state;
+  try {
+    const checkResult = checkModule.format(state.queryInput, state.flavor, formatOptionsOf(state));
+    return {
+      ...state,
+      queryOutput: checkResult.formatted ?? '',
+      status: checkResult.status,
+      diagnostics: sortDiagnostics([...checkResult.diagnostics, ...state.lintDiagnostics]),
+    };
+  } catch (error) {
+    if (error instanceof TypeError || error instanceof RangeError) {
+      return {
+        ...state,
+        queryOutput: '',
+        status: 'not-run',
+        diagnostics: [],
+        lintDiagnostics: [],
+        formatError: error.message,
+      };
+    }
+    throw error;
+  }
+};
+
 const handleToggleShouldShowAdvancedOptions = (state: State) => ({
   ...state,
   shouldShowAdvancedOptions: !state.shouldShowAdvancedOptions,
@@ -130,6 +172,9 @@ const reducers = {
   [SET_QUERY_INPUT]: handleSetQueryInput,
   [SET_FLAVOR]: handleSetFlavor,
   [FORMAT_QUERY]: handleFormatQuery,
+  [CHECK_MODULE_READY]: handleCheckModuleReady,
+  [CHECK_MODULE_FAILED]: handleCheckModuleFailed,
+  [CHECK_QUERY]: handleCheckQuery,
   [TOGGLE_SHOULD_SHOW_ADVANCED_OPTIONS]: handleToggleShouldShowAdvancedOptions,
   [SET_INDENTATION]: handleSetIndentation,
   [SET_MAX_LINE_LENGTH]: handleSetMaxLineLength,
