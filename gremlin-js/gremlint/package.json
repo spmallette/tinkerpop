@@ -19,6 +19,7 @@
     "test": "jest --config jestconfig.json && node scripts/corpus-test.mjs",
     "report-feature-layouts": "node scripts/report-feature-layouts.mjs",
     "bench": "node scripts/bench.mjs",
+    "host-check": "scripts/host-check/host-check.sh",
     "prepack": "npm run build 1>&2",
     "prepublishOnly": "npm test && npm run lint",
     "preversion": "npm run lint",

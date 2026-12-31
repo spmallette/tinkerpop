@@ -157,6 +157,7 @@ during this period.
 .. Run a local build `mvn clean install`
 .. Run the full integration test suite: `docker/build.sh -t -i`
 .. Build and test the Docker images: `mvn clean install -pl gremlin-server,gremlin-console -DdockerImages`
+.. Check gremlint's formatted output with each host language's parser: `gremlin-js/gremlint/scripts/host-check/host-check.sh` (requires Docker).
 .. Ensure that the Gremlin.Net.Template gets packaged successfully: `mvn clean install -pl :gremlin-dotnet-source -Dnuget`
 .. Deploy a final SNAPSHOT to the Apache snapshot repository for Java.
 .. Review LICENSE and NOTICE files to make sure that no <<dependencies,changes are needed>>.
