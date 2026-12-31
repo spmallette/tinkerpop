@@ -21,18 +21,22 @@ import React from 'react';
 import Paragraph from './Paragraph';
 import Title from './Title';
 import CodePreview from './CodePreview';
+import type { StyleGuideExample } from '../views/StyleGuide/rules';
 
 type StyleGuideRuleProps = {
   title: string;
   explanation: string;
-  example: string;
+  example: StyleGuideExample[];
 };
+
+const exampleText = ({ verdict, maxLineLength, code }: StyleGuideExample) =>
+  `// ${verdict === 'good' ? 'Good' : 'Bad'} (${maxLineLength} characters max width)\n${code}`;
 
 const StyleGuideRule = ({ title, explanation, example }: StyleGuideRuleProps) => (
   <div>
     <Title>{title}</Title>
     <Paragraph>{explanation}</Paragraph>
-    <CodePreview>{example}</CodePreview>
+    <CodePreview>{example.map(exampleText).join('\n\n')}</CodePreview>
   </div>
 );
 
