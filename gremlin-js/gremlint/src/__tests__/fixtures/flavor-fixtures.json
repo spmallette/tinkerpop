@@ -1,0 +1,1267 @@
+[
+  {
+    "id": "python-depth-zero-break-wraps-in-parentheses",
+    "flavor": "python",
+    "input": "g.V().has_label('person').out('knows').values('name')",
+    "source": "constructed: python wraps a query whose chain breaks at depth 0 in parentheses, with step lines 2 deeper, and leaves a flat query unwrapped",
+    "widths": [80, 40],
+    "expected": {
+      "40": "(g.V().has_label('person').\n  out('knows').\n  values('name'))",
+      "80": "g.V().has_label('person').out('knows').values('name')"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "python-input-parentheses-dropped-when-flat",
+    "flavor": "python",
+    "input": "(g.V().out('knows'))",
+    "source": "constructed: python drops the input's enclosing parentheses when no depth 0 break remains",
+    "widths": [80],
+    "expected": "g.V().out('knows')",
+    "status": "valid"
+  },
+  {
+    "id": "python-backslash-continuation-not-written",
+    "flavor": "python",
+    "input": "g.V().out('knows') \\\n    .values('name')",
+    "source": "constructed: python never writes a backslash continuation from the input",
+    "widths": [80, 20],
+    "expected": {
+      "20": "(g.V().out('knows').\n  values('name'))",
+      "80": "g.V().out('knows').values('name')"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "python-end-of-line-comment-two-spaces",
+    "flavor": "python",
+    "input": "g.V().out() # c",
+    "source": "constructed: python prints an end-of-query # comment after two spaces, outside the parentheses",
+    "widths": [80, 10],
+    "expected": "g.V().out()  # c",
+    "status": "valid"
+  },
+  {
+    "id": "python-leading-comment-before-parenthesis",
+    "flavor": "python",
+    "input": "# c\ng.V().has_label('person').out('knows').values('name')",
+    "source": "constructed: python prints a comment before the query before the opening parenthesis",
+    "widths": [80, 40],
+    "expected": {
+      "40": "# c\n(g.V().has_label('person').\n  out('knows').\n  values('name'))",
+      "80": "# c\ng.V().has_label('person').out('knows').values('name')"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "python-keyword-equals-tight",
+    "flavor": "python",
+    "input": "g.with_strategies(SubgraphStrategy(vertices = __.has('name', 'marko'))).V()",
+    "source": "constructed: python keeps = tight in keyword arguments",
+    "widths": [80],
+    "expected": "g.with_strategies(SubgraphStrategy(vertices=__.has('name', 'marko'))).V()",
+    "status": "valid"
+  },
+  {
+    "id": "go-trailing-dots",
+    "flavor": "go",
+    "input": "g.V().HasLabel(\"person\").Out(\"knows\").Values(\"name\")",
+    "source": "constructed: go puts dots at the end of a broken line",
+    "widths": [80, 30],
+    "expected": {
+      "30": "g.V().HasLabel(\"person\").\n  Out(\"knows\").\n  Values(\"name\")",
+      "80": "g.V().HasLabel(\"person\").Out(\"knows\").Values(\"name\")"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "go-leading-dots-not-applicable",
+    "flavor": "go",
+    "input": "g.V().HasLabel(\"person\").Out(\"knows\").Values(\"name\")",
+    "source": "constructed: go uses trailing dots when leading dots are asked for and says the option does not apply",
+    "widths": [30],
+    "options": {
+      "shouldPlaceDotsAfterLineBreaks": true
+    },
+    "expected": "g.V().HasLabel(\"person\").\n  Out(\"knows\").\n  Values(\"name\")",
+    "status": "valid",
+    "diagnostics": [
+      {
+        "code": "option-not-applicable",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "go-line-comment-before-closing-bracket-adds-comma",
+    "flavor": "go",
+    "input": "g.V().Has(\"name\", \"a\", // c\n).Out(\"knows\")",
+    "source": "constructed: go puts a closing bracket after a line comment on its own line with a comma after the last item",
+    "widths": [80, 20],
+    "expected": "g.V().Has(\"name\",\n          \"a\", // c\n).\n  Out(\"knows\")",
+    "status": "valid"
+  },
+  {
+    "id": "groovy-closure-stays-attached-to-step",
+    "flavor": "groovy",
+    "input": "g.V().out('knows').map{ it.get() }",
+    "source": "constructed: groovy never breaks between a name and its { or (",
+    "widths": [80, 20, 10],
+    "expected": {
+      "10": "g.V().out('knows').\n  map{ it.get() }",
+      "20": "g.V().out('knows').\n  map{ it.get() }",
+      "80": "g.V().out('knows').map{ it.get() }"
+    },
+    "status": "partial"
+  },
+  {
+    "id": "groovy-leading-dots",
+    "flavor": "groovy",
+    "input": "g.V().out('knows').values('name')",
+    "source": "constructed: groovy allows dots at the start of a broken line",
+    "widths": [80, 20],
+    "options": {
+      "shouldPlaceDotsAfterLineBreaks": true
+    },
+    "expected": {
+      "20": "g.V().out('knows')\n  .values('name')",
+      "80": "g.V().out('knows').values('name')"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "dotnet-collection-initializer-flat-and-broken",
+    "flavor": "dotnet",
+    "input": "g.Inject(new List<object> {1,2})",
+    "source": "constructed: dotnet prints a collection initializer { 1, 2 } when flat and one item per line after { when broken",
+    "widths": [80, 20],
+    "expected": {
+      "20": "g.Inject(new List<object> { 1,\n                            2 })",
+      "80": "g.Inject(new List<object> { 1, 2 })"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "dotnet-by-modulators",
+    "flavor": "dotnet",
+    "input": "g.V().Group().By(\"name\").By(__.Count())",
+    "source": "constructed: dotnet treats By as a modulator",
+    "widths": [80, 20],
+    "expected": {
+      "20": "g.V().\n  Group().\n    By(\"name\").\n    By(__.Count())",
+      "80": "g.V().Group().By(\"name\").By(__.Count())"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "dotnet-as-modulator",
+    "flavor": "dotnet",
+    "input": "g.V().As(\"a\").Out(\"knows\").As(\"b\").Select<object>(\"a\", \"b\")",
+    "source": "constructed: dotnet treats As as a modulator",
+    "widths": [80, 20],
+    "expected": {
+      "20": "g.V().As(\"a\").\n  Out(\"knows\").\n    As(\"b\").\n  Select<object>(\"a\",\n                 \"b\")",
+      "80": "g.V().As(\"a\").Out(\"knows\").As(\"b\").Select<object>(\"a\", \"b\")"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "dotnet-option-modulators",
+    "flavor": "dotnet",
+    "input": "g.V().Choose(__.Values(\"age\")).Option(29, __.Values(\"name\")).Option(32, __.Values(\"age\"))",
+    "source": "constructed: dotnet treats Option as a modulator",
+    "widths": [80, 30],
+    "expected": {
+      "30": "g.V().\n  Choose(__.Values(\"age\")).\n    Option(29,\n           __.Values(\"name\")).\n    Option(32,\n           __.Values(\"age\"))",
+      "80": "g.V().\n  Choose(__.Values(\"age\")).\n    Option(29, __.Values(\"name\")).\n    Option(32, __.Values(\"age\"))"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "java-semicolon-as-written",
+    "flavor": "java",
+    "input": "g.V().out(\"knows\").toList();",
+    "source": "constructed: java prints a trailing ; as written",
+    "widths": [80, 20],
+    "expected": {
+      "20": "g.V().out(\"knows\").\n  toList();",
+      "80": "g.V().out(\"knows\").toList();"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "javascript-await-and-semicolon-as-written",
+    "flavor": "javascript",
+    "input": "await g.V().out('knows').toList();",
+    "source": "constructed: javascript prints await and a trailing ; as written",
+    "widths": [80, 20],
+    "expected": {
+      "20": "await g.V().out('knows').\n  toList();",
+      "80": "await g.V().out('knows').toList();"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "java-trailing-comma-dropped",
+    "flavor": "java",
+    "input": "g.V().has(\"name\", \"marko\",).out(\"knows\")",
+    "source": "constructed: a trailing comma before ) is dropped",
+    "widths": [80, 20],
+    "expected": {
+      "20": "g.V().has(\"name\",\n          \"marko\").\n  out(\"knows\")",
+      "80": "g.V().has(\"name\", \"marko\").out(\"knows\")"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "javascript-trailing-comma-dropped",
+    "flavor": "javascript",
+    "input": "g.V().has('name', 'marko',).out('knows')",
+    "source": "constructed: a trailing comma before ) is dropped",
+    "widths": [80, 20],
+    "expected": {
+      "20": "g.V().has('name',\n          'marko').\n  out('knows')",
+      "80": "g.V().has('name', 'marko').out('knows')"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "canonical-trailing-comma-dropped",
+    "flavor": "canonical",
+    "input": "g.V().has('name', 'marko',).out('knows')",
+    "source": "constructed: a trailing comma before ) is dropped",
+    "widths": [80, 20],
+    "expected": {
+      "20": "g.V().has('name',\n          'marko').\n  out('knows')",
+      "80": "g.V().has('name', 'marko').out('knows')"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "canonical-first-line-holds-first-step",
+    "flavor": "canonical",
+    "input": "g.V().hasLabel('person').out('knows').values('name')",
+    "source": "constructed: the first line holds the source, the spawn and the first step after it",
+    "widths": [30],
+    "expected": "g.V().hasLabel('person').\n  out('knows').\n  values('name')",
+    "status": "valid"
+  },
+  {
+    "id": "groovy-first-line-holds-first-step",
+    "flavor": "groovy",
+    "input": "g.V().hasLabel('person').out('knows').values('name')",
+    "source": "constructed: the first line holds the source, the spawn and the first step after it",
+    "widths": [30],
+    "expected": "g.V().hasLabel('person').\n  out('knows').\n  values('name')",
+    "status": "valid"
+  },
+  {
+    "id": "java-first-line-holds-first-step",
+    "flavor": "java",
+    "input": "g.V().hasLabel(\"person\").out(\"knows\").values(\"name\")",
+    "source": "constructed: the first line holds the source, the spawn and the first step after it",
+    "widths": [30],
+    "expected": "g.V().hasLabel(\"person\").\n  out(\"knows\").\n  values(\"name\")",
+    "status": "valid"
+  },
+  {
+    "id": "javascript-first-line-holds-first-step",
+    "flavor": "javascript",
+    "input": "g.V().hasLabel('person').out('knows').values('name')",
+    "source": "constructed: the first line holds the source, the spawn and the first step after it",
+    "widths": [30],
+    "expected": "g.V().hasLabel('person').\n  out('knows').\n  values('name')",
+    "status": "valid"
+  },
+  {
+    "id": "python-first-line-holds-first-step",
+    "flavor": "python",
+    "input": "g.V().has_label('person').out('knows').values('name')",
+    "source": "constructed: the first line holds the source, the spawn and the first step after it",
+    "widths": [30],
+    "expected": "(g.V().has_label('person').\n  out('knows').\n  values('name'))",
+    "status": "valid"
+  },
+  {
+    "id": "dotnet-first-line-holds-first-step",
+    "flavor": "dotnet",
+    "input": "g.V().HasLabel(\"person\").Out(\"knows\").Values<object>(\"name\")",
+    "source": "constructed: the first line holds the source, the spawn and the first step after it",
+    "widths": [30],
+    "expected": "g.V().HasLabel(\"person\").\n  Out(\"knows\").\n  Values<object>(\"name\")",
+    "status": "valid"
+  },
+  {
+    "id": "go-first-line-holds-first-step",
+    "flavor": "go",
+    "input": "g.V().HasLabel(\"person\").Out(\"knows\").Values(\"name\")",
+    "source": "constructed: the first line holds the source, the spawn and the first step after it",
+    "widths": [30],
+    "expected": "g.V().HasLabel(\"person\").\n  Out(\"knows\").\n  Values(\"name\")",
+    "status": "valid"
+  },
+  {
+    "id": "canonical-one-argument-per-line",
+    "flavor": "canonical",
+    "input": "g.V().has('person', 'name', 'marko')",
+    "source": "constructed: an argument list that does not fit prints one argument per line, aligned after its opening bracket",
+    "widths": [20],
+    "expected": "g.V().has('person',\n          'name',\n          'marko')",
+    "status": "valid"
+  },
+  {
+    "id": "groovy-one-argument-per-line",
+    "flavor": "groovy",
+    "input": "g.V().has('person', 'name', 'marko')",
+    "source": "constructed: an argument list that does not fit prints one argument per line, aligned after its opening bracket",
+    "widths": [20],
+    "expected": "g.V().has('person',\n          'name',\n          'marko')",
+    "status": "valid"
+  },
+  {
+    "id": "java-one-argument-per-line",
+    "flavor": "java",
+    "input": "g.V().has(\"person\", \"name\", \"marko\")",
+    "source": "constructed: an argument list that does not fit prints one argument per line, aligned after its opening bracket",
+    "widths": [20],
+    "expected": "g.V().has(\"person\",\n          \"name\",\n          \"marko\")",
+    "status": "valid"
+  },
+  {
+    "id": "javascript-one-argument-per-line",
+    "flavor": "javascript",
+    "input": "g.V().has('person', 'name', 'marko')",
+    "source": "constructed: an argument list that does not fit prints one argument per line, aligned after its opening bracket",
+    "widths": [20],
+    "expected": "g.V().has('person',\n          'name',\n          'marko')",
+    "status": "valid"
+  },
+  {
+    "id": "python-one-argument-per-line",
+    "flavor": "python",
+    "input": "g.V().has('person', 'name', 'marko')",
+    "source": "constructed: an argument list that does not fit prints one argument per line, aligned after its opening bracket",
+    "widths": [20],
+    "expected": "g.V().has('person',\n          'name',\n          'marko')",
+    "status": "valid"
+  },
+  {
+    "id": "dotnet-one-argument-per-line",
+    "flavor": "dotnet",
+    "input": "g.V().Has(\"person\", \"name\", \"marko\")",
+    "source": "constructed: an argument list that does not fit prints one argument per line, aligned after its opening bracket",
+    "widths": [20],
+    "expected": "g.V().Has(\"person\",\n          \"name\",\n          \"marko\")",
+    "status": "valid"
+  },
+  {
+    "id": "go-one-argument-per-line",
+    "flavor": "go",
+    "input": "g.V().Has(\"person\", \"name\", \"marko\")",
+    "source": "constructed: an argument list that does not fit prints one argument per line, aligned after its opening bracket",
+    "widths": [20],
+    "expected": "g.V().Has(\"person\",\n          \"name\",\n          \"marko\")",
+    "status": "valid"
+  },
+  {
+    "id": "groovy-sugar-property",
+    "flavor": "groovy",
+    "input": "g.V.name",
+    "source": "docs/src/reference/gremlin-applications.asciidoc:2541",
+    "widths": [80, 10],
+    "expected": {
+      "80": "g.V.name"
+    },
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": ".V"
+      },
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": ".name"
+      }
+    ]
+  },
+  {
+    "id": "groovy-sugar-step-without-parentheses",
+    "flavor": "groovy",
+    "input": "g.V.outE.weight",
+    "source": "docs/src/reference/gremlin-applications.asciidoc:2542",
+    "widths": [80, 10],
+    "expected": {
+      "80": "g.V.outE.weight"
+    },
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": ".V"
+      },
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": ".outE"
+      },
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": ".weight"
+      }
+    ]
+  },
+  {
+    "id": "groovy-sugar-range",
+    "flavor": "groovy",
+    "input": "g.V[0..2]",
+    "source": "docs/src/reference/gremlin-applications.asciidoc:2555",
+    "widths": [80],
+    "expected": "g.V[0..2]",
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": ".V"
+      },
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": "[0..2]"
+      }
+    ]
+  },
+  {
+    "id": "groovy-sugar-index",
+    "flavor": "groovy",
+    "input": "g.V[2]",
+    "source": "docs/src/reference/gremlin-applications.asciidoc:2557",
+    "widths": [80],
+    "expected": "g.V[2]",
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": ".V"
+      },
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": "[2]"
+      }
+    ]
+  },
+  {
+    "id": "groovy-sugar-and-in-where",
+    "flavor": "groovy",
+    "input": "g.V.where(outE('knows') & outE('created')).name",
+    "source": "docs/src/reference/gremlin-applications.asciidoc:2567",
+    "widths": [80, 20],
+    "expected": {
+      "80": "g.V.where(outE('knows') & outE('created')).name"
+    },
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": ".V"
+      },
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": "outE('knows') & outE('created')"
+      },
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": ".name"
+      }
+    ]
+  },
+  {
+    "id": "groovy-sugar-or-in-where",
+    "flavor": "groovy",
+    "input": "g.V.where(outE('knows') | inE('created')).name",
+    "source": "constructed: groovy | between two traversals in where is sugar",
+    "widths": [80, 20],
+    "expected": {
+      "80": "g.V.where(outE('knows') | inE('created')).name"
+    },
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": ".V"
+      },
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": "outE('knows') | inE('created')"
+      },
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": ".name"
+      }
+    ]
+  },
+  {
+    "id": "python-sugar-attribute",
+    "flavor": "python",
+    "input": "g.V().name.to_list()",
+    "source": "docs/src/reference/gremlin-variants.asciidoc:4071",
+    "widths": [80, 10],
+    "expected": {
+      "80": "g.V().name.to_list()"
+    },
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": ".name"
+      }
+    ]
+  },
+  {
+    "id": "python-sugar-slice",
+    "flavor": "python",
+    "input": "g.V().both()[1:3].to_list()",
+    "source": "gremlin-python/src/main/python/README.rst:50",
+    "widths": [80, 10],
+    "expected": {
+      "80": "g.V().both()[1:3].to_list()"
+    },
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": "[1:3]"
+      }
+    ]
+  },
+  {
+    "id": "python-sugar-index",
+    "flavor": "python",
+    "input": "g.V().both()[1].to_list()",
+    "source": "gremlin-python/src/main/python/README.rst:52",
+    "widths": [80, 10],
+    "expected": {
+      "80": "g.V().both()[1].to_list()"
+    },
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": "[1]"
+      }
+    ]
+  },
+  {
+    "id": "groovy-closure-without-parentheses",
+    "flavor": "groovy",
+    "input": "g.V(b.of('id',1)).out('created').values('name').map{t -> \"name: \" + t.get() }",
+    "source": "docs/src/reference/gremlin-variants.asciidoc:1441",
+    "widths": [80, 40, 20, 10],
+    "expected": {
+      "10": "g.V(b.of('id',\n         1)).out('created').\n  values('name').\n  map{t -> \"name: \" + t.get() }",
+      "20": "g.V(b.of('id',\n         1)).out('created').\n  values('name').\n  map{t -> \"name: \" + t.get() }",
+      "40": "g.V(b.of('id', 1)).out('created').\n  values('name').\n  map{t -> \"name: \" + t.get() }",
+      "80": "g.V(b.of('id', 1)).out('created').values('name').map{t -> \"name: \" + t.get() }"
+    },
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "host-expression",
+        "text": "b.of('id',1)"
+      },
+      {
+        "code": "unchecked",
+        "reason": "opaque",
+        "text": "{t -> \"name: \" + t.get() }"
+      }
+    ]
+  },
+  {
+    "id": "groovy-closure-in-parentheses",
+    "flavor": "groovy",
+    "input": "g.V().branch({ it.get().label() })",
+    "source": "constructed: a groovy closure in an argument list is an opaque body",
+    "widths": [80, 40, 20, 10],
+    "expected": "g.V().branch({ it.get().label() })",
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "opaque",
+        "text": "{ it.get().label() }"
+      }
+    ]
+  },
+  {
+    "id": "java-arrow-lambda",
+    "flavor": "java",
+    "input": "g.V().out(\"knows\").map(t -> t.get().value(\"name\") + \" is the friend name\")",
+    "source": "docs/src/reference/gremlin-variants.asciidoc:1410",
+    "widths": [80, 40, 20, 10],
+    "expected": {
+      "10": "g.V().out(\"knows\").\n  map(t -> t.get().value(\"name\") + \" is the friend name\")",
+      "20": "g.V().out(\"knows\").\n  map(t -> t.get().value(\"name\") + \" is the friend name\")",
+      "40": "g.V().out(\"knows\").\n  map(t -> t.get().value(\"name\") + \" is the friend name\")",
+      "80": "g.V().out(\"knows\").map(t -> t.get().value(\"name\") + \" is the friend name\")"
+    },
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "opaque",
+        "text": "t -> t.get().value(\"name\") + \" is the friend name\""
+      }
+    ]
+  },
+  {
+    "id": "java-method-reference",
+    "flavor": "java",
+    "input": "g.V().map(String::valueOf)",
+    "source": "constructed: a java method reference is an opaque body",
+    "widths": [80, 40, 20, 10],
+    "expected": "g.V().map(String::valueOf)",
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "opaque",
+        "text": "String::valueOf"
+      }
+    ]
+  },
+  {
+    "id": "javascript-arrow-lambda",
+    "flavor": "javascript",
+    "input": "g.V().filter(x => x)",
+    "source": "constructed: a javascript arrow function is an opaque body",
+    "widths": [80, 40, 20, 10],
+    "expected": "g.V().filter(x => x)",
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "opaque",
+        "text": "x => x"
+      }
+    ]
+  },
+  {
+    "id": "python-lambda",
+    "flavor": "python",
+    "input": "g.V().filter_(lambda x: x)",
+    "source": "constructed: a python lambda is an opaque body",
+    "widths": [80, 40, 20, 10],
+    "expected": "g.V().filter_(lambda x: x)",
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "opaque",
+        "text": "lambda x: x"
+      }
+    ]
+  },
+  {
+    "id": "groovy-lambda-function",
+    "flavor": "groovy",
+    "input": "g.V().out(\"knows\").map(Lambda.function(\"it.get().value('name') + ' is the friend name'\"))",
+    "source": "docs/src/reference/gremlin-variants.asciidoc:1427",
+    "widths": [80, 40, 20, 10],
+    "expected": "g.V().out(\"knows\").\n  map(Lambda.function(\"it.get().value('name') + ' is the friend name'\"))",
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "host-expression",
+        "text": "Lambda.function(\"it.get().value('name') + ' is the friend name'\")"
+      }
+    ]
+  },
+  {
+    "id": "dotnet-lambda-groovy",
+    "flavor": "dotnet",
+    "input": "g.V().Out(\"knows\").Map<object>(Lambda.Groovy(\"it.get().value('name')\"))",
+    "source": "constructed: a dotnet Lambda.Groovy call is a host expression",
+    "widths": [80, 40, 20, 10],
+    "expected": {
+      "10": "g.V().Out(\"knows\").\n  Map<object>(Lambda.Groovy(\"it.get().value('name')\"))",
+      "20": "g.V().Out(\"knows\").\n  Map<object>(Lambda.Groovy(\"it.get().value('name')\"))",
+      "40": "g.V().Out(\"knows\").\n  Map<object>(Lambda.Groovy(\"it.get().value('name')\"))",
+      "80": "g.V().Out(\"knows\").Map<object>(Lambda.Groovy(\"it.get().value('name')\"))"
+    },
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "host-expression",
+        "text": "Lambda.Groovy(\"it.get().value('name')\")"
+      }
+    ]
+  },
+  {
+    "id": "dotnet-promise-terminal",
+    "flavor": "dotnet",
+    "input": "await gtx.AddV(\"person\").Property(\"name\", \"jorge\").Promise(t => t.Iterate());",
+    "source": "docs/src/reference/gremlin-variants.asciidoc:3237",
+    "widths": [80, 40, 20],
+    "options": {
+      "sourceName": "gtx"
+    },
+    "expected": {
+      "20": "await gtx.AddV(\"person\").Property(\"name\",\n                                  \"jorge\").\n  Promise(t => t.Iterate());",
+      "40": "await gtx.AddV(\"person\").Property(\"name\",\n                                  \"jorge\").\n  Promise(t => t.Iterate());",
+      "80": "await gtx.AddV(\"person\").Property(\"name\", \"jorge\").Promise(t => t.Iterate());"
+    },
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "host-terminal",
+        "text": ".Promise(t => t.Iterate())"
+      }
+    ]
+  },
+  {
+    "id": "java-promise-terminal",
+    "flavor": "java",
+    "input": "g.V().promise(t -> t.toList())",
+    "source": "constructed: a java promise terminal with a callback is host code",
+    "widths": [80, 40, 20],
+    "expected": "g.V().promise(t -> t.toList())",
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "host-terminal",
+        "text": ".promise(t -> t.toList())"
+      }
+    ]
+  },
+  {
+    "id": "python-promise-terminal",
+    "flavor": "python",
+    "input": "g.V().promise()",
+    "source": "constructed: a python promise terminal is host code",
+    "widths": [80, 40, 20],
+    "expected": "g.V().promise()",
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "host-terminal",
+        "text": ".promise()"
+      }
+    ]
+  },
+  {
+    "id": "groovy-commented-query",
+    "flavor": "groovy",
+    "input": "g.V().as('a').out().as('b').out().as('c') // no select",
+    "source": "docs/src/reference/the-traversal.asciidoc:5422",
+    "widths": [80, 40],
+    "expected": {
+      "40": "g.V().as('a').\n  out().as('b').\n  out().as('c') // no select",
+      "80": "g.V().as('a').out().as('b').out().as('c') // no select"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "go-commented-query",
+    "flavor": "go",
+    "input": "g.Inject(gremlingo.Char('a'))       // properly translated to a Gremlin character literal",
+    "source": "docs/src/reference/gremlin-variants.asciidoc:735",
+    "widths": [80, 40],
+    "expected": "g.Inject(gremlingo.Char('a')) // properly translated to a Gremlin character literal",
+    "status": "valid"
+  },
+  {
+    "id": "groovy-inline-comment-after-separator",
+    "flavor": "groovy",
+    "input": "g.V().has('name', 'a'). /* c */ out('knows')",
+    "source": "constructed: an inline comment stays after the token or separator before it",
+    "widths": [80, 20],
+    "expected": {
+      "20": "g.V().has('name',\n          'a'). /* c */\n  out('knows')",
+      "80": "g.V().has('name', 'a'). /* c */ out('knows')"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "groovy-inline-comment-before-closing-bracket",
+    "flavor": "groovy",
+    "input": "g.V().has('name', 'a' /* c */).out('knows')",
+    "source": "constructed: an inline comment before a closing bracket has no space after it",
+    "widths": [80, 20],
+    "expected": {
+      "20": "g.V().has('name',\n          'a' /* c */).\n  out('knows')",
+      "80": "g.V().has('name', 'a' /* c */).out('knows')"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "groovy-trailing-comment",
+    "flavor": "groovy",
+    "input": "g.V().has('name', 'a'). // c\n  out('knows')",
+    "source": "constructed: a trailing comment ends the line before its anchor",
+    "widths": [80, 20],
+    "expected": {
+      "20": "g.V().has('name',\n          'a'). // c\n  out('knows')",
+      "80": "g.V().has('name', 'a'). // c\n  out('knows')"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "groovy-own-line-comment",
+    "flavor": "groovy",
+    "input": "g.V().has('name', 'a').\n  // c\n  out('knows')",
+    "source": "constructed: an own-line comment prints on its own line at its anchor's indentation",
+    "widths": [80, 20],
+    "expected": {
+      "20": "g.V().has('name',\n          'a').\n  // c\n  out('knows')",
+      "80": "g.V().has('name', 'a').\n  // c\n  out('knows')"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "groovy-line-comment-before-closing-bracket",
+    "flavor": "groovy",
+    "input": "g.V().has('name', 'a', // c\n).out('knows')",
+    "source": "constructed: a line comment before a closing bracket puts the bracket on its own line",
+    "widths": [80, 20],
+    "expected": "g.V().has('name',\n          'a' // c\n).\n  out('knows')",
+    "status": "valid"
+  },
+  {
+    "id": "groovy-own-line-comment-before-closing-bracket",
+    "flavor": "groovy",
+    "input": "g.V().has('name', 'a'\n  // c\n).out('knows')",
+    "source": "constructed: an own-line comment before a closing bracket puts the bracket on its own line",
+    "widths": [80, 20],
+    "expected": "g.V().has('name',\n          'a'\n          // c\n).\n  out('knows')",
+    "status": "valid"
+  },
+  {
+    "id": "groovy-comments-before-and-after-query",
+    "flavor": "groovy",
+    "input": "/* c */ g.V().out('knows') // d",
+    "source": "constructed: a comment before the query prints before it and a comment after it prints after it",
+    "widths": [80, 20],
+    "status": "valid"
+  },
+  {
+    "id": "groovy-inline-comment-after-query",
+    "flavor": "groovy",
+    "input": "g.V().out('knows') /* c */",
+    "source": "constructed: an inline comment after the query stays on its line",
+    "widths": [80, 20],
+    "expected": "g.V().out('knows') /* c */",
+    "status": "valid"
+  },
+  {
+    "id": "groovy-comment-moves-across-separator",
+    "flavor": "groovy",
+    "input": "g.V() // c\n.out('knows')",
+    "source": "constructed: a trailing comment moves after the separator it precedes",
+    "widths": [80, 20],
+    "expected": "g.V(). // c\n  out('knows')",
+    "status": "valid"
+  },
+  {
+    "id": "go-inline-comment-after-separator",
+    "flavor": "go",
+    "input": "g.V().Has(\"name\", \"a\"). /* c */ Out(\"knows\")",
+    "source": "constructed: an inline comment stays after the token or separator before it",
+    "widths": [80, 20],
+    "expected": {
+      "20": "g.V().Has(\"name\",\n          \"a\"). /* c */\n  Out(\"knows\")",
+      "80": "g.V().Has(\"name\", \"a\"). /* c */ Out(\"knows\")"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "go-inline-comment-before-closing-bracket",
+    "flavor": "go",
+    "input": "g.V().Has(\"name\", \"a\" /* c */).Out(\"knows\")",
+    "source": "constructed: an inline comment before a closing bracket has no space after it",
+    "widths": [80, 20],
+    "expected": {
+      "20": "g.V().Has(\"name\",\n          \"a\" /* c */).\n  Out(\"knows\")",
+      "80": "g.V().Has(\"name\", \"a\" /* c */).Out(\"knows\")"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "go-trailing-comment",
+    "flavor": "go",
+    "input": "g.V().Has(\"name\", \"a\"). // c\n  Out(\"knows\")",
+    "source": "constructed: a trailing comment ends the line before its anchor",
+    "widths": [80, 20],
+    "expected": {
+      "20": "g.V().Has(\"name\",\n          \"a\"). // c\n  Out(\"knows\")",
+      "80": "g.V().Has(\"name\", \"a\"). // c\n  Out(\"knows\")"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "go-own-line-comment",
+    "flavor": "go",
+    "input": "g.V().Has(\"name\", \"a\").\n  // c\n  Out(\"knows\")",
+    "source": "constructed: an own-line comment prints on its own line at its anchor's indentation",
+    "widths": [80, 20],
+    "expected": {
+      "20": "g.V().Has(\"name\",\n          \"a\").\n  // c\n  Out(\"knows\")",
+      "80": "g.V().Has(\"name\", \"a\").\n  // c\n  Out(\"knows\")"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "go-own-line-comment-before-closing-bracket",
+    "flavor": "go",
+    "input": "g.V().Has(\"name\", \"a\",\n  // c\n).Out(\"knows\")",
+    "source": "constructed: an own-line comment before a closing bracket puts the bracket on its own line with a comma after the last item",
+    "widths": [80, 20],
+    "expected": "g.V().Has(\"name\",\n          \"a\",\n          // c\n).\n  Out(\"knows\")",
+    "status": "valid"
+  },
+  {
+    "id": "go-comments-before-and-after-query",
+    "flavor": "go",
+    "input": "/* c */ g.V().Out(\"knows\") // d",
+    "source": "constructed: a comment before the query prints before it and a comment after it prints after it",
+    "widths": [80, 20],
+    "status": "valid"
+  },
+  {
+    "id": "python-trailing-comment",
+    "flavor": "python",
+    "input": "(g.V().has('name', 'a').  # c\n  out('knows'))",
+    "source": "constructed: a trailing comment inside the chain ends the line before its anchor",
+    "widths": [80, 20],
+    "expected": {
+      "20": "(g.V().has('name',\n           'a').  # c\n  out('knows'))",
+      "80": "(g.V().has('name', 'a').  # c\n  out('knows'))"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "python-own-line-comment",
+    "flavor": "python",
+    "input": "(g.V().has('name', 'a').\n  # c\n  out('knows'))",
+    "source": "constructed: an own-line comment prints on its own line at its anchor's indentation",
+    "widths": [80, 20],
+    "expected": {
+      "20": "(g.V().has('name',\n           'a').\n  # c\n  out('knows'))",
+      "80": "(g.V().has('name', 'a').\n  # c\n  out('knows'))"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "python-comment-before-closing-bracket",
+    "flavor": "python",
+    "input": "g.V().has('name', 'a'  # c\n).out('knows')",
+    "source": "constructed: a # comment before a closing bracket puts the bracket on its own line, with no comma added",
+    "widths": [80, 20],
+    "expected": "(g.V().has('name',\n           'a'  # c\n).\n  out('knows'))",
+    "status": "valid"
+  },
+  {
+    "id": "python-own-line-comment-in-arguments",
+    "flavor": "python",
+    "input": "g.V().has('name',\n          # c\n          'a').out('knows')",
+    "source": "constructed: an own-line comment inside an argument list prints on its own line",
+    "widths": [80, 20],
+    "expected": "(g.V().has('name',\n           # c\n           'a').\n  out('knows'))",
+    "status": "valid"
+  },
+  {
+    "id": "python-comment-before-query",
+    "flavor": "python",
+    "input": "# c\ng.V().out()",
+    "source": "constructed: a comment before the query prints before it unchanged",
+    "widths": [80, 20],
+    "expected": "# c\ng.V().out()",
+    "status": "valid"
+  },
+  {
+    "id": "python-comment-after-query",
+    "flavor": "python",
+    "input": "g.V().out() # c",
+    "source": "constructed: a comment after the query stays after it, unwrapped when the query fits",
+    "widths": [80, 20],
+    "expected": "g.V().out()  # c",
+    "status": "valid"
+  },
+  {
+    "id": "groovy-multi-line-block-comment-indented",
+    "flavor": "groovy",
+    "input": "g.V().\n  /* first\n     second */\n  out('knows')",
+    "source": "constructed: a multi-line block comment keeps its inner lines relative to the query at an indentation",
+    "widths": [80],
+    "options": {
+      "indentation": 6
+    },
+    "expected": "      g.V().\n        /* first\n           second */\n        out('knows')",
+    "status": "valid"
+  },
+  {
+    "id": "go-multi-line-block-comment-indented",
+    "flavor": "go",
+    "input": "g.V().\n  /* first\n     second */\n  Out(\"knows\")",
+    "source": "constructed: a multi-line block comment keeps its inner lines relative to the query at an indentation",
+    "widths": [80],
+    "options": {
+      "indentation": 6
+    },
+    "expected": "      g.V().\n        /* first\n           second */\n        Out(\"knows\")",
+    "status": "valid"
+  },
+  {
+    "id": "groovy-line-comment-before-flat-query",
+    "flavor": "groovy",
+    "input": "// c\ng.V().out('knows')",
+    "source": "constructed: a line comment before the query does not break the query",
+    "widths": [80],
+    "expected": "// c\ng.V().out('knows')",
+    "status": "valid"
+  },
+  {
+    "id": "java-line-comment-before-flat-query",
+    "flavor": "java",
+    "input": "// c\ng.V().out(\"knows\")",
+    "source": "constructed: a line comment before the query does not break the query",
+    "widths": [80],
+    "expected": "// c\ng.V().out(\"knows\")",
+    "status": "valid"
+  },
+  {
+    "id": "dotnet-line-comment-before-flat-query",
+    "flavor": "dotnet",
+    "input": "// c\ng.V().Out(\"knows\")",
+    "source": "constructed: a line comment before the query does not break the query",
+    "widths": [80],
+    "expected": "// c\ng.V().Out(\"knows\")",
+    "status": "valid"
+  },
+  {
+    "id": "javascript-line-comment-before-flat-query",
+    "flavor": "javascript",
+    "input": "// c\ng.V().out('knows')",
+    "source": "constructed: a line comment before the query does not break the query",
+    "widths": [80],
+    "expected": "// c\ng.V().out('knows')",
+    "status": "valid"
+  },
+  {
+    "id": "go-line-comment-before-flat-query",
+    "flavor": "go",
+    "input": "// c\ng.V().Out(\"knows\")",
+    "source": "constructed: a line comment before the query does not break the query",
+    "widths": [80],
+    "expected": "// c\ng.V().Out(\"knows\")",
+    "status": "valid"
+  },
+  {
+    "id": "closure-indentation-at-indentation-20",
+    "flavor": "groovy",
+    "input": "g.V().\nhas('sell_price').\nhas('buy_price').\nproject('product', 'profit').\nby('name').\nby{ it.get().value('sell_price') -\n    it.get().value('buy_price') };",
+    "source": "constructed: a closure body keeps its lines relative to the query's left edge when the query is indented",
+    "widths": [70],
+    "options": {
+      "indentation": 20
+    },
+    "expected": "                    g.V().has('sell_price').\n                      has('buy_price').\n                      project('product', 'profit').\n                        by('name').\n                        by{ it.get().value('sell_price') -\n                        it.get().value('buy_price') };",
+    "status": "partial"
+  },
+  {
+    "id": "closure-indentation-at-indentation-0",
+    "flavor": "groovy",
+    "input": "g.V().\nhas('sell_price').\nhas('buy_price').\nproject('product', 'profit').\nby('name').\nby{ it.get().value('sell_price') -\n    it.get().value('buy_price') };",
+    "source": "constructed: a closure body keeps its lines relative to the query's left edge",
+    "widths": [70],
+    "options": {
+      "indentation": 0
+    },
+    "expected": "g.V().has('sell_price').\n  has('buy_price').\n  project('product', 'profit').\n    by('name').\n    by{ it.get().value('sell_price') -\n    it.get().value('buy_price') };",
+    "status": "partial"
+  },
+  {
+    "id": "groovy-indented-input-with-closure-at-indentation-0",
+    "flavor": "groovy",
+    "input": "    g.V().out('knows').map{ t ->\n        t.get().value('name') }",
+    "source": "constructed: an indented input moves its closure body left with its first line",
+    "widths": [80, 30],
+    "options": {
+      "indentation": 0
+    },
+    "expected": "g.V().out('knows').\n  map{ t ->\n    t.get().value('name') }",
+    "status": "partial"
+  },
+  {
+    "id": "groovy-indented-input-with-closure-at-indentation-6",
+    "flavor": "groovy",
+    "input": "    g.V().out('knows').map{ t ->\n        t.get().value('name') }",
+    "source": "constructed: an indented input moves its closure body left with its first line",
+    "widths": [80, 30],
+    "options": {
+      "indentation": 6
+    },
+    "expected": "      g.V().out('knows').\n        map{ t ->\n          t.get().value('name') }",
+    "status": "partial"
+  },
+  {
+    "id": "groovy-closure-with-triple-quoted-string-at-indentation-0",
+    "flavor": "groovy",
+    "input": "g.V().map{ t -> \"\"\"first\n   second\"\"\" + t.get()\n  }",
+    "source": "constructed: a line inside a triple-quoted string in a closure is never changed",
+    "widths": [80],
+    "options": {
+      "indentation": 0
+    },
+    "expected": "g.V().map{ t -> \"\"\"first\n   second\"\"\" + t.get()\n  }",
+    "status": "partial"
+  },
+  {
+    "id": "groovy-closure-with-triple-quoted-string-at-indentation-6",
+    "flavor": "groovy",
+    "input": "g.V().map{ t -> \"\"\"first\n   second\"\"\" + t.get()\n  }",
+    "source": "constructed: a line inside a triple-quoted string in a closure is never changed",
+    "widths": [80],
+    "options": {
+      "indentation": 6
+    },
+    "expected": "      g.V().map{ t -> \"\"\"first\n   second\"\"\" + t.get()\n        }",
+    "status": "partial"
+  },
+  {
+    "id": "groovy-tab-indented-closure-body-at-indentation-0",
+    "flavor": "groovy",
+    "input": "g.V().map{\n\tit.get() }",
+    "source": "constructed: a tab at the start of a closure body line is kept",
+    "widths": [80],
+    "options": {
+      "indentation": 0
+    },
+    "expected": "g.V().map{\n\tit.get() }",
+    "status": "partial"
+  },
+  {
+    "id": "groovy-tab-indented-closure-body-at-indentation-6",
+    "flavor": "groovy",
+    "input": "g.V().map{\n\tit.get() }",
+    "source": "constructed: a tab at the start of a closure body line is kept",
+    "widths": [80],
+    "options": {
+      "indentation": 6
+    },
+    "expected": "      g.V().map{\n      \tit.get() }",
+    "status": "partial"
+  },
+  {
+    "id": "dotnet-empty-initializer",
+    "flavor": "dotnet",
+    "input": "g.Inject(new List<object> { })",
+    "source": "constructed: dotnet prints an empty initializer as { }",
+    "widths": [80, 10],
+    "expected": "g.Inject(new List<object> { })",
+    "status": "valid"
+  },
+  {
+    "id": "dotnet-nested-pair-initializer",
+    "flavor": "dotnet",
+    "input": "g.MergeV(new GValue<IDictionary<object, object>>(\"vertexPattern\",\nnew Dictionary<object, object> { { \"name\", \"marko\" } }));",
+    "source": "docs/src/reference/gremlin-variants.asciidoc:3298",
+    "widths": [80, 40],
+    "status": "partial"
+  },
+  {
+    "id": "dotnet-dictionary-initializer",
+    "flavor": "dotnet",
+    "input": "g.Inject(new Dictionary<object, object> { { \"name\", \"marko\" }, { \"age\", 29 } })",
+    "source": "constructed: dotnet prints nested {k, v} pairs flat and one per line after { when broken",
+    "widths": [80, 40],
+    "expected": {
+      "40": "g.Inject(new Dictionary<object, object> { { \"name\",\n                                            \"marko\" },\n                                          { \"age\",\n                                            29 } })",
+      "80": "g.Inject(new Dictionary<object, object> { { \"name\", \"marko\" }, { \"age\", 29 } })"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "dotnet-initializer-in-predicate",
+    "flavor": "dotnet",
+    "input": "g.V().HasLabel(\"person\").Has(\"age\", P.Within(new List<object> { 29, 32, 35 }))",
+    "source": "constructed: dotnet breaks an initializer inside a predicate one item per line",
+    "widths": [80, 40],
+    "expected": {
+      "40": "g.V().HasLabel(\"person\").\n  Has(\"age\",\n      P.Within(new List<object> { 29,\n                                  32,\n                                  35 }))",
+      "80": "g.V().HasLabel(\"person\").Has(\"age\", P.Within(new List<object> { 29, 32, 35 }))"
+    },
+    "status": "valid"
+  },
+  {
+    "id": "dotnet-initializer-trailing-comma-dropped",
+    "flavor": "dotnet",
+    "input": "g.Inject(new List<object> {1,2,})",
+    "source": "constructed: dotnet drops a trailing comma before the closing brace of an initializer",
+    "widths": [80],
+    "expected": "g.Inject(new List<object> { 1, 2 })",
+    "status": "valid"
+  },
+  {
+    "id": "python-floor-division-argument",
+    "flavor": "python",
+    "input": "g.V().limit(n // 2)",
+    "source": "constructed: a python operator expression in an argument is unchecked host code",
+    "widths": [80],
+    "expected": "g.V().limit(n // 2)",
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "host-expression",
+        "text": "n // 2"
+      }
+    ]
+  },
+  {
+    "id": "python-subtraction-argument",
+    "flavor": "python",
+    "input": "g.V().limit(n-1)",
+    "source": "constructed: a python operator expression in an argument is unchecked host code",
+    "widths": [80],
+    "expected": "g.V().limit(n-1)",
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "host-expression",
+        "text": "n-1"
+      }
+    ]
+  },
+  {
+    "id": "javascript-negative-number-argument",
+    "flavor": "javascript",
+    "input": "g.V().range(0,-1)",
+    "source": "constructed: a javascript - after ( or , is a sign, not an operator",
+    "widths": [80],
+    "expected": "g.V().range(0, -1)",
+    "status": "valid",
+    "diagnostics": []
+  }
+]
