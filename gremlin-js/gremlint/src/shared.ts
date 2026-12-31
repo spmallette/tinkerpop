@@ -18,7 +18,6 @@
  */
 
 // The exports both entries share. Each entry re-exports this list and adds its own format and lint.
-export { formatQuery } from './formatQuery/index.js';
 export { FLAVOR_NAMES } from 'gremlin/language/flavor';
 export type {
   CheckStatus,

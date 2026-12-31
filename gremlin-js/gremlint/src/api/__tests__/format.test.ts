@@ -36,11 +36,9 @@ const formatted = (text: string, flavor: FlavorName, options = {}): string => {
 };
 
 describe('format', () => {
-  test('the main entry exports format and FLAVOR_NAMES beside formatQuery', () => {
+  test('the main entry exports format and FLAVOR_NAMES', () => {
     expect(gremlint.format).toBe(format);
     expect(gremlint.FLAVOR_NAMES).toBe(FLAVOR_NAMES);
-    expect(typeof gremlint.formatQuery).toBe('function');
-    expect(gremlint.formatQuery("g.V().out('knows')")).toBe("g.V().out('knows')");
   });
 
   test.each<[FlavorName, string, string]>([
