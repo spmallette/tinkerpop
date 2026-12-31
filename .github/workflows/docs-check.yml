@@ -16,8 +16,7 @@ on:
       - 'gremlin-js/package.json'
       - 'gremlin-js/package-lock.json'
       - 'gremlin-js/gremlint/**'
-      - 'gremlin-js/gremlin-javascript/package.json'
-      - 'gremlin-js/gremlin-javascript/lib/language/**'
+      - 'gremlin-js/gremlin-javascript/**'
       - 'gremlin-language/src/main/antlr4/**'
   pull_request:
     paths:
@@ -29,8 +28,7 @@ on:
       - 'gremlin-js/package.json'
       - 'gremlin-js/package-lock.json'
       - 'gremlin-js/gremlint/**'
-      - 'gremlin-js/gremlin-javascript/package.json'
-      - 'gremlin-js/gremlin-javascript/lib/language/**'
+      - 'gremlin-js/gremlin-javascript/**'
       - 'gremlin-language/src/main/antlr4/**'
 permissions:
   contents: read
