@@ -314,6 +314,10 @@ When building `gremlin-javascript`, `gremlint` and `gremlin-mcp`, the `mvn` comm
 runtime and npm inside your project using `com.github.eirslett:frontend-maven-plugin` plugin. This copy of the Node.js
 runtime will not affect any other existing Node.js runtime instances in your machine.
 
+A plain `npm ci` in `gremlin-js` installs the workspace dependencies but no longer builds `gremlint`. The
+`npm run build -w gremlint` command builds it, and it has to run before the `gremlin-mcp` tests, which import the built
+files of `gremlint`. The Maven build of the `gremlint` module runs this build itself.
+
 To run the development and build scripts of the web app in `docs/gremlint`, Node.js and npm have to be installed on the
 local system at this time. When generating or publishing the TinkerPop website, the `docs/gremlint` web page has to be
 built. Consequently, the scripts `bin/generate-home.sh` and `bin/publish-home.sh` require that Node.js and npm are
