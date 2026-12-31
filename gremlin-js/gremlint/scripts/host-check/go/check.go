@@ -17,10 +17,11 @@ specific language governing permissions and limitations
 under the License.
 */
 
-// Parses each formatted go output with go/parser.ParseExpr and reports every output it rejects. An output whose
-// input ParseExpr rejects as well is listed as skipped, not failed, since formatting cannot make an invalid query
-// valid.
-// Usage: go run . <go.json>
+// Parses each formatted go output with go/parser.ParseExpr and reports every output it rejects. A translations.json
+// entry listed in known-rejections.json is a known corpus rejection when both its output and its input are rejected;
+// it is reported with the parser's message and does not fail the run. Any other rejected output fails the run, and so
+// does a listed entry whose input or output parses or that is no longer in the corpus.
+// Usage: go run . <go.json> <known-rejections.json>
 package main
 
 import (
@@ -30,52 +31,94 @@ import (
 	"os"
 )
 
+const flavor = "go"
+
 type result struct {
-	ID      string          `json:"id"`
-	Input   string          `json:"input"`
-	Options json.RawMessage `json:"options"`
-	Output  *string         `json:"output"`
+	ID       string          `json:"id"`
+	Scenario *string         `json:"scenario"`
+	Index    *int            `json:"index"`
+	Input    string          `json:"input"`
+	Options  json.RawMessage `json:"options"`
+	Output   *string         `json:"output"`
 }
 
-func main() {
-	data, err := os.ReadFile(os.Args[1])
+type knownRejection struct {
+	Flavor   string `json:"flavor"`
+	Scenario string `json:"scenario"`
+	Index    int    `json:"index"`
+	Reason   string `json:"reason"`
+}
+
+type entry struct {
+	scenario string
+	index    int
+}
+
+func read(path string, v any) {
+	data, err := os.ReadFile(path)
+	if err == nil {
+		err = json.Unmarshal(data, v)
+	}
 	if err != nil {
 		fmt.Println(err)
 		os.Exit(2)
 	}
+}
+
+func main() {
 	var results []result
-	if err := json.Unmarshal(data, &results); err != nil {
-		fmt.Println(err)
-		os.Exit(2)
+	read(os.Args[1], &results)
+	var records []knownRejection
+	read(os.Args[2], &records)
+	known := map[entry]knownRejection{}
+	for _, k := range records {
+		if k.Flavor == flavor {
+			known[entry{k.Scenario, k.Index}] = k
+		}
 	}
-	type failure struct {
-		result
-		message string
-	}
-	var failures, skipped []failure
+	var failures, rejections []string
+	present := map[entry]bool{}
 	for _, r := range results {
+		label := fmt.Sprintf("%s %s", r.ID, r.Options)
+		var listed *knownRejection
+		if r.Scenario != nil && r.Index != nil {
+			e := entry{*r.Scenario, *r.Index}
+			present[e] = true
+			if k, ok := known[e]; ok {
+				listed = &k
+			}
+		}
 		if r.Output == nil {
-			failures = append(failures, failure{r, "format returned no text"})
+			failures = append(failures, fmt.Sprintf("failed: %s\n  format returned no text", label))
 			continue
 		}
-		if _, err := parser.ParseExpr(*r.Output); err != nil {
-			if _, inputErr := parser.ParseExpr(r.Input); inputErr != nil {
-				skipped = append(skipped, failure{r, err.Error()})
+		_, err := parser.ParseExpr(*r.Output)
+		switch {
+		case listed == nil:
+			if err != nil {
+				failures = append(failures, fmt.Sprintf("failed: %s\n%s\n  %s", label, *r.Output, err))
+			}
+		case err == nil:
+			failures = append(failures, fmt.Sprintf("failed: %s is listed in known-rejections.json, but its output parses", label))
+		default:
+			if _, inputErr := parser.ParseExpr(r.Input); inputErr == nil {
+				failures = append(failures, fmt.Sprintf(
+					"failed: %s\n%s\n  %s\n  listed in known-rejections.json, but its input parses", label, *r.Output, err))
 			} else {
-				failures = append(failures, failure{r, err.Error()})
+				rejections = append(rejections, fmt.Sprintf("known corpus rejection: %s\n  %s\n  %s", label, err, listed.Reason))
 			}
 		}
 	}
-	fmt.Printf("go: %d outputs, %d failed, %d skipped\n", len(results), len(failures), len(skipped))
-	for _, f := range failures {
-		output := "null"
-		if f.Output != nil {
-			output = *f.Output
+	for _, k := range records {
+		if k.Flavor == flavor && !present[entry{k.Scenario, k.Index}] {
+			failures = append(failures, fmt.Sprintf(
+				"failed: translations.json %s [%s] #%d is listed in known-rejections.json, but is no longer in the corpus",
+				flavor, k.Scenario, k.Index))
 		}
-		fmt.Printf("failed: %s %s\n%s\n  %s\n", f.ID, f.Options, output, f.message)
 	}
-	for _, f := range skipped {
-		fmt.Printf("skipped, the input is rejected too: %s %s\n  %s\n", f.ID, f.Options, f.message)
+	fmt.Printf("%s: %d outputs, %d failed, %d known-rejected\n", flavor, len(results), len(failures), len(rejections))
+	for _, line := range append(failures, rejections...) {
+		fmt.Println(line)
 	}
 	if len(failures) > 0 {
 		os.Exit(1)

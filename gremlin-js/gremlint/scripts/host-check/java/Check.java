@@ -30,38 +30,72 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Parses each formatted java output with javac as the initializer of a local variable and reports every output javac
- * reports a syntax error for. An output whose input javac rejects as well is listed as skipped, not failed, since
- * formatting cannot make an invalid query valid. Usage: {@code java Check.java <java.json>}
+ * reports a syntax error for. A translations.json entry listed in known-rejections.json is a known corpus rejection
+ * when both its output and its input are rejected; it is reported with the parser's message and does not fail the
+ * run. Any other rejected output fails the run, and so does a listed entry whose input or output parses or that is no
+ * longer in the corpus. Usage: {@code java Check.java <java.json> <known-rejections.json>}
  */
 public class Check {
 
+    private static final String FLAVOR = "java";
+
     public static void main(final String[] args) throws Exception {
-        final String json = Files.readString(Path.of(args[0]), StandardCharsets.UTF_8);
-        final List<?> results = (List<?>) new Json(json).value();
+        final List<?> results = (List<?>) new Json(Files.readString(Path.of(args[0]), StandardCharsets.UTF_8)).value();
+        final Map<String, String> known = new LinkedHashMap<>();
+        for (final Object item : (List<?>) new Json(Files.readString(Path.of(args[1]), StandardCharsets.UTF_8)).value()) {
+            final Map<?, ?> k = (Map<?, ?>) item;
+            if (FLAVOR.equals(k.get("flavor"))) known.put(key(k), (String) k.get("reason"));
+        }
         final JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
         final List<String> failures = new ArrayList<>();
-        final List<String> skipped = new ArrayList<>();
+        final List<String> rejections = new ArrayList<>();
+        final Set<String> present = new HashSet<>();
         for (final Object item : results) {
             final Map<?, ?> result = (Map<?, ?>) item;
             final String output = (String) result.get("output");
-            final String message = output == null ? "format returned no text" : parse(compiler, output);
-            if (message == null) continue;
-            final String id = result.get("id") + " " + Json.write(result.get("options"));
-            if (output != null && parse(compiler, (String) result.get("input")) != null)
-                skipped.add("skipped, the input is rejected too: " + id + "\n  " + message);
-            else
-                failures.add("failed: " + id + "\n" + output + "\n  " + message);
+            final String label = result.get("id") + " " + Json.write(result.get("options"));
+            final String entry = key(result);
+            present.add(entry);
+            if (output == null) {
+                failures.add("failed: " + label + "\n  format returned no text");
+                continue;
+            }
+            final String message = parse(compiler, output);
+            if (!known.containsKey(entry)) {
+                if (message != null) failures.add("failed: " + label + "\n" + output + "\n  " + message);
+            } else if (message == null) {
+                failures.add("failed: " + label + " is listed in known-rejections.json, but its output parses");
+            } else if (parse(compiler, (String) result.get("input")) == null) {
+                failures.add("failed: " + label + "\n" + output + "\n  " + message +
+                        "\n  listed in known-rejections.json, but its input parses");
+            } else {
+                rejections.add("known corpus rejection: " + label + "\n  " + message + "\n  " + known.get(entry));
+            }
         }
-        System.out.println("java: " + results.size() + " outputs, " + failures.size() + " failed, " + skipped.size() + " skipped");
+        for (final String entry : known.keySet()) {
+            if (!present.contains(entry))
+                failures.add("failed: translations.json " + FLAVOR + " " + entry +
+                        " is listed in known-rejections.json, but is no longer in the corpus");
+        }
+        System.out.println(FLAVOR + ": " + results.size() + " outputs, " + failures.size() + " failed, " +
+                rejections.size() + " known-rejected");
         failures.forEach(System.out::println);
-        skipped.forEach(System.out::println);
+        rejections.forEach(System.out::println);
         if (!failures.isEmpty()) System.exit(1);
+    }
+
+    /** The translations.json entry of a result or a record, written as {@code [scenario] #index}. */
+    private static String key(final Map<?, ?> m) {
+        final Object index = m.get("index");
+        return "[" + m.get("scenario") + "] #" + (index == null ? "null" : String.valueOf(((Double) index).intValue()));
     }
 
     /** Returns the first error javac reports for the output, or null when it parses. */

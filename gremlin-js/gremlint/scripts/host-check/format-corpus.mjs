@@ -19,7 +19,8 @@
 
 /**
  * Formats the corpus of each host flavor with the built gremlint and writes one JSON array per flavor,
- * `<out>/<flavor>.json`, of `{ id, input, options, output }`, for host-check.sh to hand to that host's parser. The
+ * `<out>/<flavor>.json`, of `{ id, scenario, index, input, options, output }`, for host-check.sh to hand to that host's
+ * parser; `scenario` and `index` name the translations.json entry and are null for a hand fixture. The
  * inputs are every translations.json entry at width 40 with trailing dots (Python also with leading dots), the 300
  * longest entries of each flavor also at width 20, and every hand fixture of the flavor at each of its widths. An
  * entry that format returns no text for is written with `output: null`, which the checker counts as a failure.
@@ -80,8 +81,9 @@ function longest(entries, count) {
     .slice(0, count);
 }
 
-function formatted(id, input, flavor, options) {
-  return { id, input, options, output: format(input, flavor, options).formatted };
+function formatted(id, entry, input, flavor, options) {
+  const { scenario = null, index = null } = entry;
+  return { id, scenario, index, input, options, output: format(input, flavor, options).formatted };
 }
 
 const translations = translationEntries();
@@ -95,15 +97,17 @@ for (const flavor of HOST_FLAVORS) {
   const results = [];
   for (const e of entries) {
     const id = `translations.json ${flavor} [${e.scenario}] #${e.index}`;
-    for (const options of runs) results.push(formatted(id, e.text, flavor, options));
+    for (const options of runs) results.push(formatted(id, e, e.text, flavor, options));
   }
   for (const e of longest(entries, LONGEST_COUNT)) {
     const id = `translations.json ${flavor} [${e.scenario}] #${e.index}`;
-    results.push(formatted(id, e.text, flavor, { maxLineLength: 20, shouldPlaceDotsAfterLineBreaks: false }));
+    results.push(formatted(id, e, e.text, flavor, { maxLineLength: 20, shouldPlaceDotsAfterLineBreaks: false }));
   }
   for (const f of fixtures.filter((f) => f.flavor === flavor)) {
     for (const width of f.widths) {
-      results.push(formatted(`flavor-fixtures.json ${f.id}`, f.input, flavor, { ...f.options, maxLineLength: width }));
+      results.push(
+        formatted(`flavor-fixtures.json ${f.id}`, {}, f.input, flavor, { ...f.options, maxLineLength: width }),
+      );
     }
   }
   fs.writeFileSync(path.join(out, `${flavor}.json`), JSON.stringify(results));

@@ -1,0 +1,104 @@
+[
+  {
+    "flavor": "groovy",
+    "scenario": "g_injectXlabel_knows_out_marko_in_vadas_label_knows_out_marko_in_vadasX_mergeE_optionXonMatch_matched_YX",
+    "index": 1,
+    "reason": "a map key T.label is written without parentheses, which Groovy rejects; only (T.label) parses"
+  },
+  {
+    "flavor": "groovy",
+    "scenario": "g_injectXlabel_knows_out_marko_in_vadas_x4X_mergeE_optionXonMatch_projectXmatchCountX_byXE_hasLabelXknowsX_coalesceXvaluesXmatchCountX_mathX_plus_1X_constantX1XXXX",
+    "index": 1,
+    "reason": "a map key T.label is written without parentheses, which Groovy rejects; only (T.label) parses"
+  },
+  {
+    "flavor": "groovy",
+    "scenario": "g_injectXlabel_person_name_alice_label_person_name_aliceX_mergeV_optionXonMatch_matched_YX",
+    "index": 0,
+    "reason": "a map key T.label is written without parentheses, which Groovy rejects; only (T.label) parses"
+  },
+  {
+    "flavor": "groovy",
+    "scenario": "g_injectXlabel_person_name_alice_x4X_mergeV_optionXonMatch_projectXmatchCountX_byXV_hasXname_aliceX_coalesceXvaluesXmatchCountX_mathX_plus_1X_constantX1XXXX",
+    "index": 0,
+    "reason": "a map key T.label is written without parentheses, which Groovy rejects; only (T.label) parses"
+  },
+  {
+    "flavor": "groovy",
+    "scenario": "g_injectXlabel_person_name_marko_label_person_name_stephenX_mergeV",
+    "index": 1,
+    "reason": "a map key T.label is written without parentheses, which Groovy rejects; only (T.label) parses"
+  },
+  {
+    "flavor": "groovy",
+    "scenario": "g_injectXlabel_person_name_marko_label_person_name_stephenX_mergeVXidentityX",
+    "index": 1,
+    "reason": "a map key T.label is written without parentheses, which Groovy rejects; only (T.label) parses"
+  },
+  {
+    "flavor": "groovy",
+    "scenario": "g_injectXlist1_list2_list3X_fold_asXmX_mergeVXselectXmX_limitXlocal_1X_unfoldX_optionXonCreate_selectXmX_rangeXlocal_1_2X_unfoldX_optionXonMatch_selectXmX_tailXlocalX_unfoldX_to_create",
+    "index": 1,
+    "reason": "a map key T.label is written without parentheses, which Groovy rejects; only (T.label) parses"
+  },
+  {
+    "flavor": "groovy",
+    "scenario": "g_injectXlist1_list2_list3X_fold_asXmX_mergeVXselectXmX_limitXlocal_1X_unfoldX_optionXonCreate_selectXmX_rangeXlocal_1_2X_unfoldX_optionXonMatch_selectXmX_tailXlocalX_unfoldX_to_match",
+    "index": 1,
+    "reason": "a map key T.label is written without parentheses, which Groovy rejects; only (T.label) parses"
+  },
+  {
+    "flavor": "groovy",
+    "scenario": "g_mergeE_inline_with_outVinV_options_map",
+    "index": 1,
+    "reason": "a map key T.label is written without parentheses, which Groovy rejects; only (T.label) parses"
+  },
+  {
+    "flavor": "groovy",
+    "scenario": "g_mergeE_inline_with_outVinV_options_select",
+    "index": 1,
+    "reason": "a map key T.label is written without parentheses, which Groovy rejects; only (T.label) parses"
+  },
+  {
+    "flavor": "groovy",
+    "scenario": "g_mergeVXlabel_person_name_vadasX_optionXonCreate_age_0X_optionXonMatch_age_28X",
+    "index": 1,
+    "reason": "a map key T.label is written without parentheses, which Groovy rejects; only (T.label) parses"
+  },
+  {
+    "flavor": "groovy",
+    "scenario": "g_V_hasXperson_name_markoX_asXmX_V_hasXperson_name_peterX_asXpX_mergeEXlabel_knows_out_inX_optionXoutV_selectXmXX_optionXinV_selectXpXX",
+    "index": 1,
+    "reason": "a map key T.label is written without parentheses, which Groovy rejects; only (T.label) parses"
+  },
+  {
+    "flavor": "groovy",
+    "scenario": "g_V_mergeE_inlineXemptyX_optionXonCreate_nullX",
+    "index": 1,
+    "reason": "a map key T.label is written without parentheses, which Groovy rejects; only (T.label) parses"
+  },
+  {
+    "flavor": "groovy",
+    "scenario": "g_V_mergeE_inlineXemptyX_two_exist",
+    "index": 1,
+    "reason": "a map key T.label is written without parentheses, which Groovy rejects; only (T.label) parses"
+  },
+  {
+    "flavor": "java",
+    "scenario": "g_injectX1694017707000X_asDate",
+    "index": 0,
+    "reason": "the integer literal is too large for a Java int and has no L suffix, so javac rejects it"
+  },
+  {
+    "flavor": "java",
+    "scenario": "g_V_hasXname_aliceX_valuesXbirthdayX_asDate_dateDiffXconstantXnullXX",
+    "index": 0,
+    "reason": "the integer literal is too large for a Java int and has no L suffix, so javac rejects it"
+  },
+  {
+    "flavor": "java",
+    "scenario": "g_V_valuesXbirthdayX_asNumber_asDate_asNumber",
+    "index": 0,
+    "reason": "the integer literal is too large for a Java int and has no L suffix, so javac rejects it"
+  }
+]
