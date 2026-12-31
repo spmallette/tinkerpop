@@ -54,10 +54,8 @@ always list every module you touched.
 | Changed module | Validate command |
 |---|---|
 | Python GLV | `mvn verify -pl gremlin-python` |
-| JavaScript GLV | `mvn verify -pl :gremlin-javascript` |
 | .NET GLV | `mvn verify -pl :gremlin-dotnet,:gremlin-dotnet-source,:gremlin-dotnet-tests` |
 | Go GLV | `mvn verify -pl :gremlin-go` |
-| `gremlint` | `mvn verify -pl :gremlint` |
 | `gremlin-mcp` | `mvn verify -pl :gremlin-mcp` |
 | Other single JVM module (e.g. `tinkergraph-gremlin`, `gremlin-console`) | `mvn verify -pl <module> -DskipIntegrationTests=false` |
 
@@ -70,6 +68,9 @@ Use the broadest rule that matches:
 - **`gremlin-core`, `gremlin-test`, or anything they depend on** ripple across the whole project,
   including the OLAP engines (`hadoop-gremlin`, `spark-gremlin`) → run everything:
   `mvn clean install -DskipIntegrationTests=false`
+- **`gremlin-javascript` or `gremlint`**: gremlint builds on gremlin's reader and gremlin-mcp tests
+  gremlint's built output, so validate the chain from the changed module down:
+  `mvn verify -pl :gremlin-javascript,:gremlint,:gremlin-mcp` (gremlint only: `mvn verify -pl :gremlint,:gremlin-mcp`)
 - **Unsure?** Treat it as the `gremlin-core` case and run everything.
 
 **Docs or code comments only** — no validation gate; this gate is for changes that affect behavior.
