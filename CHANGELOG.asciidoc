@@ -33,7 +33,7 @@ image::https://raw.githubusercontent.com/apache/tinkerpop/master/docs/static/ima
 * Raised the minimum GLV runtimes to Node.js 24, .NET 10, Python 3.12, and Go 1.27.
 * Fixed `gremlin-mcp` translation of Go and .NET Gremlin that uses `AsNumber()`.
 * Fixed `gremlin-mcp` `run_gremlin_query` returning `[object Object]` in place of the query results.
-* Added a `gremlin/language/flavor` export to `gremlin-javascript` that reads Gremlin in every official flavor, and a `validateGremlin` function in `gremlin/language` that checks a query read in any flavor against the grammar.
+* Added a `gremlin/language/flavor` export to `gremlin-javascript` with `readGremlin`, `canonicalize` and `toSourceSpan`, which read Gremlin in every official flavor and map it to canonical Gremlin, and `validateGremlin` in `gremlin/language`, which checks a query read in any flavor against the grammar.
 
 [[release-4-0-0-beta-4]]
 === TinkerPop 4.0.0-beta.4 (November 23, 2026)
