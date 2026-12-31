@@ -132,9 +132,8 @@ Gremlint is now an ESM-first package with a CommonJS build and an `exports` map 
 `gremlint/check`. Its files move to `lib/esm` and `lib/cjs`, so deep imports such as `gremlint/lib/formatQuery` stop
 working.
 
-Gremlint now depends on the `gremlin` package at exactly its own version, because it reads queries with the flavor
-reader of `gremlin/language/flavor` and checks them with `parseGremlin`. Installing gremlint therefore also installs
-`gremlin`.
+Gremlint now depends on the `gremlin` package at exactly its own version, because it reads and checks queries with
+code from `gremlin`. Installing gremlint therefore also installs `gremlin`.
 
 See: link:https://github.com/apache/tinkerpop/blob/4.0.0/gremlin-js/gremlint/README.md[Gremlint README],
 link:https://tinkerpop.apache.org/docs/4.0.0/reference/#gremlin-mcp[Gremlin MCP],
