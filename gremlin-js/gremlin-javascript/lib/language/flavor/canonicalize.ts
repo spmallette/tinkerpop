@@ -62,6 +62,7 @@ import type {
   UncheckedSpan,
   UnaryNode,
 } from './types.js';
+import { appendSegment } from './sourceMap.js';
 import { flavorSpec } from './spec/index.js';
 import type { EscapeRules, FlavorSpec, LiteralForm, LiteralTable } from './spec/index.js';
 import { toFlavor } from './spelling.js';
@@ -177,23 +178,9 @@ class Output {
   }
 
   private write(text: string, span: SourceSpan, kind: MapSegment['kind']): void {
-    if (text.length === 0) return;
     const cStart = this.text.length;
     this.text += text;
-    const cEnd = this.text.length;
-    const last = this.map[this.map.length - 1];
-    if (last !== undefined && last.kind === kind && last.cEnd === cStart) {
-      if (kind === 'copy' && last.sEnd === span.start && span.end - span.start === cEnd - cStart) {
-        last.cEnd = cEnd;
-        last.sEnd = span.end;
-        return;
-      }
-      if (kind !== 'copy' && last.sStart === span.start && last.sEnd === span.end) {
-        last.cEnd = cEnd;
-        return;
-      }
-    }
-    this.map.push({ cStart, cEnd, sStart: span.start, sEnd: span.end, kind });
+    appendSegment(this.map, cStart, this.text.length, span, kind);
   }
 }
 

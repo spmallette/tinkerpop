@@ -79,6 +79,7 @@ export type {
 export { canonicalize } from './canonicalize.js';
 export { positionOf } from './position.js';
 export { readGremlin } from './read.js';
+export { toSourceSpan } from './sourceMap.js';
 
 /** The flavor names, in a fixed order. */
 export const FLAVOR_NAMES: readonly FlavorName[] = Object.freeze([
