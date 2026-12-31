@@ -31,9 +31,11 @@ import type {
   OpaqueNode,
   Token,
 } from 'gremlin/language/flavor';
-import { align, Doc, group, indent, line, raw } from '../layout/doc.js';
+import { align, Doc, group, hard, indent, line, raw, suffix } from '../layout/doc.js';
 import { firstLineBreak, render } from '../layout/render.js';
+import { Comment, placeComments, readComments, tokensOf } from './comments.js';
 import { DotPosition, dotPosition, FLAVOR_LAYOUTS, FlavorLayout } from './flavorLayout.js';
+import { inputMargin, reindent } from './margin.js';
 
 export interface LayoutOptions {
   /** The line width, in UTF-16 code units. */
@@ -84,11 +86,18 @@ interface Context {
   readonly layout: FlavorLayout;
   readonly dots: DotPosition;
   readonly text: string;
+  /** The input's margin and the indentation, for the margin rule. */
+  readonly margin: number;
+  readonly indentation: number;
+  /** The comments not printed yet, by anchor. A comment leaves the map when the builder places it. */
+  readonly comments: Map<Token, Comment[]>;
 }
 
 /** A link, or the head of a chain, with the uncalled and index links that follow it. */
 interface Unit {
   readonly link?: LinkNode;
+  /** The comments anchored to the link, placed around the break before it. */
+  readonly comments: readonly Comment[];
   readonly doc: Doc[];
 }
 
@@ -102,11 +111,90 @@ const isToken = (x: CstNode | Token): x is Token => !('kind' in x);
 
 const firstToken = (x: CstNode | Token): Token => (isToken(x) ? x : firstToken(x.children[0]));
 
-/** One ASCII space where the input separated a token from the one before it, none otherwise. */
-const gap = (x: CstNode | Token): string => (firstToken(x).gapBefore === 'space' ? ' ' : '');
+const CLOSERS: ReadonlySet<string> = new Set([')', ']', '}']);
 
-/** A token as written. Text holds no newline, so a token that spans lines (a multi-line string) is printed raw. */
-const tok = (t: Token): Doc => (t.text.includes('\n') ? raw(t.text) : t.text);
+/** Takes the comments anchored to `t` that are not printed yet, so the caller places them. */
+const claim = (ctx: Context, t: Token): readonly Comment[] => {
+  const comments = ctx.comments.get(t);
+  if (comments === undefined) return [];
+  ctx.comments.delete(t);
+  return comments;
+};
+
+/** Whether comments anchored to `t` are still to be printed before it; they bring their own spaces. */
+const pending = (ctx: Context, t: Token): boolean => ctx.comments.has(t);
+
+/**
+ * One ASCII space where the input separated a token from the one before it, none otherwise, and none when comments
+ * printed before the token bring their own.
+ */
+const gap = (ctx: Context, x: CstNode | Token): string => {
+  const t = firstToken(x);
+  return t.gapBefore === 'space' && !pending(ctx, t) ? ' ' : '';
+};
+
+const isBlock = (c: Comment): boolean => c.text.startsWith('/*');
+
+/** A comment's text, as `raw`; a multi-line block comment follows the margin rule. */
+const commentText = (ctx: Context, c: Comment): string =>
+  isBlock(c) && c.text.includes('\n') ? reindent(c.text, ctx.margin, ctx.indentation, [], c.span.start) : c.text;
+
+/** A trailing comment, printed at the end of its line. */
+const trailing = (ctx: Context, c: Comment): Doc => suffix(ctx.layout.lineCommentGap + commentText(ctx, c));
+
+/** The inline and trailing comments of a break point, printed before it: on the line of the token before them. */
+const beforeBreak = (ctx: Context, comments: readonly Comment[]): Doc[] =>
+  comments
+    .filter((c) => c.kind !== 'own-line')
+    .map((c) => (c.kind === 'inline' ? [' ', raw(commentText(ctx, c))] : trailing(ctx, c)));
+
+/** The own-line comments of a break point, printed after it, each on its own line. */
+const afterBreak = (ctx: Context, comments: readonly Comment[]): Doc[] =>
+  comments.filter((c) => c.kind === 'own-line').map((c) => [raw(commentText(ctx, c)), hard]);
+
+/** A break point before a token, with the comments anchored to that token around it. */
+const breakWith = (ctx: Context, comments: readonly Comment[], flat: '' | ' '): Doc =>
+  comments.length === 0
+    ? line(flat)
+    : [
+        beforeBreak(ctx, comments),
+        line(comments.some((c) => c.kind === 'inline') ? ' ' : flat),
+        afterBreak(ctx, comments),
+      ];
+
+/**
+ * Comments printed right before their anchor where the layout has no break point: an inline comment, or a trailing
+ * block comment, with one space before it and one after (none before a closing bracket), a trailing line comment at
+ * the end of the line, followed by a newline, and an own-line comment on a line of its own.
+ */
+const beforeToken = (ctx: Context, comments: readonly Comment[], closing: boolean): Doc[] => {
+  const out: Doc[] = [];
+  let lineStart = false;
+  for (const c of comments) {
+    if (c.kind === 'inline' || (c.kind === 'trailing' && isBlock(c))) {
+      // A trailing block comment's line break is inside it, so it adds none of its own: a name keeps its bracket on
+      // the comment's last line.
+      out.push(' ', raw(commentText(ctx, c)), closing ? '' : ' ');
+    } else if (c.kind === 'trailing') {
+      out.push(trailing(ctx, c), hard);
+      lineStart = true;
+    } else {
+      out.push(lineStart ? '' : hard, raw(commentText(ctx, c)), hard);
+      lineStart = true;
+    }
+  }
+  return out;
+};
+
+/**
+ * A token as written, after the comments anchored to it that are still to be printed. Text holds no newline, so a
+ * token that spans lines (a multi-line string) is printed raw.
+ */
+const tok = (ctx: Context, t: Token): Doc => {
+  const text = t.text.includes('\n') ? raw(t.text) : t.text;
+  const comments = claim(ctx, t);
+  return comments.length === 0 ? text : [beforeToken(ctx, comments, CLOSERS.has(t.text)), text];
+};
 
 const isModulator = (link: LinkNode): boolean =>
   link.role === 'step' && link.canonical !== undefined && MODULATORS.has(link.canonical);
@@ -115,20 +203,52 @@ const isStarter = (link: LinkNode): boolean => !isModulator(link) && STARTERS.ha
 
 /** Tokens and nodes in source order, each token with one space where its `gapBefore` is `space`. */
 const sequence = (ctx: Context, children: readonly (CstNode | Token)[]): Doc[] =>
-  children.map((child, i) => [i > 0 ? gap(child) : '', isToken(child) ? tok(child) : build(ctx, child)]);
+  children.map((child, i) => [i > 0 ? gap(ctx, child) : '', isToken(child) ? tok(ctx, child) : build(ctx, child)]);
 
-const opaque = (ctx: Context, node: OpaqueNode): Doc => raw(ctx.text.slice(node.first.span.start, node.last.span.end));
+/**
+ * An opaque body as written, from its first token to its last, with the margin rule applied outside its string
+ * tokens (the tokens that span lines).
+ */
+const opaque = (ctx: Context, node: OpaqueNode): Doc => {
+  const comments = claim(ctx, node.first);
+  const strings = node.children.filter((c): c is Token => isToken(c) && c.text.includes('\n')).map((t) => t.span);
+  const { start } = node.first.span;
+  const body = reindent(ctx.text.slice(start, node.last.span.end), ctx.margin, ctx.indentation, strings, start);
+  return [beforeToken(ctx, comments, false), raw(body)];
+};
 
 /**
  * An argument list, collection or initializer: flat with `, ` between items, or one item per line aligned after the
  * opening bracket (and after `{ ` when padded), with the closing bracket on the last item's line. A trailing comma is
  * dropped.
+ *
+ * When a trailing or own-line comment comes right before the closing bracket, the comment stays after the last item
+ * and the bracket goes on the next line, at the indentation of the line that holds the opening bracket; where the
+ * flavor needs it (Go), a comma follows the last item.
  */
 const list = (ctx: Context, open: Token, items: readonly (CstNode | Token)[], close: Token, padded: boolean): Doc => {
-  if (items.length === 0) return padded ? [tok(open), ' ', tok(close)] : [tok(open), tok(close)];
-  const body = items.map((item, i) => [i > 0 ? [',', line(' ')] : '', isToken(item) ? tok(item) : build(ctx, item)]);
-  return group([tok(open), padded ? ' ' : '', align(body), padded ? ' ' : '', tok(close)]);
+  if (items.length === 0) {
+    const openDoc = tok(ctx, open);
+    return [openDoc, padded ? gapless(ctx, close, ' ') : '', tok(ctx, close)];
+  }
+  const openDoc = tok(ctx, open);
+  const pad = padded ? gapless(ctx, firstToken(items[0]), ' ') : '';
+  const body = items.map((item, i) => [
+    i > 0 ? [',', breakWith(ctx, claim(ctx, firstToken(item)), ' ')] : '',
+    isToken(item) ? tok(ctx, item) : build(ctx, item),
+  ]);
+  const closing = claim(ctx, close);
+  if (closing.some((c) => c.kind !== 'inline')) {
+    const own = closing.filter((c) => c.kind === 'own-line').map((c) => [hard, raw(commentText(ctx, c))]);
+    const comma = ctx.layout.commaBeforeLoneBracket ? ',' : '';
+    return group([openDoc, pad, align([body, comma, beforeBreak(ctx, closing), own]), hard, tok(ctx, close)]);
+  }
+  const closeDoc = [beforeBreak(ctx, closing), padded ? ' ' : '', tok(ctx, close)];
+  return group([openDoc, pad, align(body), closeDoc]);
 };
+
+/** `space`, unless comments printed before `t` bring their own spaces. */
+const gapless = (ctx: Context, t: Token, space: string): string => (pending(ctx, t) ? '' : space);
 
 const args = (ctx: Context, node: ArgsNode): Doc => list(ctx, node.open, node.items, node.close, false);
 
@@ -136,7 +256,7 @@ const collection = (ctx: Context, node: CollectionNode): Doc => {
   const type = node.type ? build(ctx, node.type) : '';
   // An empty collection keeps its tokens, tight: `[]`, `[:]`, `{}`, `[]int{}`.
   if (node.items.length === 0) {
-    const tokens = node.children.filter((c): c is Token => isToken(c)).map(tok);
+    const tokens = node.children.filter((c): c is Token => isToken(c)).map((t) => tok(ctx, t));
     return [type, ...tokens];
   }
   return [type, list(ctx, node.open, node.items, node.close, false)];
@@ -146,29 +266,47 @@ const braces = (ctx: Context, node: BracesNode): Doc =>
   list(ctx, node.open, node.items, node.close, ctx.layout.paddedInitializer);
 
 const keyed = (ctx: Context, node: KeyedNode): Doc => {
-  const separator =
+  let separator =
     node.separator.text === '=' ? ctx.layout.keyedEquals : node.separator.text === ':' ? ': ' : node.separator.text;
-  return [build(ctx, node.key), separator, node.value ? build(ctx, node.value) : ''];
+  const key = build(ctx, node.key);
+  const comments = claim(ctx, node.separator);
+  if (comments.length > 0) separator = separator.trimStart();
+  if (node.value && pending(ctx, firstToken(node.value))) separator = separator.trimEnd();
+  return [key, beforeToken(ctx, comments, false), separator, node.value ? build(ctx, node.value) : ''];
 };
 
 const newNode = (ctx: Context, node: NewNode): Doc => [
-  tok(node.keyword),
-  ' ',
+  tok(ctx, node.keyword),
+  gapless(ctx, firstToken(node.type), ' '),
   build(ctx, node.type),
   node.args ? args(ctx, node.args) : '',
-  node.initializer ? [gap(node.initializer), build(ctx, node.initializer)] : '',
+  node.initializer ? [gap(ctx, node.initializer), build(ctx, node.initializer)] : '',
 ];
 
 /** A link without its dot: the name tight with its type arguments, arguments and closure. */
 const linkBody = (ctx: Context, link: LinkNode): Doc[] =>
-  link.children.slice(1).map((c) => (isToken(c) ? tok(c) : build(ctx, c)));
+  link.children.slice(1).map((c) => (isToken(c) ? tok(ctx, c) : build(ctx, c)));
 
 /** A link printed inline, after the one before it: its dot and its body. Index links have no dot. */
 const inline = (ctx: Context, link: LinkNode | IndexNode): Doc =>
-  link.kind === 'Index' ? build(ctx, link) : [tok(link.dot), linkBody(ctx, link)];
+  link.kind === 'Index' ? build(ctx, link) : [tok(ctx, link.dot), linkBody(ctx, link)];
 
-const separator = (ctx: Context, link: LinkNode): Doc =>
-  ctx.dots === 'trailing' ? [tok(link.dot), line()] : [line(), tok(link.dot)];
+/** The first token after a link's dot: the comments before the link are anchored to it. */
+const anchorOf = (link: LinkNode): Token => firstToken(link.children[1]);
+
+/** A unit that starts a step group or a modulator, with the comments anchored to its link taken out of the map. */
+const unit = (ctx: Context, link: LinkNode): Unit => {
+  const comments = claim(ctx, anchorOf(link));
+  return { link, comments, doc: [linkBody(ctx, link)] };
+};
+
+/** Whether a unit's comments force a line break before it. */
+const breaksBefore = (u: Unit): boolean => u.comments.some((c) => c.kind !== 'inline');
+
+const separator = (ctx: Context, u: Unit): Doc => {
+  const brk = breakWith(ctx, u.comments, '');
+  return ctx.dots === 'trailing' ? [tok(ctx, u.link!.dot), brk] : [brk, tok(ctx, u.link!.dot)];
+};
 
 const stepGroup = (ctx: Context, g: StepGroup, depth: number): Doc =>
   g.modulators.length === 0
@@ -177,7 +315,7 @@ const stepGroup = (ctx: Context, g: StepGroup, depth: number): Doc =>
         g.first.doc,
         indent(
           depth,
-          g.modulators.map((m) => [separator(ctx, m.link!), m.doc]),
+          g.modulators.map((m) => [separator(ctx, m), m.doc]),
         ),
       ]);
 
@@ -186,18 +324,18 @@ const stepGroup = (ctx: Context, g: StepGroup, depth: number): Doc =>
  * of its own; any other head takes only the uncalled and index links after it.
  */
 const splitChain = (ctx: Context, chain: ChainNode): { head: StepGroup; groups: StepGroup[]; headIsStep: boolean } => {
-  const head: StepGroup = { first: { doc: [build(ctx, chain.head)] }, modulators: [] };
+  const head: StepGroup = { first: { comments: [], doc: [build(ctx, chain.head)] }, modulators: [] };
   const headIsStep = chain.head.kind === 'BareCall' && chain.head.role === 'bare-step';
   const groups: StepGroup[] = [];
   let current: StepGroup | undefined = headIsStep ? head : undefined;
   let last: Unit = head.first;
   for (const link of chain.links) {
     if (link.kind === 'Link' && (isStarter(link) || (isModulator(link) && current === undefined))) {
-      last = { link, doc: [linkBody(ctx, link)] };
+      last = unit(ctx, link);
       current = { first: last, modulators: [] };
       groups.push(current);
     } else if (link.kind === 'Link' && isModulator(link)) {
-      last = { link, doc: [linkBody(ctx, link)] };
+      last = unit(ctx, link);
       current!.modulators.push(last);
     } else {
       last.doc.push(inline(ctx, link));
@@ -206,8 +344,12 @@ const splitChain = (ctx: Context, chain: ChainNode): { head: StepGroup; groups: 
   return { head, groups, headIsStep };
 };
 
-/** A step group printed inline after the one before it, with its dot. */
-const joined = (ctx: Context, g: StepGroup, depth: number): Doc[] => [tok(g.first.link!.dot), stepGroup(ctx, g, depth)];
+/** A step group printed inline after the one before it, with its dot and its inline comments. */
+const joined = (ctx: Context, g: StepGroup, depth: number): Doc[] => [
+  tok(ctx, g.first.link!.dot),
+  beforeToken(ctx, g.first.comments, false),
+  stepGroup(ctx, g, depth),
+];
 
 /**
  * A query chain, or a nested chain.
@@ -215,8 +357,9 @@ const joined = (ctx: Context, g: StepGroup, depth: number): Doc[] => [tok(g.firs
  * Its first line starts with the lead: the head with the first link after it (the source with its first source method
  * or its spawn, or an anonymous root with its first step group), or a bare step at the head. When it fits, the first
  * line also holds the other source methods, the spawn and the first step group after the spawn, unless the spawn or
- * that group has modulators; otherwise each of them starts a step line. The lead's modulators are 2 deeper than the
- * step lines, since its line is the first.
+ * that group has modulators or a comment that breaks the line before it; otherwise each of them starts a step line.
+ * A link after a trailing or own-line comment always starts a line, the first link after the head included. The
+ * lead's modulators are 2 deeper than the step lines, since its line is the first.
  *
  * A query chain's step lines are 2 deeper than its first line. A nested chain lines its step lines up with its own
  * first token.
@@ -225,11 +368,14 @@ const traversal = (ctx: Context, chain: ChainNode, nested: boolean): Doc => {
   const { head, groups, headIsStep } = splitChain(ctx, chain);
   const stepDepth = nested ? 0 : STEP_INDENT;
   let rest = groups;
+  const stepLine = (g: StepGroup) => [separator(ctx, g.first), stepGroup(ctx, g, STEP_INDENT)];
   let lead: Doc = head.first.doc;
   if (headIsStep) {
     lead = stepGroup(ctx, head, stepDepth + STEP_INDENT);
   } else if (rest.length > 0) {
-    lead = [head.first.doc, joined(ctx, rest[0], stepDepth + STEP_INDENT)];
+    lead = breaksBefore(rest[0].first)
+      ? [head.first.doc, indent(stepDepth, stepLine(rest[0]))]
+      : [head.first.doc, joined(ctx, rest[0], stepDepth + STEP_INDENT)];
     rest = rest.slice(1);
   }
   const isSource = chain.head.kind === 'Name' && chain.head.role === 'source';
@@ -245,9 +391,14 @@ const traversal = (ctx: Context, chain: ChainNode, nested: boolean): Doc => {
       extras.push(spawn);
     }
   }
-  const stepLine = (g: StepGroup) => [separator(ctx, g.first.link!), stepGroup(ctx, g, STEP_INDENT)];
   const after: Doc[] = extras.map(stepLine);
-  if (spawn !== undefined && spawn.modulators.length === 0 && rest.length > 0 && rest[0].modulators.length === 0) {
+  if (
+    spawn !== undefined &&
+    spawn.modulators.length === 0 &&
+    rest.length > 0 &&
+    rest[0].modulators.length === 0 &&
+    !breaksBefore(rest[0].first)
+  ) {
     after.push(joined(ctx, rest.shift()!, STEP_INDENT));
   }
   const firstLine = extras.length === 0 ? [lead, after] : group([lead, indent(stepDepth, after)]);
@@ -269,7 +420,11 @@ const build = (ctx: Context, node: CstNode): Doc => {
       if (node.role === 'nested-traversal') return traversal(ctx, node, true);
       return flatChain(ctx, node);
     case 'BareCall':
-      return [tok(node.name), node.args ? args(ctx, node.args) : '', node.closure ? opaque(ctx, node.closure) : ''];
+      return [
+        tok(ctx, node.name),
+        node.args ? args(ctx, node.args) : '',
+        node.closure ? opaque(ctx, node.closure) : '',
+      ];
     case 'Args':
       return args(ctx, node);
     case 'Collection':
@@ -326,34 +481,68 @@ const breaksAtDepthZero = (masked: string): boolean => {
   return false;
 };
 
-/** Lays out a read query by the shared rules and its flavor's rules, and prints it. */
+/** The wrapper tokens a flavor prints: `await` and `;` where they are printed as written, none otherwise. */
+const printedWrappers = (layout: FlavorLayout, root: GremlinTree['root']) =>
+  layout.wrapper === 'as-written'
+    ? {
+        prefix: root.prefix.filter((w) => w.wrapper === 'await').map((w) => w.token),
+        suffix: root.suffix.filter((w) => w.wrapper === 'semicolon').map((w) => w.token),
+      }
+    : { prefix: [], suffix: [] };
+
+/**
+ * Lays out a read query by the shared rules and its flavor's rules, and prints it.
+ *
+ * Comments before the first printed token print before the query and any wrapper, each on its own line; comments after
+ * the last printed token print after the query and its wrapper, on its last line when inline or trailing. Both are
+ * outside the query's root group, so they break no group of the query, and in Python they never make a break at
+ * bracket depth 0.
+ */
 export const layoutQuery = (tree: GremlinTree, options: LayoutOptions): string => {
   const layout = FLAVOR_LAYOUTS[tree.flavor];
+  const { root } = tree;
+  const wrappers = printedWrappers(layout, root);
+  const skipped = new Set(
+    [...root.prefix, ...root.suffix]
+      .map((w) => w.token)
+      .filter((t) => ![...wrappers.prefix, ...wrappers.suffix].includes(t)),
+  );
+  const printed = tokensOf(tree).filter((t) => t !== root.eof && !skipped.has(t));
+  const placement = placeComments(readComments(tree), printed);
   const ctx: Context = {
     layout,
     dots: dotPosition(layout, options.shouldPlaceDotsAfterLineBreaks),
     text: tree.text,
+    margin: inputMargin(tree.text),
+    indentation: options.indentation,
+    comments: placement.byAnchor,
   };
   const renderOptions = {
     width: options.maxLineLength,
     indentation: options.indentation,
     newline: firstLineBreak(tree.text),
   };
-  const { root } = tree;
+
+  const leading = placement.leading.map((c) => [raw(commentText(ctx, c)), hard]);
+  const end = placement.end.map((c) =>
+    c.kind === 'inline'
+      ? [' ', raw(commentText(ctx, c))]
+      : c.kind === 'trailing'
+        ? trailing(ctx, c)
+        : [hard, raw(commentText(ctx, c))],
+  );
+  const print = (query: Doc) => render([leading, query, end], renderOptions);
+
+  const prefix = wrappers.prefix.map((t) => [tok(ctx, t), gapless(ctx, firstToken(root.body), ' ')]);
   const body = build(ctx, root.body);
 
   if (layout.wrapper === 'parens-on-root-break') {
     const unwrapped = render(body, renderOptions);
-    if (!unwrapped.includes('\n')) return unwrapped;
-    if (!breaksAtDepthZero(render(maskBrackets(body), { ...renderOptions, newline: '\n' }))) return unwrapped;
-    return render(['(', body, ')'], renderOptions);
+    if (!unwrapped.includes('\n')) return print(body);
+    if (!breaksAtDepthZero(render(maskBrackets(body), { ...renderOptions, newline: '\n' }))) return print(body);
+    return print(['(', body, ')']);
   }
 
-  if (layout.wrapper === 'as-written') {
-    const prefix = root.prefix.filter((w) => w.wrapper === 'await').map((w) => [tok(w.token), ' ']);
-    const suffix = root.suffix.filter((w) => w.wrapper === 'semicolon').map((w) => tok(w.token));
-    return render([prefix, body, suffix], renderOptions);
-  }
-
-  return render(body, renderOptions);
+  const suffixes = wrappers.suffix.map((t) => tok(ctx, t));
+  return print([prefix, body, suffixes]);
 };
