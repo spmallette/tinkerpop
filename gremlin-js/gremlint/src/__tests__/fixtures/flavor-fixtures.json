@@ -734,6 +734,11 @@
         "code": "unchecked",
         "reason": "host-terminal",
         "text": ".Promise(t => t.Iterate())"
+      },
+      {
+        "code": "unchecked",
+        "reason": "opaque",
+        "text": "t => t.Iterate()"
       }
     ]
   },
@@ -750,6 +755,11 @@
         "code": "unchecked",
         "reason": "host-terminal",
         "text": ".promise(t -> t.toList())"
+      },
+      {
+        "code": "unchecked",
+        "reason": "opaque",
+        "text": "t -> t.toList()"
       }
     ]
   },
@@ -766,6 +776,31 @@
         "code": "unchecked",
         "reason": "host-terminal",
         "text": ".promise()"
+      }
+    ]
+  },
+  {
+    "id": "python-promise-terminal-with-callback",
+    "flavor": "python",
+    "input": "g.V().out('knows').promise(lambda t:  t.to_list())",
+    "source": "constructed: a python promise terminal with a callback is host code, its callback kept as written",
+    "widths": [80, 40, 20],
+    "expected": {
+      "20": "(g.V().out('knows').\n  promise(lambda t:  t.to_list()))",
+      "40": "(g.V().out('knows').\n  promise(lambda t:  t.to_list()))",
+      "80": "g.V().out('knows').promise(lambda t:  t.to_list())"
+    },
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "host-terminal",
+        "text": ".promise(lambda t:  t.to_list())"
+      },
+      {
+        "code": "unchecked",
+        "reason": "opaque",
+        "text": "lambda t:  t.to_list()"
       }
     ]
   },
