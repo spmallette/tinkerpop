@@ -673,6 +673,13 @@ replace the Java tests. If a new Java test is added and an associated Gherkin te
 fail the `FeatureCoverageTest` of `gremlin-test` which validates that all tests written in Java are also implemented
 in Gherkin.
 
+The tests of `gremlint` read every traversal in these feature files, along with each of its translations in the
+`translations.json` file that `gremlin-test` generates, and check that `gremlint` formats every one of them. Because
+`gremlint` must reproduce the exact layout of each traversal in its locked layout list
+(`gremlin-js/gremlint/src/__tests__/fixtures/feature-layouts.json`), an edit to one of those traversals can fail its
+tests, and the failing test names the feature file and scenario so that the edit can either keep the layout `gremlint`
+produces or remove that scenario's entry from the list.
+
 The basic syntax of a Gherkin test is as follows:
 
 [source,gherkin]
