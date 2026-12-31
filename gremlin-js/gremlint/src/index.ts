@@ -17,23 +17,6 @@
  * under the License.
  */
 
-export { formatQuery } from './formatQuery/index.js';
-export { FLAVOR_NAMES } from 'gremlin/language/flavor';
+export * from './shared.js';
 export { format } from './api/format.js';
 export { lint } from './api/lint.js';
-export type {
-  CheckStatus,
-  FixEdit,
-  FlavorName,
-  FormatOptions,
-  FormatResult,
-  GremlintDiagnostic,
-  GremlintFix,
-  LintOptions,
-  LintResult,
-  RuleConfig,
-  RuleSetting,
-  Severity,
-  SourceSpan,
-  UncheckedReason,
-} from './api/types.js';

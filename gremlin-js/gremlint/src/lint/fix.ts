@@ -17,7 +17,7 @@
  * under the License.
  */
 
-import type { SourceSpan } from 'gremlin/language/flavor';
+import type { GremlinTree, SourceSpan } from 'gremlin/language/flavor';
 import { diagnosticAt } from '../api/result.js';
 import type { FixEdit, GremlintDiagnostic } from '../api/types.js';
 import { CheckedText, checkMeaning, MeaningFailure } from '../format/meaningCheck.js';
@@ -30,6 +30,8 @@ export interface FixOutcome {
   readonly fixed: string;
   /** The diagnostics of `fixed`. */
   readonly diagnostics: GremlintDiagnostic[];
+  /** The read tree of `fixed`. */
+  readonly tree: GremlinTree;
 }
 
 /** The part of the text a fix's edits cover, from the start of the first edit to the end of the last. */
@@ -111,6 +113,7 @@ export function applySafeFixes(
   const unfixed = (rejected: ReadonlySet<GremlintDiagnostic>, errors: GremlintDiagnostic[]): FixOutcome => ({
     fixed: text,
     diagnostics: [...diagnostics.map((d) => (rejected.has(d) ? withoutFix(d) : d)), ...errors],
+    tree: input.tree,
   });
   const singleErrors = failed.map(({ d, failure }) => changedMeaning(text, d.code, failure, failure.span));
   if (passing.length === 0) return unfixed(new Set(failed.map((f) => f.d)), singleErrors);
@@ -136,5 +139,6 @@ export function applySafeFixes(
       ...fresh.map((d) => (d.fix && isRejected(d) ? withoutFix(d) : d)),
       ...failed.map(({ d, failure }) => changedMeaning(fixed, d.code, failure, mapSpan(edits, failure.span))),
     ],
+    tree: combined.tree,
   };
 }

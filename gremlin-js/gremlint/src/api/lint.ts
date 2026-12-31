@@ -17,12 +17,12 @@
  * under the License.
  */
 
-import { canonicalize, FlavorName, readGremlin } from 'gremlin/language/flavor';
+import { canonicalize, FlavorName, GremlinTree, readGremlin } from 'gremlin/language/flavor';
 import type { CheckedText } from '../format/meaningCheck.js';
 import { applySafeFixes } from '../lint/fix.js';
 import { resolveRules, runRules } from '../lint/run.js';
 import { buildLintResult, diagnosticAt } from './result.js';
-import type { LintOptions, LintResult } from './types.js';
+import type { CheckStatus, GremlintDiagnostic, LintOptions, LintResult } from './types.js';
 import { uncheckedDiagnostics } from './unchecked.js';
 import { LINT_OPTIONS, validateInputs } from './validate.js';
 
@@ -37,15 +37,28 @@ import { LINT_OPTIONS, validateInputs } from './validate.js';
  *   unknown rule or options a rule rejects
  */
 export function lint(text: string, flavor: FlavorName, options?: LintOptions): LintResult {
+  const run = runLint(text, flavor, options);
+  return buildLintResult(run.fixed, run.status, run.diagnostics);
+}
+
+/** What a lint call found, before the result is built, with the tree of `fixed` when the query could be read. */
+export interface LintRun {
+  readonly fixed: string | null;
+  readonly status: CheckStatus;
+  readonly diagnostics: GremlintDiagnostic[];
+  readonly tree: GremlinTree | null;
+}
+
+/** The work of {@link lint}, shared by both entries, which build the result from it. */
+export function runLint(text: string, flavor: FlavorName, options?: LintOptions): LintRun {
   validateInputs(text, flavor, options, LINT_OPTIONS);
   const enabled = resolveRules(options?.rules, flavor);
 
   const read = readGremlin(text, flavor, { sourceName: options?.sourceName ?? 'g' });
   if (!read.ok) {
     const { code, message, span } = read.error;
-    return buildLintResult(null, 'invalid', [
-      diagnosticAt(text, { source: 'reader', code, severity: 'error', message, span }),
-    ]);
+    const diagnostics = [diagnosticAt(text, { source: 'reader', code, severity: 'error', message, span })];
+    return { fixed: null, status: 'invalid', diagnostics, tree: null };
   }
   const { tree } = read;
   const lintRead = (source: string, checked: CheckedText) => [
@@ -54,7 +67,7 @@ export function lint(text: string, flavor: FlavorName, options?: LintOptions): L
   ];
   const input = { tree, canonical: canonicalize(tree) };
   const diagnostics = lintRead(text, input);
-  if (!options?.fix) return buildLintResult(text, 'not-run', diagnostics);
+  if (!options?.fix) return { fixed: text, status: 'not-run', diagnostics, tree };
   const outcome = applySafeFixes(text, input, diagnostics, lintRead);
-  return buildLintResult(outcome.fixed, 'not-run', outcome.diagnostics);
+  return { fixed: outcome.fixed, status: 'not-run', diagnostics: outcome.diagnostics, tree: outcome.tree };
 }
