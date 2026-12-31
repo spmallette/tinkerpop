@@ -20,7 +20,7 @@
 /// <reference types="vitest" />
 import { execFileSync } from 'child_process';
 import path from 'path';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin, type Rolldown } from 'vite';
 import react from '@vitejs/plugin-react';
 
 const commit = (() => {
@@ -31,8 +31,57 @@ const commit = (() => {
   }
 })();
 
+const ANTLR_MODULE = [/[\\/]antlr4ng[\\/]/, /[\\/]language[\\/]grammar[\\/]/];
+const CHECK_MODULE = /[\\/]gremlint[\\/]lib[\\/]esm[\\/]check\.js$/;
+
+/** Module ids of antlr4ng or the generated Gremlin grammar that would load with the entry chunk. */
+export function antlrModulesInEntry(bundle: Rolldown.OutputBundle): string[] {
+  const seen = new Set<string>();
+  const pending = Object.values(bundle)
+    .filter((output): output is Rolldown.OutputChunk => output.type === 'chunk' && output.isEntry)
+    .map((chunk) => chunk.fileName);
+  const found: string[] = [];
+  while (pending.length > 0) {
+    const fileName = pending.pop() as string;
+    if (seen.has(fileName)) continue;
+    seen.add(fileName);
+    const chunk = bundle[fileName];
+    if (chunk === undefined || chunk.type !== 'chunk') continue;
+    found.push(...chunk.moduleIds.filter((id) => ANTLR_MODULE.some((pattern) => pattern.test(id))));
+    pending.push(...chunk.imports);
+  }
+  return found;
+}
+
+/** True when some chunk loads gremlint/check through a dynamic import. */
+function checkIsDynamicImport(bundle: Rolldown.OutputBundle): boolean {
+  return Object.values(bundle).some(
+    (output) =>
+      output.type === 'chunk' &&
+      output.dynamicImports.some((fileName) => {
+        const target = bundle[fileName];
+        return target?.type === 'chunk' && target.moduleIds.some((id) => CHECK_MODULE.test(id));
+      }),
+  );
+}
+
+/** Fails the build when ANTLR would load with the app's entry chunk instead of the lazily loaded check chunk. */
+const noAntlrInEntry = (): Plugin => ({
+  name: 'gremlint-no-antlr-in-entry',
+  apply: 'build',
+  generateBundle(_, bundle) {
+    const modules = antlrModulesInEntry(bundle);
+    if (modules.length > 0) {
+      this.error(`The entry chunk must not load ANTLR, but it loads:\n  ${modules.join('\n  ')}`);
+    }
+    if (!checkIsDynamicImport(bundle)) {
+      this.error('No chunk loads gremlint/check through a dynamic import; it was bundled statically or left out.');
+    }
+  },
+});
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), noAntlrInEntry()],
   define: {
     __GREMLINT_COMMIT__: JSON.stringify(commit),
   },
