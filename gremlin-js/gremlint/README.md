@@ -115,6 +115,7 @@ by its id, with a setting (`'error'`, `'warning'`, `'info'` or `'off'`) or a `[s
 | Rule | Flavors | Default | Fix | Description |
 |---|---|---|---|---|
 | `deprecated-step` | all | warning | none | Reports a step form that the Gremlin grammar marks deprecated, such as `match()` with traversal arguments. |
+| `deprecated-alias` | python | warning | safe | Reports a gremlin-python spelling that warns with a `DeprecationWarning`, such as `hasLabel`, and fixes it to the current spelling. |
 
 ### Just looking for an online Gremlin query formatter?
 

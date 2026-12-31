@@ -18,7 +18,8 @@
  */
 
 import type { LintRule } from '../rule.js';
+import { deprecatedAlias } from './deprecated-alias.js';
 import { deprecatedStep } from './deprecated-step.js';
 
 /** Every lint rule, in the order they run. */
-export const RULES: readonly LintRule<any>[] = [deprecatedStep];
+export const RULES: readonly LintRule<any>[] = [deprecatedStep, deprecatedAlias];
