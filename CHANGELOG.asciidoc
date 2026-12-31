@@ -34,6 +34,8 @@ image::https://raw.githubusercontent.com/apache/tinkerpop/master/docs/static/ima
 * Fixed `gremlin-mcp` translation of Go and .NET Gremlin that uses `AsNumber()`.
 * Fixed `gremlin-mcp` `run_gremlin_query` returning `[object Object]` in place of the query results.
 * Added a `gremlin/language/flavor` export to `gremlin-javascript` with `readGremlin`, `canonicalize` and `toSourceSpan`, which read Gremlin in every official flavor and map it to canonical Gremlin, and `validateGremlin` in `gremlin/language`, which checks a query read in any flavor against the grammar.
+* Changed `gremlint` to lint and format one Gremlin query in a named flavor (Groovy, Java, Python, JavaScript, .NET, Go or canonical Gremlin), replacing `formatQuery` with `format` and `lint`, which report positioned diagnostics and never change a query's meaning.
+* Added a flavor to the `gremlin-mcp` `format_gremlin_query` tool, which now returns the check status and positioned diagnostics and fails for a query it cannot read, and added a `lint_gremlin_query` tool.
 
 [[release-4-0-0-beta-4]]
 === TinkerPop 4.0.0-beta.4 (November 23, 2026)

@@ -64,6 +64,111 @@ Read-only: yes.
 See: link:https://tinkerpop.apache.org/docs/4.0.0/reference/#gremlin-mcp[Gremlin MCP],
 link:https://issues.apache.org/jira/browse/TINKERPOP-3327[TINKERPOP-3327]
 
+==== Gremlint Lints and Formats Every Gremlin Flavor
+
+Gremlint previously formatted Groovy-shaped Gremlin text with a single `formatQuery` function. It now reads one query
+in a flavor the caller names: canonical Gremlin, Groovy, Java, Python, JavaScript or TypeScript, .NET (C#) or Go. Each
+flavor is laid out by the same style rules and keeps its host language's line rules, so Python output is wrapped in
+parentheses and Go output keeps its dots at the ends of lines. Gremlint never changes what a query means. Before it
+returns formatted text, it reads that text again and requires the same canonical Gremlin as the input. Comments, Groovy
+and Python sugar, and lambda and closure bodies stay as written and are reported as unchecked. A new `lint` function
+runs a first set of rules, such as `deprecated-step` and the gremlin-python `deprecated-alias`, and applies on request
+only the fixes that keep a query's meaning. Both functions report what they find, including the parts of a query
+gremlint cannot handle, as diagnostics with a line, a column and a span. The `gremlint/check` entry exports the same
+functions and also checks the query against the Gremlin grammar.
+
+`formatQuery` is removed and replaced by `format` and `lint`, which return result objects. The three option names stay
+the same, and the flavor is the new second argument. Groovy-shaped input written for gremlint 3.x reads as `groovy`.
+
+[source,javascript]
+----
+// previously
+import { formatQuery } from 'gremlint';
+const text = formatQuery(query, { maxLineLength: 50 });
+
+// now
+import { format } from 'gremlint/check';
+
+const groovy = format("g.V().has('person','name','marko').out('knows').order().by('age',desc).values('name').toList()",
+                      'groovy', { maxLineLength: 50 });
+groovy.formatted
+// g.V().has('person', 'name', 'marko').
+//   out('knows').
+//   order().by('age', desc).
+//   values('name').
+//   toList()
+groovy.status
+// valid
+
+const python = format("g.V().has('person','name','marko').out('knows').order().by('age',Order.desc).values('name').to_list()",
+                      'python', { maxLineLength: 50 });
+python.formatted
+// (g.V().has('person', 'name', 'marko').
+//   out('knows').
+//   order().by('age', Order.desc).
+//   values('name').
+//   to_list())
+python.status
+// valid
+----
+
+Input that is not one query in the named flavor gives no formatted text and an error diagnostic with its position,
+where `formatQuery` passed it through unchanged. This covers statements or assignments around the query, a second
+query, host code after a terminal method, unknown steps and unbalanced brackets. For example, `x = g.V().out('knows')`
+read as `groovy` gives `formatted: null` and the error "A statement before the query is not read: 'x'." at line 1,
+column 1.
+
+The layout of some queries changes. The first step after the spawn stays on the first line, a broken argument list puts
+one argument per line aligned after the opening bracket, and multi-line closure bodies keep their own line starts.
+Line widths are now measured correctly, Python output is wrapped in parentheses, and Go output never has leading dots.
+Double-quoted strings that hold `,`, `.` or brackets, and the control characters the old formatter used internally as
+markers, are no longer rewritten, and comments are kept.
+
+Options are now validated before any work. An `indentation` above 1,000, a negative or fractional number, a value of
+the wrong type or an unknown option key throws a `TypeError` or `RangeError` that names the problem, such as
+`RangeError: Unknown option "maxLinelength"; the options are indentation, maxLineLength, shouldPlaceDotsAfterLineBreaks, sourceName`.
+
+Gremlint is now an ESM-first package with a CommonJS build and an `exports` map that offers only `gremlint` and
+`gremlint/check`. Its files move to `lib/esm` and `lib/cjs`, so deep imports such as `gremlint/lib/formatQuery` stop
+working.
+
+Gremlint now depends on the `gremlin` package at exactly its own version, because it reads queries with the flavor
+reader of `gremlin/language/flavor` and checks them with `parseGremlin`. Installing gremlint therefore also installs
+`gremlin`.
+
+See: link:https://github.com/apache/tinkerpop/blob/4.0.0/gremlin-js/gremlint/README.md[Gremlint README],
+link:https://tinkerpop.apache.org/docs/4.0.0/reference/#gremlin-mcp[Gremlin MCP],
+link:https://issues.apache.org/jira/browse/TINKERPOP-3333[TINKERPOP-3333]
+
+==== Format Gremlin Query Tool Takes a Flavor
+
+The Gremlin MCP `format_gremlin_query` tool now formats with the new gremlint, so it requires a `flavor` input that
+names the language the query is written in, and it takes an optional `traversalSource` for a query that does not start
+from `g`. Its response adds the `status` of the grammar check and positioned `diagnostics`, so an assistant can tell a
+fully checked query from one with unchecked parts. A query gremlint cannot read in the named flavor now gives
+`success: false` with the reader's diagnostics, where the tool previously returned `success: true` with the
+text passed through. A new `lint_gremlin_query` tool, in the same `translate` group and also available without a server, returns
+gremlint's lint findings with their fixes.
+
+[source,text]
+----
+Format this Python Gremlin query:
+g.V().has('person','name','marko').out('knows').order().by('age',Order.desc).values('name').to_list()
+----
+
+[source,json]
+----
+{
+  "success": true,
+  "formattedQuery": "(g.V().has('person', 'name', 'marko').\n  out('knows').\n  order().by('age', Order.desc).\n  values('name').\n  to_list())",
+  "status": "valid",
+  "diagnostics": []
+}
+----
+
+See: link:https://tinkerpop.apache.org/docs/4.0.0/reference/#gremlin-mcp[Gremlin MCP],
+link:https://issues.apache.org/jira/browse/TINKERPOP-3333[TINKERPOP-3333]
+
 === Upgrading for Providers
 
 ==== Graph System Providers
