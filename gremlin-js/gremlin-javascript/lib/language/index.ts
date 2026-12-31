@@ -24,6 +24,8 @@ export { Translator } from './translator/Translator.js';
 export { default as TranslateVisitor, decodeStringLiteral } from './translator/TranslateVisitor.js';
 export { parseGremlin } from './translator/parseGremlin.js';
 export type { GremlinParseResult, GremlinSyntaxError, GremlinToken } from './translator/parseGremlin.js';
+export { validateGremlin, GremlinCheckError } from './validateGremlin.js';
+export type { CheckStatus, GremlinValidationResult } from './validateGremlin.js';
 export { default as JavascriptTranslateVisitor } from './translator/JavascriptTranslateVisitor.js';
 export { default as PythonTranslateVisitor } from './translator/PythonTranslateVisitor.js';
 export { default as GoTranslateVisitor } from './translator/GoTranslateVisitor.js';
