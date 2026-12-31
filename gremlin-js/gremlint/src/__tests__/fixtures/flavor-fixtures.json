@@ -370,6 +370,7 @@
     "source": "docs/src/reference/gremlin-applications.asciidoc:2541",
     "widths": [80, 10],
     "expected": {
+      "10": "g.V.name",
       "80": "g.V.name"
     },
     "status": "partial",
@@ -393,6 +394,7 @@
     "source": "docs/src/reference/gremlin-applications.asciidoc:2542",
     "widths": [80, 10],
     "expected": {
+      "10": "g.V.outE.\n  weight",
       "80": "g.V.outE.weight"
     },
     "status": "partial",
@@ -463,6 +465,7 @@
     "source": "docs/src/reference/gremlin-applications.asciidoc:2567",
     "widths": [80, 20],
     "expected": {
+      "20": "g.V.where(outE('knows') & outE('created')).\n  name",
       "80": "g.V.where(outE('knows') & outE('created')).name"
     },
     "status": "partial",
@@ -491,6 +494,7 @@
     "source": "constructed: groovy | between two traversals in where is sugar",
     "widths": [80, 20],
     "expected": {
+      "20": "g.V.where(outE('knows') | inE('created')).\n  name",
       "80": "g.V.where(outE('knows') | inE('created')).name"
     },
     "status": "partial",
@@ -519,6 +523,7 @@
     "source": "docs/src/reference/gremlin-variants.asciidoc:4071",
     "widths": [80, 10],
     "expected": {
+      "10": "(g.V().name.\n  to_list())",
       "80": "g.V().name.to_list()"
     },
     "status": "partial",
@@ -537,6 +542,7 @@
     "source": "gremlin-python/src/main/python/README.rst:50",
     "widths": [80, 10],
     "expected": {
+      "10": "(g.V().both()[1:3].\n  to_list())",
       "80": "g.V().both()[1:3].to_list()"
     },
     "status": "partial",
@@ -555,6 +561,7 @@
     "source": "gremlin-python/src/main/python/README.rst:52",
     "widths": [80, 10],
     "expected": {
+      "10": "(g.V().both()[1].\n  to_list())",
       "80": "g.V().both()[1].to_list()"
     },
     "status": "partial",
@@ -563,6 +570,310 @@
         "code": "unchecked",
         "reason": "sugar",
         "text": "[1]"
+      }
+    ]
+  },
+  {
+    "id": "groovy-sugar-range-exclusive",
+    "flavor": "groovy",
+    "input": "g.V[0..<2]",
+    "source": "docs/src/reference/gremlin-applications.asciidoc:2556",
+    "widths": [80, 10],
+    "expected": "g.V[0..<2]",
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": ".V"
+      },
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": "[0..<2]"
+      }
+    ]
+  },
+  {
+    "id": "groovy-sugar-link-after-step",
+    "flavor": "groovy",
+    "input": "g.V().out.name",
+    "source": "constructed: groovy sugar, a link without parentheses after a step",
+    "widths": [80, 10],
+    "expected": {
+      "10": "g.V().out.\n  name",
+      "80": "g.V().out.name"
+    },
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": ".out"
+      },
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": ".name"
+      }
+    ]
+  },
+  {
+    "id": "groovy-sugar-link-after-anonymous-root",
+    "flavor": "groovy",
+    "input": "g.V().map(__.age)",
+    "source": "constructed: groovy sugar, a link without parentheses after __",
+    "widths": [80, 10],
+    "expected": "g.V().map(__.age)",
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": ".age"
+      }
+    ]
+  },
+  {
+    "id": "groovy-sugar-zero-argument-call",
+    "flavor": "groovy",
+    "input": "g.V().age()",
+    "source": "constructed: groovy sugar, a zero-argument call of a name that is no step",
+    "widths": [80, 10],
+    "expected": "g.V().age()",
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": ".age()"
+      }
+    ]
+  },
+  {
+    "id": "groovy-sugar-zero-argument-call-in-chain",
+    "flavor": "groovy",
+    "input": "g.V().out('knows').age().count()",
+    "source": "constructed: groovy sugar, a zero-argument call of a name that is no step, inside a chain",
+    "widths": [80, 20, 10],
+    "expected": {
+      "10": "g.V().out('knows').\n  age().\n  count()",
+      "20": "g.V().out('knows').\n  age().\n  count()",
+      "80": "g.V().out('knows').age().count()"
+    },
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": ".age()"
+      }
+    ]
+  },
+  {
+    "id": "groovy-sugar-or-spaced",
+    "flavor": "groovy",
+    "input": "g.V().where(__.out('knows')  |  __.out('created'))",
+    "source": "constructed: groovy | sugar keeps its spacing as written",
+    "widths": [80, 20, 10],
+    "expected": "g.V().where(__.out('knows')  |  __.out('created'))",
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": "__.out('knows')  |  __.out('created')"
+      }
+    ]
+  },
+  {
+    "id": "groovy-sugar-and-spaced",
+    "flavor": "groovy",
+    "input": "g.V().where(__.out('knows')  &  __.out('created')).values('name')",
+    "source": "constructed: groovy & sugar keeps its spacing as written",
+    "widths": [80, 20, 10],
+    "expected": {
+      "10": "g.V().where(__.out('knows')  &  __.out('created')).\n  values('name')",
+      "20": "g.V().where(__.out('knows')  &  __.out('created')).\n  values('name')",
+      "80": "g.V().where(__.out('knows')  &  __.out('created')).values('name')"
+    },
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": "__.out('knows')  &  __.out('created')"
+      }
+    ]
+  },
+  {
+    "id": "groovy-sugar-range-spaced",
+    "flavor": "groovy",
+    "input": "g.V().values('age')[ 0  ..  2 ].sum()",
+    "source": "constructed: groovy range sugar keeps its spacing as written",
+    "widths": [80, 20, 10],
+    "expected": {
+      "10": "g.V().values('age')[ 0  ..  2 ].\n  sum()",
+      "20": "g.V().values('age')[ 0  ..  2 ].\n  sum()",
+      "80": "g.V().values('age')[ 0  ..  2 ].sum()"
+    },
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": "[ 0  ..  2 ]"
+      }
+    ]
+  },
+  {
+    "id": "groovy-sugar-index-spaced",
+    "flavor": "groovy",
+    "input": "g.V().values('age')[ 1 ]",
+    "source": "constructed: groovy index sugar keeps its spacing as written",
+    "widths": [80, 10],
+    "expected": "g.V().values('age')[ 1 ]",
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": "[ 1 ]"
+      }
+    ]
+  },
+  {
+    "id": "groovy-sugar-zero-argument-call-spaced",
+    "flavor": "groovy",
+    "input": "g.V().out('knows').age( ).count()",
+    "source": "constructed: groovy zero-argument call sugar keeps its spacing as written",
+    "widths": [80, 20, 10],
+    "expected": {
+      "10": "g.V().out('knows').\n  age( ).\n  count()",
+      "20": "g.V().out('knows').\n  age( ).\n  count()",
+      "80": "g.V().out('knows').age( ).count()"
+    },
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": ".age( )"
+      }
+    ]
+  },
+  {
+    "id": "groovy-host-call-spaced",
+    "flavor": "groovy",
+    "input": "g.inject(Geometry.fromWkt( \"POINT(1 2)\" ))",
+    "source": "constructed: a groovy host call keeps its spacing as written",
+    "widths": [80, 20, 10],
+    "expected": "g.inject(Geometry.fromWkt( \"POINT(1 2)\" ))",
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "host-expression",
+        "text": "Geometry.fromWkt( \"POINT(1 2)\" )"
+      }
+    ]
+  },
+  {
+    "id": "python-sugar-link-after-anonymous-root",
+    "flavor": "python",
+    "input": "g.V().map(__.name.age).to_list()",
+    "source": "constructed: python sugar, an uncalled link after __ and after sugar",
+    "widths": [80, 20, 10],
+    "expected": {
+      "10": "(g.V().map(__.name.\n           age).\n  to_list())",
+      "20": "(g.V().map(__.name.\n           age).\n  to_list())",
+      "80": "g.V().map(__.name.age).to_list()"
+    },
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": ".name"
+      },
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": ".age"
+      }
+    ]
+  },
+  {
+    "id": "python-sugar-slice-with-step",
+    "flavor": "python",
+    "input": "g.V().both()[0:4:2].to_list()",
+    "source": "constructed: python slice sugar with a step",
+    "widths": [80, 10],
+    "expected": {
+      "10": "(g.V().both()[0:4:2].\n  to_list())",
+      "80": "g.V().both()[0:4:2].to_list()"
+    },
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": "[0:4:2]"
+      }
+    ]
+  },
+  {
+    "id": "python-sugar-slice-spaced",
+    "flavor": "python",
+    "input": "g.V().both()[1 :  3].to_list()",
+    "source": "constructed: python slice sugar keeps its spacing as written",
+    "widths": [80, 20, 10],
+    "expected": {
+      "10": "(g.V().both()[1 :  3].\n  to_list())",
+      "20": "(g.V().both()[1 :  3].\n  to_list())",
+      "80": "g.V().both()[1 :  3].to_list()"
+    },
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": "[1 :  3]"
+      }
+    ]
+  },
+  {
+    "id": "python-sugar-index-spaced",
+    "flavor": "python",
+    "input": "g.V().both()[ 1 ].to_list()",
+    "source": "constructed: python index sugar keeps its spacing as written",
+    "widths": [80, 10],
+    "expected": {
+      "10": "(g.V().both()[ 1 ].\n  to_list())",
+      "80": "g.V().both()[ 1 ].to_list()"
+    },
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "sugar",
+        "text": "[ 1 ]"
+      }
+    ]
+  },
+  {
+    "id": "python-host-call-spaced",
+    "flavor": "python",
+    "input": "g.inject(uuid.uuid4( )).to_list()",
+    "source": "constructed: a python host call keeps its spacing as written",
+    "widths": [80, 20, 10],
+    "expected": "g.inject(uuid.uuid4( )).to_list()",
+    "status": "partial",
+    "diagnostics": [
+      {
+        "code": "unchecked",
+        "reason": "host-expression",
+        "text": "uuid.uuid4( )"
       }
     ]
   },
