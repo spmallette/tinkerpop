@@ -29,8 +29,10 @@ import type {
   LinkNode,
   NewNode,
   OpaqueNode,
+  SourceSpan,
   Token,
 } from 'gremlin/language/flavor';
+import { canonicalize } from 'gremlin/language/flavor';
 import { align, Doc, group, hard, indent, line, raw, suffix } from '../layout/doc.js';
 import { firstLineBreak, render } from '../layout/render.js';
 import { Comment, placeComments, readComments, tokensOf } from './comments.js';
@@ -91,6 +93,8 @@ interface Context {
   readonly indentation: number;
   /** The comments not printed yet, by anchor. A comment leaves the map when the builder places it. */
   readonly comments: Map<Token, Comment[]>;
+  /** The spans `canonicalize` reports as sugar or host expressions, as `start:end`. */
+  readonly asWritten: ReadonlySet<string>;
 }
 
 /** A link, or the head of a chain, with the uncalled and index links that follow it. */
@@ -205,17 +209,52 @@ const isStarter = (link: LinkNode): boolean => !isModulator(link) && STARTERS.ha
 const sequence = (ctx: Context, children: readonly (CstNode | Token)[]): Doc[] =>
   children.map((child, i) => [i > 0 ? gap(ctx, child) : '', isToken(child) ? tok(ctx, child) : build(ctx, child)]);
 
+/** Every token of a node, in source order. */
+const tokensIn = (x: CstNode | Token, out: Token[] = []): Token[] => {
+  if (isToken(x)) out.push(x);
+  else for (const child of x.children) tokensIn(child, out);
+  return out;
+};
+
+const spanKey = (span: SourceSpan): string => `${span.start}:${span.end}`;
+
 /**
- * An opaque body as written, from its first token to its last, with the margin rule applied outside its string
- * tokens (the tokens that span lines).
+ * Tokens printed as written, from the first to the last, with the margin rule applied outside their string tokens
+ * (the tokens that span lines). The comments before the first token print before it; the comments between the
+ * tokens are part of the text, so they leave the map.
  */
-const opaque = (ctx: Context, node: OpaqueNode): Doc => {
-  const comments = claim(ctx, node.first);
-  const strings = node.children.filter((c): c is Token => isToken(c) && c.text.includes('\n')).map((t) => t.span);
-  const { start } = node.first.span;
-  const body = reindent(ctx.text.slice(start, node.last.span.end), ctx.margin, ctx.indentation, strings, start);
+const asWritten = (ctx: Context, tokens: readonly Token[]): Doc => {
+  const first = tokens[0];
+  const last = tokens[tokens.length - 1];
+  const comments = claim(ctx, first);
+  const { start } = first.span;
+  const { end } = last.span;
+  for (const [anchor, list] of ctx.comments) {
+    const outside = list.filter((c) => c.span.start < start || c.span.end > end);
+    if (outside.length === 0) ctx.comments.delete(anchor);
+    else if (outside.length < list.length) ctx.comments.set(anchor, outside);
+  }
+  const strings = tokens.filter((t) => t.text.includes('\n')).map((t) => t.span);
+  const body = reindent(ctx.text.slice(start, end), ctx.margin, ctx.indentation, strings, start);
   return [beforeToken(ctx, comments, false), raw(body)];
 };
+
+/** An opaque body as written, from its first token to its last. */
+const opaque = (ctx: Context, node: OpaqueNode): Doc => asWritten(ctx, tokensIn(node));
+
+/** The host expressions that print as written: host calls, `new` of an unknown type and operator expressions. */
+const HOST_AS_WRITTEN: ReadonlySet<string> = new Set(['Chain', 'Link', 'BareCall', 'New', 'Opaque']);
+
+/**
+ * Sugar and host calls print as written: the grammar check covers none of their tokens, so the formatter keeps their
+ * spacing too. Python keyword arguments, coercions and casts are host expressions as well, but their spacing follows
+ * the layout rules.
+ */
+const printedAsWritten = (ctx: Context, node: CstNode): boolean =>
+  node.kind === 'Index' ||
+  node.kind === 'SugarOperator' ||
+  (node.kind === 'Link' && node.role === 'sugar') ||
+  (HOST_AS_WRITTEN.has(node.kind) && ctx.asWritten.has(spanKey(node.span)));
 
 /**
  * An argument list, collection or initializer: flat with `, ` between items, or one item per line aligned after the
@@ -283,9 +322,19 @@ const newNode = (ctx: Context, node: NewNode): Doc => [
   node.initializer ? [gap(ctx, node.initializer), build(ctx, node.initializer)] : '',
 ];
 
-/** A link without its dot: the name tight with its type arguments, arguments and closure. */
+/**
+ * A link without its dot: the name tight with its type arguments, arguments and closure. Sugar and a host call print
+ * as written from the name on.
+ */
 const linkBody = (ctx: Context, link: LinkNode): Doc[] =>
-  link.children.slice(1).map((c) => (isToken(c) ? tok(ctx, c) : build(ctx, c)));
+  printedAsWritten(ctx, link)
+    ? [
+        asWritten(
+          ctx,
+          link.children.slice(1).flatMap((c) => tokensIn(c)),
+        ),
+      ]
+    : link.children.slice(1).map((c) => (isToken(c) ? tok(ctx, c) : build(ctx, c)));
 
 /** A link printed inline, after the one before it: its dot and its body. Index links have no dot. */
 const inline = (ctx: Context, link: LinkNode | IndexNode): Doc =>
@@ -414,6 +463,7 @@ const flatChain = (ctx: Context, chain: ChainNode): Doc => [
 ];
 
 const build = (ctx: Context, node: CstNode): Doc => {
+  if (node.kind !== 'Link' && printedAsWritten(ctx, node)) return asWritten(ctx, tokensIn(node));
   switch (node.kind) {
     case 'Chain':
       if (node.role === 'query') return traversal(ctx, node, false);
@@ -440,8 +490,8 @@ const build = (ctx: Context, node: CstNode): Doc => {
     case 'Link':
       return inline(ctx, node);
     default:
-      // Literals, names, types, casts, coercions, unary signs, ranges, indexes, Groovy `&` and `|`, parentheses and
-      // Java initializers print their tokens as the input spaced them; lists and chains inside are still laid out.
+      // Literals, names, types, casts, coercions, unary signs, ranges, parentheses and Java initializers print their
+      // tokens as the input spaced them; lists and chains inside are still laid out.
       return sequence(ctx, node.children);
   }
 };
@@ -490,15 +540,23 @@ const printedWrappers = (layout: FlavorLayout, root: GremlinTree['root']) =>
       }
     : { prefix: [], suffix: [] };
 
+const AS_WRITTEN_REASONS: ReadonlySet<string> = new Set(['sugar', 'host-expression']);
+
 /**
- * Lays out a read query by the shared rules and its flavor's rules, and prints it.
+ * Lays out a read query by the shared rules and its flavor's rules, and prints it. Sugar and host calls, found
+ * among the spans `canonicalize` reports as unchecked with reason `sugar` or `host-expression` (`unchecked`,
+ * computed when not given), print as written; the layout breaks only at the dots around them.
  *
  * Comments before the first printed token print before the query and any wrapper, each on its own line; comments after
  * the last printed token print after the query and its wrapper, on its last line when inline or trailing. Both are
  * outside the query's root group, so they break no group of the query, and in Python they never make a break at
  * bracket depth 0.
  */
-export const layoutQuery = (tree: GremlinTree, options: LayoutOptions): string => {
+export const layoutQuery = (
+  tree: GremlinTree,
+  options: LayoutOptions,
+  unchecked: readonly { readonly span: SourceSpan; readonly reason: string }[] = canonicalize(tree).unchecked,
+): string => {
   const layout = FLAVOR_LAYOUTS[tree.flavor];
   const { root } = tree;
   const wrappers = printedWrappers(layout, root);
@@ -516,6 +574,7 @@ export const layoutQuery = (tree: GremlinTree, options: LayoutOptions): string =
     margin: inputMargin(tree.text),
     indentation: options.indentation,
     comments: placement.byAnchor,
+    asWritten: new Set(unchecked.filter((u) => AS_WRITTEN_REASONS.has(u.reason)).map((u) => spanKey(u.span))),
   };
   const renderOptions = {
     width: options.maxLineLength,

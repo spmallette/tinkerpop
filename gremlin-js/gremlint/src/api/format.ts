@@ -128,7 +128,7 @@ export function format(text: string, flavor: FlavorName, options?: FormatOptions
 
   let output: string;
   try {
-    output = layoutQuery(tree, layoutOptions);
+    output = layoutQuery(tree, layoutOptions, canonical.unchecked);
   } catch (e) {
     const message = `gremlint failed to format the query: ${e instanceof Error ? e.message : String(e)}. This is a gremlint bug; please report it.`;
     diagnostics.push(

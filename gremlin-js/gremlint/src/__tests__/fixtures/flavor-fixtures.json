@@ -573,10 +573,10 @@
     "source": "docs/src/reference/gremlin-variants.asciidoc:1441",
     "widths": [80, 40, 20, 10],
     "expected": {
-      "10": "g.V(b.of('id',\n         1)).out('created').\n  values('name').\n  map{t -> \"name: \" + t.get() }",
-      "20": "g.V(b.of('id',\n         1)).out('created').\n  values('name').\n  map{t -> \"name: \" + t.get() }",
-      "40": "g.V(b.of('id', 1)).out('created').\n  values('name').\n  map{t -> \"name: \" + t.get() }",
-      "80": "g.V(b.of('id', 1)).out('created').values('name').map{t -> \"name: \" + t.get() }"
+      "10": "g.V(b.of('id',1)).out('created').\n  values('name').\n  map{t -> \"name: \" + t.get() }",
+      "20": "g.V(b.of('id',1)).out('created').\n  values('name').\n  map{t -> \"name: \" + t.get() }",
+      "40": "g.V(b.of('id',1)).out('created').\n  values('name').\n  map{t -> \"name: \" + t.get() }",
+      "80": "g.V(b.of('id',1)).out('created').values('name').map{t -> \"name: \" + t.get() }"
     },
     "status": "partial",
     "diagnostics": [

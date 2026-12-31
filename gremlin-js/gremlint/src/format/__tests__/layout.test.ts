@@ -279,6 +279,30 @@ describe('layoutQuery', () => {
     test('print an opaque body as written', () => {
       expect(lay('python', "g.V().map(lambda:  'a').out()")).toBe("g.V().map(lambda:  'a').out()");
     });
+
+    test('print sugar as written, breaking only at the dots around it', () => {
+      expect(lay('groovy', "g.V().where(__.out('a')  |  __.out('b'))")).toBe(
+        "g.V().where(__.out('a')  |  __.out('b'))",
+      );
+      expect(lay('groovy', "g.V().where(__.out('a')  &  __.out('b'))", { maxLineLength: 10 })).toBe(
+        "g.V().where(__.out('a')  &  __.out('b'))",
+      );
+      expect(lay('groovy', "g.V().values('age')[ 0  ..  2 ].count()", { maxLineLength: 10 })).toBe(
+        lines("g.V().values('age')[ 0  ..  2 ].", '  count()'),
+      );
+      expect(lay('python', 'g.V().both()[1 :  3].to_list()')).toBe('g.V().both()[1 :  3].to_list()');
+      expect(lay('groovy', "g.V().out('a').age( ).count()", { maxLineLength: 10 })).toBe(
+        lines("g.V().out('a').", '  age( ).', '  count()'),
+      );
+    });
+
+    test('print a host call as written', () => {
+      expect(lay('groovy', 'g.inject(Geometry.fromWkt( "POINT(1 2)" ))', { maxLineLength: 10 })).toBe(
+        'g.inject(Geometry.fromWkt( "POINT(1 2)" ))',
+      );
+      expect(lay('python', 'g.inject(uuid.uuid4( ))')).toBe('g.inject(uuid.uuid4( ))');
+      expect(lay('go', 'g.V().Where(Out( "a" ))')).toBe('g.V().Where(Out( "a" ))');
+    });
   });
 
   describe('line breaks', () => {
