@@ -18,3 +18,15 @@
  */
 
 export { formatQuery } from './formatQuery/index.js';
+export { FLAVOR_NAMES } from 'gremlin/language/flavor';
+export { format } from './api/format.js';
+export type {
+  CheckStatus,
+  FlavorName,
+  FormatOptions,
+  FormatResult,
+  GremlintDiagnostic,
+  Severity,
+  SourceSpan,
+  UncheckedReason,
+} from './api/types.js';
