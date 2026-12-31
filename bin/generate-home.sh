@@ -18,26 +18,34 @@
 # specific language governing permissions and limitations
 # under the License.
 #
-cd `dirname $0`/..
+cd `dirname $0`/.. || exit 1
 
 rm -rf target/site/home
 mkdir -p target/site/
+rm -rf docs/gremlint/dist docs/gremlator/dist
 
-pushd docs/gremlint
+pushd gremlin-js || exit 1
+
+npx -y npm@10.9.4 ci --no-audit --no-fund || exit 1
+npx -y npm@10.9.4 run build -w gremlint || exit 1
+
+popd || exit 1
+
+pushd docs/gremlint || exit 1
 
 echo "npm: $(npm -version)"
-npm install
-npm run build
+npm install || exit 1
+npm run build || exit 1
 
-popd
+popd || exit 1
 
-pushd docs/gremlator
+pushd docs/gremlator || exit 1
 
 echo "npm: $(npm -version)"
-npm install
-npm run build
+npm install || exit 1
+npm run build || exit 1
 
-popd
+popd || exit 1
 
 hash rsync 2> /dev/null
 
