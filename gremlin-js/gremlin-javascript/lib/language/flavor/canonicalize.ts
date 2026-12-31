@@ -27,6 +27,10 @@
  * lambda, a spread, sugar) is unchecked: it is recorded with its reason, and the smallest enclosing construct that
  * the grammar accepts in its place stands in for it. Inside a step's arguments the step becomes `identity()`,
  * inside a spawn's arguments the spawn becomes `V()`, and a source method or terminal is dropped.
+ *
+ * A host variable is copied by its value, except where the grammar cannot take it: a variable named `g` or `__`
+ * (which lex as the roots), one that is no grammar identifier, and the variables a caller names in
+ * `options.standIn` get the stand-in of their enclosing construct, with the reason `host-variable`.
  */
 
 import type {
@@ -40,6 +44,7 @@ import type {
   ChainNode,
   CoercionNode,
   CollectionNode,
+  CstNode,
   Expression,
   GremlinTree,
   IndexNode,
@@ -60,6 +65,8 @@ import type {
 import { flavorSpec } from './spec/index.js';
 import type { EscapeRules, FlavorSpec, LiteralForm, LiteralTable } from './spec/index.js';
 import { toFlavor } from './spelling.js';
+import { vocabulary } from './generated/vocabulary.js';
+import type { CodeRange } from './generated/vocabulary.js';
 
 /**
  * Turns a read query into canonical Gremlin.
@@ -67,11 +74,46 @@ import { toFlavor } from './spelling.js';
  * @param tree a query read by readGremlin
  * @param options canonicalization options
  * @returns the canonical text, its map to the source, the unchecked spans and the variables copied into the text
+ * @throws TypeError when `options.standIn` holds a node that is not a variable of this tree
  */
 export function canonicalize(tree: GremlinTree, options?: CanonicalizeOptions): CanonicalResult {
   const spec = flavorSpec(tree.flavor);
   if (spec === undefined) throw new RangeError(`canonicalize does not know the flavor ${String(tree.flavor)}`);
-  return new Canonicalizer(tree, spec).run();
+  const standIn = options?.standIn ?? new Set<NameNode>();
+  if (standIn.size > 0) {
+    const variables = variablesOf(tree);
+    for (const node of standIn) {
+      if (!variables.has(node)) throw new TypeError('options.standIn holds a node that is not a variable of this tree');
+    }
+  }
+  return new Canonicalizer(tree, spec, standIn).run();
+}
+
+/** Every variable of a tree. */
+function variablesOf(tree: GremlinTree): Set<NameNode> {
+  const variables = new Set<NameNode>();
+  const walk = (n: CstNode | Token) => {
+    if (!('kind' in n)) return;
+    if (n.kind === 'Name' && n.role === 'variable') variables.add(n);
+    n.children.forEach(walk);
+  };
+  walk(tree.root);
+  return variables;
+}
+
+function inRanges(code: number, ranges: readonly CodeRange[]): boolean {
+  return ranges.some(([low, high]) => code >= low && code <= high);
+}
+
+/** Whether a text lexes as one Gremlin.g4 `Identifier`, whose ranges hold no character outside the BMP. */
+function isGrammarIdentifier(text: string): boolean {
+  let first = true;
+  for (const ch of text) {
+    const code = ch.codePointAt(0) as number;
+    if (!inRanges(code, first ? vocabulary.identifierStart : vocabulary.identifierPart)) return false;
+    first = false;
+  }
+  return !first;
 }
 
 /** Thrown while writing a construct that has no canonical form; caught where a stand-in can replace it. */
@@ -191,6 +233,7 @@ class Canonicalizer {
   constructor(
     private readonly tree: GremlinTree,
     private readonly spec: FlavorSpec,
+    private readonly standIn: ReadonlySet<NameNode>,
   ) {
     this.table = spec.literals;
   }
@@ -426,6 +469,7 @@ class Canonicalizer {
       case 'source': {
         const form = this.table.values[n.token.value];
         if (form !== undefined) this.form(form, n, [], false);
+        else if (this.standsIn(n)) unmappable(n.span, 'host-variable');
         else this.out.variable(n);
         return;
       }
@@ -436,6 +480,17 @@ class Canonicalizer {
       default:
         unmappable(n.span, 'host-expression');
     }
+  }
+
+  /**
+   * Whether a variable gets the stand-in of its enclosing construct: when the caller asks for it, or, in a host
+   * flavor, when its value is a root word (`g`, `__`) or no grammar identifier, which the grammar cannot take.
+   */
+  private standsIn(n: NameNode): boolean {
+    if (this.standIn.has(n)) return true;
+    if (this.tree.flavor === 'canonical') return false;
+    const value = n.token.value;
+    return value === 'g' || value === '__' || !isGrammarIdentifier(value);
   }
 
   private bareCall(b: BareCallNode): void {
