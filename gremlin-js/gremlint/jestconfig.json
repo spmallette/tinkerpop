@@ -18,5 +18,7 @@
     ]
   },
   "testRegex": "(/__tests__/.*|(\\.|/)(test|spec))\\.(jsx?|tsx?)$",
+  "testPathIgnorePatterns": ["/node_modules/", "/src/__tests__/corpus/", "/src/__tests__/corpus\\.ts$"],
+  "testTimeout": 10000,
   "moduleFileExtensions": ["ts", "tsx", "js", "jsx", "json", "node"]
 }

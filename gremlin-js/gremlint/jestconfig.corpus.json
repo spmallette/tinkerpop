@@ -1,0 +1,23 @@
+{
+  "preset": "ts-jest/presets/default-esm",
+  "extensionsToTreatAsEsm": [".ts"],
+  "moduleNameMapper": {
+    "^(\\.{1,2}/.*)\\.js$": "$1"
+  },
+  "transform": {
+    "^.+\\.tsx?$": [
+      "ts-jest",
+      {
+        "useESM": true,
+        "tsconfig": {
+          "module": "esnext",
+          "moduleResolution": "bundler",
+          "esModuleInterop": true
+        }
+      }
+    ]
+  },
+  "testRegex": "/src/__tests__/corpus/[^/]+\\.test\\.ts$",
+  "testTimeout": 120000,
+  "moduleFileExtensions": ["ts", "tsx", "js", "jsx", "json", "node"]
+}

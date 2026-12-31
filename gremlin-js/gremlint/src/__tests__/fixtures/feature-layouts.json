@@ -1,0 +1,373 @@
+[
+  {
+    "file": "branch/Branch.feature",
+    "scenario": "g_V_branchXlabel_isXpersonX_countX_optionX1__ageX_optionX0__langX_optionX0__nameX",
+    "index": 0,
+    "width": 42,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "branch/Branch.feature",
+    "scenario": "g_V_branchXlabel_isXpersonX_countX_optionX1__ageX_optionX0__langX_optionX0__nameX_optionXany__labelX",
+    "index": 0,
+    "width": 42,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "branch/Branch.feature",
+    "scenario": "g_V_branchXageX_optionXltX30X__youngX_optionXgtX30X__oldX_optionXnone__on_the_edgeX",
+    "index": 0,
+    "width": 49,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "branch/Branch.feature",
+    "scenario": "g_V_branchXidentityX_optionXhasLabelXsoftwareX__inXcreatedX_name_order_foldX_optionXhasXname_vadasX__ageX_optionXneqX123X__bothE_countX",
+    "index": 0,
+    "width": 84,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "branch/Branch.feature",
+    "scenario": "g_V_hasLabelXhabitat_reptileX_branchXidentityX_optionXhasLabelXaquaticXX_optionXhasLabelXreptileXX_optionXhasLabelXhabitatXX_multilabel",
+    "index": 0,
+    "width": 57,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "branch/Choose.feature",
+    "scenario": "g_V_chooseXhasLabelXpersonX_and_outXcreatedX__outXknowsX_identityX_name",
+    "index": 0,
+    "width": 56,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "branch/Choose.feature",
+    "scenario": "g_V_chooseXhasLabelXpersonX_and_outXcreatedX_outXknowsX_name",
+    "index": 0,
+    "width": 56,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "branch/Choose.feature",
+    "scenario": "g_V_chooseXoutXknowsX_count_isXgtX0XX__outXknowsXX_name",
+    "index": 0,
+    "width": 49,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "branch/Choose.feature",
+    "scenario": "g_V_chooseXhasLabelXpersonX_chooseXageX_optionXbetweenX26_30X_constantXxXX_optionXbetweenX20_30X_constantXyXX_optionXnone_constantXzXX",
+    "index": 0,
+    "width": 48,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "branch/Choose.feature",
+    "scenario": "g_V_chooseXhasLabelXpersonX_chooseXageX_optionXbetweenX26_30X_orXgtX34XX_constantXxXX_optionXgtX34X_constantXyXX_optionXnone_constantXzXX",
+    "index": 0,
+    "width": 61,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "branch/Choose.feature",
+    "scenario": "g_V_hasLabelXpersonX_chooseXageX_optionXbetweenX26_30X_nameX_optionXnone_nameX",
+    "index": 0,
+    "width": 49,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "branch/Choose.feature",
+    "scenario": "g_V_hasLabelXpersonX_chooseXoutXcreatedX_count_isXeqX0XX__constantXdidnt_createX__constantXcreatedXX",
+    "index": 0,
+    "width": 47,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "branch/Choose.feature",
+    "scenario": "g_V_hasLabelXpersonX_chooseXvaluesXageX_isXgtX30XX__valuesXageX__constantX30XX",
+    "index": 0,
+    "width": 39,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "branch/Choose.feature",
+    "scenario": "g_V_hasLabelXpersonX_chooseXvaluesXageX_isXgtX29XX_and_valuesXageX_isXltX35XX__valuesXnameX__constantXotherXX",
+    "index": 0,
+    "width": 72,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "branch/Choose.feature",
+    "scenario": "g_V_hasLabelXpersonX_chooseXoutXcreatedX_countX_optionX0__constantXnoneXX_optionX1__constantXoneXX_optionX2__constantXmanyXX",
+    "index": 0,
+    "width": 37,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "branch/Choose.feature",
+    "scenario": "g_V_hasLabelXpersonX_chooseXlocalXoutXknowsX_countX__optionX0__constantXnoFriendsXX__optionXnone__constantXhasFriendsXXX",
+    "index": 0,
+    "width": 48,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "filter/Where.feature",
+    "scenario": "g_V_asXnX_whereXorXselectXnX_hasLabelXsoftwareX_selectXnX_hasLabelXpersonXXX_selectXnX_byXnameX",
+    "index": 0,
+    "width": 87,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/Math.feature",
+    "scenario": "g_withSackX1X_injectX1X_repeatXsackXsumX_byXconstantX1XXX_timesX5X_emit_mathXsin__X_byXsackX",
+    "index": 0,
+    "width": 51,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/Math.feature",
+    "scenario": "g_V_projectXa_b_cX_byXbothE_weight_sumX_byXbothE_countX_byXnameX_order_byXmathXa_div_bX_descX_selectXcX",
+    "index": 0,
+    "width": 43,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/MergeEdge.feature",
+    "scenario": "g_withSideEffectXc_created_YX_withSideEffectXm_matchedX_mergeEXlabel_knows_out_marko_in_vadasX_optionXonCreate_selectXcXX_optionXonMatch_sideEffectXpropertiesXweightX_dropX_selectXmXX_exists",
+    "index": 0,
+    "width": 84,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/MergeEdge.feature",
+    "scenario": "g_mergeEXlabel_knows_out_marko_in_vadasX_optionXonMatch_sideEffectXpropertyXweight_0XX_constantXemptyXX",
+    "index": 0,
+    "width": 80,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/MergeEdge.feature",
+    "scenario": "g_unionXselectXmapX_selectXmapX_constantXcreated_NXX_fold_asXmX_mergeEXselectXmX_limitXlocal_1X_unfoldX_optionXonCreate_selectXmX_rangeXlocal_1_2X_unfoldX_optionXonMatch_selectXmX_tailXlocalX_unfoldX_to_match",
+    "index": 0,
+    "width": 77,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/MergeVertex.feature",
+    "scenario": "g_withSideEffectXc_label_person_name_markoX_withSideEffectXm_age_19X_mergeVXselectXcXX_optionXonMatch_sideEffectXpropertiesXageX_dropX_selectXmXX_option",
+    "index": 0,
+    "width": 81,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/MergeVertex.feature",
+    "scenario": "g_withSideEffectXm_age_19X_V_hasXperson_name_markoX_mergeVXselectXcXX_optionXonMatch_sideEffectXpropertiesXageX_dropX_selectXmXX_option",
+    "index": 0,
+    "width": 81,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/MergeVertex.feature",
+    "scenario": "g_mergeVXname_markoX_optionXonMatch_age_listX33XX",
+    "index": 0,
+    "width": 54,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/MergeVertex.feature",
+    "scenario": "g_mergeVXname_markoX_optionXonMatch_age_setX33XX",
+    "index": 0,
+    "width": 53,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/MergeVertex.feature",
+    "scenario": "g_mergeVXname_markoX_optionXonMatch_age_setX31XX",
+    "index": 0,
+    "width": 53,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/MergeVertex.feature",
+    "scenario": "g_mergeVXname_markoX_optionXonMatch_age_singleX33XX",
+    "index": 0,
+    "width": 56,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/MergeVertex.feature",
+    "scenario": "g_mergeVXname_markoX_optionXonMatch_age_33_singleX",
+    "index": 0,
+    "width": 56,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/MergeVertex.feature",
+    "scenario": "g_mergeVXname_markoX_optionXonMatch_name_allen_age_setX31X_singleX",
+    "index": 0,
+    "width": 76,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/MergeVertex.feature",
+    "scenario": "g_mergeVXname_markoX_optionXonMatch_name_allen_age_singleX31X_singleX",
+    "index": 0,
+    "width": 79,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/MergeVertex.feature",
+    "scenario": "g_mergeVXname_aliceX_optionXonCreate_age_singleX81XX",
+    "index": 0,
+    "width": 57,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/MergeVertex.feature",
+    "scenario": "g_mergeVXname_aliceX_optionXonCreate_age_setX81XX",
+    "index": 0,
+    "width": 54,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/MergeVertex.feature",
+    "scenario": "g_mergeVXname_aliceX_optionXonCreate_age_81_setX",
+    "index": 0,
+    "width": 54,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/MergeVertex.feature",
+    "scenario": "g_mergeVXname_aliceX_optionXonCreate_age_81_label_person_setX",
+    "index": 0,
+    "width": 75,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/MergeVertex.feature",
+    "scenario": "g_mergeVXlabel_person_name_markoX_optionXonMatch_label_managerX",
+    "index": 0,
+    "width": 49,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/MergeVertex.feature",
+    "scenario": "g_mergeVXlabel_person_name_markoX_optionXonMatch_label_manager_directorX",
+    "index": 0,
+    "width": 80,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/MergeVertex.feature",
+    "scenario": "g_mergeVXlabel_person_name_markoX_optionXonMatch_label_emptyX",
+    "index": 0,
+    "width": 47,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/MergeVertex.feature",
+    "scenario": "g_mergeVXname_markoX_optionXonCreate_label_ab_name_markoX",
+    "index": 0,
+    "width": 80,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/MergeVertex.feature",
+    "scenario": "g_mergeVXlabel_person_name_markoX_optionXonMatch_label_existingX",
+    "index": 0,
+    "width": 48,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/MergeVertex.feature",
+    "scenario": "g_mergeVXlabel_person_name_markoX_optionXonCreate_label_abX_single_label_graph",
+    "index": 0,
+    "width": 100,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/MergeVertex.feature",
+    "scenario": "g_mergeVXlabel_person_name_markoX_optionXonMatch_label_managerX_single_label_graph",
+    "index": 0,
+    "width": 49,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/Project.feature",
+    "scenario": "g_V_hasLabelXpersonX_projectXa_bX_byXoutE_countX_byXageX",
+    "index": 0,
+    "width": 26,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/Project.feature",
+    "scenario": "g_V_outXcreatedX_projectXa_bX_byXnameX_byXinXcreatedX_countX_order_byXselectXbX__descX_selectXaX",
+    "index": 0,
+    "width": 35,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "map/ShortestPath.feature",
+    "scenario": "g_V_hasXsong_name_MIGHT_AS_WELLX_shortestPath_targetXhasXsong_name_MAYBE_YOU_KNOW_HOW_I_FEELXX_edgesXoutEXfollowedByXX_distanceXweightX",
+    "index": 0,
+    "width": 100,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "sideEffect/GroupCount.feature",
+    "scenario": "g_V_outXcreatedX_groupCountXaX_byXnameX_capXaX",
+    "index": 0,
+    "width": 21,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "sideEffect/GroupCount.feature",
+    "scenario": "g_V_repeatXout_groupCountXaX_byXnameXX_timesX2X_capXaX",
+    "index": 0,
+    "width": 46,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "sideEffect/GroupCount.feature",
+    "scenario": "g_V_unionXoutXknowsX__outXcreatedX_inXcreatedXX_groupCount_selectXvaluesX_unfold_sum",
+    "index": 0,
+    "width": 45,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "strategies/PartitionStrategy.feature",
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_mergeV",
+    "index": 0,
+    "width": 112,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "strategies/PartitionStrategy.feature",
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_mergeE",
+    "index": 0,
+    "width": 112,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "strategies/PartitionStrategy.feature",
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_mergeVXlabel_person_name_aliceX_optionXonMatch_name_bobX",
+    "index": 0,
+    "width": 112,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "strategies/PartitionStrategy.feature",
+    "scenario": "g_withStrategiesXPartitionStrategyXwrite_a_read_aXX_mergeV_optionXonCreateX",
+    "index": 0,
+    "width": 112,
+    "reason": "reproduced by the layout rules when the list was created"
+  },
+  {
+    "file": "strategies/SubgraphStrategy.feature",
+    "scenario": "g_withStrategiesXSubgraphStrategyXuseMapStepsInFilterX_E",
+    "index": 0,
+    "width": 100,
+    "reason": "reproduced by the layout rules when the list was created"
+  }
+]
