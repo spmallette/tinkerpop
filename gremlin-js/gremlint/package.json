@@ -18,6 +18,7 @@
     "lint": "eslint src",
     "test": "jest --config jestconfig.json && node scripts/corpus-test.mjs",
     "report-feature-layouts": "node scripts/report-feature-layouts.mjs",
+    "update-lint-snapshot": "node scripts/update-lint-snapshot.mjs",
     "bench": "node scripts/bench.mjs",
     "host-check": "scripts/host-check/host-check.sh",
     "prepack": "npm run build 1>&2",

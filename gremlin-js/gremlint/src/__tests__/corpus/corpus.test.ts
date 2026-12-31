@@ -20,7 +20,19 @@
 import fs from 'fs';
 import path from 'path';
 import { FLAVOR_NAMES } from 'gremlin/language/flavor';
-import { featureStepCount, featureTraversals, flavorEntries } from '../corpus.js';
+import { RULES } from '../../lint/rules/index.js';
+import {
+  featureStepCount,
+  featureTraversals,
+  fixtureIdentity,
+  flavorEntries,
+  HAND_FIXTURES,
+  identity,
+  LINT_SNAPSHOT,
+  lintSnapshotProblems,
+  translationEntries,
+  UPDATE_LINT_SNAPSHOT,
+} from '../corpus.js';
 
 describe('the corpus', () => {
   test('every "And the traversal of" step of the feature files gives one traversal', () => {
@@ -40,5 +52,46 @@ describe('the corpus', () => {
       ...FLAVOR_NAMES.filter((f) => flavorEntries(f).length > 0).map((f) => `translations-${f}.test.ts`),
     ].filter((name) => !files.has(name));
     expect(missing.map((name) => path.join(__dirname, name))).toEqual([]);
+  });
+});
+
+describe('the lint snapshot', () => {
+  test('it lists every rule once, in rule order, with sorted identities of the corpus and the hand fixtures', () => {
+    const ids = new Set([
+      ...featureTraversals().map(identity),
+      ...translationEntries().map(identity),
+      ...HAND_FIXTURES.map(fixtureIdentity),
+    ]);
+    const problems: string[] = [];
+    const rules = Object.keys(LINT_SNAPSHOT);
+    if (rules.join() !== RULES.map((r) => r.id).join()) {
+      problems.push(`the snapshot's rules are ${rules.join(', ')}, not ${RULES.map((r) => r.id).join(', ')}`);
+    }
+    for (const [rule, listed] of Object.entries(LINT_SNAPSHOT)) {
+      const sorted = [...new Set(listed)].sort();
+      if (sorted.join('\n') !== listed.join('\n')) problems.push(`${rule}: the identities are not sorted and unique`);
+      for (const id of listed) if (!ids.has(id)) problems.push(`${rule}: ${id} is not a corpus entry or hand fixture`);
+    }
+    expect(problems.map((p) => `${p}; run ${UPDATE_LINT_SNAPSHOT}`)).toEqual([]);
+  });
+
+  test("lint reports exactly the snapshot's findings for every hand fixture", () => {
+    const entries = HAND_FIXTURES.map((f) => ({
+      id: fixtureIdentity(f),
+      flavor: f.flavor,
+      text: f.input,
+      sourceName: f.options?.sourceName,
+    }));
+    expect(lintSnapshotProblems(entries)).toEqual([]);
+  });
+
+  test('a finding the snapshot lacks and a listed finding that is gone both name the update script', () => {
+    const entries = [{ id: 'q', flavor: 'groovy', text: "g.V().has('name', 'a')" }] as const;
+    expect(lintSnapshotProblems(entries, { 'string-quotes': [] })).toEqual([
+      `q: string-quotes reports it but the lint snapshot does not list it; run ${UPDATE_LINT_SNAPSHOT}`,
+    ]);
+    expect(lintSnapshotProblems(entries, { 'string-quotes': ['q'], 'deprecated-step': ['q'] })).toEqual([
+      `q: the lint snapshot lists it under deprecated-step but the rule does not report it; run ${UPDATE_LINT_SNAPSHOT}`,
+    ]);
   });
 });

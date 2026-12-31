@@ -27,6 +27,9 @@ import fs from 'fs';
 import path from 'path';
 import { FLAVOR_NAMES, FlavorName } from 'gremlin/language/flavor';
 import { format } from '../api/format.js';
+import { lint } from '../api/lint.js';
+import type { RuleConfig } from '../api/types.js';
+import { RULES } from '../lint/rules/index.js';
 
 const RESOURCES = 'gremlin-test/src/main/resources/org/apache/tinkerpop/gremlin';
 const TRANSLATIONS = `${RESOURCES}/language/translator/translations.json`;
@@ -290,6 +293,11 @@ export function describeFeatureDirectory(directory: string): void {
       test(`every traversal of ${file} formats, keeps its meaning and is idempotent`, () => {
         expect(corpusProblems(chunk, (t) => formatFailures(t.text, 'canonical', FEATURE_RUNS))).toEqual([]);
       });
+      test(`lint reports exactly the snapshot's findings for every traversal of ${file}`, () => {
+        expect(
+          lintSnapshotProblems(chunk.map((t) => ({ id: identity(t), flavor: 'canonical', text: t.text }))),
+        ).toEqual([]);
+      });
     }
   });
 }
@@ -308,8 +316,88 @@ export function describeTranslations(flavor: FlavorName): void {
           formatFailures(e.text, flavor, longer.has(e) ? [TRANSLATION_RUN, LONGEST_RUN] : [TRANSLATION_RUN]);
         expect(corpusProblems(chunk, check)).toEqual([]);
       });
+      test(`lint reports exactly the snapshot's findings for every entry whose scenario starts with ${first}`, () => {
+        expect(lintSnapshotProblems(chunk.map((e) => ({ id: identity(e), flavor, text: e.text })))).toEqual([]);
+      });
     }
   });
+}
+
+/** A hand fixture of `fixtures/flavor-fixtures.json`, with the fields the lint snapshot uses. */
+export interface HandFixture {
+  readonly id: string;
+  readonly flavor: FlavorName;
+  readonly input: string;
+  readonly options?: { readonly sourceName?: string };
+}
+
+/** The hand fixtures, in file order. */
+export const HAND_FIXTURES: readonly HandFixture[] = JSON.parse(
+  fs.readFileSync(path.join(__dirname, 'fixtures', 'flavor-fixtures.json'), 'utf8'),
+);
+
+/** A hand fixture's identity in the lint snapshot. */
+export function fixtureIdentity(fixture: HandFixture): string {
+  return `flavor-fixtures.json ${fixture.id}`;
+}
+
+/** A text the lint snapshot covers: its identity, flavor and text, and the traversal source name when not `g`. */
+export interface LintedEntry {
+  readonly id: string;
+  readonly flavor: FlavorName;
+  readonly text: string;
+  readonly sourceName?: string;
+}
+
+/** Per rule id, in rule order, the sorted identities of the texts the rule reports. */
+export type LintSnapshot = Readonly<Record<string, readonly string[]>>;
+
+export const UPDATE_LINT_SNAPSHOT = 'npm run update-lint-snapshot';
+
+/** The committed lint snapshot, written by `npm run update-lint-snapshot`. */
+export const LINT_SNAPSHOT: LintSnapshot = JSON.parse(
+  fs.readFileSync(path.join(__dirname, 'fixtures', 'lint-snapshot.json'), 'utf8'),
+);
+
+/** Every rule on, with its default options, so the snapshot also covers the rules that are off by default. */
+export const SNAPSHOT_RULES: RuleConfig = Object.fromEntries(RULES.map((rule) => [rule.id, 'warning']));
+
+/**
+ * Lints each entry with every rule on and returns one line per difference from `snapshot`: a rule that reports an
+ * entry the snapshot does not list under it, or a listed entry the rule no longer reports. Each line names the
+ * script that rewrites the snapshot. Empty when the findings match.
+ */
+export function lintSnapshotProblems(
+  entries: readonly LintedEntry[],
+  snapshot: LintSnapshot = LINT_SNAPSHOT,
+): string[] {
+  const listed = new Map<string, Set<string>>();
+  for (const [rule, ids] of Object.entries(snapshot)) {
+    for (const id of ids) {
+      const rules = listed.get(id) ?? new Set<string>();
+      rules.add(rule);
+      listed.set(id, rules);
+    }
+  }
+  const problems: string[] = [];
+  for (const { id, flavor, text, sourceName } of entries) {
+    const result = lint(text, flavor, { rules: SNAPSHOT_RULES, ...(sourceName !== undefined ? { sourceName } : {}) });
+    const reported = new Set(result.diagnostics.filter((d) => d.source === 'lint').map((d) => d.code));
+    const expected = listed.get(id) ?? new Set<string>();
+    for (const rule of reported) {
+      if (!expected.has(rule)) {
+        problems.push(`${id}: ${rule} reports it but the lint snapshot does not list it; run ${UPDATE_LINT_SNAPSHOT}`);
+      }
+    }
+    for (const rule of expected) {
+      if (!reported.has(rule)) {
+        problems.push(
+          `${id}: the lint snapshot lists it under ${rule} but the rule does not report it; run ${UPDATE_LINT_SNAPSHOT}`,
+        );
+      }
+    }
+  }
+  return problems;
 }
 
 /** Writes every comma with exactly one space after it, or none at the end of a line. */
