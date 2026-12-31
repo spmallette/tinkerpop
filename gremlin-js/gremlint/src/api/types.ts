@@ -22,6 +22,8 @@ import type { SourceSpan, UncheckedReason } from 'gremlin/language/flavor';
 export type { FlavorName, SourceSpan, UncheckedReason } from 'gremlin/language/flavor';
 
 export type Severity = 'error' | 'warning' | 'info';
+export type RuleSetting = Severity | 'off';
+export type RuleConfig = Readonly<Record<string, RuleSetting | readonly [RuleSetting, unknown]>>;
 
 /**
  * How much of the query the Gremlin grammar check covered: `valid` and `partial` (some spans unchecked) when it ran,
@@ -40,6 +42,25 @@ export interface FormatOptions {
   readonly sourceName?: string;
 }
 
+export interface LintOptions {
+  readonly sourceName?: string;
+  /** Rule id -> setting or [setting, options]; omitted rules keep their default. */
+  readonly rules?: RuleConfig;
+  /** Default false; true applies the safe fixes. */
+  readonly fix?: boolean;
+}
+
+export interface FixEdit {
+  readonly span: SourceSpan;
+  readonly text: string;
+}
+
+export interface GremlintFix {
+  readonly kind: 'safe' | 'suggestion';
+  readonly description: string;
+  readonly edits: readonly FixEdit[];
+}
+
 export interface GremlintDiagnostic {
   readonly source: 'reader' | 'check' | 'lint' | 'format';
   readonly code: string;
@@ -53,6 +74,8 @@ export interface GremlintDiagnostic {
   readonly column: number;
   /** Why a span is unchecked; only for code `unchecked`. */
   readonly reason?: UncheckedReason;
+  /** A fix for a lint finding; only for source `lint`. */
+  readonly fix?: GremlintFix;
 }
 
 export interface FormatResult {
@@ -67,5 +90,19 @@ export interface FormatResult {
    * where a rule finding is a diagnostic with source 'lint' whose code is a rule id. Rule findings never change it,
    * at any severity. From the main entry it is always false, since its status is 'not-run'.
    */
+  readonly checked: boolean;
+}
+
+export interface LintResult {
+  /** The input text when the query was read and no safe fix was applied (fix omitted or false, or fix: true
+   *  with no fix applied); the text after the applied safe fixes when some were applied; null only when the
+   *  query could not be read (a diagnostic with source 'reader' and severity 'error'). */
+  readonly fixed: string | null;
+  readonly status: CheckStatus;
+  /** After applied fixes, those of a fresh lint of `fixed`. */
+  readonly diagnostics: readonly GremlintDiagnostic[];
+  /** Same rule as FormatResult.checked. It does not mean "no lint findings": a checked result can carry any
+   *  number of rule findings, error-severity ones included. It is false when a rule threw ('rule-failed') or a
+   *  fix failed its check ('fix-changed-meaning'), since those are gremlint failures, not findings. */
   readonly checked: boolean;
 }

@@ -24,7 +24,7 @@ const NAMES = FLAVOR_NAMES.join(', ');
 const describe = (value: unknown): string =>
   value === null ? 'null' : Array.isArray(value) ? 'an array' : typeof value;
 
-const isPlainObject = (value: unknown): value is Record<string, unknown> => {
+export const isPlainObject = (value: unknown): value is Record<string, unknown> => {
   if (typeof value !== 'object' || value === null) return false;
   const proto = Object.getPrototypeOf(value);
   return proto === Object.prototype || proto === null;
@@ -53,6 +53,13 @@ const OPTION_CHECKS: Readonly<Record<string, (value: unknown) => void>> = {
       throw new RangeError(`sourceName must be one identifier, as a string; got ${describe(value)}`);
     }
   },
+  // The rule ids, settings and rule options are checked against the rule registry by the lint entry.
+  rules: (value) => {
+    if (!isPlainObject(value)) throw new TypeError(`rules must be a plain object, not ${describe(value)}`);
+  },
+  fix: (value) => {
+    if (typeof value !== 'boolean') throw new TypeError(`fix must be a boolean, not ${describe(value)}`);
+  },
 };
 
 /** The options `format` accepts. */
@@ -62,6 +69,9 @@ export const FORMAT_OPTIONS: readonly string[] = [
   'shouldPlaceDotsAfterLineBreaks',
   'sourceName',
 ];
+
+/** The options `lint` accepts. */
+export const LINT_OPTIONS: readonly string[] = ['sourceName', 'rules', 'fix'];
 
 /**
  * Checks the arguments of an entry function before any work is done, and throws on the first one that is wrong:

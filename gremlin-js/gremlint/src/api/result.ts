@@ -18,7 +18,7 @@
  */
 
 import { positionOf } from 'gremlin/language/flavor';
-import type { CheckStatus, FormatResult, GremlintDiagnostic } from './types.js';
+import type { CheckStatus, FormatResult, GremlintDiagnostic, LintResult } from './types.js';
 
 /** Lint diagnostics that report a gremlint failure rather than a rule finding. */
 const OPERATIONAL_LINT_CODES: ReadonlySet<string> = new Set(['rule-failed', 'fix-changed-meaning']);
@@ -60,6 +60,27 @@ export const buildFormatResult = (
   if (output === null && !failed) throw new Error('A format result without output needs a reader or format error');
   return {
     formatted: failed ? null : output,
+    status,
+    diagnostics: [...diagnostics].sort(compare),
+    checked: isChecked(status, diagnostics),
+  };
+};
+
+/**
+ * Builds a lint result, the only place one is made: drops the text when the query could not be read, sorts the
+ * diagnostics and decides `checked`.
+ *
+ * @param fixed the input text, or the text after the applied safe fixes; null when the query could not be read
+ */
+export const buildLintResult = (
+  fixed: string | null,
+  status: CheckStatus,
+  diagnostics: readonly GremlintDiagnostic[],
+): LintResult => {
+  const unread = diagnostics.some((d) => d.severity === 'error' && d.source === 'reader');
+  if (fixed === null && !unread) throw new Error('A lint result without text needs a reader error');
+  return {
+    fixed: unread ? null : fixed,
     status,
     diagnostics: [...diagnostics].sort(compare),
     checked: isChecked(status, diagnostics),

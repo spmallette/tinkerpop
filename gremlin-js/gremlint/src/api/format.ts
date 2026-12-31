@@ -17,59 +17,15 @@
  * under the License.
  */
 
-import {
-  canonicalize,
-  CstNode,
-  FlavorName,
-  GremlinTree,
-  readGremlin,
-  SourceSpan,
-  Token,
-  UncheckedReason,
-} from 'gremlin/language/flavor';
+import { canonicalize, FlavorName, readGremlin } from 'gremlin/language/flavor';
 import { layoutQuery } from '../format/build.js';
 import { checkMeaning } from '../format/meaningCheck.js';
 import { buildFormatResult, diagnosticAt } from './result.js';
 import type { FormatOptions, FormatResult, GremlintDiagnostic } from './types.js';
+import { uncheckedDiagnostics } from './unchecked.js';
 import { FORMAT_OPTIONS, validateInputs } from './validate.js';
 
-const UNCHECKED_TEXT: Readonly<Record<UncheckedReason, string>> = {
-  opaque: 'a lambda, closure or other host code body',
-  sugar: 'Groovy or Python sugar',
-  'interpolated-string': 'an interpolated string',
-  'host-expression': 'a host language expression',
-  'host-variable': 'a host language variable',
-  'host-spread': 'a host language spread',
-  'unsigned-number': 'an unsigned number',
-  'host-terminal': 'a host language terminal call',
-  'host-source-method': 'a host language source method',
-  'string-escape': 'a string escape',
-  'string-form': 'a host language string form',
-};
-
 const START = { start: 0, end: 0 };
-
-const isToken = (x: CstNode | Token): x is Token => !('kind' in x);
-
-/**
- * The callbacks of each host terminal call (a lambda, closure or method reference among its arguments, or a Groovy
- * trailing closure), by the call's span as `start:end`. The call is unchecked as a whole; its callbacks are kept as
- * written and get unchecked spans of their own.
- */
-const terminalCallbacks = (tree: GremlinTree): Map<string, SourceSpan[]> => {
-  const found = new Map<string, SourceSpan[]>();
-  const walk = (node: CstNode): void => {
-    if (node.kind === 'Link' && node.role === 'host-terminal') {
-      const bodies = [...(node.args?.items ?? []), ...(node.closure ? [node.closure] : [])]
-        .filter((item) => item.kind === 'Opaque')
-        .map((item) => ({ ...item.span }));
-      if (bodies.length > 0) found.set(`${node.span.start}:${node.span.end}`, bodies);
-    }
-    for (const child of node.children) if (!isToken(child)) walk(child);
-  };
-  walk(tree.root);
-  return found;
-};
 
 /**
  * Formats one Gremlin query written in `flavor`. The output is checked to have the same meaning as the input; when
@@ -95,25 +51,7 @@ export function format(text: string, flavor: FlavorName, options?: FormatOptions
   }
   const { tree } = read;
   const canonical = canonicalize(tree);
-  const callbacks = terminalCallbacks(tree);
-  const diagnostics: GremlintDiagnostic[] = canonical.unchecked
-    .flatMap(({ span, reason }) => [
-      { span, reason },
-      ...(reason === 'host-terminal' ? (callbacks.get(`${span.start}:${span.end}`) ?? []) : []).map((s) => ({
-        span: s,
-        reason: 'opaque' as const,
-      })),
-    ])
-    .map(({ span, reason }) =>
-      diagnosticAt(text, {
-        source: 'check',
-        code: 'unchecked',
-        severity: 'info',
-        message: `The Gremlin grammar check does not cover ${UNCHECKED_TEXT[reason]}.`,
-        span,
-        reason,
-      }),
-    );
+  const diagnostics: GremlintDiagnostic[] = uncheckedDiagnostics(text, tree, canonical);
   if (flavor === 'go' && layoutOptions.shouldPlaceDotsAfterLineBreaks) {
     diagnostics.push(
       diagnosticAt(text, {

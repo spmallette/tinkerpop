@@ -107,6 +107,14 @@ console.log(formattedQuery);
           'weight')
 ```
 
+### Lint rules
+
+`lint(text, flavor, options?)` checks a query with the rules below. Each rule can be configured in `options.rules`
+by its id, with a setting (`'error'`, `'warning'`, `'info'` or `'off'`) or a `[setting, options]` pair.
+
+| Rule | Flavors | Default | Fix | Description |
+|---|---|---|---|---|
+
 ### Just looking for an online Gremlin query formatter?
 
 https://gremlint.com is a website which utilizes the Gremlint library to give users an online "living" style guide for Gremlin queries. It also serves as a platform for showcasing the features of Gremlint. Its source code is available [here](https://github.com/apache/tinkerpop/tree/master/docs/site/home/gremlint).
